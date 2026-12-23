@@ -9,7 +9,13 @@
 export const ROLE_INDEX = {
   dark: {
     50: ['text'],
-    100: ['bg-inverse', 'on-fill', 'on-fill-subtle'],
+    100: [
+      'bg-inverse',
+      'on-fill',
+      'on-fill-subtle',
+      'on-fill-subtle-active',
+      'on-fill-subtle-hover',
+    ],
     200: ['border-strong-active', 'surface-inverse'],
     300: ['border-strong-hover', 'icon', 'text-subtle'],
     400: ['border', 'border-strong', 'fill-active', 'fill-inverse', 'icon-subtle', 'text-muted'],
@@ -18,11 +24,18 @@ export const ROLE_INDEX = {
     700: ['border-hover', 'fill-subtle', 'icon-disabled', 'text-disabled'],
     800: ['border-subtle', 'icon-inverse', 'surface'],
     900: ['bg', 'surface-subtle', 'text-inverse'],
-    950: ['bg-subtle'],
+    950: ['bg-subtle', 'on-fill-active'],
   },
   light: {
     50: ['bg-subtle'],
-    100: ['bg', 'on-fill', 'surface-subtle', 'text-inverse'],
+    100: [
+      'bg',
+      'on-fill',
+      'on-fill-active',
+      'on-fill-subtle-active',
+      'surface-subtle',
+      'text-inverse',
+    ],
     200: ['icon-inverse', 'surface'],
     300: ['border-inverse', 'fill-subtle', 'icon-disabled', 'text-disabled'],
     400: ['border-subtle', 'border-subtle-hover', 'fill-inverse', 'fill-subtle-hover'],
@@ -36,7 +49,7 @@ export const ROLE_INDEX = {
     600: ['border-active', 'fill', 'text-subtle'],
     700: ['border', 'fill-hover', 'icon'],
     800: ['border-strong', 'fill-active', 'surface-inverse'],
-    900: ['bg-inverse', 'border-strong-hover', 'on-fill-subtle', 'text'],
+    900: ['bg-inverse', 'border-strong-hover', 'on-fill-subtle', 'on-fill-subtle-hover', 'text'],
     950: ['border-strong-active'],
   },
 } as const satisfies Record<'dark' | 'light', Record<number, readonly string[]>>

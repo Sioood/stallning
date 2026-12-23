@@ -9,6 +9,7 @@
 
 import { describe, expect, it } from 'vitest'
 
+import { buttonCVA } from '../../app/utils/Components/Button/variants'
 import { contrastRatio } from '../../scripts/color.ts'
 import { resolvePalettes, resolveRoles, ROLE_FAMILIES } from '../../scripts/palette.ts'
 import {
@@ -16,6 +17,7 @@ import {
   PRIMARY_OVERRIDES,
   ROLE_MAP,
   YELLOW_OVERRIDES,
+  type Stop,
 } from '../../scripts/tokens.config.ts'
 
 const THEMES = ['light', 'dark'] as const
@@ -87,6 +89,73 @@ describe.each(THEMES)('%s configurable accents', (theme) => {
             ),
             `${intent} ${family} ${foreground} on ${background}`,
           ).toBeGreaterThanOrEqual(floor)
+        }
+      }
+    },
+  )
+})
+
+describe.each(THEMES)('%s button interaction contrast', (theme) => {
+  const palettes = resolvePalettes()
+  const neutralRoles = ROLE_MAP[theme]
+  const intents = [
+    'primary',
+    'secondary',
+    'accent',
+    'neutral',
+    'info',
+    'warning',
+    'error',
+    'success',
+  ] as const
+  const variants = ['default', 'subtle', 'ghost'] as const
+  const states = ['rest', 'hover', 'active'] as const
+
+  it.each(Object.keys(PALETTES) as Array<keyof typeof PALETTES>)(
+    '%s palette keeps the actual button classes readable',
+    (family) => {
+      const palette = palettes[family]
+      for (const intent of intents) {
+        const overrides =
+          intent === 'primary'
+            ? PRIMARY_OVERRIDES[theme]
+            : family === 'yellow'
+              ? YELLOW_OVERRIDES[theme]
+              : {}
+        const roles: Record<string, Stop> = { ...ROLE_MAP[theme], ...overrides }
+        for (const variant of variants) {
+          const classes = buttonCVA({ intent, size: 'md', variant }).split(' ')
+          for (const state of states) {
+            const roleFromClass = (kind: 'text' | 'bg') => {
+              const prefixes =
+                state === 'active'
+                  ? ['active:', 'hover:', '']
+                  : state === 'hover'
+                    ? ['hover:', '']
+                    : ['']
+              for (const prefix of prefixes) {
+                const match = classes.find((entry) =>
+                  entry.startsWith(`${prefix}${kind}-${intent}-`),
+                )
+                if (match) return match.slice(`${prefix}${kind}-${intent}-`.length)
+              }
+              return undefined
+            }
+            const foreground = roleFromClass('text')
+            const background = roleFromClass('bg')
+            expect(foreground, `${intent} ${variant} ${state} foreground`).toBeDefined()
+            const foregroundStop = roles[foreground!]
+            expect(foregroundStop, `${intent} ${variant} ${state} foreground token`).toBeDefined()
+            const backgrounds = background
+              ? [palette[roles[background]!]]
+              : SURFACE_ROLES.map((surface) => palettes.gray[neutralRoles[surface]])
+            for (const color of backgrounds) {
+              expect(
+                contrastRatio(palette[foregroundStop!], color),
+                `${theme} ${family} ${intent} ${variant} ${state} ${foreground} on ${background ?? 'neutral surface'}`,
+              ).toBeGreaterThanOrEqual(4.5)
+            }
+          }
         }
       }
     },

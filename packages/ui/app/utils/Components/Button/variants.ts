@@ -6,145 +6,145 @@ export const buttonCVA = cva('inline-flex h-full items-center justify-center', {
   compoundVariants: [
     {
       class:
-        'border-neutral-border bg-neutral-fill text-neutral-on-fill hover:border-neutral-border-hover hover:bg-neutral-fill-hover active:border-neutral-border-active active:bg-neutral-fill-active disabled:pointer-events-none disabled:opacity-40',
+        'border-neutral-border bg-neutral-fill text-neutral-on-fill hover:border-neutral-border-hover hover:bg-neutral-fill-hover active:border-neutral-border-active active:bg-neutral-fill-active active:text-neutral-on-fill-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'neutral',
       variant: 'default',
     },
     {
       class:
-        'border-primary-border bg-primary-fill text-primary-on-fill hover:border-primary-border-hover hover:bg-primary-fill-hover active:border-primary-border-active active:bg-primary-fill-active disabled:pointer-events-none disabled:opacity-40',
+        'border-primary-border bg-primary-fill text-primary-on-fill hover:border-primary-border-hover hover:bg-primary-fill-hover active:border-primary-border-active active:bg-primary-fill-active active:text-primary-on-fill-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'primary',
       variant: 'default',
     },
     {
       class:
-        'border-secondary-border bg-secondary-fill text-secondary-on-fill hover:border-secondary-border-hover hover:bg-secondary-fill-hover active:border-secondary-border-active active:bg-secondary-fill-active disabled:pointer-events-none disabled:opacity-40',
+        'border-secondary-border bg-secondary-fill text-secondary-on-fill hover:border-secondary-border-hover hover:bg-secondary-fill-hover active:border-secondary-border-active active:bg-secondary-fill-active active:text-secondary-on-fill-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'secondary',
       variant: 'default',
     },
     {
       class:
-        'border-accent-border bg-accent-fill text-accent-on-fill hover:border-accent-border-hover hover:bg-accent-fill-hover active:border-accent-border-active active:bg-accent-fill-active disabled:pointer-events-none disabled:opacity-40',
+        'border-accent-border bg-accent-fill text-accent-on-fill hover:border-accent-border-hover hover:bg-accent-fill-hover active:border-accent-border-active active:bg-accent-fill-active active:text-accent-on-fill-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'accent',
       variant: 'default',
     },
     {
       class:
-        'border-info-border bg-info-fill text-info-on-fill hover:border-info-border-hover hover:bg-info-fill-hover active:border-info-border-active active:bg-info-fill-active disabled:pointer-events-none disabled:opacity-40',
+        'border-info-border bg-info-fill text-info-on-fill hover:border-info-border-hover hover:bg-info-fill-hover active:border-info-border-active active:bg-info-fill-active active:text-info-on-fill-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'info',
       variant: 'default',
     },
     {
       class:
-        'border-warning-border bg-warning-fill text-warning-on-fill hover:border-warning-border-hover hover:bg-warning-fill-hover active:border-warning-border-active active:bg-warning-fill-active disabled:pointer-events-none disabled:opacity-40',
+        'border-warning-border bg-warning-fill text-warning-on-fill hover:border-warning-border-hover hover:bg-warning-fill-hover active:border-warning-border-active active:bg-warning-fill-active active:text-warning-on-fill-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'warning',
       variant: 'default',
     },
     {
       class:
-        'border-error-border bg-error-fill text-error-on-fill hover:border-error-border-hover hover:bg-error-fill-hover active:border-error-border-active active:bg-error-fill-active disabled:pointer-events-none disabled:opacity-40',
+        'border-error-border bg-error-fill text-error-on-fill hover:border-error-border-hover hover:bg-error-fill-hover active:border-error-border-active active:bg-error-fill-active active:text-error-on-fill-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'error',
       variant: 'default',
     },
     {
       class:
-        'border-success-border bg-success-fill text-success-on-fill hover:border-success-border-hover hover:bg-success-fill-hover active:border-success-border-active active:bg-success-fill-active disabled:pointer-events-none disabled:opacity-40',
+        'border-success-border bg-success-fill text-success-on-fill hover:border-success-border-hover hover:bg-success-fill-hover active:border-success-border-active active:bg-success-fill-active active:text-success-on-fill-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'success',
       variant: 'default',
     },
     {
       class:
-        'border-primary-border-subtle bg-primary-fill-subtle text-primary-on-fill-subtle hover:border-primary-border-subtle-hover hover:bg-primary-fill-subtle-hover active:border-primary-border-subtle-active active:bg-primary-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'border-primary-border-subtle bg-primary-fill-subtle text-primary-on-fill-subtle hover:border-primary-border-subtle-hover hover:bg-primary-fill-subtle-hover hover:text-primary-on-fill-subtle-hover active:border-primary-border-subtle-active active:bg-primary-fill-subtle-active active:text-primary-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'primary',
       variant: 'subtle',
     },
     {
       class:
-        'border-secondary-border-subtle bg-secondary-fill-subtle text-secondary-on-fill-subtle hover:border-secondary-border-subtle-hover hover:bg-secondary-fill-subtle-hover active:border-secondary-border-subtle-active active:bg-secondary-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'border-secondary-border-subtle bg-secondary-fill-subtle text-secondary-on-fill-subtle hover:border-secondary-border-subtle-hover hover:bg-secondary-fill-subtle-hover hover:text-secondary-on-fill-subtle-hover active:border-secondary-border-subtle-active active:bg-secondary-fill-subtle-active active:text-secondary-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'secondary',
       variant: 'subtle',
     },
     {
       class:
-        'border-accent-border-subtle bg-accent-fill-subtle text-accent-on-fill-subtle hover:border-accent-border-subtle-hover hover:bg-accent-fill-subtle-hover active:border-accent-border-subtle-active active:bg-accent-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'border-accent-border-subtle bg-accent-fill-subtle text-accent-on-fill-subtle hover:border-accent-border-subtle-hover hover:bg-accent-fill-subtle-hover hover:text-accent-on-fill-subtle-hover active:border-accent-border-subtle-active active:bg-accent-fill-subtle-active active:text-accent-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'accent',
       variant: 'subtle',
     },
     {
       class:
-        'border-neutral-border-subtle bg-neutral-fill-subtle text-neutral-on-fill-subtle hover:border-neutral-border-subtle-hover hover:bg-neutral-fill-subtle-hover active:border-neutral-border-subtle-active active:bg-neutral-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'border-neutral-border-subtle bg-neutral-fill-subtle text-neutral-on-fill-subtle hover:border-neutral-border-subtle-hover hover:bg-neutral-fill-subtle-hover hover:text-neutral-on-fill-subtle-hover active:border-neutral-border-subtle-active active:bg-neutral-fill-subtle-active active:text-neutral-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'neutral',
       variant: 'subtle',
     },
     {
       class:
-        'border-info-border-subtle bg-info-fill-subtle text-info-on-fill-subtle hover:border-info-border-subtle-hover hover:bg-info-fill-subtle-hover active:border-info-border-subtle-active active:bg-info-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'border-info-border-subtle bg-info-fill-subtle text-info-on-fill-subtle hover:border-info-border-subtle-hover hover:bg-info-fill-subtle-hover hover:text-info-on-fill-subtle-hover active:border-info-border-subtle-active active:bg-info-fill-subtle-active active:text-info-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'info',
       variant: 'subtle',
     },
     {
       class:
-        'border-warning-border-subtle bg-warning-fill-subtle text-warning-on-fill-subtle hover:border-warning-border-subtle-hover hover:bg-warning-fill-subtle-hover active:border-warning-border-subtle-active active:bg-warning-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'border-warning-border-subtle bg-warning-fill-subtle text-warning-on-fill-subtle hover:border-warning-border-subtle-hover hover:bg-warning-fill-subtle-hover hover:text-warning-on-fill-subtle-hover active:border-warning-border-subtle-active active:bg-warning-fill-subtle-active active:text-warning-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'warning',
       variant: 'subtle',
     },
     {
       class:
-        'border-error-border-subtle bg-error-fill-subtle text-error-on-fill-subtle hover:border-error-border-subtle-hover hover:bg-error-fill-subtle-hover active:border-error-border-subtle-active active:bg-error-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'border-error-border-subtle bg-error-fill-subtle text-error-on-fill-subtle hover:border-error-border-subtle-hover hover:bg-error-fill-subtle-hover hover:text-error-on-fill-subtle-hover active:border-error-border-subtle-active active:bg-error-fill-subtle-active active:text-error-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'error',
       variant: 'subtle',
     },
     {
       class:
-        'border-success-border-subtle bg-success-fill-subtle text-success-on-fill-subtle hover:border-success-border-subtle-hover hover:bg-success-fill-subtle-hover active:border-success-border-subtle-active active:bg-success-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'border-success-border-subtle bg-success-fill-subtle text-success-on-fill-subtle hover:border-success-border-subtle-hover hover:bg-success-fill-subtle-hover hover:text-success-on-fill-subtle-hover active:border-success-border-subtle-active active:bg-success-fill-subtle-active active:text-success-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'success',
       variant: 'subtle',
     },
     {
       class:
-        'bg-transparent text-primary-text-subtle hover:border-primary-border-subtle-hover! hover:bg-primary-fill-subtle-hover active:border-primary-border-subtle-active active:bg-primary-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'bg-transparent text-primary-text-subtle hover:border-primary-border-subtle-hover! hover:bg-primary-fill-subtle-hover hover:text-primary-on-fill-subtle-hover active:border-primary-border-subtle-active active:bg-primary-fill-subtle-active active:text-primary-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'primary',
       variant: 'ghost',
     },
     {
       class:
-        'bg-transparent text-secondary-text-subtle hover:border-secondary-border-subtle-hover hover:bg-secondary-fill-subtle-hover active:border-secondary-border-subtle-active active:bg-secondary-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'bg-transparent text-secondary-text-subtle hover:border-secondary-border-subtle-hover hover:bg-secondary-fill-subtle-hover hover:text-secondary-on-fill-subtle-hover active:border-secondary-border-subtle-active active:bg-secondary-fill-subtle-active active:text-secondary-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'secondary',
       variant: 'ghost',
     },
     {
       class:
-        'bg-transparent text-accent-text-subtle hover:border-accent-border-subtle-hover hover:bg-accent-fill-subtle-hover active:border-accent-border-subtle-active active:bg-accent-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'bg-transparent text-accent-text-subtle hover:border-accent-border-subtle-hover hover:bg-accent-fill-subtle-hover hover:text-accent-on-fill-subtle-hover active:border-accent-border-subtle-active active:bg-accent-fill-subtle-active active:text-accent-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'accent',
       variant: 'ghost',
     },
     {
       class:
-        'bg-transparent text-neutral-text-subtle hover:border-neutral-border-subtle-hover hover:bg-neutral-fill-subtle-hover active:border-neutral-border-subtle-active active:bg-neutral-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'bg-transparent text-neutral-text-subtle hover:border-neutral-border-subtle-hover hover:bg-neutral-fill-subtle-hover hover:text-neutral-on-fill-subtle-hover active:border-neutral-border-subtle-active active:bg-neutral-fill-subtle-active active:text-neutral-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'neutral',
       variant: 'ghost',
     },
     {
       class:
-        'bg-transparent text-info-text-subtle hover:border-info-border-subtle-hover hover:bg-info-fill-subtle-hover active:border-info-border-subtle-active active:bg-info-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'bg-transparent text-info-text-subtle hover:border-info-border-subtle-hover hover:bg-info-fill-subtle-hover hover:text-info-on-fill-subtle-hover active:border-info-border-subtle-active active:bg-info-fill-subtle-active active:text-info-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'info',
       variant: 'ghost',
     },
     {
       class:
-        'bg-transparent text-warning-text-subtle hover:border-warning-border-subtle-hover hover:bg-warning-fill-subtle-hover active:border-warning-border-subtle-active active:bg-warning-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'bg-transparent text-warning-text-subtle hover:border-warning-border-subtle-hover hover:bg-warning-fill-subtle-hover hover:text-warning-on-fill-subtle-hover active:border-warning-border-subtle-active active:bg-warning-fill-subtle-active active:text-warning-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'warning',
       variant: 'ghost',
     },
     {
       class:
-        'bg-transparent text-error-text-subtle hover:border-error-border-subtle-hover hover:bg-error-fill-subtle-hover active:border-error-border-subtle-active active:bg-error-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'bg-transparent text-error-text-subtle hover:border-error-border-subtle-hover hover:bg-error-fill-subtle-hover hover:text-error-on-fill-subtle-hover active:border-error-border-subtle-active active:bg-error-fill-subtle-active active:text-error-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'error',
       variant: 'ghost',
     },
     {
       class:
-        'bg-transparent text-success-text-subtle hover:border-success-border-subtle-hover hover:bg-success-fill-subtle-hover active:border-success-border-subtle-active active:bg-success-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'bg-transparent text-success-text-subtle hover:border-success-border-subtle-hover hover:bg-success-fill-subtle-hover hover:text-success-on-fill-subtle-hover active:border-success-border-subtle-active active:bg-success-fill-subtle-active active:text-success-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'success',
       variant: 'ghost',
     },

@@ -64,7 +64,7 @@ describe('buttonVariants', () => {
     const result = button({ intent: 'error', variant: 'subtle' })
     expect(result).toContain('bg-error-fill-subtle')
     expect(result).toContain('border-error-border-subtle')
-    expect(result).toContain('text-error-text-subtle')
+    expect(result).toContain('text-error-on-fill-subtle')
   })
 
   it('generates compound variant for ghost + accent intent', () => {

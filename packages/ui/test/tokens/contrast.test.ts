@@ -10,7 +10,13 @@
 import { describe, expect, it } from 'vitest'
 
 import { contrastRatio } from '../../scripts/color.ts'
-import { resolveRoles, ROLE_FAMILIES } from '../../scripts/palette.ts'
+import { resolvePalettes, resolveRoles, ROLE_FAMILIES } from '../../scripts/palette.ts'
+import {
+  PALETTES,
+  PRIMARY_OVERRIDES,
+  ROLE_MAP,
+  YELLOW_OVERRIDES,
+} from '../../scripts/tokens.config.ts'
 
 const THEMES = ['light', 'dark'] as const
 
@@ -43,6 +49,49 @@ const PAIR_FLOORS = [
 ] as const
 
 const families = ROLE_FAMILIES.map((entry) => entry.name)
+
+it('keeps the neutral palette achromatic', () => {
+  for (const color of Object.values(resolvePalettes().gray)) {
+    expect(color.sat).toBe(0)
+  }
+})
+
+describe.each(THEMES)('%s configurable accents', (theme) => {
+  const palettes = resolvePalettes()
+
+  it.each(Object.keys(PALETTES) as Array<keyof typeof PALETTES>)(
+    '%s supports primary and secondary contrast',
+    (family) => {
+      const palette = palettes[family]
+      for (const intent of ['primary', 'secondary'] as const) {
+        const overrides =
+          intent === 'primary'
+            ? PRIMARY_OVERRIDES[theme]
+            : family === 'yellow'
+              ? YELLOW_OVERRIDES[theme]
+              : {}
+        const roles = { ...ROLE_MAP[theme], ...overrides }
+        for (const [role, floor] of Object.entries(TEXT_FLOORS)) {
+          for (const surface of SURFACE_ROLES) {
+            expect(
+              contrastRatio(palette[roles[role as keyof typeof roles]], palette[roles[surface]]),
+              `${intent} ${family} ${role} on ${surface}`,
+            ).toBeGreaterThanOrEqual(floor)
+          }
+        }
+        for (const { background, floor, foreground } of PAIR_FLOORS) {
+          expect(
+            contrastRatio(
+              palette[roles[foreground as keyof typeof roles]],
+              palette[roles[background as keyof typeof roles]],
+            ),
+            `${intent} ${family} ${foreground} on ${background}`,
+          ).toBeGreaterThanOrEqual(floor)
+        }
+      }
+    },
+  )
+})
 
 describe.each(THEMES)('%s theme', (theme) => {
   const roles = resolveRoles(theme)

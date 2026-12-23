@@ -39,3 +39,11 @@ export const Subtle: Story = {
 export const Disabled: Story = {
   args: { disabled: true, text: 'Disabled' },
 }
+
+export const Link: Story = {
+  args: { text: 'Link button', to: 'https://example.com' },
+}
+
+export const DisabledLink: Story = {
+  args: { disabled: true, text: 'Disabled link', to: 'https://example.com' },
+}

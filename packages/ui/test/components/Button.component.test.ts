@@ -118,6 +118,32 @@ describe('Button', () => {
     expect(anchor.text()).toContain('Docs')
   })
 
+  it.each(['/settings', 'https://example.com/docs'])(
+    'disables and restores navigation to %s',
+    async (to) => {
+      const onClick = vi.fn()
+      const wrapper = await mountSuspended(Button, {
+        props: { disabled: true, onClick, text: 'Docs', to },
+      })
+
+      expect(wrapper.find('a').exists()).toBe(false)
+      const button = wrapper.get('button')
+      expect(button.attributes('disabled')).toBeDefined()
+      await button.trigger('click')
+      await button.trigger('keydown', { key: 'Enter' })
+      await button.trigger('keydown', { key: ' ' })
+      expect(onClick).not.toHaveBeenCalled()
+
+      await wrapper.setProps({ disabled: false })
+      expect(wrapper.find('button').exists()).toBe(false)
+      expect(wrapper.get('a').attributes('href')).toBe(to)
+
+      await wrapper.setProps({ disabled: true })
+      expect(wrapper.get('button').attributes('disabled')).toBeDefined()
+      expect(wrapper.find('a').exists()).toBe(false)
+    },
+  )
+
   it('renders a trailing icon when trailing + trailingIcon are set', async () => {
     const wrapper = await mountSuspended(Button, {
       props: {

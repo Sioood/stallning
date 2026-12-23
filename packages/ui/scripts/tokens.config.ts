@@ -17,7 +17,7 @@ export interface HslColor {
 export const PAPER_HUE = 48
 
 /** The light canvas: `--color-gray-100`, i.e. `primary-bg`. Everything is solved against it. */
-export const CANVAS = { hue: PAPER_HUE, lightness: 95, sat: 24 } as const satisfies HslColor
+export const CANVAS = { hue: PAPER_HUE, lightness: 95, sat: 0 } as const satisfies HslColor
 
 /**
  * Target contrast ratio of each stop against `CANVAS`.
@@ -95,19 +95,19 @@ export const PALETTES = {
   },
   gray: {
     hue: PAPER_HUE,
-    label: 'paper → ink',
+    label: 'white → black',
     sat: {
-      50: 30,
-      100: 24,
-      200: 17,
-      300: 13,
-      400: 10,
-      500: 8,
-      600: 9,
-      700: 10,
-      800: 10,
-      900: 11,
-      950: 12,
+      50: 0,
+      100: 0,
+      200: 0,
+      300: 0,
+      400: 0,
+      500: 0,
+      600: 0,
+      700: 0,
+      800: 0,
+      900: 0,
+      950: 0,
     },
   },
   green: {
@@ -216,10 +216,16 @@ export const PALETTES = {
   },
 } as const
 
+/** Choose existing palette families at generation time; feedback colours remain independent. */
+const ACCENT_PALETTES = {
+  primary: 'gray',
+  secondary: 'gray',
+} as const satisfies Record<'primary' | 'secondary', PaletteName>
+
 /** Layer 2 · semantic alias → palette. Order drives emission order. */
 export const ALIASES = [
-  { group: 'BASE', name: 'primary', note: 'primary = neutral (gray)', palette: 'gray' },
-  { name: 'secondary', note: 'secondary = purple', palette: 'purple' },
+  { group: 'BASE', name: 'primary', note: 'primary', palette: ACCENT_PALETTES.primary },
+  { name: 'secondary', note: 'secondary', palette: ACCENT_PALETTES.secondary },
   { name: 'accent', note: 'accent = yellow (sun)', palette: 'yellow' },
   { group: 'FEEDBACK', name: 'error', note: 'error = red', palette: 'red' },
   { name: 'warning', note: 'warning = orange', palette: 'orange' },
@@ -239,10 +245,10 @@ export const ROLE_FAMILIES = [
   { name: 'neutral', palette: 'neutral' },
   { name: 'orange', palette: 'orange' },
   { name: 'pink', palette: 'pink' },
-  { name: 'primary', palette: 'neutral' },
+  { name: 'primary', palette: 'primary' },
   { name: 'purple', palette: 'purple' },
   { name: 'red', palette: 'red' },
-  { name: 'secondary', palette: 'purple' },
+  { name: 'secondary', palette: 'secondary' },
   { name: 'success', palette: 'green' },
   { name: 'warning', palette: 'orange' },
   { name: 'yellow', palette: 'yellow' },

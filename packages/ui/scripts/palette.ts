@@ -63,7 +63,7 @@ function paletteOf(family: string): PaletteName {
 
 export function roleOverrides(name: string, theme: Theme): RoleOverrides | undefined {
   if (name === 'primary') return PRIMARY_OVERRIDES[theme]
-  if (name === 'accent' || name === 'yellow') return YELLOW_OVERRIDES[theme]
+  if (paletteOf(name) === 'yellow') return YELLOW_OVERRIDES[theme]
   return undefined
 }
 

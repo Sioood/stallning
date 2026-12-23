@@ -91,6 +91,8 @@ const iconClass = (slotClass: ClassValue | undefined) =>
 
 const linkProps = computed(() => pick(props, ['external', 'rel', 'target', 'to'] as const))
 
+const isLink = computed(() => Boolean(props.to && !props.disabled))
+
 const attrs = useAttrs()
 
 const rootClass = computed(() =>
@@ -171,10 +173,10 @@ defineExpose({
 
 <template>
   <component
-    :is="to ? Link : 'button'"
+    :is="isLink ? Link : 'button'"
     ref="rootRef"
     v-bind="
-      to
+      isLink
         ? linkRootProps
         : mergeProps(buttonRootAttrs, {
             disabled: props.disabled || effectiveState === 'loading',
@@ -182,7 +184,7 @@ defineExpose({
             type,
           })
     "
-    :class="to ? undefined : rootClass"
+    :class="isLink ? undefined : rootClass"
   >
     <Icon v-if="isLeading" :name="leadingIconName" :class="iconClass(ui?.leadingIcon)" />
     <slot>

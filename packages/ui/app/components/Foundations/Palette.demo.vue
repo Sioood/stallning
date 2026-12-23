@@ -230,7 +230,7 @@ const stopLabels = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as con
     <section class="flex flex-col gap-4">
       <div>
         <p class="txt-overline mb-1 text-neutral-text-muted">Surfaces</p>
-        <h3 class="txt-h5 text-neutral-text">Papier &amp; encre</h3>
+        <h3 class="txt-h5 text-neutral-text">Noir &amp; blanc</h3>
       </div>
       <div class="grid gap-3 sm:grid-cols-4">
         <div

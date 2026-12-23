@@ -8,6 +8,7 @@ import {
   type ComponentState,
 } from '~ui/app/composables/useComponentIcons'
 import { cn } from '~ui/app/utils/cn'
+import { pick } from '~ui/app/utils/object'
 
 import { buttonCVA as button } from '~/utils/Components/Button/variants'
 
@@ -109,7 +110,7 @@ const rootClass = computed(() =>
       size: props.size,
       variant: props.variant,
     }),
-    'rounded-[1px] focus-visible:focus-ring',
+    'rounded-[1px] focus-visible:focus-ring focus-visible:forced-colors:[outline:2px_solid_Highlight]! focus-visible:forced-colors:outline-offset-2',
     {
       lg: 'min-h-12 gap-2 px-4',
       md: 'min-h-10 gap-2 px-3',

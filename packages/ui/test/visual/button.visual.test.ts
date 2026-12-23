@@ -1,7 +1,8 @@
-import { page } from '@vitest/browser/context'
-import { test, afterEach, expect } from 'vitest'
+import { cdp, page, userEvent } from '@vitest/browser/context'
+import { test, afterEach, expect, vi } from 'vitest'
 
 import Button from '~ui/app/components/Button.vue'
+import { cn } from '~ui/app/utils/cn'
 
 import { mountForVisual } from './mount'
 import { expectPngSnapshot } from './png-snapshot'
@@ -40,6 +41,37 @@ test('Button keeps a long label visible at mobile width', () => {
   expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth)
   expect(button.getBoundingClientRect().width).toBeLessThanOrEqual(320)
 })
+
+test.each([
+  { props: { text: 'Action' }, selector: 'button' },
+  { props: { text: 'Documentation', to: 'https://example.com' }, selector: 'a' },
+])(
+  'Button $selector has a visible keyboard focus outline in forced colors',
+  async ({ props, selector }) => {
+    const session = cdp()
+    await session.send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'forced-colors', value: 'active' }],
+    })
+
+    try {
+      vi.stubGlobal('cn', cn)
+      const { el, unmount } = mountForVisual(Button, props)
+      cleanup = unmount
+      const control = el.querySelector<HTMLElement>(selector)!
+      await userEvent.keyboard('{Tab}')
+
+      expect(document.activeElement).toBe(control)
+      expect(control.matches(':focus-visible')).toBe(true)
+      const style = getComputedStyle(control)
+      expect(style.outlineStyle).toBe('solid')
+      expect(Number.parseFloat(style.outlineWidth)).toBeGreaterThanOrEqual(2)
+      expect(style.outlineColor).not.toBe(style.backgroundColor)
+    } finally {
+      vi.unstubAllGlobals()
+      await session.send('Emulation.setEmulatedMedia', { features: [] })
+    }
+  },
+)
 
 test('Button default/neutral renders correctly', async () => {
   const { el, unmount } = mountForVisual(Button, {

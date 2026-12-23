@@ -162,6 +162,51 @@ describe.each(THEMES)('%s button interaction contrast', (theme) => {
   )
 })
 
+describe.each(THEMES)('%s primary subtle button boundary', (theme) => {
+  const palettes = resolvePalettes()
+  const neutralRoles = ROLE_MAP[theme]
+  const roles: Record<string, Stop> = { ...ROLE_MAP[theme], ...PRIMARY_OVERRIDES[theme] }
+  const classes = buttonCVA({ intent: 'primary', size: 'md', variant: 'subtle' }).split(' ')
+
+  it.each(Object.keys(PALETTES) as Array<keyof typeof PALETTES>)(
+    '%s palette identifies the control against its fill and adjacent surfaces',
+    (family) => {
+      const palette = palettes[family]
+      for (const state of ['rest', 'hover', 'active'] as const) {
+        const prefixes =
+          state === 'active' ? ['active:', 'hover:', ''] : state === 'hover' ? ['hover:', ''] : ['']
+        const roleFromClass = (kind: 'border' | 'bg') => {
+          for (const prefix of prefixes) {
+            const start = `${prefix}${kind}-primary-`
+            const match = classes.find((entry) => entry.startsWith(start))
+            if (match) return match.slice(start.length)
+          }
+          return undefined
+        }
+        const border = roleFromClass('border')
+        const fill = roleFromClass('bg')
+        expect(border, `${family} ${state} boundary`).toBeDefined()
+        expect(fill, `${family} ${state} fill`).toBeDefined()
+        const borderStop = roles[border!]
+        const fillStop = roles[fill!]
+        expect(borderStop, `${family} ${state} boundary token`).toBeDefined()
+        expect(fillStop, `${family} ${state} fill token`).toBeDefined()
+        const boundary = palette[borderStop!]
+        const neighbours = [
+          palette[fillStop!],
+          ...SURFACE_ROLES.map((surface) => palettes.gray[neutralRoles[surface]]),
+        ]
+        for (const neighbour of neighbours) {
+          expect(
+            contrastRatio(boundary, neighbour),
+            `${theme} ${family} ${state} boundary ${border} on fill ${fill} or adjacent surface`,
+          ).toBeGreaterThanOrEqual(3)
+        }
+      }
+    },
+  )
+})
+
 describe.each(THEMES)('%s selected toggle contrast', (theme) => {
   const palettes = resolvePalettes()
   const intents = [

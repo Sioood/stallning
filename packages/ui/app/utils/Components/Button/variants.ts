@@ -54,7 +54,7 @@ export const buttonCVA = cva('inline-flex h-full items-center justify-center', {
     },
     {
       class:
-        'border-primary-border-subtle bg-primary-fill-subtle text-primary-on-fill-subtle hover:border-primary-border-subtle-hover hover:bg-primary-fill-subtle-hover hover:text-primary-on-fill-subtle-hover active:border-primary-border-subtle-active active:bg-primary-fill-subtle-active active:text-primary-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'border-primary-border bg-primary-fill-subtle text-primary-on-fill-subtle hover:bg-primary-fill-subtle-hover hover:text-primary-on-fill-subtle-hover active:bg-primary-fill-subtle-active active:text-primary-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'primary',
       variant: 'subtle',
     },

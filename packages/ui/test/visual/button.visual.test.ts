@@ -1,5 +1,5 @@
 import { page } from '@vitest/browser/context'
-import { test, afterEach } from 'vitest'
+import { test, afterEach, expect } from 'vitest'
 
 import Button from '~ui/app/components/Button.vue'
 
@@ -14,6 +14,31 @@ let cleanup: (() => void) | undefined
 afterEach(() => {
   cleanup?.()
   cleanup = undefined
+})
+
+test.each([
+  { height: 32, size: 'sm' },
+  { height: 40, size: 'md' },
+  { height: 48, size: 'lg' },
+] as const)('Button $size has the intended geometry', ({ height, size }) => {
+  const { el, unmount } = mountForVisual(Button, { size, text: 'Action' })
+  cleanup = unmount
+
+  const button = el.querySelector('button')!
+  expect(getComputedStyle(button).borderRadius).toBe('1px')
+  expect(button.getBoundingClientRect().height).toBeGreaterThanOrEqual(height)
+})
+
+test('Button keeps a long label visible at mobile width', () => {
+  const text = 'Review and confirm the workspace configuration'
+  const { el, unmount } = mountForVisual(Button, { text })
+  cleanup = unmount
+  el.style.width = '320px'
+
+  const button = el.querySelector('button')!
+  expect(button.textContent).toContain(text)
+  expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth)
+  expect(button.getBoundingClientRect().width).toBeLessThanOrEqual(320)
 })
 
 test('Button default/neutral renders correctly', async () => {

@@ -113,7 +113,7 @@ describe('Button', () => {
     expect(anchor.attributes('target')).toBe('_blank')
     expect(anchor.classes()).toContain('inline-flex')
     expect(anchor.classes()).toContain('items-center')
-    expect(anchor.classes()).toContain('gap-3')
+    expect(anchor.classes()).toContain('gap-2')
     expect(anchor.find('svg').exists()).toBe(true)
     expect(anchor.text()).toContain('Docs')
   })
@@ -143,6 +143,30 @@ describe('Button', () => {
       expect(wrapper.find('a').exists()).toBe(false)
     },
   )
+
+  it('preserves a consumer-supplied accessible name for an icon-only button', async () => {
+    const wrapper = await mountSuspended(Button, {
+      attrs: { 'aria-label': 'Create item' },
+      props: { icon: 'tabler:plus', leading: true },
+    })
+
+    expect(wrapper.get('button').attributes('aria-label')).toBe('Create item')
+  })
+
+  it('lets consumer classes override button geometry', async () => {
+    const wrapper = await mountSuspended(Button, {
+      attrs: { class: 'rounded-lg min-h-16' },
+      props: { text: 'Custom', ui: { root: 'gap-4' } },
+    })
+
+    const classes = wrapper.get('button').classes()
+    expect(classes).toContain('rounded-lg')
+    expect(classes).toContain('min-h-16')
+    expect(classes).toContain('gap-4')
+    expect(classes).not.toContain('rounded-[1px]')
+    expect(classes).not.toContain('min-h-10')
+    expect(classes).not.toContain('gap-2')
+  })
 
   it('renders a trailing icon when trailing + trailingIcon are set', async () => {
     const wrapper = await mountSuspended(Button, {

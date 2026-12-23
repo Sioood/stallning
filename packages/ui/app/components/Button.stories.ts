@@ -47,3 +47,47 @@ export const Link: Story = {
 export const DisabledLink: Story = {
   args: { disabled: true, text: 'Disabled link', to: 'https://example.com' },
 }
+
+export const Small: Story = {
+  args: { leading: false, size: 'sm', text: 'Small', trailing: false },
+}
+
+export const Medium: Story = {
+  args: { leading: false, size: 'md', text: 'Medium', trailing: false },
+}
+
+export const Large: Story = {
+  args: { leading: false, size: 'lg', text: 'Large', trailing: false },
+}
+
+export const LongLabel: Story = {
+  args: {
+    leading: false,
+    text: 'Review and confirm the workspace configuration',
+    trailing: false,
+  },
+}
+
+export const IconOnly: Story = {
+  args: { leading: true, text: '', trailing: false },
+  render: (args) => ({
+    components: { Button },
+    setup: () => ({ args }),
+    template: '<Button v-bind="args" aria-label="Create item" />',
+  }),
+}
+
+export const InternalLink: Story = {
+  args: { leading: false, text: 'Open settings', to: '/settings', trailing: false },
+}
+
+export const Loading: Story = {
+  args: { leading: true, state: 'loading', text: 'Saving', trailing: false },
+}
+
+export const KeyboardFocus: Story = {
+  args: { leading: false, text: 'Focus with Tab', trailing: false },
+  parameters: {
+    docs: { description: { story: 'Use Tab to inspect the keyboard focus indicator.' } },
+  },
+}

@@ -87,7 +87,11 @@ const { isLeading, isTrailing, leadingIconName, trailingIconName, shouldAnimate 
   useComponentIcons(propsWithState)
 
 const iconClass = (slotClass: ClassValue | undefined) =>
-  cn(buttonIconCVA({ size: props.size }), { 'animate-spin': shouldAnimate.value }, slotClass)
+  cn(
+    buttonIconCVA({ size: props.size }),
+    { 'motion-safe:animate-spin': shouldAnimate.value },
+    slotClass,
+  )
 
 const linkProps = computed(() => pick(props, ['external', 'rel', 'target', 'to'] as const))
 
@@ -105,6 +109,12 @@ const rootClass = computed(() =>
       size: props.size,
       variant: props.variant,
     }),
+    'rounded-[1px] focus-visible:focus-ring',
+    {
+      lg: 'min-h-12 gap-2 px-4',
+      md: 'min-h-10 gap-2 px-3',
+      sm: 'min-h-8 gap-1 px-2',
+    }[props.size ?? 'md'],
     attrs.class as ClassValue,
     props.ui?.root,
   ),

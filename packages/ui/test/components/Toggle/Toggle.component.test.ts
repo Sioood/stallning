@@ -85,6 +85,25 @@ describe('Toggle', () => {
     expect(classes).toMatch(/data-\[state=on\]/)
   })
 
+  it.each(['default', 'subtle', 'ghost'] as const)(
+    'preserves selection while using the selected foreground for %s',
+    async (variant) => {
+      const wrapper = await mountSuspended(Toggle, {
+        props: { activeBackground: true, intent: 'primary', pressed: false, variant },
+        slots: { off: 'Off', on: 'On' },
+      })
+      const button = wrapper.get('button')
+      expect(button.attributes('data-state')).toBe('off')
+      await wrapper.setProps({ pressed: true })
+      expect(button.attributes('data-state')).toBe('on')
+      expect(button.classes()).toContain(
+        `data-[state=on]:text-primary-on-fill${variant === 'default' ? '-active' : '-subtle-active'}`,
+      )
+      await wrapper.setProps({ pressed: false })
+      expect(button.attributes('data-state')).toBe('off')
+    },
+  )
+
   it('does not emit update:pressed on click in group-item mode', async () => {
     const wrapper = await mountSuspended(Toggle, {
       props: { groupItem: true, pressed: false },

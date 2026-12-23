@@ -133,6 +133,30 @@ describe('Toggle/Group', () => {
     expect(wrapper.findAll('[data-state="on"]')).toHaveLength(1)
   })
 
+  it('keeps selected styling with the controlled group selection', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, {
+      props: {
+        activeBackground: true,
+        intent: 'secondary',
+        modelValue: ['left'],
+        options: [
+          { title: 'Left', value: 'left' },
+          { title: 'Right', value: 'right' },
+        ],
+        variant: 'default',
+      },
+    })
+    let buttons = wrapper.findAll('button')
+    expect(buttons[0]!.attributes('data-state')).toBe('on')
+    expect(buttons[1]!.attributes('data-state')).toBe('off')
+    expect(buttons[0]!.classes()).toContain('data-[state=on]:text-secondary-on-fill-active')
+
+    await wrapper.setProps({ modelValue: ['right'] })
+    buttons = wrapper.findAll('button')
+    expect(buttons[0]!.attributes('data-state')).toBe('off')
+    expect(buttons[1]!.attributes('data-state')).toBe('on')
+  })
+
   it('does not emit selection for disabled option', async () => {
     const wrapper = await mountSuspended(ToggleGroup, {
       props: {

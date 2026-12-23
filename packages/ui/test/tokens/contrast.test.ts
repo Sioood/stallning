@@ -9,7 +9,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { buttonCVA } from '../../app/utils/Components/Button/variants'
+import { buttonCVA, toggleCVA } from '../../app/utils/Components/Button/variants'
 import { contrastRatio } from '../../scripts/color.ts'
 import { resolvePalettes, resolveRoles, ROLE_FAMILIES } from '../../scripts/palette.ts'
 import {
@@ -156,6 +156,54 @@ describe.each(THEMES)('%s button interaction contrast', (theme) => {
               ).toBeGreaterThanOrEqual(4.5)
             }
           }
+        }
+      }
+    },
+  )
+})
+
+describe.each(THEMES)('%s selected toggle contrast', (theme) => {
+  const palettes = resolvePalettes()
+  const intents = [
+    'primary',
+    'secondary',
+    'accent',
+    'neutral',
+    'info',
+    'warning',
+    'error',
+    'success',
+  ] as const
+  const variants = ['default', 'subtle', 'ghost'] as const
+
+  it.each(Object.keys(PALETTES) as Array<keyof typeof PALETTES>)(
+    '%s palette keeps selected foreground readable on its actual background',
+    (family) => {
+      const palette = palettes[family]
+      for (const intent of intents) {
+        const overrides =
+          intent === 'primary'
+            ? PRIMARY_OVERRIDES[theme]
+            : family === 'yellow'
+              ? YELLOW_OVERRIDES[theme]
+              : {}
+        const roles: Record<string, Stop> = { ...ROLE_MAP[theme], ...overrides }
+        for (const variant of variants) {
+          const classes = toggleCVA({ intent, variant }).split(' ')
+          const textPrefix = `data-[state=on]:text-${intent}-`
+          const bgPrefix = `data-[state=on]:bg-${intent}-`
+          const foreground = classes
+            .find((entry) => entry.startsWith(textPrefix))
+            ?.slice(textPrefix.length)
+          const background = classes
+            .find((entry) => entry.startsWith(bgPrefix))
+            ?.slice(bgPrefix.length)
+          expect(foreground, `${intent} ${variant} foreground`).toBeDefined()
+          expect(background, `${intent} ${variant} background`).toBeDefined()
+          expect(
+            contrastRatio(palette[roles[foreground!]!], palette[roles[background!]!]),
+            `${theme} ${family} ${intent} ${variant} selected ${foreground} on ${background}`,
+          ).toBeGreaterThanOrEqual(4.5)
         }
       }
     },

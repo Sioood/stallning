@@ -11,6 +11,14 @@ const meta = {
     modelValue: 'https://stallning.dev',
   },
   component: Component,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Create scannable codes with semantic color intents, flexible presentation sizes, optional overlays, and PNG download support.',
+      },
+    },
+  },
   tags: ['autodocs'],
   title: 'UI/QRCode',
 } satisfies Meta<typeof Component>

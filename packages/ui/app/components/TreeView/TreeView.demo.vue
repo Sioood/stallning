@@ -59,10 +59,10 @@ const sizes = ['sm', 'md', 'lg'] as const
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-3xl flex-col gap-12 p-6">
+  <div class="mx-auto flex max-w-3xl flex-col gap-12 p-4 sm:p-6">
     <section class="flex flex-col gap-4">
       <div class="flex flex-col gap-1">
-        <h2 class="text-xl font-bold">Basic (Root mode)</h2>
+        <h2 class="txt-h5 text-neutral-text">Basic (Root mode)</h2>
         <p class="text-sm text-neutral-text-subtle">
           High-level `UITreeView` with auto-rendered `items` in normal selection mode.
         </p>
@@ -78,7 +78,7 @@ const sizes = ['sm', 'md', 'lg'] as const
     </section>
 
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Checkbox mode</h2>
+      <h2 class="txt-h5 text-neutral-text">Checkbox mode</h2>
       <UITreeView
         label="Permissions"
         mode="checkbox"
@@ -89,7 +89,7 @@ const sizes = ['sm', 'md', 'lg'] as const
     </section>
 
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Intents</h2>
+      <h2 class="txt-h5 text-neutral-text">Intents</h2>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div v-for="intent in intents" :key="intent" class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle capitalize">{{ intent }}</p>
@@ -103,7 +103,7 @@ const sizes = ['sm', 'md', 'lg'] as const
     </section>
 
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Sizes</h2>
+      <h2 class="txt-h5 text-neutral-text">Sizes</h2>
       <div class="flex flex-col gap-6">
         <div v-for="size in sizes" :key="size" class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle uppercase">{{ size }}</p>
@@ -113,7 +113,7 @@ const sizes = ['sm', 'md', 'lg'] as const
     </section>
 
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Controlled expanded</h2>
+      <h2 class="txt-h5 text-neutral-text">Controlled expanded</h2>
       <p class="text-sm text-neutral-text-subtle">
         Expanded: {{ controlledExpanded.join(', ') || 'none' }}
       </p>
@@ -121,7 +121,7 @@ const sizes = ['sm', 'md', 'lg'] as const
     </section>
 
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Controlled selection</h2>
+      <h2 class="txt-h5 text-neutral-text">Controlled selection</h2>
       <p class="text-sm text-neutral-text-subtle">
         Selected: {{ controlledSelected.join(', ') || 'none' }}
       </p>
@@ -134,7 +134,7 @@ const sizes = ['sm', 'md', 'lg'] as const
     </section>
 
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">RootProvider mode</h2>
+      <h2 class="txt-h5 text-neutral-text">RootProvider mode</h2>
       <div class="flex flex-wrap gap-2">
         <UIButton
           intent="primary"
@@ -170,7 +170,7 @@ const sizes = ['sm', 'md', 'lg'] as const
     </section>
 
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Compound composition</h2>
+      <h2 class="txt-h5 text-neutral-text">Compound composition</h2>
       <UITreeViewRoot :collection="collection" :default-expanded-value="['packages']">
         <UITreeViewLabel>Manual composition</UITreeViewLabel>
         <UITreeViewTree>
@@ -190,7 +190,7 @@ const sizes = ['sm', 'md', 'lg'] as const
     </section>
 
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Form checkbox tree</h2>
+      <h2 class="txt-h5 text-neutral-text">Form checkbox tree</h2>
       <UIFormTreeView
         v-model="controlledChecked"
         label="Accessible routes"

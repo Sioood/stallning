@@ -9,7 +9,16 @@ import {
 const paths = ref<string[]>([])
 const imageUrl = ref('')
 
-const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
+const intents = [
+  'neutral',
+  'primary',
+  'secondary',
+  'accent',
+  'error',
+  'info',
+  'success',
+  'warning',
+] as const
 const sizes = ['sm', 'md', 'lg'] as const
 
 const externalApi = useSignaturePad()

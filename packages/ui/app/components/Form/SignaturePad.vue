@@ -43,7 +43,7 @@ const signaturePadShellCVA = cva('flex w-full min-w-0 items-stretch gap-0.5 bord
   compoundVariants: [
     {
       class:
-        'border-neutral-border bg-neutral-fill-subtle text-neutral-text focus-within:focus-ring disabled:pointer-events-none disabled:opacity-40',
+        'border-neutral-border bg-neutral-fill-subtle text-neutral-text focus-within:focus-ring',
       disabled: false,
       intent: 'neutral',
       variant: 'default',
@@ -56,7 +56,7 @@ const signaturePadShellCVA = cva('flex w-full min-w-0 items-stretch gap-0.5 bord
     },
     {
       class:
-        'border-primary-border bg-primary-fill-subtle text-primary-text focus-within:focus-ring disabled:pointer-events-none disabled:opacity-40',
+        'border-primary-border bg-primary-fill-subtle text-primary-text focus-within:focus-ring',
       disabled: false,
       intent: 'primary',
       variant: 'default',
@@ -69,7 +69,7 @@ const signaturePadShellCVA = cva('flex w-full min-w-0 items-stretch gap-0.5 bord
     },
     {
       class:
-        'border-secondary-border bg-secondary-fill-subtle text-secondary-text focus-within:focus-ring disabled:pointer-events-none disabled:opacity-40',
+        'border-secondary-border bg-secondary-fill-subtle text-secondary-text focus-within:focus-ring',
       disabled: false,
       intent: 'secondary',
       variant: 'default',
@@ -81,8 +81,7 @@ const signaturePadShellCVA = cva('flex w-full min-w-0 items-stretch gap-0.5 bord
       variant: 'default',
     },
     {
-      class:
-        'border-accent-border bg-accent-fill-subtle text-accent-text focus-within:focus-ring disabled:pointer-events-none disabled:opacity-40',
+      class: 'border-accent-border bg-accent-fill-subtle text-accent-text focus-within:focus-ring',
       disabled: false,
       intent: 'accent',
       variant: 'default',
@@ -141,13 +140,111 @@ const signaturePadShellCVA = cva('flex w-full min-w-0 items-stretch gap-0.5 bord
       intent: 'accent',
       variant: 'subtle',
     },
+    {
+      class: 'border-error-border bg-error-fill-subtle text-error-text focus-within:focus-ring',
+      disabled: false,
+      intent: 'error',
+      variant: 'default',
+    },
+    {
+      class: 'border-error-border bg-error-fill-subtle text-error-text-disabled',
+      disabled: true,
+      intent: 'error',
+      variant: 'default',
+    },
+    {
+      class: 'border-error-border bg-transparent text-error-text focus-within:focus-ring',
+      disabled: false,
+      intent: 'error',
+      variant: 'subtle',
+    },
+    {
+      class: 'border-error-border bg-transparent text-error-text-disabled',
+      disabled: true,
+      intent: 'error',
+      variant: 'subtle',
+    },
+    {
+      class: 'border-info-border bg-info-fill-subtle text-info-text focus-within:focus-ring',
+      disabled: false,
+      intent: 'info',
+      variant: 'default',
+    },
+    {
+      class: 'border-info-border bg-info-fill-subtle text-info-text-disabled',
+      disabled: true,
+      intent: 'info',
+      variant: 'default',
+    },
+    {
+      class: 'border-info-border bg-transparent text-info-text focus-within:focus-ring',
+      disabled: false,
+      intent: 'info',
+      variant: 'subtle',
+    },
+    {
+      class: 'border-info-border bg-transparent text-info-text-disabled',
+      disabled: true,
+      intent: 'info',
+      variant: 'subtle',
+    },
+    {
+      class:
+        'border-success-border bg-success-fill-subtle text-success-text focus-within:focus-ring',
+      disabled: false,
+      intent: 'success',
+      variant: 'default',
+    },
+    {
+      class: 'border-success-border bg-success-fill-subtle text-success-text-disabled',
+      disabled: true,
+      intent: 'success',
+      variant: 'default',
+    },
+    {
+      class: 'border-success-border bg-transparent text-success-text focus-within:focus-ring',
+      disabled: false,
+      intent: 'success',
+      variant: 'subtle',
+    },
+    {
+      class: 'border-success-border bg-transparent text-success-text-disabled',
+      disabled: true,
+      intent: 'success',
+      variant: 'subtle',
+    },
+    {
+      class:
+        'border-warning-border bg-warning-fill-subtle text-warning-text focus-within:focus-ring',
+      disabled: false,
+      intent: 'warning',
+      variant: 'default',
+    },
+    {
+      class: 'border-warning-border bg-warning-fill-subtle text-warning-text-disabled',
+      disabled: true,
+      intent: 'warning',
+      variant: 'default',
+    },
+    {
+      class: 'border-warning-border bg-transparent text-warning-text focus-within:focus-ring',
+      disabled: false,
+      intent: 'warning',
+      variant: 'subtle',
+    },
+    {
+      class: 'border-warning-border bg-transparent text-warning-text-disabled',
+      disabled: true,
+      intent: 'warning',
+      variant: 'subtle',
+    },
   ],
   defaultVariants: {
     variant: 'default',
   },
   variants: {
     disabled: {
-      true: 'cursor-not-allowed',
+      true: 'pointer-events-none cursor-not-allowed opacity-40',
     },
     intent: {
       accent: '',

@@ -101,6 +101,16 @@ describe('UIFormSignaturePad', () => {
     expect(guide.classes().join(' ')).toMatch(/border-secondary-border/)
   })
 
+  it('applies error intent tokens to the shell', async () => {
+    const wrapper = await mountSuspended(UIFormSignaturePad, {
+      props: { intent: 'error', label: 'Signature' },
+    })
+
+    expect(shellClassName(wrapper)).toMatch(/border-error-border/)
+    expect(shellClassName(wrapper)).toMatch(/bg-error-fill-subtle/)
+    expect(shellClassName(wrapper)).toMatch(/text-error-text/)
+  })
+
   it('applies invalid border on the shell', async () => {
     const wrapper = await mountSuspended(UIFormSignaturePad, {
       props: { error: 'Required', invalid: true, label: 'Signature' },
@@ -216,5 +226,7 @@ describe('UIFormSignaturePad', () => {
     const control = wrapper.find('[data-part="control"]')
     expect(control.attributes('data-disabled')).toBeDefined()
     expect(shellClassName(wrapper)).toMatch(/cursor-not-allowed/)
+    expect(shellClassName(wrapper)).toMatch(/opacity-40/)
+    expect(shellClassName(wrapper)).toMatch(/pointer-events-none/)
   })
 })

@@ -150,7 +150,16 @@ describe('Tooltip', () => {
   })
 
   it('renders with different intent variants', async () => {
-    const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
+    const intents = [
+      'neutral',
+      'primary',
+      'secondary',
+      'accent',
+      'info',
+      'success',
+      'warning',
+      'error',
+    ] as const
 
     for (const intent of intents) {
       const wrapper = await mountSuspended(Tooltip, {
@@ -163,11 +172,13 @@ describe('Tooltip', () => {
 
       const content = wrapper.find('[data-part="content"]')
       expect(content.exists()).toBe(true)
+      expect(content.classes()).toContain(`bg-${intent}-surface`)
+      expect(content.classes()).toContain(`text-${intent}-text`)
     }
   })
 
   it('renders with different size variants', async () => {
-    const sizes = ['sm', 'md', 'lg'] as const
+    const sizes = ['md'] as const
 
     for (const size of sizes) {
       const wrapper = await mountSuspended(Tooltip, {

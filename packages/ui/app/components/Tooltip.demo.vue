@@ -17,12 +17,12 @@ const externalTooltip = useTooltip({ openDelay: 0 })
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-2xl flex-col gap-12 p-8">
+  <div class="mx-auto flex w-full max-w-2xl flex-col gap-8 p-4 sm:gap-12 sm:p-8">
     <!-- Standard placements -->
     <section class="flex flex-col gap-4">
-      <h3 class="text-xl font-bold">Standard Placements</h3>
+      <h3 class="txt-h3 text-neutral-text">Standard Placements</h3>
       <div
-        class="flex flex-wrap justify-center gap-8 rounded-xs border border-dashed border-neutral-border-subtle bg-neutral-fill-subtle/20 p-8 disabled:pointer-events-none disabled:opacity-40"
+        class="flex flex-wrap justify-center gap-4 rounded-xs border border-dashed border-neutral-border-subtle bg-neutral-surface-subtle p-4 sm:gap-8 sm:p-8"
       >
         <UITooltip
           v-for="placement in placements"
@@ -40,7 +40,7 @@ const externalTooltip = useTooltip({ openDelay: 0 })
 
     <!-- Intents -->
     <section class="flex flex-col gap-4">
-      <h3 class="text-xl font-bold">Intents</h3>
+      <h3 class="txt-h3 text-neutral-text">Intents</h3>
       <div class="flex flex-wrap justify-center gap-4">
         <UITooltip
           v-for="intent in intents"
@@ -58,7 +58,7 @@ const externalTooltip = useTooltip({ openDelay: 0 })
 
     <!-- Disabled -->
     <section class="flex flex-col gap-4">
-      <h3 class="text-xl font-bold">Disabled</h3>
+      <h3 class="txt-h3 text-neutral-text">Disabled</h3>
       <UITooltip content="You won't see this" disabled>
         <template #trigger>
           <UIButton size="sm" disabled>Disabled trigger</UIButton>
@@ -69,13 +69,13 @@ const externalTooltip = useTooltip({ openDelay: 0 })
     <div class="grid grid-cols-1 gap-12 md:grid-cols-2">
       <!-- Follow cursor -->
       <section class="flex flex-col gap-4">
-        <h3 class="text-xl font-bold">Follow Cursor</h3>
+        <h3 class="txt-h3 text-neutral-text">Follow Cursor</h3>
         <UITooltip
           content="I am following you!"
           follow-cursor
           :open-delay="0"
           :close-delay="50"
-          class="flex h-32 w-full cursor-crosshair items-center justify-center rounded-xs border border-primary-border-subtle bg-primary-fill-subtle/30 disabled:pointer-events-none disabled:opacity-40"
+          class="flex h-32 w-full cursor-crosshair items-center justify-center rounded-xs border border-primary-border-subtle bg-primary-surface-subtle p-4 text-center"
         >
           <template #trigger>
             <span class="font-medium text-primary-text">Hover anywhere in this box</span>
@@ -85,7 +85,7 @@ const externalTooltip = useTooltip({ openDelay: 0 })
 
       <!-- Interactive content -->
       <section class="flex flex-col gap-4">
-        <h3 class="text-xl font-bold">Interactive Content</h3>
+        <h3 class="txt-h3 text-neutral-text">Interactive Content</h3>
         <UITooltip interactive :open-delay="200">
           <template #trigger>
             <UIButton variant="subtle" intent="accent">Hover for details</UIButton>
@@ -106,7 +106,7 @@ const externalTooltip = useTooltip({ openDelay: 0 })
 
     <!-- Shared tooltip -->
     <section class="flex flex-col gap-4">
-      <h3 class="text-xl font-bold">Shared Tooltip</h3>
+      <h3 class="txt-h3 text-neutral-text">Shared Tooltip</h3>
       <UITooltip content="Shared tooltip" :positioning="{ placement: 'top', gutter: 12 }">
         <template #triggers="{ trigger: Trigger, onTriggerPointerMove }">
           <div
@@ -132,7 +132,7 @@ const externalTooltip = useTooltip({ openDelay: 0 })
 
     <!-- RootProvider mode -->
     <section class="flex flex-col gap-4">
-      <h3 class="text-xl font-bold">RootProvider mode (external API)</h3>
+      <h3 class="txt-h3 text-neutral-text">RootProvider mode (external API)</h3>
       <p class="text-sm text-neutral-text-subtle">
         Created via <code>useTooltip()</code> — call <code>externalTooltip.value.open()</code> and
         <code>externalTooltip.value.close()</code> from outside.

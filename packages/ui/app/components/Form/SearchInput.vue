@@ -1,21 +1,9 @@
 <script setup lang="ts">
-import { cva } from 'class-variance-authority'
-
 import type { ClassValue } from 'vue'
 import type { UIInputSlots } from '~/utils/Components/Form/context'
 
 type SearchInputSize = 'sm' | 'md' | 'lg'
 type SearchInputIntent = 'accent' | 'neutral' | 'primary' | 'secondary'
-
-const searchInputCVA = cva('min-w-48 flex-1', {
-  variants: {
-    size: {
-      lg: 'min-w-56',
-      md: 'min-w-48',
-      sm: 'min-w-40',
-    } satisfies Record<SearchInputSize, string>,
-  },
-})
 
 export interface UIFormSearchInputSlots {
   root?: ClassValue
@@ -25,6 +13,7 @@ export interface UIFormSearchInputSlots {
 
 export interface FormSearchInputProps {
   debounce?: number
+  disabled?: boolean
   intent?: SearchInputIntent
   label?: string
   placeholder?: string
@@ -44,6 +33,7 @@ const modelValue = defineModel<string>({ default: '' })
 
 const props = withDefaults(defineProps<FormSearchInputProps>(), {
   debounce: 300,
+  disabled: false,
   intent: 'primary',
   label: undefined,
   placeholder: 'Search…',
@@ -112,13 +102,14 @@ defineExpose<UIFormSearchInputExpose>({
 </script>
 
 <template>
-  <div :class="cn(searchInputCVA({ size: props.size }), props.ui?.root)">
+  <div :class="cn('min-w-0 flex-1', props.ui?.root)">
     <UIFormInput
       v-model="inputValue"
       type="text"
       role="searchbox"
       inputmode="search"
       autocomplete="off"
+      :disabled="props.disabled"
       :intent="props.intent"
       :label="props.label"
       :placeholder="props.placeholder"

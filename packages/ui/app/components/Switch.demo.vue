@@ -16,7 +16,7 @@ const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-2xl flex-col gap-12 p-6">
+  <div class="mx-auto flex w-full max-w-2xl flex-col gap-10 p-4 sm:gap-12 sm:p-6">
     <!-- App settings showcase -->
     <section class="flex flex-col gap-6">
       <h2 class="text-xl font-bold">App Settings</h2>

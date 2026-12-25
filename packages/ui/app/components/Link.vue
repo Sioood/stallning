@@ -10,23 +10,26 @@ defineOptions({ inheritAttrs: false })
 type linkIntent = 'primary' | 'secondary' | 'accent' | 'info' | 'warning' | 'error' | 'neutral'
 type linkVariant = 'default' | 'ghost'
 
-const linkCVA = cva('w-fit', {
-  variants: {
-    intent: {
-      accent: 'text-accent-text',
-      error: 'text-error-text',
-      info: 'text-info-text',
-      neutral: 'text-neutral-text',
-      primary: 'text-primary-text',
-      secondary: 'text-secondary-text',
-      warning: 'text-warning-text',
-    } satisfies Record<linkIntent, string>,
-    variant: {
-      default: 'underline',
-      ghost: 'hover:underline',
-    } satisfies Record<linkVariant, string>,
+const linkCVA = cva(
+  'w-fit decoration-1 underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-text motion-reduce:transition-none',
+  {
+    variants: {
+      intent: {
+        accent: 'text-accent-text',
+        error: 'text-error-text',
+        info: 'text-info-text',
+        neutral: 'text-neutral-text',
+        primary: 'text-primary-text',
+        secondary: 'text-secondary-text',
+        warning: 'text-warning-text',
+      } satisfies Record<linkIntent, string>,
+      variant: {
+        default: 'underline',
+        ghost: 'decoration-transparent hover:underline',
+      } satisfies Record<linkVariant, string>,
+    },
   },
-})
+)
 
 interface LinkProps extends /* @vue-ignore */ Omit<NuxtLinkProps, 'custom'> {
   to?: NuxtLinkProps['to']

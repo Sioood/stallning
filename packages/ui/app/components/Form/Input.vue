@@ -145,6 +145,7 @@ defineExpose({
     />
 
     <template #inner-trailing>
+      <slot name="inner-trailing" />
       <UIButton
         v-if="clearable && modelValue"
         size="sm"

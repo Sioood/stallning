@@ -67,6 +67,16 @@ describe('UIFormInput', () => {
     expect(iconButtons.length).toBe(0)
   })
 
+  it('renders inner trailing slot content', async () => {
+    const wrapper = await mountSuspended(Input, {
+      slots: {
+        'inner-trailing': '<span>kg</span>',
+      },
+    })
+
+    expect(wrapper.text()).toContain('kg')
+  })
+
   it('renders clearable input with disabled state', async () => {
     const wrapper = await mountSuspended(Input, {
       props: {

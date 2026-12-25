@@ -122,7 +122,7 @@ defineExpose({
         v-model="internalCountryCode"
         :items
         :intent
-        size="md"
+        :size
         :show-clear="false"
         :ui="{
           root: 'w-auto',

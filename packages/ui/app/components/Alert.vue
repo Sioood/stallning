@@ -8,42 +8,48 @@ import type { ClassValue } from 'vue'
 type AlertIntent = 'neutral' | 'success' | 'warning' | 'error' | 'info'
 type AlertSize = 'md'
 
-const alertRootCVA = cva('relative', {
-  variants: {
-    intent: {
-      error: 'border-error-border bg-error-surface-subtle',
-      info: 'border-info-border bg-info-surface-subtle',
-      neutral: 'border-neutral-border bg-neutral-surface-subtle',
-      success: 'border-success-border bg-success-surface-subtle',
-      warning: 'border-warning-border bg-warning-surface-subtle',
-    } satisfies Record<AlertIntent, string>,
-    size: {
-      md: 'flex justify-between gap-8 rounded-xs border p-4',
-    } satisfies Record<AlertSize, string>,
+const alertRootCVA = cva(
+  'relative flex min-w-0 flex-col gap-4 rounded-md border border-l-4 p-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:p-5',
+  {
+    variants: {
+      intent: {
+        error: 'border-error-border border-l-error-border bg-error-surface-subtle',
+        info: 'border-info-border border-l-info-border bg-info-surface-subtle',
+        neutral: 'border-neutral-border border-l-neutral-border bg-neutral-surface-subtle',
+        success: 'border-success-border border-l-success-border bg-success-surface-subtle',
+        warning: 'border-warning-border border-l-warning-border bg-warning-surface-subtle',
+      } satisfies Record<AlertIntent, string>,
+      size: {
+        md: '',
+      } satisfies Record<AlertSize, string>,
+    },
   },
-})
+)
 
 type AlertRootCVAProps = VariantProps<typeof alertRootCVA>
 
-const alertContentCVA = cva('group/content', {
-  variants: {
-    intent: {
-      error: 'text-error-text',
-      info: 'text-info-text',
-      neutral: 'text-neutral-text',
-      success: 'text-success-text',
-      warning: 'text-warning-text',
-    } satisfies Record<AlertIntent, string>,
-    size: {
-      md: 'grid gap-4 not-has-[>svg]:grid-rows-[auto_1fr] has-[>svg]:grid-cols-[auto_1fr]',
-    } satisfies Record<AlertSize, string>,
+const alertContentCVA = cva(
+  'group/content grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-1',
+  {
+    variants: {
+      intent: {
+        error: 'text-error-text',
+        info: 'text-info-text',
+        neutral: 'text-neutral-text',
+        success: 'text-success-text',
+        warning: 'text-warning-text',
+      } satisfies Record<AlertIntent, string>,
+      size: {
+        md: '',
+      } satisfies Record<AlertSize, string>,
+    },
   },
-})
+)
 
-const alertContentIconCVA = cva('', {
+const alertContentIconCVA = cva('mt-0.5 shrink-0', {
   variants: {
     size: {
-      md: 'size-4',
+      md: 'size-5',
     } satisfies Record<AlertSize, string>,
   },
 })
@@ -58,7 +64,7 @@ const alertTitleCVA = cva('', {
       warning: 'text-warning-text',
     } satisfies Record<AlertIntent, string>,
     size: {
-      md: 'txt-label',
+      md: 'txt-label leading-snug font-semibold',
     } satisfies Record<AlertSize, string>,
   },
 })
@@ -73,7 +79,7 @@ const alertDescriptionCVA = cva('', {
       warning: 'text-warning-text-subtle',
     } satisfies Record<AlertIntent, string>,
     size: {
-      md: 'txt-caption group-has-[>svg]/content:col-start-2',
+      md: 'txt-caption leading-relaxed group-has-[>svg]/content:col-start-2',
     } satisfies Record<AlertSize, string>,
   },
 })
@@ -81,7 +87,7 @@ const alertDescriptionCVA = cva('', {
 const alertSlotContentWrapperCVA = cva('', {
   variants: {
     size: {
-      md: 'group-has-[>svg]/content:col-start-2',
+      md: 'mt-1 group-has-[>svg]/content:col-start-2',
     } satisfies Record<AlertSize, string>,
   },
 })
@@ -89,7 +95,7 @@ const alertSlotContentWrapperCVA = cva('', {
 const alertActionsCVA = cva('', {
   variants: {
     size: {
-      md: 'flex flex-col items-end gap-2 pt-5',
+      md: 'flex flex-wrap items-center gap-2 sm:justify-end',
     } satisfies Record<AlertSize, string>,
   },
 })
@@ -162,8 +168,20 @@ const defaultIntent = computed(() => {
 </script>
 
 <template>
-  <div v-if="visible" :class="cn(alertRootCVA({ intent: defaultIntent, size }), ui?.root)">
-    <div :class="cn(alertContentCVA({ intent: defaultIntent, size }), ui?.content)">
+  <div
+    v-if="visible"
+    :class="cn(alertRootCVA({ intent: defaultIntent, size }), ui?.root)"
+    :role="defaultIntent === 'error' ? 'alert' : 'status'"
+  >
+    <div
+      :class="
+        cn(
+          alertContentCVA({ intent: defaultIntent, size }),
+          iconName || defaultIcon ? 'grid-cols-[auto_minmax(0,1fr)]' : 'grid-cols-1',
+          ui?.content,
+        )
+      "
+    >
       <Icon
         v-if="iconName || defaultIcon"
         :name="iconName || defaultIcon!"
@@ -182,14 +200,15 @@ const defaultIntent = computed(() => {
         <slot name="content" />
       </div>
     </div>
-    <div v-if="actions?.length" :class="cn(alertActionsCVA({ size }), ui?.actions)">
+    <div v-if="closable || actions?.length" :class="cn(alertActionsCVA({ size }), ui?.actions)">
       <UIButton
         v-if="closable"
         leading-icon="tabler:x"
         variant="ghost"
         size="sm"
         :intent="defaultIntent"
-        :ui="{ root: ['w-fit absolute top-2 right-2', ui?.close] }"
+        aria-label="Dismiss alert"
+        :ui="{ root: ['size-7', '!min-h-7', 'p-0', ui?.close] }"
         @click="visible = false"
       />
       <UIButton

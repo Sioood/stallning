@@ -1,7 +1,7 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it, vi } from 'vitest'
 
-import Alert from '~ui/app/components/Alert.vue'
+import Alert from '../../app/components/Alert.vue'
 
 describe('Alert', () => {
   it('renders title and description', async () => {
@@ -39,9 +39,8 @@ describe('Alert', () => {
       },
     })
 
-    const actionButton = wrapper.findAll('button').find((el) => el.text().includes('Retry'))
-    expect(actionButton).toBeDefined()
-    expect(actionButton?.classes().join(' ')).toMatch(/bg-warning-fill/)
+    const actionButton = wrapper.get('button')
+    expect(actionButton.classes().join(' ')).toMatch(/bg-warning-fill/)
   })
 
   it('hides alert when close button is clicked', async () => {
@@ -54,8 +53,37 @@ describe('Alert', () => {
     })
 
     expect(wrapper.find('.relative').exists()).toBe(true)
-    await wrapper.findAll('button')[0]?.trigger('click')
+    const closeButton = wrapper.get('button[aria-label="Dismiss alert"]')
+    await closeButton.trigger('click')
     expect(wrapper.find('.relative').exists()).toBe(false)
+    expect(wrapper.emitted('update:visible')).toEqual([[false]])
+  })
+  it('renders a labeled close button without actions', async () => {
+    const wrapper = await mountSuspended(Alert, {
+      props: {
+        closable: true,
+        title: 'Closable',
+      },
+    })
+
+    const closeButton = wrapper.get('button[aria-label="Dismiss alert"]')
+    expect(closeButton.exists()).toBe(true)
+    expect(closeButton.classes()).toContain('size-7')
+    expect(closeButton.classes()).toContain('!min-h-7')
+    expect(closeButton.classes()).toContain('p-0')
+    expect(closeButton.attributes('aria-label')).toBe('Dismiss alert')
+    expect(wrapper.attributes('role')).toBe('status')
+  })
+
+  it('uses an assertive alert role for errors', async () => {
+    const wrapper = await mountSuspended(Alert, {
+      props: {
+        intent: 'error',
+        title: 'Error',
+      },
+    })
+
+    expect(wrapper.attributes('role')).toBe('alert')
   })
 
   it('calls action onClick when action button is clicked', async () => {

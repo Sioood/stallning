@@ -7,7 +7,7 @@ import type { MenuIntent } from '~/utils/Components/Menu/context'
 import type { MenuSubmenuEntry } from '~/utils/Components/Menu/entries'
 
 const menuSubmenuTriggerCVA = cva(
-  'flex cursor-pointer items-center justify-between gap-2 outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-70',
+  'flex cursor-pointer items-center justify-between gap-2 rounded-sm transition-colors outline-none focus-visible:focus-ring data-[disabled]:cursor-not-allowed data-[disabled]:opacity-70',
   {
     variants: {
       intent: {
@@ -88,7 +88,9 @@ withDefaults(defineProps<MenuSubmenuProps>(), {
     </ArkMenu.TriggerItem>
     <Teleport to="body">
       <UIMenuPositioner>
-        <ArkMenu.Content :class="menuSubmenuContentCVA({ intent, size })">
+        <ArkMenu.Content
+          :class="cn(menuSubmenuContentCVA({ intent, size }), 'rounded-md shadow-lg')"
+        >
           <UIMenuEntryRenderer
             :items
             :intent

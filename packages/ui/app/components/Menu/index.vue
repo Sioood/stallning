@@ -245,7 +245,9 @@ const styledTriggerClass = computed(() =>
 
       <Teleport :to="teleportTo" :disabled="!portalled">
         <UIMenuPositioner :ui="ui?.positioner">
-          <ArkMenu.Content :class="cn(menuContentCVA({ intent, size }), ui?.content)">
+          <ArkMenu.Content
+            :class="cn(menuContentCVA({ intent, size }), 'rounded-md shadow-lg', ui?.content)"
+          >
             <ArkMenu.Arrow v-if="showArrow" :class="cn(menuArrowCVA({ intent, size }), ui?.arrow)">
               <ArkMenu.ArrowTip :class="cn(menuArrowTipCVA(), ui?.arrowTip)" />
             </ArkMenu.Arrow>

@@ -50,7 +50,14 @@ function handleCheckedChange(checked: boolean) {
   <ArkMenu.CheckboxItem
     v-bind="checkboxProps"
     :close-on-select="resolvedCloseOnSelect"
-    :class="cn(menuItemCVA({ intent, layout: 'split', size }), item, customClass)"
+    :class="
+      cn(
+        menuItemCVA({ intent, layout: 'split', size }),
+        'rounded-sm transition-colors focus-visible:focus-ring',
+        item,
+        customClass,
+      )
+    "
     @update:checked="handleCheckedChange(($event as boolean) ?? false)"
   >
     <ArkMenu.ItemText :class="cn(menuItemTextCVA({ intent, size }), itemText)">

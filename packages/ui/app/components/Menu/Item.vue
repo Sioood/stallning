@@ -41,7 +41,12 @@ const resolvedCloseOnSelect = computed(() => props.entryCloseOnSelect ?? menuClo
 const itemProps = computed(() => pick(props, ['value', 'disabled', 'valueText'] as const))
 
 const itemClass = computed(() =>
-  cn(menuItemCVA({ intent: props.intent, size: props.size }), props.item, props.customClass),
+  cn(
+    menuItemCVA({ intent: props.intent, size: props.size }),
+    'rounded-sm transition-colors focus-visible:focus-ring',
+    props.item,
+    props.customClass,
+  ),
 )
 
 const isExternalLink = computed(() => {

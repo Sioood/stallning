@@ -60,7 +60,14 @@ function handleValueChange(value: string) {
     <ArkMenu.RadioItem
       v-for="radioItem in items"
       :key="radioItem.value"
-      :class="cn(menuItemCVA({ intent, layout: 'split', size }), item, customClass)"
+      :class="
+        cn(
+          menuItemCVA({ intent, layout: 'split', size }),
+          'rounded-sm transition-colors focus-visible:focus-ring',
+          item,
+          customClass,
+        )
+      "
       :value="radioItem.value"
       :disabled="radioItem.disabled"
     >

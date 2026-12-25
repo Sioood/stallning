@@ -24,8 +24,8 @@ const dividerCVA = cva('', {
       secondary: 'bg-secondary-border-subtle',
     } satisfies Record<DividerIntent, string>,
     orientation: {
-      horizontal: 'w-full min-w-8',
-      vertical: 'h-full min-h-8',
+      horizontal: 'w-full min-w-8 shrink-0',
+      vertical: 'h-full min-h-8 shrink-0',
     } satisfies Record<DividerOrientation, string>,
     size: {
       lg: '',

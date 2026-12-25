@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import { cn } from '../utils/cn'
+import { intentVariants } from '../utils/Components/Intent/variants'
+
 import type { UseComponentIconsProps } from '@/composables/useComponentIcons'
 import type { ClassValue } from 'vue'
 
@@ -26,82 +29,82 @@ type BadgeVariant = 'default' | 'subtle'
 
 const badgeSubtleRootCVA = [
   {
-    class: 'border-accent-border-subtle bg-accent-fill-subtle',
+    class: `${intentVariants.accent.badgeSubtleBorder} ${intentVariants.accent.badgeSubtleFill}`,
     intent: 'accent',
     variant: 'subtle',
   },
   {
-    class: 'border-blue-border-subtle bg-blue-fill-subtle',
+    class: 'border-blue-border-subtle bg-blue-fill-subtle dark:border-blue-border',
     intent: 'blue',
     variant: 'subtle',
   },
   {
-    class: 'border-error-border-subtle bg-error-fill-subtle',
+    class: 'border-error-border-subtle bg-error-fill-subtle dark:border-error-border',
     intent: 'error',
     variant: 'subtle',
   },
   {
-    class: 'border-neutral-border-subtle bg-neutral-fill-subtle',
+    class: 'border-neutral-border-subtle bg-neutral-fill-subtle dark:border-neutral-border',
     intent: 'gray',
     variant: 'subtle',
   },
   {
-    class: 'border-green-border-subtle bg-green-fill-subtle',
+    class: 'border-green-border-subtle bg-green-fill-subtle dark:border-green-border',
     intent: 'green',
     variant: 'subtle',
   },
   {
-    class: 'border-info-border-subtle bg-info-fill-subtle',
+    class: 'border-info-border-subtle bg-info-fill-subtle dark:border-info-border',
     intent: 'info',
     variant: 'subtle',
   },
   {
-    class: 'border-neutral-border-subtle bg-neutral-fill-subtle',
+    class: 'border-neutral-border-subtle bg-neutral-fill-subtle dark:border-neutral-border',
     intent: 'neutral',
     variant: 'subtle',
   },
   {
-    class: 'border-orange-border-subtle bg-orange-fill-subtle',
+    class: 'border-orange-border-subtle bg-orange-fill-subtle dark:border-orange-border',
     intent: 'orange',
     variant: 'subtle',
   },
   {
-    class: 'border-pink-border-subtle bg-pink-fill-subtle',
+    class: 'border-pink-border-subtle bg-pink-fill-subtle dark:border-pink-border',
     intent: 'pink',
     variant: 'subtle',
   },
   {
-    class: 'border-primary-border-subtle bg-primary-fill-subtle',
+    class: 'border-primary-border-subtle bg-primary-fill-subtle dark:border-primary-border',
     intent: 'primary',
     variant: 'subtle',
   },
   {
-    class: 'border-purple-border-subtle bg-purple-fill-subtle',
+    class: 'border-purple-border-subtle bg-purple-fill-subtle dark:border-purple-border',
     intent: 'purple',
     variant: 'subtle',
   },
   {
-    class: 'border-red-border-subtle bg-red-fill-subtle',
+    class: 'border-red-border-subtle bg-red-fill-subtle dark:border-red-border',
     intent: 'red',
     variant: 'subtle',
   },
   {
-    class: 'border-secondary-border-subtle bg-secondary-fill-subtle',
+    class: 'border-secondary-border-subtle bg-secondary-fill-subtle dark:border-secondary-border',
     intent: 'secondary',
     variant: 'subtle',
   },
   {
-    class: 'border-success-border-subtle bg-success-fill-subtle',
+    class: 'border-success-border-subtle bg-success-fill-subtle dark:border-success-border',
     intent: 'success',
     variant: 'subtle',
   },
   {
-    class: 'border-warning-border-subtle bg-warning-fill-subtle',
+    class: 'border-warning-border-subtle bg-warning-fill-subtle dark:border-warning-border',
     intent: 'warning',
     variant: 'subtle',
   },
   {
-    class: 'border-yellow-border-subtle bg-yellow-fill-subtle',
+    class: 'border-yellow-border-subtle bg-yellow-fill-subtle dark:border-yellow-border',
     intent: 'yellow',
     variant: 'subtle',
   },
@@ -126,11 +129,11 @@ const badgeSubtleForegroundCVA = [
   { class: 'text-yellow-on-fill-subtle', intent: 'yellow', variant: 'subtle' },
 ] as const
 
-const badgeCVA = cva('flex w-fit items-center justify-center', {
+const badgeCVA = cva('inline-flex max-w-full flex-wrap items-center', {
   compoundVariants: [...badgeSubtleRootCVA],
   variants: {
     intent: {
-      accent: 'border-accent-border bg-accent-surface',
+      accent: `border-accent-border ${intentVariants.accent.badgeSurface}`,
       blue: 'border-blue-border bg-blue-surface',
       error: 'border-error-border bg-error-surface',
       gray: 'border-neutral-border bg-neutral-surface',
@@ -148,9 +151,9 @@ const badgeCVA = cva('flex w-fit items-center justify-center', {
       yellow: 'border-yellow-border bg-yellow-surface',
     } satisfies Record<BadgeIntent, string>,
     size: {
-      lg: 'gap-1.5 rounded-xs border p-1.5',
-      md: 'gap-1 rounded-xs border p-1',
-      sm: 'gap-0.5 rounded-xs border p-0.5',
+      lg: 'min-h-[38px] gap-2 rounded-full border px-3 py-1.5',
+      md: 'min-h-[34px] gap-1.5 rounded-full border px-2.5 py-1',
+      sm: 'min-h-[30px] gap-1 rounded-full border px-2 py-0.5',
     } satisfies Record<BadgeSize, string>,
     variant: {
       default: '',
@@ -165,7 +168,7 @@ const badgeIconCVA = cva('', {
   compoundVariants: [...badgeSubtleForegroundCVA],
   variants: {
     intent: {
-      accent: 'text-accent-icon',
+      accent: intentVariants.accent.badgeIcon,
       blue: 'text-blue-icon',
       error: 'text-error-icon',
       gray: 'text-neutral-icon',
@@ -194,11 +197,11 @@ const badgeIconCVA = cva('', {
   },
 })
 
-const badgeLabelCVA = cva('font-mono', {
+const badgeLabelCVA = cva('max-w-full min-w-0 leading-tight font-medium wrap-break-word', {
   compoundVariants: [...badgeSubtleForegroundCVA],
   variants: {
     intent: {
-      accent: 'text-accent-text',
+      accent: intentVariants.accent.badgeText,
       blue: 'text-blue-text',
       error: 'text-error-text',
       gray: 'text-neutral-text',
@@ -253,21 +256,59 @@ const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponen
 </script>
 
 <template>
-  <div :class="cn(badgeCVA({ intent, size, variant }), ui?.root)">
+  <div
+    :class="
+      cn(
+        badgeCVA({ intent, size, variant }),
+        variant === 'subtle'
+          ? `${intentVariants[intent].badgeSubtleBorder} ${intentVariants[intent].badgeSubtleFill}`
+          : intentVariants[intent].badgeSurface,
+        ui?.root,
+      )
+    "
+  >
     <Icon
       v-if="isLeading && leadingIconName"
       :name="leadingIconName"
-      :class="cn(badgeIconCVA({ intent, size, variant }), ui?.icon)"
+      :class="
+        cn(
+          badgeIconCVA({ intent, size, variant }),
+          variant === 'subtle'
+            ? intentVariants[intent].badgeSubtleForeground
+            : intentVariants[intent].badgeIcon,
+          'shrink-0',
+          ui?.icon,
+        )
+      "
     />
     <slot>
-      <span :class="cn(badgeLabelCVA({ intent, size, variant }), ui?.label)">
+      <span
+        :class="
+          cn(
+            badgeLabelCVA({ intent, size, variant }),
+            variant === 'subtle'
+              ? intentVariants[intent].badgeSubtleForeground
+              : intentVariants[intent].badgeText,
+            ui?.label,
+          )
+        "
+      >
         {{ $te(label) ? $t(label) : label }}
       </span>
     </slot>
     <Icon
       v-if="isTrailing && trailingIconName"
       :name="trailingIconName"
-      :class="cn(badgeIconCVA({ intent, size, variant }), ui?.icon)"
+      :class="
+        cn(
+          badgeIconCVA({ intent, size, variant }),
+          variant === 'subtle'
+            ? intentVariants[intent].badgeSubtleForeground
+            : intentVariants[intent].badgeIcon,
+          'shrink-0',
+          ui?.icon,
+        )
+      "
     />
   </div>
 </template>

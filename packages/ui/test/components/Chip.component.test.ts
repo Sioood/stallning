@@ -1,15 +1,39 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { computed } from 'vue'
 
-import Chip from '~ui/app/components/Chip.vue'
+import Chip from '../../app/components/Chip.vue'
+import { intentVariants } from '../../app/utils/Components/Intent/variants'
 
 describe('Chip', () => {
+  beforeEach(() => {
+    vi.stubGlobal('useComponentIcons', (getProps: () => { icon?: string }) => ({
+      iconName: computed(() => getProps().icon),
+    }))
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
   it('renders the label', async () => {
     const wrapper = await mountSuspended(Chip, {
       props: { label: 'Filter' },
     })
 
     expect(wrapper.text()).toContain('Filter')
+  })
+
+  it('uses the shared filled intent foreground mapping and a 24px close hitbox', async () => {
+    expect(intentVariants.accent.chipFill).toBe('bg-accent-fill')
+    expect(intentVariants.accent.chipForeground).toBe('text-accent-on-fill')
+
+    for (const size of ['sm', 'md', 'lg'] as const) {
+      const wrapper = await mountSuspended(Chip, { props: { intent: 'accent', label: 'X', size } })
+      const action = wrapper.find('button')
+      expect(action.classes()).toContain('min-h-6')
+      expect(action.classes()).toContain('min-w-6')
+      expect(action.classes()).toContain('rounded-full')
+    }
   })
 
   it('applies chipIcon size classes for each size variant', async () => {
@@ -61,9 +85,9 @@ describe('Chip', () => {
       },
     })
 
-    const action = wrapper.findAll('*').find((w) => w.classes().includes('size-3'))
-    expect(action).toBeDefined()
-    await action!.trigger('click')
+    const action = wrapper.find('button[aria-label="Remove action"]')
+    expect(action.exists()).toBe(true)
+    await action.trigger('click')
     expect(onClick).toHaveBeenCalledTimes(1)
   })
 
@@ -81,6 +105,23 @@ describe('Chip', () => {
     expect(onClick).toHaveBeenCalledTimes(1)
   })
 
+  it('exposes keyboard activation for a clickable root chip', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(Chip, {
+      props: {
+        label: 'Whole chip',
+        onClick,
+        onIconAction: false,
+      },
+    })
+
+    const root = wrapper.find('[role="button"]')
+    expect(root.attributes('tabindex')).toBe('0')
+    await root.trigger('keydown', { key: 'Enter' })
+    await root.trigger('keydown', { key: ' ' })
+    expect(onClick).toHaveBeenCalledTimes(2)
+  })
+
   it('does not invoke onClick when disabled', async () => {
     const onClick = vi.fn()
     const wrapper = await mountSuspended(Chip, {
@@ -91,9 +132,10 @@ describe('Chip', () => {
       },
     })
 
-    const action = wrapper.findAll('*').find((w) => w.classes().includes('size-3'))
-    expect(action).toBeDefined()
-    await action!.trigger('click')
+    const action = wrapper.find('button[aria-label="Off action"]')
+    expect(action.exists()).toBe(true)
+    expect(action.attributes('disabled')).toBeDefined()
+    await action.trigger('click')
     expect(onClick).not.toHaveBeenCalled()
   })
 })

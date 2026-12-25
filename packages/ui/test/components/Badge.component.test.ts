@@ -1,9 +1,29 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { describe, expect, it } from 'vitest'
+import { config } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { computed } from 'vue'
 
-import Badge from '~ui/app/components/Badge.vue'
+import Badge from '../../app/components/Badge.vue'
+import { intentVariants } from '../../app/utils/Components/Intent/variants'
 
 describe('Badge', () => {
+  beforeEach(() => {
+    config.global.mocks = { $te: () => false, $t: (key: string) => key }
+    vi.stubGlobal(
+      'useComponentIcons',
+      (getProps: () => { leadingIcon?: string; trailingIcon?: string }) => ({
+        isLeading: computed(() => Boolean(getProps().leadingIcon)),
+        isTrailing: computed(() => Boolean(getProps().trailingIcon)),
+        leadingIconName: computed(() => getProps().leadingIcon),
+        trailingIconName: computed(() => getProps().trailingIcon),
+      }),
+    )
+  })
+
+  afterEach(() => {
+    config.global.mocks = {}
+    vi.unstubAllGlobals()
+  })
   it('renders the label', async () => {
     const wrapper = await mountSuspended(Badge, {
       props: { label: 'Badge' },
@@ -48,6 +68,21 @@ describe('Badge', () => {
     expect(icon.classes()).toContain('size-3')
   })
 
+  it('uses distinct shared mappings for default and subtle semantic roles', async () => {
+    expect(intentVariants.accent.badgeSurface).toBe('bg-accent-surface')
+    expect(intentVariants.accent.badgeText).toBe('text-accent-text')
+    expect(intentVariants.accent.badgeIcon).toBe('text-accent-icon')
+    expect(intentVariants.accent.badgeSubtleFill).toBe('bg-accent-fill-subtle')
+    expect(intentVariants.accent.badgeSubtleForeground).toBe('text-accent-on-fill-subtle')
+    expect(intentVariants.accent.badgeSubtleBorder).toContain('border-accent-border-subtle')
+  })
+
+  it('aligns the sm size scale with Chip', async () => {
+    const wrapper = await mountSuspended(Badge, { props: { label: 'Small', size: 'sm' } })
+    expect(wrapper.find('div').classes()).toContain('min-h-[30px]')
+    expect(wrapper.find('div').classes()).toContain('py-0.5')
+  })
+
   it('uses fill-subtle tokens for the subtle variant', async () => {
     const wrapper = await mountSuspended(Badge, {
       props: {
@@ -60,6 +95,7 @@ describe('Badge', () => {
     const root = wrapper.find('div')
     expect(root.classes()).toContain('bg-accent-fill-subtle')
     expect(root.classes()).toContain('border-accent-border-subtle')
+    expect(root.classes()).toContain('dark:border-accent-border')
     expect(root.classes()).not.toContain('border-none')
 
     const label = wrapper.find('span')

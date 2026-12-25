@@ -24,5 +24,30 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
-/** Multi-section showcase (former Compodium example). */
+/** Autoplay, looping, and progress controls. */
+export const Autoplay: Story = {
+  args: {
+    autoplay: { delay: 3000 },
+    loop: true,
+    pauseOnHover: true,
+    showProgress: true,
+  },
+}
+
+/** Thumbnail navigation for image collections. */
+export const Thumbnails: Story = {
+  args: {
+    indicatorVariant: 'thumbnail',
+  },
+}
+
+/** Text slides with vertical navigation. */
+export const Vertical: Story = {
+  args: {
+    items: ['Top', 'Middle', 'Bottom'],
+    orientation: 'vertical',
+  },
+}
+
+/** Multi-section showcase of supported composition and states. */
 export const Gallery = createGalleryStory(CarouselDemo)

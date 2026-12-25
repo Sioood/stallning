@@ -41,9 +41,11 @@ function removeSlide() {
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-3xl flex-col gap-12 p-6">
+  <div class="mx-auto flex max-w-5xl flex-col gap-6 p-4 sm:gap-8 sm:p-6">
     <!-- Basic assembled -->
-    <section class="flex flex-col gap-4">
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
+    >
       <div class="flex flex-col gap-1">
         <h2 class="text-xl font-bold">Basic (assembled)</h2>
         <p class="text-sm text-neutral-text-subtle">
@@ -58,7 +60,9 @@ function removeSlide() {
     </section>
 
     <!-- Thumbnail indicators -->
-    <section class="flex flex-col gap-4">
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
+    >
       <h2 class="text-xl font-bold">Thumbnail indicators</h2>
       <p class="text-sm text-neutral-text-subtle">
         Set <code>indicator-variant="thumbnail"</code> — thumbnails render from item
@@ -68,7 +72,9 @@ function removeSlide() {
     </section>
 
     <!-- Controlled -->
-    <section class="flex flex-col gap-4">
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
+    >
       <h2 class="text-xl font-bold">Controlled (v-model:page)</h2>
       <div class="flex flex-wrap gap-2">
         <UIButton
@@ -86,7 +92,9 @@ function removeSlide() {
     </section>
 
     <!-- Autoplay -->
-    <section class="flex flex-col gap-4">
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
+    >
       <h2 class="text-xl font-bold">Autoplay + loop</h2>
       <UICarousel
         :items="images.slice(0, 3)"
@@ -98,7 +106,9 @@ function removeSlide() {
     </section>
 
     <!-- Slides per page -->
-    <section class="flex flex-col gap-4">
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
+    >
       <h2 class="text-xl font-bold">Slides per page + spacing</h2>
       <UICarousel
         :items="['One', 'Two', 'Three', 'Four', 'Five', 'Six']"
@@ -109,7 +119,9 @@ function removeSlide() {
     </section>
 
     <!-- Vertical -->
-    <section class="flex flex-col gap-4">
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
+    >
       <h2 class="text-xl font-bold">Vertical</h2>
       <UICarousel
         :items="['Top', 'Middle', 'Bottom']"
@@ -120,7 +132,9 @@ function removeSlide() {
     </section>
 
     <!-- Sizes -->
-    <section class="flex flex-col gap-4">
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
+    >
       <h2 class="text-xl font-bold">Sizes</h2>
       <div v-for="size in sizes" :key="size" class="flex flex-col gap-2">
         <p class="text-sm font-medium text-neutral-text-subtle capitalize">{{ size }}</p>
@@ -129,7 +143,9 @@ function removeSlide() {
     </section>
 
     <!-- Intents -->
-    <section class="flex flex-col gap-4">
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
+    >
       <h2 class="text-xl font-bold">Intents</h2>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div v-for="intent in intents" :key="intent" class="flex flex-col gap-2">
@@ -140,7 +156,9 @@ function removeSlide() {
     </section>
 
     <!-- RootProvider -->
-    <section class="flex flex-col gap-4">
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
+    >
       <h2 class="text-xl font-bold">RootProvider mode</h2>
       <p class="text-sm text-neutral-text-subtle">
         Created via <code>useCarousel()</code> — imperative navigation from outside.
@@ -166,7 +184,9 @@ function removeSlide() {
     </section>
 
     <!-- Manual composition -->
-    <section class="flex flex-col gap-4">
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
+    >
       <h2 class="text-xl font-bold">Manual composition — pause on hover</h2>
       <UICarouselRoot :slide-count="images.length" :autoplay="{ delay: 4000 }" loop>
         <UICarouselContext v-slot="carousel">
@@ -210,7 +230,9 @@ function removeSlide() {
     </section>
 
     <!-- Dynamic slides -->
-    <section class="flex flex-col gap-4">
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
+    >
       <h2 class="text-xl font-bold">Dynamic slides</h2>
       <div class="flex gap-2">
         <UIButton size="sm" variant="subtle" @click="addSlide">Add slide</UIButton>
@@ -220,7 +242,9 @@ function removeSlide() {
     </section>
 
     <!-- Variable size -->
-    <section class="flex flex-col gap-4">
+    <section
+      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
+    >
       <h2 class="text-xl font-bold">Variable slide sizes</h2>
       <UICarouselRoot :slide-count="4" auto-size spacing="12px">
         <UICarouselControl>

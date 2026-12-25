@@ -168,11 +168,6 @@ function handleViewportLeave(carousel: CarouselContextApi) {
     v-model:page="page"
     :indicator-variant="indicatorVariant"
   >
-    <div v-if="showAutoplayControls && hasAutoplay" class="flex items-center justify-end gap-2">
-      <UICarouselAutoplayIndicator />
-      <UICarouselAutoplayTrigger />
-    </div>
-
     <UICarouselContext v-slot="api">
       <div
         :class="cn(showTriggers ? carouselViewportCVA() : 'relative w-full')"
@@ -207,35 +202,46 @@ function handleViewportLeave(carousel: CarouselContextApi) {
         <UICarouselNextTrigger v-if="showTriggers" :ui="{ root: overlayNextClass }" />
       </div>
 
-      <div v-if="showProgress" class="flex justify-center">
-        <UICarouselProgressText />
-      </div>
+      <div
+        v-if="showProgress || showIndicators || (showAutoplayControls && hasAutoplay)"
+        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
+      >
+        <UICarouselProgressText v-if="showProgress" class="mr-auto" />
 
-      <UICarouselIndicatorGroup v-if="showIndicators" :variant="indicatorVariant">
-        <UICarouselIndicator
-          v-for="(_, index) in api.pageSnapPoints"
-          :key="index"
-          :index="index"
-          :variant="indicatorVariant"
-        >
-          <template
-            v-if="
-              indicatorVariant === 'thumbnail' &&
-              normalizedItems[index]?.src &&
-              (slidesPerPage ?? 1) === 1
-            "
+        <UICarouselIndicatorGroup v-if="showIndicators" :variant="indicatorVariant">
+          <UICarouselIndicator
+            v-for="(_, index) in api.pageSnapPoints"
+            :key="index"
+            :index="index"
+            :variant="indicatorVariant"
           >
-            <NuxtImg
-              :src="normalizedItems[index]!.src!"
-              :alt="normalizedItems[index]!.alt ?? normalizedItems[index]!.label"
-              :class="cn('block h-full w-full object-cover', imageObjectPositionClass)"
-              :width="thumbnailImageSize.width"
-              :height="thumbnailImageSize.height"
-            />
-          </template>
-          <slot name="indicator" :index="index" :item="normalizedItems[index]" :carousel="api" />
-        </UICarouselIndicator>
-      </UICarouselIndicatorGroup>
+            <template
+              v-if="
+                indicatorVariant === 'thumbnail' &&
+                normalizedItems[index]?.src &&
+                (slidesPerPage ?? 1) === 1
+              "
+            >
+              <NuxtImg
+                :src="normalizedItems[index]!.src!"
+                :alt="normalizedItems[index]!.alt ?? normalizedItems[index]!.label"
+                :class="cn('block h-full w-full object-cover', imageObjectPositionClass)"
+                :width="thumbnailImageSize.width"
+                :height="thumbnailImageSize.height"
+              />
+            </template>
+            <slot name="indicator" :index="index" :item="normalizedItems[index]" :carousel="api" />
+          </UICarouselIndicator>
+        </UICarouselIndicatorGroup>
+
+        <div
+          v-if="showAutoplayControls && hasAutoplay"
+          class="ml-auto flex shrink-0 items-center gap-1"
+        >
+          <UICarouselAutoplayIndicator />
+          <UICarouselAutoplayTrigger />
+        </div>
+      </div>
     </UICarouselContext>
 
     <slot name="after" />

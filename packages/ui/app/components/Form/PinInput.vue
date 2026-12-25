@@ -178,7 +178,7 @@ defineExpose({
   <UIFormField v-bind="fieldProps">
     <component :is="rootComponent" v-bind="rootBindings">
       <ArkPinInput.Control
-        :class="cn('flex flex-wrap items-center justify-center gap-2', ui?.control)"
+        :class="cn('flex w-full flex-wrap items-center justify-center gap-2', ui?.control)"
       >
         <ArkPinInput.Input
           v-for="index in slotIndexes"

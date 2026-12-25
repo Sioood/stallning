@@ -36,11 +36,11 @@ function onValueInvalid(d: PinInputValueInvalidDetails) {
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-3xl flex-col gap-12 p-6">
+  <div class="mx-auto flex w-full max-w-3xl flex-col gap-8 p-4 sm:gap-12 sm:p-6">
     <!-- Basic -->
     <section class="flex flex-col gap-4">
       <div class="flex flex-col gap-1">
-        <h2 class="text-xl font-bold">Basic</h2>
+        <h2 class="text-lg font-semibold text-neutral-text">Basic</h2>
         <p class="text-sm text-neutral-text-subtle">
           Default 5-digit numeric input. Type to fill each slot.
         </p>
@@ -56,7 +56,7 @@ function onValueInvalid(d: PinInputValueInvalidDetails) {
 
     <!-- v-model controlled -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Controlled (v-model)</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Controlled (v-model)</h2>
       <p class="text-sm text-neutral-text-subtle">
         Fully controlled via <code>v-model</code>. External buttons set the value.
       </p>
@@ -70,7 +70,7 @@ function onValueInvalid(d: PinInputValueInvalidDetails) {
 
     <!-- Masked & OTP -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Mask & OTP</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Mask & OTP</h2>
       <p class="text-sm text-neutral-text-subtle">
         <code>:mask="true"</code> hides characters as you type. <code>:otp="true"</code> enables
         browser autofill for SMS codes.
@@ -105,7 +105,7 @@ function onValueInvalid(d: PinInputValueInvalidDetails) {
 
     <!-- blurOnComplete & valueComplete -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Blur on Complete</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Blur on Complete</h2>
       <p class="text-sm text-neutral-text-subtle">
         <code>:blur-on-complete="true"</code> removes focus when all slots are filled.
         <code>@value-complete</code> fires when complete.
@@ -124,7 +124,7 @@ function onValueInvalid(d: PinInputValueInvalidDetails) {
 
     <!-- Types -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Input Types</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Input Types</h2>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
         <div v-for="type in types" :key="type" class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle capitalize">{{ type }}</p>
@@ -135,7 +135,7 @@ function onValueInvalid(d: PinInputValueInvalidDetails) {
 
     <!-- Intents -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Intents</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Intents</h2>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div v-for="intent in intents" :key="intent" class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle capitalize">{{ intent }}</p>
@@ -146,7 +146,7 @@ function onValueInvalid(d: PinInputValueInvalidDetails) {
 
     <!-- Sizes -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Sizes</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Sizes</h2>
       <div class="flex flex-col gap-6">
         <div v-for="size in sizes" :key="size" class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle capitalize">{{ size }}</p>
@@ -157,19 +157,19 @@ function onValueInvalid(d: PinInputValueInvalidDetails) {
 
     <!-- States: Disabled, ReadOnly, Required, Invalid -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">States</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">States</h2>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">Disabled</p>
-          <UIFormPinInput disabled:count="4" label="Disabled" />
+          <UIFormPinInput disabled :count="4" label="Disabled" />
         </div>
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">Read Only</p>
-          <UIFormPinInput read-only:count="4" label="Read Only" :model-value="'1234'" />
+          <UIFormPinInput read-only :count="4" label="Read Only" model-value="1234" />
         </div>
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">Required</p>
-          <UIFormPinInput required:count="4" label="Required" />
+          <UIFormPinInput required :count="4" label="Required" />
         </div>
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">Invalid</p>
@@ -186,7 +186,7 @@ function onValueInvalid(d: PinInputValueInvalidDetails) {
 
     <!-- RootProvider mode -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">RootProvider mode (external API)</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">RootProvider mode (external API)</h2>
       <p class="text-sm text-neutral-text-subtle">
         Created via <code>usePinInput()</code> — allows setting the value imperatively.
       </p>
@@ -202,7 +202,7 @@ function onValueInvalid(d: PinInputValueInvalidDetails) {
 
     <!-- Custom placeholder -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Custom Placeholder</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Custom Placeholder</h2>
       <p class="text-sm text-neutral-text-subtle">
         Use <code>placeholder="-"</code> to customize the empty slot indicator.
       </p>
@@ -211,7 +211,7 @@ function onValueInvalid(d: PinInputValueInvalidDetails) {
 
     <!-- autoFocus & selectOnFocus -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">autoFocus & selectOnFocus</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">autoFocus & selectOnFocus</h2>
       <p class="text-sm text-neutral-text-subtle">
         <code>:auto-focus="true"</code> focuses the first input on mount.
         <code>:select-on-focus="true"</code> selects the content when a slot receives focus.
@@ -235,7 +235,7 @@ function onValueInvalid(d: PinInputValueInvalidDetails) {
 
     <!--:count variations -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Count Variations</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Count Variations</h2>
       <div class="flex flex-col gap-6">
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">3 digits</p>

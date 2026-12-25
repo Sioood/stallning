@@ -13,7 +13,7 @@ import type { ProgressIntent, ProgressSize } from '~/utils/Components/Progress/c
 
 defineOptions({ inheritAttrs: false })
 
-const progressRootCVA = cva('grid w-full grid-cols-2 items-center', {
+const progressRootCVA = cva('grid w-full min-w-0 grid-cols-2 items-center', {
   variants: {
     size: {
       lg: 'gap-x-3 gap-y-3',
@@ -78,7 +78,7 @@ const progressRangeCVA = cva(
   },
 )
 
-const progressValueTextCVA = cva('text-right font-mono tabular-nums', {
+const progressValueTextCVA = cva('text-right font-mono text-neutral-text-subtle tabular-nums', {
   variants: {
     intent: {
       accent: 'text-accent-text-subtle',
@@ -87,9 +87,9 @@ const progressValueTextCVA = cva('text-right font-mono tabular-nums', {
       secondary: 'text-secondary-text-subtle',
     } satisfies Record<ProgressIntent, string>,
     size: {
-      lg: 'txt-base',
-      md: 'txt-caption',
-      sm: 'txt-small',
+      lg: 'text-base',
+      md: 'text-caption',
+      sm: 'text-small',
     } satisfies Record<ProgressSize, string>,
   },
 })

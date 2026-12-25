@@ -220,4 +220,7 @@ const rootProps = computed(() => {
 :deep([data-part='circle-range'][data-state='indeterminate']) {
   animation: circle-range-indeterminate 1500ms linear infinite;
 }
+:deep([data-part='circle-range']) {
+  stroke-linecap: round;
+}
 </style>

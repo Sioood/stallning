@@ -1,113 +1,127 @@
 <script setup lang="ts">
-// oxlint-disable no-console
-import { useProgress, type ProgressValueChangeDetails } from '@ark-ui/vue/progress'
+import { useProgress } from '@ark-ui/vue/progress'
 
-const value = ref(0)
 const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
 const sizes = ['sm', 'md', 'lg'] as const
 const circularSizes = ['sm', 'md', 'lg', 'icon-sm', 'icon-md', 'icon-lg'] as const
+const values = [18, 56, 100] as const
 
 const externalProgress = useProgress({ max: 100, min: 0 })
-
-onMounted(() => {
-  const interval = setInterval(() => {
-    value.value = value.value >= 100 ? 0 : value.value + Math.min(Math.random() * 10, 100)
-  }, 1000)
-  onUnmounted(() => clearInterval(interval))
-})
-
-watchEffect(() => {
-  externalProgress.value.setValue(value.value)
-})
+externalProgress.value.setValue(68)
 </script>
 
 <template>
-  <div class="flex w-full flex-col gap-8">
-    <span class="font-mono text-sm text-neutral-text-subtle tabular-nums">
-      Actual value: {{ value.toFixed(1) }}
-    </span>
+  <div class="flex w-full flex-col gap-8 text-neutral-text">
+    <section class="flex flex-col gap-4">
+      <div>
+        <h3 class="text-lg font-semibold">Linear progress</h3>
+        <p class="mt-1 text-sm text-neutral-text-subtle">
+          Determinate values, all supported sizes and color intents.
+        </p>
+      </div>
 
-    <!-- Linear progress -->
-    <div class="flex flex-col gap-6">
-      <h3 class="text-lg font-bold">Linear Progress</h3>
-      <div v-for="intent in intents" :key="intent" class="flex flex-col gap-4">
-        <h4 class="font-semibold text-neutral-text capitalize">{{ intent }}</h4>
-        <div class="flex flex-col gap-2">
+      <div
+        v-for="intent in intents"
+        :key="intent"
+        class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface px-4 py-4"
+      >
+        <h4 class="font-semibold capitalize">{{ intent }}</h4>
+        <div class="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
           <UIProgress
-            v-for="size in sizes"
+            v-for="(size, index) in sizes"
             :key="size"
-            v-model="value"
-            :label="`Loading (${size})`"
+            :model-value="values[index]"
+            :label="`${size} · ${values[index]}%`"
             :intent
             :size
-            @value-change="
-              (d: ProgressValueChangeDetails) => console.log('valueChange', intent, size, d)
-            "
           />
         </div>
       </div>
 
-      <h4 class="font-semibold text-neutral-text capitalize">Vertical</h4>
-      <div class="flex h-40 gap-4">
-        <UIProgress
-          v-for="intent in intents"
-          :key="intent"
-          v-model="value"
-          label="Vertical"
-          :intent
-          orientation="vertical"
-        />
+      <div
+        class="grid gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-surface px-4 py-4 sm:grid-cols-2"
+      >
+        <div>
+          <h4 class="mb-3 font-semibold">Vertical</h4>
+          <div class="flex h-40 items-end gap-6">
+            <UIProgress
+              v-for="(intent, index) in intents"
+              :key="intent"
+              :model-value="values[index % values.length]"
+              :label="intent"
+              :intent
+              orientation="vertical"
+              size="sm"
+            />
+          </div>
+        </div>
+        <div>
+          <h4 class="mb-3 font-semibold">Indeterminate</h4>
+          <UIProgress :model-value="undefined" label="Loading" intent="primary" />
+          <p class="mt-2 text-sm text-neutral-text-subtle">
+            Use when the amount of work is not yet known.
+          </p>
+        </div>
       </div>
+    </section>
 
-      <h4 class="font-semibold text-neutral-text capitalize">Indeterminate (undefined)</h4>
-      <UIProgress :model-value="undefined" label="Indeterminate" />
-    </div>
-
-    <!-- Circular progress -->
-    <div class="flex flex-col gap-6">
-      <h3 class="text-lg font-bold">Circular Progress</h3>
-      <div v-for="intent in intents" :key="intent" class="flex flex-col gap-4">
-        <h4 class="font-semibold text-neutral-text capitalize">{{ intent }}</h4>
-        <div class="flex flex-wrap gap-4">
+    <section class="flex flex-col gap-4">
+      <div>
+        <h3 class="text-lg font-semibold">Circular progress</h3>
+        <p class="mt-1 text-sm text-neutral-text-subtle">
+          Labelled and compact icon sizes, including indeterminate states.
+        </p>
+      </div>
+      <div
+        v-for="intent in intents"
+        :key="intent"
+        class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface px-4 py-4"
+      >
+        <h4 class="font-semibold capitalize">{{ intent }}</h4>
+        <div class="flex flex-wrap items-end gap-5">
           <UIProgressCircular
-            v-for="size in circularSizes"
+            v-for="(size, index) in circularSizes"
             :key="size"
-            v-model="value"
+            :model-value="values[index % values.length]"
             :label="size"
             :intent
             :size
-            @value-change="
-              (d: ProgressValueChangeDetails) => console.log('valueChange', intent, size, d)
-            "
           />
         </div>
       </div>
 
-      <h4 class="font-semibold text-neutral-text capitalize">Indeterminate (undefined)</h4>
-      <div class="flex flex-wrap gap-4">
+      <div class="rounded-xl border border-neutral-border-subtle bg-neutral-surface px-4 py-4">
+        <h4 class="mb-3 font-semibold">Indeterminate</h4>
+        <div class="flex flex-wrap items-end gap-5">
+          <UIProgressCircular
+            v-for="size in circularSizes"
+            :key="size"
+            :model-value="undefined"
+            :label="size"
+            :size
+          />
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface px-4 py-4"
+    >
+      <div>
+        <h3 class="text-lg font-semibold">RootProvider mode</h3>
+        <p class="mt-1 text-sm text-neutral-text-subtle">
+          Both indicators share a value from the external <code>useProgress()</code> API.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-8">
+        <UIProgress :value="externalProgress" label="Synced" intent="accent" />
         <UIProgressCircular
-          v-for="size in circularSizes"
-          :key="size"
-          :model-value="undefined"
-          :label="size"
-          :size
+          :value="externalProgress"
+          label="Circular synced"
+          intent="accent"
+          size="md"
         />
       </div>
-    </div>
-
-    <!-- RootProvider mode -->
-    <div class="flex flex-col gap-4">
-      <h3 class="text-lg font-bold">RootProvider mode (external API)</h3>
-      <p class="text-sm text-neutral-text-subtle">
-        Shared <code>useProgress()</code> instance synced with the live value above.
-      </p>
-      <UIProgress :value="externalProgress" label="Synced" intent="accent" />
-      <UIProgressCircular
-        :value="externalProgress"
-        label="Circular synced"
-        intent="accent"
-        size="md"
-      />
-    </div>
+    </section>
   </div>
 </template>

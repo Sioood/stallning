@@ -71,9 +71,9 @@ const tourContentCVA = cva(
         secondary: 'border-secondary-border bg-secondary-surface text-secondary-text',
       } satisfies Record<TourIntent, string>,
       size: {
-        lg: 'txt-base w-96 p-6',
-        md: 'txt-label w-80 p-5',
-        sm: 'txt-caption w-64 p-3',
+        lg: 'txt-base w-96 max-w-[calc(100vw-2rem)] p-6',
+        md: 'txt-label w-80 max-w-[calc(100vw-2rem)] p-5',
+        sm: 'txt-caption w-64 max-w-[calc(100vw-2rem)] p-3',
       } satisfies Record<TourSize, string>,
     },
   },

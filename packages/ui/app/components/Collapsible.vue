@@ -24,7 +24,7 @@ const collapsibleTriggerCVA = cva('flex w-full items-center justify-between text
       neutral: 'border-neutral-border text-neutral-text',
     } satisfies Record<CollapsibleIntent, string>,
     size: {
-      md: 'txt-h6 gap-3 border-b p-1',
+      md: 'min-h-14 gap-3 border-b py-4 text-sm font-medium',
     } satisfies Record<CollapsibleSize, string>,
   },
 })
@@ -32,7 +32,7 @@ const collapsibleTriggerCVA = cva('flex w-full items-center justify-between text
 const collapsibleTitleCVA = cva('', {
   variants: {
     size: {
-      md: 'txt-h6',
+      md: 'text-sm font-medium',
     } satisfies Record<CollapsibleSize, string>,
   },
 })
@@ -153,6 +153,7 @@ const rootBindings = computed(() => {
   <component :is="rootComponent" v-bind="rootBindings">
     <Collapsible.Trigger
       type="button"
+      :disabled="disabled || value?.disabled"
       :class="cn(collapsibleTriggerCVA({ intent, size, disabled }), ui?.trigger)"
     >
       <span :class="cn(collapsibleTitleCVA({ size }))">

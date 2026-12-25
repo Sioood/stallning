@@ -245,6 +245,9 @@ export async function stallningViteFinal(
 
   return mergeConfig({ ...baseConfig, plugins: basePlugins }, {
     ...(cacheDir ? { cacheDir } : {}),
+    optimizeDeps: {
+      exclude: ['@ark-ui/vue'],
+    },
     plugins: [
       stripFsPrefixForVue(),
       nuxtImportMetaFlags(),

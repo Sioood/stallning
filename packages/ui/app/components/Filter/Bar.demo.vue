@@ -105,9 +105,11 @@ function onFilterChange(values: FilterValues) {
 </script>
 
 <template>
-  <div class="flex max-w-4xl flex-col gap-10 p-4">
-    <section class="flex flex-col gap-3">
-      <h3 class="text-lg font-bold">Basic</h3>
+  <div class="flex max-w-4xl flex-col gap-6 p-4 sm:gap-8 sm:p-6">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
+      <h3 class="txt-base font-semibold">Basic</h3>
       <UIFilterBar
         ref="filterBarRef"
         v-model="filterValues"
@@ -130,18 +132,24 @@ function onFilterChange(values: FilterValues) {
       </ul>
     </section>
 
-    <section class="flex flex-col gap-3">
-      <h3 class="text-lg font-bold">Compact (forcé)</h3>
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
+      <h3 class="txt-base font-semibold">Compact (forcé)</h3>
       <UIFilterBar v-model="filterValues" :schema="schema" force-compact />
     </section>
 
-    <section class="flex flex-col gap-3">
-      <h3 class="text-lg font-bold">Search dans le menu</h3>
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
+      <h3 class="txt-base font-semibold">Search dans le menu</h3>
       <UIFilterBar v-model="filterValues" :schema="schema" force-compact search-in-menu />
     </section>
 
-    <section class="flex flex-col gap-3">
-      <h3 class="text-lg font-bold">Custom search function</h3>
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
+      <h3 class="txt-base font-semibold">Custom search function</h3>
       <UIFilterBar
         v-model="customSearchValues"
         :schema="customSearchSchema"
@@ -149,8 +157,10 @@ function onFilterChange(values: FilterValues) {
       />
     </section>
 
-    <section class="flex flex-col gap-2">
-      <h3 class="text-lg font-bold">Actions</h3>
+    <section
+      class="flex flex-col gap-2 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
+      <h3 class="txt-base font-semibold">Actions</h3>
       <div class="flex flex-wrap gap-2">
         <UIButton size="sm" variant="subtle" @click="filterBarRef?.flushSearch()">
           Flush search

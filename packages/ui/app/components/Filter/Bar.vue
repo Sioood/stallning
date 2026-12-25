@@ -191,7 +191,7 @@ defineExpose<UIFilterBarExpose>({
         :lazy-mount="false"
         :intent
         :positioning="{ gutter: 8, placement: 'bottom-end' }"
-        :ui="{ content: 'min-w-72 p-0' }"
+        :ui="{ content: 'w-72 max-w-[calc(100vw-2rem)] p-0' }"
       >
         <template #trigger>
           <UIButton

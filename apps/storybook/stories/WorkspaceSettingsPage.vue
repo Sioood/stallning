@@ -1,0 +1,408 @@
+<script setup lang="ts">
+import { computed, h, shallowRef } from 'vue'
+
+import UIAvatar from '~ui/app/components/Avatar/index.vue'
+import UIBadge from '~ui/app/components/Badge.vue'
+import UIButton from '~ui/app/components/Button.vue'
+import UICardBase from '~ui/app/components/Card/Base.vue'
+import UIFormCheckbox from '~ui/app/components/Form/Checkbox.vue'
+import UIFormInput from '~ui/app/components/Form/Input.vue'
+import UIFormSelect from '~ui/app/components/Form/Select/index.vue'
+import UITable from '~ui/app/components/Table/index.vue'
+import UISwitch from '~ui/app/components/Switch.vue'
+
+import type { SelectItem } from '~ui/app/components/Form/Select/index.vue'
+import type { UITableColumn } from '~ui/app/utils/Components/Table/types'
+
+interface Member {
+  email: string
+  initials: string
+  name: string
+  role: 'Owner' | 'Admin' | 'Member'
+}
+
+const workspaceName = shallowRef('Northstar Studio')
+const workspaceSlug = shallowRef('northstar-studio')
+const inviteEmail = shallowRef('')
+const allowGuests = shallowRef(false)
+const weeklyDigest = shallowRef(true)
+const savedMessage = shallowRef('')
+const members = shallowRef<Member[]>([
+  { email: 'camille@northstar.studio', initials: 'CD', name: 'Camille Durand', role: 'Owner' },
+  { email: 'marc@northstar.studio', initials: 'ML', name: 'Marc Laurent', role: 'Admin' },
+  { email: 'ines@northstar.studio', initials: 'IB', name: 'Inès Bernard', role: 'Member' },
+])
+
+const memberCount = computed(() => `${members.value.length} membres`)
+const memberTableKey = computed(() =>
+  members.value.map((member) => `${member.email}:${member.role}`).join('|'),
+)
+const roleOptions: SelectItem[] = [
+  { label: 'Propriétaire', value: 'Owner' },
+  { label: 'Administrateur', value: 'Admin' },
+  { label: 'Membre', value: 'Member' },
+]
+
+function updateMemberRole(email: string, value: string | undefined) {
+  if (value !== 'Owner' && value !== 'Admin' && value !== 'Member') return
+  members.value = members.value.map((member) =>
+    member.email === email ? { ...member, role: value } : member,
+  )
+}
+
+const memberColumns: UITableColumn<Member>[] = [
+  {
+    accessorKey: 'name',
+    cell: ({ row }) =>
+      h('div', { class: 'flex min-w-0 items-center gap-3' }, [
+        h(UIAvatar, {
+          'aria-label': row.original.name,
+          class: 'shrink-0',
+          lettersOnly: true,
+          name: row.original.name,
+          role: 'img',
+          size: 'sm',
+        }),
+        h('div', { class: 'min-w-0' }, [
+          h('p', { class: 'truncate txt-label text-neutral-text' }, row.original.name),
+          h('p', { class: 'truncate txt-caption text-neutral-text-subtle' }, row.original.email),
+        ]),
+      ]),
+    header: 'Membre',
+  },
+  {
+    accessorKey: 'role',
+    cell: ({ row }) =>
+      h(UIFormSelect, {
+        class: 'min-w-36',
+        items: roleOptions,
+        label: `Rôle de ${row.original.name}`,
+        modelValue: [row.original.role],
+        'onUpdate:modelValue': (values: string[]) =>
+          updateMemberRole(row.original.email, values[0]),
+        showClear: false,
+        size: 'sm',
+      }),
+    header: 'Rôle',
+  },
+]
+
+function saveWorkspace() {
+  workspaceSlug.value = workspaceName.value
+    .trim()
+    .toLocaleLowerCase('fr-FR')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  savedMessage.value = 'Les paramètres de l’espace ont été enregistrés.'
+}
+
+function inviteMember() {
+  const email = inviteEmail.value.trim().toLocaleLowerCase('fr-FR')
+  if (!email || members.value.some((member) => member.email === email)) return
+  const name = email.split('@')[0]?.replace(/[._-]+/g, ' ') ?? email
+  members.value = [
+    ...members.value,
+    {
+      email,
+      initials: name
+        .split(' ')
+        .slice(0, 2)
+        .map((part) => part[0]?.toLocaleUpperCase('fr-FR') ?? '')
+        .join(''),
+      name: name.replace(/\b\p{L}/gu, (letter) => letter.toLocaleUpperCase('fr-FR')),
+      role: 'Member',
+    },
+  ]
+  inviteEmail.value = ''
+  savedMessage.value = `Invitation envoyée à ${email}.`
+}
+</script>
+
+<template>
+  <main
+    class="min-h-screen bg-neutral-bg text-neutral-text md:grid md:grid-cols-[232px_minmax(0,1fr)]"
+    aria-labelledby="workspace-settings-title"
+  >
+    <aside
+      class="border-b border-neutral-border bg-neutral-surface-subtle px-5 py-5 md:min-h-screen md:border-r md:border-b-0 md:px-6 md:py-7"
+    >
+      <a
+        class="flex w-max items-center gap-3 text-neutral-text no-underline"
+        href="#workspace-settings-title"
+        aria-label="Northstar Studio, accueil"
+      >
+        <span
+          class="grid size-9 place-items-center rounded-sm bg-primary-fill txt-label text-primary-on-fill"
+          aria-hidden="true"
+          >N</span
+        >
+        <span class="txt-label">Northstar Studio</span>
+      </a>
+      <p
+        class="mb-2 mt-8 txt-caption font-semibold uppercase tracking-wide text-neutral-text-subtle"
+      >
+        Espace de travail
+      </p>
+      <nav class="flex gap-1 overflow-x-auto md:flex-col" aria-label="Paramètres de l’espace">
+        <a
+          class="whitespace-nowrap rounded-sm bg-neutral-surface px-3 py-2 txt-label text-neutral-text no-underline ring-1 ring-neutral-border"
+          href="#general"
+          aria-current="page"
+          >Général</a
+        >
+        <a
+          class="whitespace-nowrap rounded-sm px-3 py-2 txt-label text-neutral-text-subtle no-underline hover:bg-neutral-surface"
+          href="#members"
+          >Membres</a
+        >
+        <a
+          class="whitespace-nowrap rounded-sm px-3 py-2 txt-label text-neutral-text-subtle no-underline hover:bg-neutral-surface"
+          href="#preferences"
+          >Préférences</a
+        >
+      </nav>
+      <div class="mt-8 hidden border-t border-neutral-border pt-5 md:block">
+        <p class="txt-caption text-neutral-text-subtle">Forfait actuel</p>
+        <p class="mt-1 txt-label text-neutral-text">Équipe · 12 / 20 places</p>
+        <a class="mt-3 inline-block txt-caption text-primary-text" href="#billing"
+          >Gérer la facturation</a
+        >
+      </div>
+    </aside>
+
+    <section class="min-w-0 px-4 py-6 sm:px-7 md:px-10 md:py-9 lg:px-14">
+      <header
+        class="mx-auto flex w-full max-w-4xl flex-wrap items-end justify-between gap-4 border-b border-neutral-border pb-6"
+      >
+        <div>
+          <p class="txt-caption font-semibold uppercase tracking-[0.12em] text-neutral-text-subtle">
+            Paramètres · Northstar Studio
+          </p>
+          <h1 id="workspace-settings-title" class="mt-2 txt-h2 text-neutral-text">
+            Espace de travail
+          </h1>
+          <p class="mt-2 max-w-xl txt-base text-neutral-text-subtle">
+            Gérez les informations, les accès et les préférences de votre équipe.
+          </p>
+        </div>
+        <UIButton type="button" intent="primary" size="sm" @click="saveWorkspace"
+          >Enregistrer</UIButton
+        >
+      </header>
+
+      <div class="mx-auto mt-7 grid w-full max-w-4xl gap-6 lg:grid-cols-[minmax(0,1fr)_250px]">
+        <div class="flex min-w-0 flex-col gap-6">
+          <UICardBase
+            id="general"
+            intent="neutral"
+            variant="default"
+            size="sm"
+            class="rounded-sm"
+            :ui="{ body: 'flex flex-col gap-5 p-5 sm:p-6' }"
+          >
+            <div>
+              <h2 class="txt-h5 text-neutral-text">Informations générales</h2>
+              <p class="mt-1 txt-caption text-neutral-text-subtle">
+                Ces informations sont visibles par les membres de l’espace.
+              </p>
+            </div>
+            <UIFormInput
+              id="workspace-name"
+              v-model="workspaceName"
+              label="Nom de l’espace"
+              aria-label="Nom de l’espace"
+              name="workspace-name"
+              required
+            />
+            <div>
+              <UIFormInput
+                id="workspace-slug"
+                v-model="workspaceSlug"
+                label="Adresse de l’espace"
+                aria-label="Adresse de l’espace"
+                name="workspace-slug"
+              />
+              <p class="mt-1 txt-caption text-neutral-text-subtle">
+                Utilisez une adresse courte, facile à partager.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 border-t border-neutral-border pt-4">
+              <UIAvatar
+                name="Northstar Studio"
+                :letters-only="true"
+                size="md"
+                role="img"
+                aria-label="Logo Northstar Studio"
+              />
+              <div class="min-w-0 flex-1">
+                <p class="txt-label text-neutral-text">Logo de l’espace</p>
+                <p class="mt-1 txt-caption text-neutral-text-subtle">PNG ou SVG · 2 Mo maximum</p>
+              </div>
+              <UIButton
+                type="button"
+                intent="neutral"
+                variant="subtle"
+                size="sm"
+                @click="
+                  savedMessage = 'Le logo peut être modifié dans la bibliothèque de fichiers.'
+                "
+                >Modifier</UIButton
+              >
+            </div>
+          </UICardBase>
+
+          <UICardBase
+            id="members"
+            intent="neutral"
+            variant="default"
+            size="sm"
+            class="rounded-sm"
+            :ui="{ body: 'flex flex-col gap-5 p-5 sm:p-6' }"
+          >
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 class="txt-h5 text-neutral-text">Membres</h2>
+                <p class="mt-1 txt-caption text-neutral-text-subtle">
+                  {{ memberCount }} · gérez les personnes qui ont accès.
+                </p>
+              </div>
+              <UIBadge intent="neutral" variant="subtle">12 places disponibles</UIBadge>
+            </div>
+            <form
+              class="flex flex-col gap-2 sm:flex-row sm:items-end"
+              @submit.prevent="inviteMember"
+            >
+              <UIFormInput
+                id="invite-email"
+                v-model="inviteEmail"
+                class="min-w-0 flex-1"
+                label="Inviter par e-mail"
+                aria-label="Inviter par e-mail"
+                name="invite-email"
+                type="email"
+                placeholder="nom@exemple.fr"
+              />
+              <UIButton
+                type="submit"
+                intent="neutral"
+                variant="subtle"
+                :disabled="!inviteEmail.trim()"
+                >Inviter</UIButton
+              >
+            </form>
+            <div
+              class="overflow-x-auto border-y border-neutral-border"
+              aria-label="Membres de l’espace"
+            >
+              <UITable
+                :key="memberTableKey"
+                :data="members"
+                :columns="memberColumns"
+                caption="Membres de l’espace"
+                class="min-w-[30rem]"
+              />
+            </div>
+          </UICardBase>
+
+          <UICardBase
+            id="preferences"
+            intent="neutral"
+            variant="default"
+            size="sm"
+            class="rounded-sm"
+            :ui="{ body: 'flex flex-col gap-5 p-5 sm:p-6' }"
+          >
+            <div>
+              <h2 class="txt-h5 text-neutral-text">Préférences</h2>
+              <p class="mt-1 txt-caption text-neutral-text-subtle">
+                Choisissez comment l’équipe collabore.
+              </p>
+            </div>
+            <div
+              class="flex items-center justify-between gap-4 border-t border-neutral-border pt-4"
+            >
+              <div>
+                <p class="txt-label text-neutral-text">Invités externes</p>
+                <p class="mt-1 txt-caption text-neutral-text-subtle">
+                  Autoriser les invités à rejoindre les projets.
+                </p>
+              </div>
+              <UIFormCheckbox
+                v-model="allowGuests"
+                label="Invités externes"
+                aria-label="Invités externes"
+                class="shrink-0"
+              />
+            </div>
+            <div
+              class="flex items-center justify-between gap-4 border-t border-neutral-border pt-4"
+            >
+              <div>
+                <p class="txt-label text-neutral-text">Récapitulatif hebdomadaire</p>
+                <p class="mt-1 txt-caption text-neutral-text-subtle">
+                  Recevoir un résumé de l’activité le lundi.
+                </p>
+              </div>
+              <UISwitch
+                v-model:model-value="weeklyDigest"
+                label="Récapitulatif hebdomadaire"
+                aria-label="Récapitulatif hebdomadaire"
+              />
+            </div>
+          </UICardBase>
+          <p v-if="savedMessage" class="txt-caption text-success-text" role="status">
+            {{ savedMessage }}
+          </p>
+        </div>
+
+        <aside class="flex flex-col gap-4 lg:pt-1" aria-label="Résumé de l’espace">
+          <UICardBase
+            intent="neutral"
+            variant="default"
+            size="sm"
+            class="rounded-sm"
+            :ui="{ body: 'flex flex-col gap-4 p-5' }"
+          >
+            <div class="flex items-center justify-between gap-3">
+              <h2 class="txt-label text-neutral-text">État de l’espace</h2>
+              <span class="size-2 rounded-full bg-success-fill" aria-hidden="true"></span>
+            </div>
+            <p class="txt-caption text-neutral-text-subtle">Votre équipe est prête à collaborer.</p>
+            <div class="border-t border-neutral-border pt-3">
+              <p class="txt-caption text-neutral-text-subtle">Créé le</p>
+              <p class="mt-1 txt-label text-neutral-text">12 mars 2023</p>
+            </div>
+            <div class="border-t border-neutral-border pt-3">
+              <p class="txt-caption text-neutral-text-subtle">Identifiant</p>
+              <p class="mt-1 break-all font-mono txt-caption text-neutral-text">
+                ws_northstar_84f2
+              </p>
+            </div>
+          </UICardBase>
+          <UICardBase
+            intent="neutral"
+            variant="default"
+            size="sm"
+            class="rounded-sm"
+            :ui="{ body: 'flex flex-col gap-3 p-5' }"
+          >
+            <h2 class="txt-label text-neutral-text">Besoin d’aide ?</h2>
+            <p class="txt-caption text-neutral-text-subtle">
+              Consultez le guide de gestion des espaces.
+            </p>
+            <UIButton
+              type="button"
+              intent="neutral"
+              variant="subtle"
+              size="sm"
+              @click="savedMessage = 'Le guide de gestion est prêt à être consulté.'"
+              >Voir le guide</UIButton
+            >
+          </UICardBase>
+        </aside>
+      </div>
+    </section>
+  </main>
+</template>

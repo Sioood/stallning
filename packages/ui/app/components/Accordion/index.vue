@@ -79,12 +79,49 @@ const rootProps = computed(() => {
 
 const arkAttrs = computed(() => splitArkAttrs(attrs))
 
+function handleKeydown(event: KeyboardEvent) {
+  if (props.orientation === 'horizontal') return
+
+  const target = event.target as HTMLButtonElement | null
+  if (!target?.matches('[data-part="item-trigger"]')) return
+
+  const triggers = Array.from(
+    (event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>(
+      '[data-part="item-trigger"]:not(:disabled)',
+    ),
+  )
+  const currentIndex = triggers.indexOf(target)
+  if (currentIndex < 0) return
+
+  let nextIndex: number | undefined
+  switch (event.key) {
+    case 'ArrowDown':
+      nextIndex = (currentIndex + 1) % triggers.length
+      break
+    case 'ArrowUp':
+      nextIndex = (currentIndex - 1 + triggers.length) % triggers.length
+      break
+    case 'Home':
+      nextIndex = 0
+      break
+    case 'End':
+      nextIndex = triggers.length - 1
+      break
+    default:
+      return
+  }
+
+  event.preventDefault()
+  triggers[nextIndex]?.focus()
+}
+
 const rootBindings = computed(() => {
   const base: Record<string, unknown> = {
     ...rootProps.value,
     ...arkAttrs.value,
     class: cn(
       accordionRootCVA({ intent: intent.value, size: size.value }),
+      'w-full gap-0',
       arkAttrs.value.class as ClassValue,
       props.ui?.root,
     ),
@@ -100,7 +137,7 @@ const rootBindings = computed(() => {
 </script>
 
 <template>
-  <component :is="rootComponent" v-bind="rootBindings">
+  <component :is="rootComponent" v-bind="rootBindings" @keydown.capture="handleKeydown">
     <slot />
   </component>
 </template>

@@ -19,6 +19,8 @@ describe('Popover', () => {
     expect(content.text()).toContain('Title')
     expect(content.text()).toContain('Description')
     expect(content.text()).toContain('Body')
+    expect(content.classes()).toContain('border-neutral-border-subtle')
+    expect(content.classes()).toContain('shadow-lg')
   })
 
   it('renders multiple triggers through triggers slot', async () => {

@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import {
-  usePopover,
-  type PopoverOpenChangeDetails,
-  type PopoverInteractOutsideEvent,
-} from '@ark-ui/vue/popover'
+import { usePopover } from '@ark-ui/vue/popover'
 
 const controlledOpen = ref(false)
 const notifications = ref(true)
@@ -19,19 +15,16 @@ const triggerLabels: Record<string, string> = {
 </script>
 
 <template>
-  <div class="flex flex-col gap-10 p-6">
+  <div class="flex flex-col gap-8 p-4 sm:gap-10 sm:p-6">
     <!-- Basic -->
     <section class="flex flex-col gap-4">
       <h3 class="text-lg font-bold">Basic (Root mode)</h3>
-      <div class="flex gap-4">
+      <div class="flex flex-wrap items-start gap-4">
         <UIPopover
           title="Information"
           description="Basic usage of the popover component."
           content="This is a simple popover with a title and description."
           show-close-trigger
-          @open-change="(d: PopoverOpenChangeDetails) => console.log('openChange', d)"
-          @escape-key-down="(d: KeyboardEvent) => console.log('escapeKeyDown', d)"
-          @interact-outside="(d: PopoverInteractOutsideEvent) => console.log('interactOutside', d)"
         />
 
         <UIPopover intent="neutral" title="With Arrow" description="Arrow pointing to trigger.">
@@ -95,12 +88,11 @@ const triggerLabels: Record<string, string> = {
     <!-- Controlled -->
     <section class="flex flex-col gap-4">
       <h3 class="text-lg font-bold">Controlled (v-model:open)</h3>
-      <div class="flex gap-4">
+      <div class="flex flex-wrap items-start gap-4">
         <UIPopover
           v-model:open="controlledOpen"
           title="External Control"
           content="I am managed by a parent ref."
-          @open-change="(d: PopoverOpenChangeDetails) => console.log('openChange', d)"
         >
           <template #trigger>
             <UIButton @click="controlledOpen = !controlledOpen">

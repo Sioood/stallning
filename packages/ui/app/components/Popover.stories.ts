@@ -27,7 +27,7 @@ export const Playground: Story = {
     components: { UIButton: Button, UIComponent: Component },
     setup: () => ({ args }),
     template: `
-      <div class="flex min-h-32 items-center justify-center p-8">
+      <div class="flex min-h-40 items-center justify-center p-4 sm:p-8">
         <UIComponent v-bind="args">
           <template #trigger>
             <UIButton type="button" variant="subtle" intent="neutral">

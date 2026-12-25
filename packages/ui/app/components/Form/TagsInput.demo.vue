@@ -39,6 +39,9 @@ const providerCombobox = useFormTagsInputCombobox({
   },
   tagsInput: { max: 5 },
 })
+
+const providerComboboxApi = providerCombobox.combobox.value
+const providerTagsInputApi = providerCombobox.tagsInput.value
 </script>
 
 <template>
@@ -105,8 +108,8 @@ const providerCombobox = useFormTagsInputCombobox({
 
     <section class="flex flex-col gap-2">
       <h3 class="text-lg font-bold">Compound combobox (useFormTagsInputCombobox)</h3>
-      <UIFormComboboxRoot :value="providerCombobox.combobox" intent="primary">
-        <UIFormTagsInputRoot :value="providerCombobox.tagsInput" intent="primary" size="md">
+      <UIFormComboboxRoot :value="providerComboboxApi" intent="primary">
+        <UIFormTagsInputRoot :value="providerTagsInputApi" intent="primary" size="md">
           <UIFormControlShell label="Compound" intent="primary" size="md">
             <UIFormTagsInputControl class="min-w-0 flex-1 border-0 bg-transparent p-0 shadow-none">
               <UIFormTagsInputItems intent="primary" size="md" />

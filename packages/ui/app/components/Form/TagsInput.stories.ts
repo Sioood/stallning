@@ -1,3 +1,5 @@
+import { expect, within } from 'storybook/test'
+
 import { createGalleryStory } from '~/utils/storybook'
 
 import Component from './TagsInput/index.vue'
@@ -18,4 +20,12 @@ type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
 
 /** Multi-section showcase (former Compodium example). */
-export const Gallery = createGalleryStory(TagsInputDemo)
+export const Gallery: Story = {
+  ...createGalleryStory(TagsInputDemo),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const input = canvas.getByPlaceholderText('Compound mode…')
+
+    await expect(input).toBeVisible()
+  },
+}

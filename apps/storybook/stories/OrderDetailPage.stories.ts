@@ -1,0 +1,37 @@
+import { expect, userEvent, within } from 'storybook/test'
+
+import OrderDetailPage from './OrderDetailPage.vue'
+
+import type { Meta, StoryObj } from '@storybook/vue3'
+
+const meta = {
+  component: OrderDetailPage,
+  parameters: {
+    controls: { expanded: true },
+    docs: {
+      description: {
+        component:
+          'Order detail page with deterministic shipment history, line items, payment summary, and explicit loading, empty, and error states.',
+      },
+    },
+    layout: 'fullscreen',
+  },
+  tags: ['autodocs'],
+  title: 'Pages/Order detail',
+} satisfies Meta<typeof OrderDetailPage>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = { args: { state: 'ready' } }
+export const Loading: Story = { args: { state: 'loading' } }
+export const Empty: Story = { args: { state: 'empty' } }
+export const Error: Story = { args: { state: 'error' } }
+export const CopyOrderNumber: Story = {
+  args: { state: 'ready' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Copy order number' }))
+    await expect(canvas.getByRole('button', { name: 'Order number copied' })).toBeVisible()
+  },
+}

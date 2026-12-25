@@ -249,7 +249,7 @@ const providerApi = useSelect({
     <!-- Intents -->
     <section class="flex flex-col gap-2">
       <p class="txt-label text-neutral-text">Intents</p>
-      <div class="grid grid-cols-2 gap-2">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <UIFormSelect
           v-for="intent in ['neutral', 'primary', 'secondary', 'accent'] as const"
           :key="intent"

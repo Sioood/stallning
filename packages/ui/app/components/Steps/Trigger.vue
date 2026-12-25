@@ -49,7 +49,12 @@ const triggerAttrs = computed(() => {
     <slot />
   </ArkSteps.Trigger>
   <ArkSteps.Trigger v-else v-bind="triggerAttrs" as-child :class="ui?.root">
-    <UIButton :variant="'ghost'" :intent :size>
+    <UIButton
+      :variant="'ghost'"
+      :intent
+      :size
+      class="min-w-0 px-1 text-center leading-tight whitespace-normal"
+    >
       <slot />
     </UIButton>
   </ArkSteps.Trigger>

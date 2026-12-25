@@ -47,7 +47,7 @@ function onLinearStepUpdate(next: number | undefined) {
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-3xl flex-col gap-12 p-6">
+  <div class="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-6 sm:gap-12 sm:px-6">
     <!-- Automated (New) -->
     <section class="flex flex-col gap-4">
       <div class="flex flex-col gap-1">

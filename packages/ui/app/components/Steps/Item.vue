@@ -44,7 +44,7 @@ const itemAttrs = computed(() => {
 <template>
   <ArkSteps.Item
     v-bind="{ ...itemProps, ...itemAttrs }"
-    :class="cn(stepsItemCVA({ intent, size }), ui?.root)"
+    :class="cn(stepsItemCVA({ intent, size }), 'min-w-0', ui?.root)"
   >
     <slot />
   </ArkSteps.Item>

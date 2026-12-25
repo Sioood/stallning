@@ -28,10 +28,10 @@ const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-3xl flex-col gap-12 p-6">
+  <div class="mx-auto flex max-w-3xl flex-col gap-12 px-4 py-6 sm:px-6">
     <!-- Basic usage -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Basic</h2>
+      <h2 class="txt-h5 text-neutral-text">Basic</h2>
       <UIFileUpload
         v-model:accepted-files="basicFiles"
         label="Upload files"
@@ -44,12 +44,12 @@ const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
 
     <!-- Intents -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Intents</h2>
+      <h2 class="txt-h5 text-neutral-text">Intents</h2>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <UIFileUpload
           v-for="intent in intents"
           :key="intent"
-          :intent="intent as any"
+          :intent
           :label="`Intent: ${intent}`"
           :max-files="3"
         />
@@ -58,12 +58,12 @@ const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
 
     <!-- Sizes -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Sizes</h2>
+      <h2 class="txt-h5 text-neutral-text">Sizes</h2>
       <div class="flex flex-col gap-6">
         <UIFileUpload
           v-for="size in sizes"
           :key="size"
-          :size="size as any"
+          :size
           :label="`Size: ${size}`"
           :max-files="3"
         />
@@ -72,7 +72,7 @@ const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
 
     <!-- With validation -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">With Validation</h2>
+      <h2 class="txt-h5 text-neutral-text">With Validation</h2>
       <UIFileUpload
         v-model:accepted-files="imageFiles"
         label="Images only"
@@ -87,7 +87,7 @@ const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
 
     <!-- With transform -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">File Transformations</h2>
+      <h2 class="txt-h5 text-neutral-text">File Transformations</h2>
       <UIFileUpload
         label="Transform files"
         helper-text="Files are logged during transformation"
@@ -99,24 +99,24 @@ const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
 
     <!-- Without dropzone (trigger only) -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Trigger Only (No Dropzone)</h2>
+      <h2 class="txt-h5 text-neutral-text">Trigger Only (No Dropzone)</h2>
       <UIFileUpload label="Browse files" :dropzone="false" :max-files="3" />
     </section>
 
     <!-- Clearable -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Clearable</h2>
+      <h2 class="txt-h5 text-neutral-text">Clearable</h2>
       <UIFileUpload
         v-model:accepted-files="multiFiles"
         label="Clearable upload"
-        :clearable="true"
+        clearable
         :max-files="5"
       />
     </section>
 
     <!-- States -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">States</h2>
+      <h2 class="txt-h5 text-neutral-text">States</h2>
       <div class="flex flex-col gap-6">
         <UIFileUpload label="Required" required :max-files="1" />
         <UIFileUpload label="Disabled" disabled :max-files="3" />
@@ -127,7 +127,7 @@ const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
 
     <!-- RootProvider mode -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">RootProvider mode (external API)</h2>
+      <h2 class="txt-h5 text-neutral-text">RootProvider mode (external API)</h2>
       <p class="text-sm text-neutral-text-subtle">
         Created via <code>useFileUpload()</code> — call methods from outside.
       </p>

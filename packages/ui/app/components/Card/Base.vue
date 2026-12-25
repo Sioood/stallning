@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import { cn } from '../../utils/cn'
+
 import type { ClassValue } from 'vue'
 import type {
   CardIntent,
@@ -8,6 +10,60 @@ import type {
   CardVariant,
   UICardBaseSlots,
 } from '~/utils/Components/Card/context'
+
+const cardFrameCVA = cva(
+  'relative isolate flex w-full flex-col rounded-xs bg-neutral-surface text-neutral-text focus-within:focus-ring',
+  {
+    compoundVariants: [
+      { class: 'border border-neutral-border', intent: 'neutral', variant: 'default' },
+      { class: 'border border-primary-border', intent: 'primary', variant: 'default' },
+      { class: 'border border-secondary-border', intent: 'secondary', variant: 'default' },
+      { class: 'border border-accent-border', intent: 'accent', variant: 'default' },
+      {
+        class: 'border border-dashed border-neutral-border-subtle',
+        intent: 'neutral',
+        variant: 'subtle',
+      },
+      {
+        class: 'border border-dashed border-primary-border-subtle',
+        intent: 'primary',
+        variant: 'subtle',
+      },
+      {
+        class: 'border border-dashed border-secondary-border-subtle',
+        intent: 'secondary',
+        variant: 'subtle',
+      },
+      {
+        class: 'border border-dashed border-accent-border-subtle',
+        intent: 'accent',
+        variant: 'subtle',
+      },
+      { class: 'border-2 border-neutral-border-strong', intent: 'neutral', variant: 'strong' },
+      { class: 'border-2 border-primary-border-strong', intent: 'primary', variant: 'strong' },
+      { class: 'border-2 border-secondary-border-strong', intent: 'secondary', variant: 'strong' },
+      { class: 'border-2 border-accent-border-strong', intent: 'accent', variant: 'strong' },
+      { class: 'border border-neutral-border-inverse', intent: 'neutral', variant: 'inverse' },
+      { class: 'border border-primary-border-inverse', intent: 'primary', variant: 'inverse' },
+      { class: 'border border-secondary-border-inverse', intent: 'secondary', variant: 'inverse' },
+      { class: 'border border-accent-border-inverse', intent: 'accent', variant: 'inverse' },
+    ],
+    variants: {
+      intent: {
+        accent: '',
+        neutral: '',
+        primary: '',
+        secondary: '',
+      } satisfies Record<CardIntent, string>,
+      variant: {
+        default: '',
+        inverse: 'bg-neutral-surface-inverse text-neutral-text-inverse',
+        strong: '',
+        subtle: '',
+      } satisfies Record<CardVariant, string>,
+    },
+  },
+)
 
 const cardCVA = cva('', {
   compoundVariants: [
@@ -110,16 +166,17 @@ const cardCVA = cva('', {
       primary: '',
       secondary: '',
     } satisfies Record<CardIntent, string>,
+
     size: {
-      lg: 'p-6',
-      md: 'p-4',
-      sm: 'p-2',
+      lg: 'px-7 py-6',
+      md: 'px-5 py-4',
+      sm: 'px-4 py-3',
     } satisfies Record<CardSize, string>,
     variant: {
-      default: 'border',
-      inverse: 'border',
-      strong: 'border',
-      subtle: 'border',
+      default: '',
+      inverse: '',
+      strong: '',
+      subtle: '',
     } satisfies Record<CardVariant, string>,
   },
 })
@@ -224,16 +281,17 @@ const cardHeaderFooterCVA = cva('', {
       primary: '',
       secondary: '',
     } satisfies Record<CardIntent, string>,
+
     size: {
-      lg: 'p-6',
-      md: 'p-4',
-      sm: 'p-2',
+      lg: 'px-7 py-3',
+      md: 'px-5 py-3',
+      sm: 'px-4 py-2',
     } satisfies Record<CardSize, string>,
     variant: {
-      default: 'border',
-      inverse: 'border',
-      strong: 'border',
-      subtle: 'border',
+      default: '',
+      inverse: '',
+      strong: '',
+      subtle: '',
     } satisfies Record<CardVariant, string>,
   },
 })
@@ -265,11 +323,15 @@ const bodyAttrs = computed(() => {
 </script>
 
 <template>
-  <div class="join join-vertical w-full rounded-xs" :class="ui?.root">
+  <div data-slot="card" :class="cn(cardFrameCVA({ variant, intent }), ui?.root)">
     <div
       v-if="$slots.header"
       :class="
-        cn('join-item rounded-xs', cardHeaderFooterCVA({ variant, intent, size }), ui?.header)
+        cn(
+          'card-header flex min-w-0 items-center gap-3 rounded-t-xs border-b border-neutral-border-subtle bg-neutral-surface-subtle font-mono text-xs font-medium tracking-widest uppercase',
+          cardHeaderFooterCVA({ variant, intent, size }),
+          ui?.header,
+        )
       "
     >
       <slot name="header" />
@@ -278,7 +340,11 @@ const bodyAttrs = computed(() => {
       v-bind="bodyAttrs"
       :class="
         cn(
-          'join-item rounded-xs',
+          'card-body min-w-0 break-words',
+          {
+            'rounded-t-xs': !$slots.header,
+            'rounded-b-xs': !$slots.footer,
+          },
           cardCVA({ variant, intent, size }),
           ui?.body,
           ui?.content,
@@ -291,7 +357,11 @@ const bodyAttrs = computed(() => {
     <div
       v-if="$slots.footer"
       :class="
-        cn('join-item rounded-xs', cardHeaderFooterCVA({ variant, intent, size }), ui?.footer)
+        cn(
+          'card-footer flex min-w-0 items-center gap-3 rounded-b-xs border-t border-neutral-border-subtle bg-neutral-surface-subtle font-mono text-xs font-medium tracking-widest uppercase',
+          cardHeaderFooterCVA({ variant, intent, size }),
+          ui?.footer,
+        )
       "
     >
       <slot name="footer" />

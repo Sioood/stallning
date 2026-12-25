@@ -30,11 +30,11 @@ function onHoverChange(d: RatingGroupHoverChangeDetails) {
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-3xl flex-col gap-12 p-6">
+  <div class="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-6 sm:gap-12 sm:p-6">
     <!-- Basic -->
     <section class="flex flex-col gap-4">
       <div class="flex flex-col gap-1">
-        <h2 class="text-xl font-bold">Basic</h2>
+        <h2 class="text-lg font-semibold text-neutral-text">Basic</h2>
         <p class="text-sm text-neutral-text-subtle">
           Default 5-star rating with label and helper text.
         </p>
@@ -54,7 +54,7 @@ function onHoverChange(d: RatingGroupHoverChangeDetails) {
 
     <!-- Controlled v-model -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Controlled (v-model)</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Controlled (v-model)</h2>
       <div class="flex flex-wrap gap-2">
         <UIButton size="sm" variant="subtle" @click="rating = 1">Set 1</UIButton>
         <UIButton size="sm" variant="subtle" @click="rating = 3">Set 3</UIButton>
@@ -66,7 +66,7 @@ function onHoverChange(d: RatingGroupHoverChangeDetails) {
 
     <!-- Half stars -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Half stars</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Half stars</h2>
       <p class="text-sm text-neutral-text-subtle">
         Enable <code>allow-half</code> for 0.5 step increments.
       </p>
@@ -76,7 +76,7 @@ function onHoverChange(d: RatingGroupHoverChangeDetails) {
 
     <!-- Intents -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Intents</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Intents</h2>
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <UIFormRating
           v-for="intent in intents"
@@ -90,7 +90,7 @@ function onHoverChange(d: RatingGroupHoverChangeDetails) {
 
     <!-- Sizes -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Sizes</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Sizes</h2>
       <div class="flex flex-col gap-4">
         <UIFormRating
           v-for="size in sizes"
@@ -104,7 +104,7 @@ function onHoverChange(d: RatingGroupHoverChangeDetails) {
 
     <!-- Disabled & read-only -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Disabled & read-only</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Disabled & read-only</h2>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <UIFormRating disabled label="Disabled" :default-value="3" />
         <UIFormRating v-model="readOnlyRating" read-only label="Read-only" />
@@ -113,7 +113,7 @@ function onHoverChange(d: RatingGroupHoverChangeDetails) {
 
     <!-- Value text slot -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Value text slot</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Value text slot</h2>
       <UIFormRating v-model="rating" label="With numeric display">
         <template #value-text="{ value, count, format }">
           <span :class="ratingValueTextCVA({ intent: 'primary', size: 'md' })">
@@ -125,7 +125,7 @@ function onHoverChange(d: RatingGroupHoverChangeDetails) {
 
     <!-- Custom item slot -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Custom item slot</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Custom item slot</h2>
       <UIFormRating label="Heart rating" intent="accent" :default-value="2">
         <template #item="{ highlighted }">
           <Icon
@@ -138,7 +138,7 @@ function onHoverChange(d: RatingGroupHoverChangeDetails) {
 
     <!-- RootProvider mode -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">RootProvider mode</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">RootProvider mode</h2>
       <p class="text-sm text-neutral-text-subtle">
         Control the rating imperatively via <code>useRatingGroup()</code>.
       </p>
@@ -154,7 +154,7 @@ function onHoverChange(d: RatingGroupHoverChangeDetails) {
 
     <!-- Compound composition -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Compound composition</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Compound composition</h2>
       <UIFormRatingRoot :default-value="4" intent="secondary" size="lg">
         <UIFormRatingLabel>Custom compound layout</UIFormRatingLabel>
         <UIFormRatingControl>
@@ -172,7 +172,7 @@ function onHoverChange(d: RatingGroupHoverChangeDetails) {
 
     <!-- Form usage -->
     <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">Form usage</h2>
+      <h2 class="text-lg font-semibold text-neutral-text">Form usage</h2>
       <form class="flex flex-col gap-4" @submit.prevent="console.log('submit')">
         <UIFormRating
           name="experience"

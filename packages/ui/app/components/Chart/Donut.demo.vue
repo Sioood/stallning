@@ -20,8 +20,10 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
 </script>
 
 <template>
-  <div class="flex w-full max-w-4xl flex-col gap-10 p-4">
-    <section class="flex flex-col gap-3">
+  <div class="flex w-full max-w-5xl flex-col gap-4 p-4">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Basic</h3>
       <p class="txt-caption text-neutral-text-subtle">Traffic mix (Unovis basic donut pattern).</p>
       <UIChartDonut
@@ -35,7 +37,9 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Auto legend</h3>
       <p class="txt-caption text-neutral-text-subtle">
         Legend built from <code class="font-mono">label</code> accessor when
@@ -50,7 +54,9 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Half donut</h3>
       <UIChartDonut
         :data="trafficSourceData"
@@ -64,7 +70,9 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Styling</h3>
       <p class="txt-caption text-neutral-text-subtle">
         <code class="font-mono">cornerRadius</code> and <code class="font-mono">padAngle</code>.
@@ -79,7 +87,9 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Pie chart</h3>
       <p class="txt-caption text-neutral-text-subtle">
         Set <code class="font-mono">arcWidth={0}</code> for a filled pie.
@@ -94,7 +104,9 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Empty segments</h3>
       <UIChartDonut
         :data="[...trafficSourceData, { label: 'Email', value: 0 }]"
@@ -107,7 +119,9 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Segment events</h3>
       <p class="txt-caption text-neutral-text-subtle">Click a segment — check the console.</p>
       <UIChartDonut
@@ -119,7 +133,9 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Legend placement</h3>
       <div class="grid gap-8 lg:grid-cols-2">
         <UIChartDonut
@@ -141,7 +157,9 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
       </div>
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Minimal chrome</h3>
       <UIChartDonut
         :data="trafficSourceData"

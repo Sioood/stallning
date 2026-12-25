@@ -15,8 +15,10 @@ const xTickFormat = (tick: number | Date) => `M${Number(tick)}`
 </script>
 
 <template>
-  <div class="flex w-full max-w-lg flex-col gap-8 p-4">
-    <section class="flex flex-col gap-3">
+  <div class="flex w-full max-w-2xl flex-col gap-4 p-4">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">UIChartAxis</h3>
       <p class="txt-caption text-neutral-text-subtle">
         Must be used inside <code class="font-mono">VisXYContainer</code>. Forwards Unovis axis

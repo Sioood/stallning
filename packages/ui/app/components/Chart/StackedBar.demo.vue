@@ -27,8 +27,10 @@ const barEvents = {
 </script>
 
 <template>
-  <div class="flex w-full max-w-4xl flex-col gap-10 p-4">
-    <section class="flex flex-col gap-3">
+  <div class="flex w-full max-w-5xl flex-col gap-4 p-4">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Basic</h3>
       <p class="txt-caption text-neutral-text-subtle">
         Music industry revenue by format (Unovis stacked bar demo data).
@@ -42,7 +44,9 @@ const barEvents = {
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Reactive data</h3>
       <div class="flex flex-wrap items-center gap-2">
         <span class="txt-label text-neutral-text-subtle">Years shown: {{ reactiveWindow }}</span>
@@ -70,7 +74,9 @@ const barEvents = {
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Orientation</h3>
       <p class="txt-caption text-neutral-text-subtle">
         Horizontal layout: hover a bar row for the tooltip (Unovis crosshair is vertical-only).
@@ -86,7 +92,9 @@ const barEvents = {
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Rounded corners</h3>
       <UIChartStackedBar
         :data="musicFormatData.slice(-15)"
@@ -97,7 +105,9 @@ const barEvents = {
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Bar sizing</h3>
       <p class="txt-caption text-neutral-text-subtle">
         Fixed <code class="font-mono">barWidth</code> and <code class="font-mono">barPadding</code>.
@@ -112,7 +122,9 @@ const barEvents = {
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Explicit y accessors</h3>
       <UIChartStackedBar
         :data="musicFormatData.slice(-10)"
@@ -129,7 +141,9 @@ const barEvents = {
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Bar events</h3>
       <p class="txt-caption text-neutral-text-subtle">Click a bar — check the console.</p>
       <UIChartStackedBar
@@ -141,7 +155,9 @@ const barEvents = {
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Axis configuration</h3>
       <p class="txt-caption text-neutral-text-subtle">
         Tick labels, axis titles, and grid styling via
@@ -175,7 +191,9 @@ const barEvents = {
       />
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Legend placement</h3>
       <p class="txt-caption text-neutral-text-subtle">
         Use <code class="font-mono">legend.placement</code> — e.g.
@@ -222,7 +240,9 @@ const barEvents = {
       </div>
     </section>
 
-    <section class="flex flex-col gap-3">
+    <section
+      class="flex flex-col gap-3 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
+    >
       <h3 class="txt-h3 text-neutral-text">Minimal chrome</h3>
       <UIChartStackedBar
         :data="musicFormatData.slice(-6)"

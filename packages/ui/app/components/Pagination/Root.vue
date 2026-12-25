@@ -98,6 +98,7 @@ const rootBindings = computed(() => {
         intent: intent.value,
         size: size.value,
       }),
+      'max-w-full flex-wrap',
       arkAttrs.value.class as ClassValue,
       props.ui?.root,
     ),

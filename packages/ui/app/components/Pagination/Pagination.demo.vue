@@ -26,7 +26,7 @@ const slicedItems = computed(() => {
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-3xl flex-col gap-12 p-6">
+  <div class="mx-auto flex max-w-3xl flex-col gap-12 p-4 sm:p-6">
     <!-- Default assembled usage -->
     <section class="flex flex-col gap-4">
       <div class="flex flex-col gap-1">
@@ -73,7 +73,7 @@ const slicedItems = computed(() => {
       <p class="text-sm text-neutral-text-subtle">
         Fully controlled via <code>v-model:page</code>. External buttons jump to arbitrary pages.
       </p>
-      <div class="mb-2 flex gap-2">
+      <div class="mb-2 flex flex-wrap gap-2">
         <UIButton size="sm" variant="subtle" @click="currentPage = 1">Page 1</UIButton>
         <UIButton size="sm" variant="subtle" @click="currentPage = 5">Page 5</UIButton>
         <UIButton size="sm" variant="subtle" @click="currentPage = 10">Page 10</UIButton>
@@ -132,7 +132,7 @@ const slicedItems = computed(() => {
         Created via <code>usePagination()</code> — allows calling
         <code>setPage()</code> imperatively.
       </p>
-      <div class="flex gap-2">
+      <div class="flex flex-wrap gap-2">
         <UIButton size="sm" variant="subtle" @click="externalPagination.setPage(1)">
           Page 1
         </UIButton>
@@ -176,7 +176,7 @@ const slicedItems = computed(() => {
               >
               <span>Page size: {{ ctx.pageSize }}</span>
             </div>
-            <ul class="grid grid-cols-5 gap-1">
+            <ul class="grid grid-cols-2 gap-1 sm:grid-cols-5">
               <li
                 v-for="item in slicedItems"
                 :key="item.id"
@@ -185,7 +185,7 @@ const slicedItems = computed(() => {
                 {{ item.label }}
               </li>
             </ul>
-            <div class="mb-3 flex gap-1">
+            <div class="mb-3 flex flex-wrap gap-1">
               <UIPaginationPrevTrigger />
               <template v-for="(p, index) in ctx.pages" :key="index">
                 <UIPaginationPageTrigger v-if="p.type === 'page'" :value="p.value" />

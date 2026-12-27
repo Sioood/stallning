@@ -1,8 +1,5 @@
-import { createGalleryStory } from '~/utils/storybook'
-
 import Button from '../Button.vue'
 
-import DialogDemo from './Dialog.demo.vue'
 import Component from './index.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -40,6 +37,3 @@ export const Playground: Story = {
     `,
   }),
 }
-
-/** Multi-section showcase (former Compodium example). */
-export const Gallery = createGalleryStory(DialogDemo)

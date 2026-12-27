@@ -13,6 +13,15 @@ const meta = {
     title: 'Card Title',
   },
   component: Component,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Editorial signal panels use explicit metadata, strong content hierarchy, and distinct frame weights.',
+      },
+    },
+    layout: 'padded',
+  },
   tags: ['autodocs'],
   title: 'UI/Card/Card',
 } satisfies Meta<typeof Component>

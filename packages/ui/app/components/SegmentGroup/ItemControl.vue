@@ -5,13 +5,13 @@ defineOptions({ inheritAttrs: false })
 
 const attrs = useAttrs()
 const arkAttrs = computed(() => splitArkAttrs(attrs))
+const itemControlClass = computed(() =>
+  cn('flex items-center justify-center', arkAttrs.value.class as string),
+)
 </script>
 
 <template>
-  <ArkSegmentGroup.ItemControl
-    v-bind="arkAttrs"
-    :class="cn('flex items-center justify-center', $attrs.class as string)"
-  >
+  <ArkSegmentGroup.ItemControl v-bind="arkAttrs" :class="itemControlClass">
     <slot />
   </ArkSegmentGroup.ItemControl>
 </template>

@@ -61,9 +61,12 @@ export interface TabsProps
 const modelValue = defineModel<string>()
 
 const props = withDefaults(defineProps<TabsProps>(), {
+  activationMode: 'automatic',
+  composite: true,
   contentPortalled: false,
   contentTeleportTo: 'body',
   intent: 'primary',
+  loopFocus: true,
   options: () => [],
   orientation: 'horizontal',
   renderContent: true,

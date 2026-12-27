@@ -1,7 +1,7 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
 
-import Avatar from '~ui/app/components/Avatar/index.vue'
+import Avatar from '../../app/components/Avatar/index.vue'
 
 describe('UIAvatar', () => {
   it('renders root with CVA classes', async () => {
@@ -11,6 +11,8 @@ describe('UIAvatar', () => {
     const root = wrapper.find('.avatar-root-test')
     expect(root.exists()).toBe(true)
     expect(root.attributes('data-part')).toBe('root')
+    expect(root.classes()).toContain('rounded-full')
+    expect(root.classes()).toContain('border')
   })
 
   it('shows initials in fallback', async () => {
@@ -57,6 +59,9 @@ describe('UIAvatar', () => {
     const wrapper = await mountSuspended(Avatar, {
       props: { intent: 'primary', name: 'Ada', size: 'lg' },
     })
-    expect(wrapper.find('[data-part="root"]').exists()).toBe(true)
+    const root = wrapper.find('[data-part="root"]')
+    expect(root.exists()).toBe(true)
+    expect(root.classes()).toContain('bg-primary-fill-subtle')
+    expect(root.classes()).toContain('size-12')
   })
 })

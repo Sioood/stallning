@@ -1,12 +1,12 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
 
-import UIDialog from '~ui/app/components/Dialog/index.vue'
-import { MODAL_LAYER_Z_INDEX } from '~ui/app/utils/layer-z-index'
+import UIDialog from '../../app/components/Dialog/index.vue'
+import { MODAL_LAYER_Z_INDEX } from '../../app/utils/layer-z-index'
 
 describe('UIDialog', () => {
   it('stacks backdrop and positioner above sticky page chrome', async () => {
-    await mountSuspended(UIDialog, {
+    const wrapper = await mountSuspended(UIDialog, {
       props: {
         description: 'Irreversible',
         hideTrigger: true,
@@ -36,5 +36,51 @@ describe('UIDialog', () => {
     expect(backdropZ).toBeGreaterThanOrEqual(MODAL_LAYER_Z_INDEX)
     expect(positionerZ).toBeGreaterThanOrEqual(MODAL_LAYER_Z_INDEX)
     expect(backdropZ).toBeGreaterThan(40)
+    wrapper.unmount()
+  })
+
+  it('renders a portalled modal with an accessible title and description', async () => {
+    const wrapper = await mountSuspended(UIDialog, {
+      props: {
+        description: 'Changes apply to the whole workspace.',
+        hideTrigger: true,
+        open: true,
+        title: 'Edit workspace',
+      },
+    })
+
+    const content = document.querySelector<HTMLElement>('[data-part="content"]')
+    const positioner = document.querySelector<HTMLElement>('[data-part="positioner"]')
+    const backdrop = document.querySelector<HTMLElement>('[data-part="backdrop"]')
+
+    expect(document.body.contains(content)).toBe(true)
+    expect(positioner?.parentElement).toBe(document.body)
+    expect(backdrop).not.toBeNull()
+    expect(content?.getAttribute('role')).toBe('dialog')
+    expect(content?.getAttribute('aria-modal')).toBe('true')
+    expect(content?.getAttribute('aria-labelledby')).not.toBeNull()
+    expect(backdrop?.className).toContain('motion-reduce:animate-none!')
+    expect(content?.className).toContain('motion-reduce:animate-none!')
+    expect(content?.className).toContain('motion-reduce:transition-none!')
+
+    const titleId = content?.getAttribute('aria-labelledby')
+    const descriptionId = content?.getAttribute('aria-describedby')
+
+    expect(titleId).not.toBeNull()
+    expect(descriptionId).not.toBeNull()
+    expect(document.getElementById(titleId ?? '')?.textContent).toContain('Edit workspace')
+    expect(document.getElementById(descriptionId ?? '')?.textContent).toContain(
+      'Changes apply to the whole workspace.',
+    )
+
+    const closeButton = document.querySelector<HTMLButtonElement>(
+      'button[aria-label="Close dialog"]',
+    )
+    expect(closeButton?.getAttribute('aria-label')).toBe('Close dialog')
+    expect(closeButton?.className).toContain('size-7')
+    expect(closeButton?.className).toContain('!min-h-7')
+    expect(closeButton?.className).toContain('p-0')
+
+    wrapper.unmount()
   })
 })

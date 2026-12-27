@@ -1,6 +1,6 @@
 import { onScopeDispose } from 'vue'
 
-import { LAYER_Z_INDEX, type LayerZIndexKey } from '@/utils/layer-z-index'
+import { LAYER_Z_INDEX, type LayerZIndexKey } from '../utils/layer-z-index'
 
 function resolveHTMLElement(node: unknown): HTMLElement | null {
   if (node instanceof HTMLElement) return node

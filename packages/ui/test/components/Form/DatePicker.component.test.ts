@@ -248,6 +248,27 @@ describe('UIFormDatePicker (assembled)', () => {
     )
   })
 
+  it('uses the selected-date placeholder token for each intent', async () => {
+    for (const intent of ['accent', 'neutral', 'primary', 'secondary'] as const) {
+      const wrapper = await mountSuspended(
+        defineComponent({
+          name: 'SelectedDatesIntentHarness',
+          setup() {
+            return () =>
+              h(UIFormDatePicker, {
+                intent,
+                label: 'Dates',
+                selectionMode: 'multiple',
+                showSelectedTags: true,
+              })
+          },
+        }),
+      )
+
+      expect(wrapper.find('span').classes()).toContain(`text-${intent}-text-subtle`)
+    }
+  })
+
   it('propagates intent to calendar content', async () => {
     const wrapper = await mountSuspended(
       defineComponent({

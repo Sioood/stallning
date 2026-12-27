@@ -104,7 +104,6 @@ describe('UIFormTextarea', () => {
     const leadingSpan = wrapper.find('span[aria-hidden="true"]')
     expect(leadingSpan.exists()).toBe(true)
   })
-
   it('renders a textarea that accepts focus', async () => {
     const wrapper = await mountSuspended(Textarea, {
       attachTo: document.body,

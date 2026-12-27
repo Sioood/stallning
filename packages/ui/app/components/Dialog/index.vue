@@ -8,7 +8,10 @@ import {
 import { cva, type VariantProps } from 'class-variance-authority'
 import { nextTick, watch, type ClassValue } from 'vue'
 
-import { useLayerZIndexRef } from '~/composables/useLayerZIndexRef'
+import { useLayerZIndexRef } from '../../composables/useLayerZIndexRef'
+import { splitArkAttrs } from '../../utils/ark'
+import { cn } from '../../utils/cn'
+import { pick } from '../../utils/object'
 
 defineOptions({ inheritAttrs: false })
 
@@ -21,7 +24,7 @@ const dialogBackdropCVA = cva([
   'bg-scrim',
   'data-[state=closed]:animate-out data-[state=open]:animate-in',
   'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
-  'duration-200',
+  'duration-200 motion-reduce:animate-none! motion-reduce:duration-0',
 ])
 
 const dialogPositionerCVA = cva('fixed inset-0 z-modal flex justify-center', {
@@ -46,7 +49,8 @@ const dialogContentCVA = cva(
     'data-[state=closed]:animate-out data-[state=open]:animate-in',
     'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
     'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
-    'duration-200',
+    'duration-200 motion-reduce:animate-none! motion-reduce:transition-none! motion-reduce:duration-0',
+    'data-has-nested:ease-[ease] data-[has-nested]:scale-[calc(1_-_var(--nested-layer-count,_0)_*_0.05)] data-[has-nested]:transition-transform data-[has-nested]:duration-200',
   ],
   {
     variants: {
@@ -211,20 +215,26 @@ const rootProps = computed(() => {
 
 /**
  * Zag defers return focus with `setTimeout(0)`; in some layouts (e.g. teleported modal +
- * inert siblings) the trap can fall back to the trigger. Re-apply `finalFocusEl` on the next
- * macrotask so the intended target wins after teardown and aria/inert cleanup.
+ * inert siblings) the trap can fall back to the trigger. Re-apply the intended target after
+ * teardown and aria/inert cleanup.
  */
+let opener: HTMLElement | undefined
 watch(
   open,
   (isOpen, wasOpen) => {
     if (props.value !== undefined) return
-    if (wasOpen !== true || isOpen !== false || props.finalFocusEl === undefined) return
+    if (isOpen) {
+      const active = document.activeElement
+      opener = active instanceof HTMLElement && active !== document.body ? active : undefined
+      return
+    }
+    if (wasOpen !== true) return
     void nextTick(() => {
       setTimeout(() => {
         if (!import.meta.client) return
         const raw = props.finalFocusEl?.()
-        const el = raw === null || raw === undefined ? undefined : raw
-        el?.focus({ preventScroll: true })
+        const el = raw === null || raw === undefined ? opener : raw
+        setTimeout(() => el?.focus({ preventScroll: true }), 0)
       }, 0)
     })
   },
@@ -279,10 +289,19 @@ const positionerLayerRef = useLayerZIndexRef('modal')
                 </div>
                 <ArkDialog.CloseTrigger
                   v-if="showCloseTrigger"
+                  as-child
+                  aria-label="Close dialog"
                   :class="cn('-mt-1 shrink-0', ui?.closeTrigger)"
                 >
                   <slot name="close-trigger">
-                    <UIButton type="button" size="sm" variant="ghost" icon="tabler:x" :intent />
+                    <UIButton
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      icon="tabler:x"
+                      :intent
+                      :ui="{ root: ['size-7', '!min-h-7', 'p-0'] }"
+                    />
                   </slot>
                 </ArkDialog.CloseTrigger>
               </div>
@@ -303,11 +322,3 @@ const positionerLayerRef = useLayerZIndexRef('modal')
     </ArkDialog.Context>
   </component>
 </template>
-
-<style scoped>
-/* Nested dialog: scale down the parent content when a child dialog opens */
-:deep([data-part='content'][data-has-nested]) {
-  transform: scale(calc(1 - var(--nested-layer-count, 0) * 0.05));
-  transition: transform 0.2s ease;
-}
-</style>

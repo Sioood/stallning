@@ -35,7 +35,7 @@ function formatPercentage(value: number, _index: number): string {
 </script>
 
 <template>
-  <div class="flex flex-col gap-12 p-6">
+  <div class="flex flex-col gap-10 p-4 sm:gap-12 sm:p-6">
     <h1 class="text-2xl font-bold">UIFormSlider Examples</h1>
 
     <!-- ── Basic ────────────────────────────────────────────────────── -->

@@ -22,3 +22,10 @@ export const Playground: Story = {}
 
 /** Multi-section showcase (former Compodium example). */
 export const Gallery = createGalleryStory(AvatarDemo)
+/** Deterministic initials-only fallback. */
+export const LettersOnly: Story = {
+  args: {
+    lettersOnly: true,
+    name: 'Grace Hopper',
+  },
+}

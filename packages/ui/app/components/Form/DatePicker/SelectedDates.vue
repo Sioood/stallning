@@ -32,6 +32,15 @@ const chrome = inject(datePickerChromeKey, null)
 
 const intent = computed(() => props.intent ?? chrome?.intent.value ?? 'primary')
 const size = computed<DatePickerSize>(() => chrome?.size.value ?? 'md')
+const placeholderClass = computed(
+  () =>
+    ({
+      accent: 'text-accent-text-subtle',
+      neutral: 'text-neutral-text-subtle',
+      primary: 'text-primary-text-subtle',
+      secondary: 'text-secondary-text-subtle',
+    })[intent.value],
+)
 </script>
 
 <template>
@@ -56,7 +65,7 @@ const size = computed<DatePickerSize>(() => chrome?.size.value ?? 'md')
           "
         />
       </template>
-      <span v-else class="txt-base text-neutral-text-subtle">{{ placeholder }}</span>
+      <span v-else :class="cn('txt-base', placeholderClass)">{{ placeholder }}</span>
     </div>
   </UIFormDatePickerContext>
 </template>

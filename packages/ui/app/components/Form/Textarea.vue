@@ -59,6 +59,7 @@ const shellProps = computed<FormControlShellProps>(() => ({
     'leading',
     'leadingIcon',
     'loadingIcon',
+    'mode',
     'readOnly',
     'required',
     'size',

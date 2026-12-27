@@ -131,7 +131,7 @@ const rootClass = computed(() =>
       <UISegmentGroupItemText :ui="{ root: ui?.itemText }">
         {{ option.label ?? option.value }}
       </UISegmentGroupItemText>
-      <UISegmentGroupItemControl :ui="{ root: cn('hidden', ui?.itemControl) }" />
+      <UISegmentGroupItemControl :class="cn('hidden', ui?.itemControl)" />
       <UISegmentGroupItemHiddenInput />
     </UISegmentGroupItem>
     <slot />
@@ -156,7 +156,7 @@ const rootClass = computed(() =>
       <UISegmentGroupItemText :ui="{ root: ui?.itemText }">
         {{ option.label ?? option.value }}
       </UISegmentGroupItemText>
-      <UISegmentGroupItemControl :ui="{ root: cn('hidden', ui?.itemControl) }" />
+      <UISegmentGroupItemControl :class="cn('hidden', ui?.itemControl)" />
       <UISegmentGroupItemHiddenInput />
     </UISegmentGroupItem>
     <slot />

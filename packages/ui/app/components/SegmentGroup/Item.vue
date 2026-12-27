@@ -54,6 +54,7 @@ const itemAttrs = computed(() => splitArkAttrs(attrs))
       cn(
         segmentedItemCVA({ variant, intent, size, orientation, disabled: isDisabled }),
         fullWidth && orientation === 'horizontal' && 'flex-1',
+        orientation === 'vertical' && 'items-center text-center',
         ui?.root,
       )
     "

@@ -23,16 +23,19 @@ export default eslint({
     rules: {
       'vue/multi-word-component-names': 'off',
       'vue/no-reserved-component-names': 'off',
-      'vue/require-default-prop': 'off',
       'vue/one-component-per-file': 'off',
+      'vue/require-default-prop': 'off',
     },
   },
   {
     // Embedded code uses virtual paths such as README.md/0_0.js (not *.md), so include **/*.md/**.
     files: ['**/*.md', '**/*.md/**'],
     rules: {
-      'import-x/no-unresolved': 'off',
       '@typescript-eslint/no-unused-vars': 'off',
+      'import-x/no-unresolved': 'off',
     },
+  },
+  {
+    ignores: ['.agents/skills/vue-best-practices/**/*.md'],
   },
 )

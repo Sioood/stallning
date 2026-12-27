@@ -34,6 +34,19 @@ describe('UISegmentGroup', () => {
     expect(wrapper.text()).toContain('React')
     expect(wrapper.text()).toContain('Vue')
   })
+  it('hides the empty item control so it does not offset item text', async () => {
+    const wrapper = await mountSuspended(UISegmentGroup, {
+      props: {
+        options: [{ label: '24 h', value: '24h' }],
+        ui: { itemControl: 'sr-only' },
+      },
+    })
+
+    const control = wrapper.find('[data-part="item-control"]')
+    expect(control.classes()).toContain('sr-only')
+    expect(control.classes()).toContain('hidden')
+    expect(control.classes()).not.toContain('flex')
+  })
 
   it('sets the initial modelValue as selected', async () => {
     const wrapper = await mountSuspended(UISegmentGroup, {

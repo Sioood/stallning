@@ -24,7 +24,7 @@ type AvatarSize = 'sm' | 'md' | 'lg'
 
 const avatarRootCVA = cva(
   [
-    'relative inline-flex shrink-0 items-center justify-center overflow-hidden font-medium select-none',
+    'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-current/15 font-medium shadow-xs ring-1 ring-current/10 select-none ring-inset',
   ],
   {
     defaultVariants: {
@@ -39,9 +39,9 @@ const avatarRootCVA = cva(
         secondary: 'bg-secondary-fill-subtle text-secondary-text',
       } satisfies Record<AvatarIntent, string>,
       size: {
-        lg: 'txt-base size-12 rounded-xs',
-        md: 'txt-label size-10 rounded-xs',
-        sm: 'txt-caption size-8 rounded-xs',
+        lg: 'txt-base size-12',
+        md: 'txt-label size-10',
+        sm: 'txt-caption size-8',
       } satisfies Record<AvatarSize, string>,
     },
   },

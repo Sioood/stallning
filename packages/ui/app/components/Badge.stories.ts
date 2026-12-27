@@ -1,3 +1,5 @@
+import { h } from 'vue'
+
 import Badge from './Badge.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -24,4 +26,44 @@ export const Neutral: Story = {
 
 export const Accent: Story = {
   args: { intent: 'accent', label: 'Accent' },
+}
+export const Subtle: Story = {
+  args: { intent: 'success', label: 'Synced', variant: 'subtle' },
+}
+
+const intents = [
+  'neutral',
+  'primary',
+  'secondary',
+  'accent',
+  'info',
+  'success',
+  'warning',
+  'error',
+  'red',
+  'orange',
+  'yellow',
+  'green',
+  'blue',
+  'purple',
+  'pink',
+  'gray',
+] as const
+
+export const DefaultIntents: Story = {
+  render: () =>
+    h(
+      'div',
+      { class: 'flex flex-wrap items-center gap-2' },
+      intents.map((intent) => h(Badge, { intent, label: intent })),
+    ),
+}
+
+export const SubtleIntents: Story = {
+  render: () =>
+    h(
+      'div',
+      { class: 'flex flex-wrap items-center gap-2' },
+      intents.map((intent) => h(Badge, { intent, label: intent, variant: 'subtle' })),
+    ),
 }

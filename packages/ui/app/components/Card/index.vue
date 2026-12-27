@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { cva } from 'class-variance-authority'
+import { useAttrs } from 'vue'
+
+import { cn } from '../../utils/cn'
+import { pick } from '../../utils/object'
 
 import type { CardBaseProps } from './Base.vue'
-import type { UseComponentIconsProps } from '@/composables/useComponentIcons'
+import type { UseComponentIconsProps } from '../../composables/useComponentIcons'
 import type {
   CardIntent,
   CardSize,
@@ -11,7 +15,7 @@ import type {
 } from '~/utils/Components/Card/context'
 
 const CardBodyHeaderCVA = cva(
-  'flex w-full items-center justify-between font-mono tracking-overline uppercase',
+  'flex w-full min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-xs font-medium tracking-widest uppercase',
   {
     variants: {
       intent: {
@@ -21,9 +25,9 @@ const CardBodyHeaderCVA = cva(
         secondary: 'text-secondary-text-subtle',
       } as const satisfies Record<CardIntent, string>,
       size: {
-        lg: 'txt-base mt-3 mr-4 mb-2 min-w-60 gap-3',
-        md: 'txt-caption mt-2 mr-3 mb-1 min-w-60 gap-2',
-        sm: 'txt-small mt-1 mr-2 mb-0.5 min-w-60 gap-1',
+        lg: 'mb-2 gap-3',
+        md: 'mb-1.5 gap-2',
+        sm: 'mb-1 gap-1',
       } as const satisfies Record<CardSize, string>,
     },
   },
@@ -54,9 +58,9 @@ const CardBodyCVA = cva('flex flex-col', {
       secondary: '',
     } as const satisfies Record<CardIntent, string>,
     size: {
-      lg: 'gap-6 p-2',
-      md: 'gap-4 p-2',
-      sm: 'gap-2 p-2',
+      lg: 'gap-5',
+      md: 'gap-4',
+      sm: 'gap-3',
     } as const satisfies Record<CardSize, string>,
   },
 })
@@ -96,9 +100,9 @@ const CardBodyDescriptionCVA = cva('', {
       secondary: 'text-secondary-text',
     } as const satisfies Record<CardIntent, string>,
     size: {
-      lg: 'txt-base',
-      md: 'txt-label',
-      sm: 'txt-caption',
+      lg: 'txt-base text-neutral-text-subtle',
+      md: 'txt-label text-neutral-text-subtle',
+      sm: 'txt-caption text-neutral-text-subtle',
     } as const satisfies Record<CardSize, string>,
   },
 })
@@ -125,6 +129,7 @@ const props = withDefaults(defineProps<CardProps>(), {
   title: undefined,
   ui: undefined,
 })
+const attrs = useAttrs()
 
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
 
@@ -141,28 +146,23 @@ const cardBaseProps = computed(() => ({
     </template>
 
     <div :class="cn(CardBodyCVA({ intent, size }), ui?.content)">
-      <UIBadge
-        v-if="tag"
-        :label="tag"
-        :ui="{ root: 'absolute top-0 right-0 border-none' }"
-        variant="subtle"
-        :intent="elementIntent"
-      />
-
       <div
-        v-if="subtitle || leadingIconName || trailingIconName"
-        :class="cn(CardBodyHeaderCVA({ intent, size }))"
+        v-if="subtitle || leadingIconName || trailingIconName || tag"
+        :class="cn('card-metadata', CardBodyHeaderCVA({ intent, size }))"
       >
         <Icon
           v-if="isLeading && leadingIconName"
           :name="leadingIconName"
           :class="cn(CardIconCVA({ intent: elementIntent, size }))"
+          aria-hidden="true"
         />
-        <span class="flex-1">{{ subtitle }}</span>
+        <span class="min-w-0 flex-1 break-words">{{ subtitle }}</span>
+        <UIBadge v-if="tag" :label="tag" variant="subtle" :intent="elementIntent" />
         <Icon
           v-if="isTrailing && trailingIconName"
           :name="trailingIconName"
           :class="cn(CardIconCVA({ intent: elementIntent, size }))"
+          aria-hidden="true"
         />
       </div>
 
@@ -170,12 +170,30 @@ const cardBaseProps = computed(() => ({
         v-if="title || description"
         :class="cn(CardBodyTitleDescriptionWrapperCVA({ size }), ui?.bodyTitleDescriptionWrapper)"
       >
-        <h3 v-if="title" :class="cn(CardBodyTitleCVA({ intent, size }), ui?.bodyTitle)">
+        <h3
+          v-if="title"
+          :class="
+            cn(
+              'min-w-0 font-semibold tracking-tight break-words',
+              CardBodyTitleCVA({ intent, size }),
+              ui?.bodyTitle,
+            )
+          "
+        >
           {{ $te(title) ? $t(title) : title }}
         </h3>
         <p
           v-if="description"
-          :class="cn(CardBodyDescriptionCVA({ intent, size }), ui?.bodyDescription)"
+          :class="
+            cn(
+              'min-w-0 leading-relaxed break-words',
+              CardBodyDescriptionCVA({ intent, size }),
+              props.variant === 'inverse' || attrs.variant === 'inverse'
+                ? 'text-neutral-text-inverse'
+                : 'text-neutral-text-subtle',
+              ui?.bodyDescription,
+            )
+          "
         >
           {{ $te(description) ? $t(description) : description }}
         </p>

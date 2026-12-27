@@ -329,4 +329,86 @@ describe('UITabs', () => {
     expect(model.value).toBe('b')
     expect(triggers[1]!.attributes('data-selected')).toBe('')
   })
+
+  it('moves focus and selection through horizontal keyboard navigation', async () => {
+    const wrapper = await mountSuspended(UITabs, {
+      attachTo: document.body,
+      props: {
+        modelValue: 'a',
+        options: [
+          { label: 'A', value: 'a' },
+          { disabled: true, label: 'B', value: 'b' },
+          { label: 'C', value: 'c' },
+        ],
+      },
+    })
+
+    const triggers = wrapper.findAll('[data-part="trigger"]')
+    const first = triggers[0]!
+    const disabled = triggers[1]!
+    const last = triggers[2]!
+
+    expect(first.attributes('tabindex')).toBe('0')
+    expect(disabled.attributes('tabindex')).toBe('-1')
+
+    first.element.focus()
+    await first.trigger('keydown', { key: 'ArrowRight' })
+    await expect.poll(() => document.activeElement).toBe(last.element)
+    await expect.poll(() => last.attributes('aria-selected')).toBe('true')
+
+    await last.trigger('keydown', { key: 'ArrowRight' })
+    await expect.poll(() => document.activeElement).toBe(first.element)
+    await expect.poll(() => first.attributes('aria-selected')).toBe('true')
+
+    await first.trigger('keydown', { key: 'ArrowLeft' })
+    await expect.poll(() => document.activeElement).toBe(last.element)
+    await expect.poll(() => last.attributes('aria-selected')).toBe('true')
+
+    await last.trigger('keydown', { key: 'Home' })
+    await expect.poll(() => document.activeElement).toBe(first.element)
+    await expect.poll(() => first.attributes('aria-selected')).toBe('true')
+
+    await first.trigger('keydown', { key: 'End' })
+    await expect.poll(() => document.activeElement).toBe(last.element)
+    await expect.poll(() => last.attributes('aria-selected')).toBe('true')
+    wrapper.unmount()
+  })
+
+  it('moves focus on vertical arrows without selecting in manual activation mode', async () => {
+    const wrapper = await mountSuspended(UITabs, {
+      attachTo: document.body,
+      props: {
+        activationMode: 'manual',
+        modelValue: 'a',
+        options: [
+          { label: 'A', value: 'a' },
+          { label: 'B', value: 'b' },
+          { label: 'C', value: 'c' },
+        ],
+        orientation: 'vertical',
+      },
+    })
+
+    const triggers = wrapper.findAll('[data-part="trigger"]')
+    const first = triggers[0]!
+    const second = triggers[1]!
+    const last = triggers[2]!
+
+    first.element.focus()
+    await first.trigger('keydown', { key: 'ArrowRight' })
+    expect(document.activeElement).toBe(first.element)
+
+    await first.trigger('keydown', { key: 'ArrowDown' })
+    await expect.poll(() => document.activeElement).toBe(second.element)
+    expect(first.attributes('aria-selected')).toBe('true')
+    expect(second.attributes('aria-selected')).toBe('false')
+
+    await second.trigger('keydown', { key: 'ArrowUp' })
+    await expect.poll(() => document.activeElement).toBe(first.element)
+
+    await first.trigger('keydown', { key: 'End' })
+    await expect.poll(() => document.activeElement).toBe(last.element)
+    expect(first.attributes('aria-selected')).toBe('true')
+    wrapper.unmount()
+  })
 })

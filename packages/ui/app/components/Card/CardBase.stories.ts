@@ -7,6 +7,14 @@ import type { Meta, StoryObj } from '@storybook/vue3'
 
 const meta = {
   component: Component,
+  parameters: {
+    docs: {
+      description: {
+        component: 'Low-level card frame with independent header, body, and footer regions.',
+      },
+    },
+    layout: 'padded',
+  },
   tags: ['autodocs'],
   title: 'UI/Card/CardBase',
 } satisfies Meta<typeof Component>

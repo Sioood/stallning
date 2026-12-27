@@ -52,7 +52,13 @@ const triggerAttrs = computed(() => {
   <ArkAccordion.ItemTrigger
     v-bind="{ ...triggerProps, ...triggerAttrs }"
     type="button"
-    :class="cn(accordionItemTriggerCVA({ intent, size }), ui?.root)"
+    :class="
+      cn(
+        accordionItemTriggerCVA({ intent, size }),
+        'hover:text-foreground focus-visible:outline-ring text-foreground min-h-14 gap-4 py-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none',
+        ui?.root,
+      )
+    "
   >
     <slot />
   </ArkAccordion.ItemTrigger>

@@ -51,7 +51,10 @@ export interface TabsRootProps
 const modelValue = defineModel<string>()
 
 const props = withDefaults(defineProps<TabsRootProps>(), {
+  activationMode: 'automatic',
+  composite: true,
   intent: 'primary',
+  loopFocus: true,
   orientation: 'horizontal',
   size: 'md',
   triggerLayout: 'inline',

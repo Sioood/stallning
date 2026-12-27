@@ -23,7 +23,7 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-3xl flex-col gap-12 p-6">
+  <div class="mx-auto flex max-w-3xl flex-col gap-12 overflow-x-auto p-6">
     <!-- Basic -->
     <section class="flex flex-col gap-4">
       <div class="flex flex-col gap-1">

@@ -51,7 +51,13 @@ const indicatorAttrs = computed(() => {
 <template>
   <ArkAccordion.ItemIndicator
     v-bind="{ ...indicatorProps, ...indicatorAttrs }"
-    :class="cn(accordionItemIndicatorCVA({ intent, size }), ui?.root)"
+    :class="
+      cn(
+        accordionItemIndicatorCVA({ intent, size }),
+        'text-muted-foreground size-4 shrink-0 transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none',
+        ui?.root,
+      )
+    "
   >
     <slot>
       <Icon class="size-full" name="tabler:chevron-down" />

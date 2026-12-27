@@ -27,3 +27,13 @@ export const Success: Story = {
 export const Error: Story = {
   args: { description: 'Something went wrong.', intent: 'error', title: 'Error' },
 }
+
+export const Dismissible: Story = {
+  args: {
+    actions: [{ text: 'Review' }],
+    closable: true,
+    description: 'Review the details before continuing.',
+    intent: 'warning',
+    title: 'Action required',
+  },
+}

@@ -11,6 +11,7 @@ describe('Divider', () => {
     const classes = el.classes().join(' ')
     expect(classes).toMatch(/bg-primary-border-subtle/)
     expect(classes).toMatch(/min-w-8/)
+    expect(classes).toMatch(/shrink-0/)
     expect(classes).toMatch(/w-full/)
   })
 
@@ -21,6 +22,7 @@ describe('Divider', () => {
     const classes = wrapper.find('span').classes().join(' ')
     expect(classes).toMatch(/bg-accent-border-subtle/)
     expect(classes).toMatch(/min-h-8/)
+    expect(classes).toMatch(/shrink-0/)
     expect(classes).toMatch(/h-full/)
   })
 

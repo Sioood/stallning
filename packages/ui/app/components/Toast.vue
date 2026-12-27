@@ -188,6 +188,7 @@ const toastLayerRef = useLayerZIndexRef('toast')
             size="sm"
             variant="ghost"
             icon="tabler:x"
+            class="size-8 shrink-0"
             :intent="getType(toast.meta?.type ?? toast.type)"
           />
         </ArkToast.CloseTrigger>

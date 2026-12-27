@@ -13,7 +13,7 @@ describe('Toast', () => {
         const toaster = useToast()
         const show = () => {
           toaster.value?.create({
-            closable: false,
+            closable: true,
             description: 'Toast body',
             title: 'Toast title',
             type: 'info',
@@ -44,6 +44,11 @@ describe('Toast', () => {
       () => {
         expect(document.body.textContent).toContain('Toast title')
         expect(document.body.textContent).toContain('Toast body')
+        expect(
+          document.body
+            .querySelector('[data-part="close-trigger"] .size-8')
+            ?.classList.contains('shrink-0'),
+        ).toBe(true)
       },
       { timeout: 5000 },
     )

@@ -182,6 +182,26 @@ function show(category: Category) {
       </PreviewModuleShell>
 
       <PreviewModuleShell
+        v-if="show('navigation')"
+        title="Espace de travail"
+        category="Navigation"
+        description="Indicateurs, activité, progression et projets récents."
+        class="col-span-full"
+      >
+        <WorkspaceOverviewScenario />
+      </PreviewModuleShell>
+
+      <PreviewModuleShell
+        v-if="show('forms')"
+        title="Paramètres de l’espace"
+        category="Forms"
+        description="Profil, accès et préférences de l’espace de travail."
+        class="col-span-full"
+      >
+        <WorkspaceSettingsScenario />
+      </PreviewModuleShell>
+
+      <PreviewModuleShell
         v-if="show('data')"
         title="Commandes récentes"
         category="Data"

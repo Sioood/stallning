@@ -160,5 +160,3 @@ export const intentVariants = {
     chipForeground: 'text-yellow-on-fill',
   },
 } as const
-
-export type IntentVariant = keyof typeof intentVariants

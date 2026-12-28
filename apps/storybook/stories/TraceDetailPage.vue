@@ -553,12 +553,24 @@ TRACE tr_8f31c4a2
                         class="col-start-4 text-right font-mono text-[10px] text-[var(--color-neutral-text-subtle)] whitespace-nowrap max-[640px]:col-start-3 max-[640px]:row-start-1"
                         >{{ span.duration }} ms</span
                       >
-                      <span
-                        class="justify-self-end whitespace-nowrap border border-[var(--color-success-border-subtle)] px-[6px] py-[2px] text-[9px] text-[var(--color-success-text)] forced-colors:border-[CanvasText] max-[640px]:col-start-3 max-[640px]:row-start-2"
-                        :class="`span-result--${span.tone}`"
+                      <UIBadge
+                        :intent="
+                          span.tone === 'warning'
+                            ? 'warning'
+                            : span.tone === 'error'
+                              ? 'error'
+                              : span.tone === 'muted'
+                                ? 'neutral'
+                                : 'success'
+                        "
+                        variant="subtle"
+                        size="sm"
+                        :ui="{
+                          root: 'justify-self-end min-h-0 gap-0 rounded-none px-[6px] py-[2px] text-[9px] font-mono whitespace-nowrap forced-colors:border-[CanvasText] max-[640px]:col-start-3 max-[640px]:row-start-2',
+                        }"
                       >
                         {{ span.status }}
-                      </span>
+                      </UIBadge>
                     </UIAccordionItemTrigger>
                     <UIAccordionItemContent
                       :ui="{
@@ -707,19 +719,6 @@ TRACE tr_8f31c4a2
 :deep(.span-accordion .bar--muted) {
   background: var(--color-neutral-fill);
 }
-:deep(.span-result--error) {
-  border-color: var(--color-error-border-subtle);
-  color: var(--color-error-text);
-}
-:deep(.span-result--warning) {
-  border-color: var(--color-warning-border-subtle);
-  color: var(--color-warning-text);
-}
-:deep(.span-result--muted) {
-  border-color: var(--line);
-  color: var(--color-neutral-text-muted);
-}
-
 :deep(button:focus-visible),
 :deep(a:focus-visible) {
   outline: 2px solid var(--color-success-border);

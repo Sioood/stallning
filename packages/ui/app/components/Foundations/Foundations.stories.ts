@@ -1,10 +1,12 @@
+import { expect, userEvent } from 'storybook/test'
+
 import { createGalleryStory } from '~/utils/storybook'
 
 import PaletteDemo from './Palette.demo.vue'
 import SurfaceDemo from './Surface.demo.vue'
 import TypographyDemo from './Typography.demo.vue'
 
-import type { Meta } from '@storybook/vue3'
+import type { Meta, StoryObj } from '@storybook/vue3'
 
 /**
  * Browsable reference for the design tokens.
@@ -31,4 +33,15 @@ export const Palette = createGalleryStory<typeof meta>(PaletteDemo)
 export const Typography = createGalleryStory<typeof meta>(TypographyDemo)
 
 /** Radius, elevation, motion and the paper decorations. */
-export const Surfaces = createGalleryStory<typeof meta>(SurfaceDemo)
+export const Surfaces: StoryObj<typeof meta> = {
+  ...createGalleryStory<typeof meta>(SurfaceDemo),
+  play: async ({ canvasElement }) => {
+    const button = canvasElement.querySelector<HTMLButtonElement>('button')
+    if (!button) throw new Error('Surface demo action button not found')
+
+    await userEvent.tab()
+    await expect(button).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(button).toHaveTextContent('Réinitialiser')
+  },
+}

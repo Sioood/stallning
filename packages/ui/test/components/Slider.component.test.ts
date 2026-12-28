@@ -1,3 +1,4 @@
+import { useSlider } from '@ark-ui/vue/slider'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, h, ref } from 'vue'
@@ -115,6 +116,39 @@ describe('UISlider', () => {
     )
 
     expect(wrapper.text()).toContain('$50')
+  })
+
+  it('updates a provider-managed slider with keyboard input and renders custom marker data', async () => {
+    const ProviderSlider = defineComponent({
+      name: 'ProviderSliderHarness',
+      setup() {
+        const value = useSlider({ defaultValue: [40], step: 10 })
+
+        return () =>
+          h(
+            UISlider,
+            {
+              'data-testid': 'provider-slider',
+              label: 'Provider slider',
+              marks: [40, 50],
+              value: value.value,
+            },
+            {
+              marker: ({ value: markerValue }: { value: number }) =>
+                h('span', `Custom ${markerValue}`),
+            },
+          )
+      },
+    })
+
+    const wrapper = await mountSuspended(ProviderSlider)
+    const thumb = wrapper.find('[role="slider"]')
+
+    expect(thumb.exists()).toBe(true)
+    expect(wrapper.text()).toContain('Custom 40')
+    await thumb.trigger('keydown', { key: 'ArrowRight' })
+
+    expect(wrapper.text()).toContain('50')
   })
 
   it('renders with intent variants', async () => {

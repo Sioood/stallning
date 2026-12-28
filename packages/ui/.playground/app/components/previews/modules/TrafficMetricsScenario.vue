@@ -59,16 +59,19 @@ const totals = computed(() =>
     <UIChartLegend :series="series" placement="bottom-start" size="sm" />
 
     <div class="grid grid-cols-3 gap-2">
-      <div
+      <UICardBase
         v-for="total in totals"
         :key="total.key"
-        class="flex flex-col gap-0.5 border border-neutral-border-subtle px-3 py-2"
+        variant="subtle"
+        intent="neutral"
+        size="sm"
+        class="min-w-0 gap-0.5"
       >
         <span class="txt-overline text-neutral-text-muted">{{ total.label }}</span>
         <span class="txt-numeric txt-label text-neutral-text">
           {{ total.total.toLocaleString('fr-FR') }}
         </span>
-      </div>
+      </UICardBase>
     </div>
   </div>
 </template>

@@ -89,7 +89,7 @@ export const datePickerContentCVA = cva(
     'data-[state=closed]:animate-out data-[state=open]:animate-in',
     'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
     'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
-    'min-w-[17.5rem]',
+    'max-w-[calc(100vw-2rem)] min-w-[17.5rem]',
   ],
   {
     variants: {

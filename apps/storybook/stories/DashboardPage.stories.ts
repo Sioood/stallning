@@ -35,7 +35,7 @@ export const SearchFiltersAndClearsTraces: Story = {
 
     await userEvent.type(search, 'checkout-api')
     await waitFor(() => expect(canvas.queryByText('tr_7b20d19e', { exact: true })).toBeNull())
-    await userEvent.click(canvas.getByRole('button', { exact: true, name: '' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Clear input' }))
     await waitFor(() => expect(canvas.getByText('tr_7b20d19e', { exact: true })).toBeVisible())
   },
 }

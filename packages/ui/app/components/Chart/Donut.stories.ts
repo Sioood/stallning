@@ -1,3 +1,5 @@
+import { expect, waitFor } from 'storybook/test'
+
 import { createGalleryStory } from '~/utils/storybook'
 
 import { formatTrafficPercent, trafficSourceData, trafficSourceSeries, value } from './donut-data'
@@ -26,7 +28,13 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /** Controllable canvas story — use Controls to tweak props. */
-export const Playground: Story = {}
+export const Playground: Story = {
+  play: async ({ canvasElement }) => {
+    await waitFor(() => {
+      expect(canvasElement.querySelector('svg path')).not.toBeNull()
+    })
+  },
+}
 
 /** Multi-section showcase (former Compodium example). */
 export const Gallery = createGalleryStory(DonutDemo)

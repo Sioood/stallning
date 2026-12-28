@@ -53,20 +53,14 @@ const tour = useTour({ steps })
     />
 
     <div class="grid grid-cols-2 gap-3">
-      <div
-        id="tour-filters"
-        class="flex flex-col gap-1 border border-neutral-border-subtle px-3 py-2"
-      >
+      <UICardBase id="tour-filters" class="flex flex-col gap-1">
         <span class="txt-overline text-neutral-text-muted">Filtres</span>
         <span class="txt-label text-neutral-text">3 actifs</span>
-      </div>
-      <div
-        id="tour-metrics"
-        class="flex flex-col gap-1 border border-neutral-border-subtle px-3 py-2"
-      >
+      </UICardBase>
+      <UICardBase id="tour-metrics" class="flex flex-col gap-1">
         <span class="txt-overline text-neutral-text-muted">Mesures</span>
         <span class="txt-numeric txt-label text-neutral-text">99.97%</span>
-      </div>
+      </UICardBase>
     </div>
 
     <UITour :tour="tour" intent="neutral" size="md" show-progress-bar />

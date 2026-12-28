@@ -137,6 +137,65 @@ describe('UIFormCombobox', () => {
     expect(providerApi?.value.value).toEqual(['vite'])
   })
 
+  it('selects the ArrowDown-highlighted external collection item on Enter', async () => {
+    const providerItems = [
+      { label: 'Build tool: Vite', value: 'vite' },
+      { label: 'Test runner: Vitest', value: 'vitest' },
+    ]
+    let providerApi: UseComboboxReturn<(typeof providerItems)[number]> | undefined
+
+    const ProviderHarness = defineComponent({
+      name: 'ComboboxArrowDownProviderHarness',
+      setup() {
+        const collection = useListCollection({ initialItems: providerItems })
+        const api = useCombobox({
+          collection: collection.collection.value,
+          defaultOpen: true,
+        })
+        providerApi = api
+
+        return () =>
+          h(
+            UIFormComboboxRoot,
+            { value: api.value },
+            {
+              default: () => [
+                h(UIFormComboboxControl, {}, () => h(UIFormComboboxInput)),
+                h(UIFormComboboxPositioner, {}, () =>
+                  h(UIFormComboboxContent, {}, () =>
+                    h(UIFormComboboxListContent, {
+                      collection: collection.collection.value,
+                      emptyText: 'No results',
+                      intent: 'primary',
+                      isGrouped: false,
+                      loading: false,
+                      loadingText: 'Loading',
+                      size: 'md',
+                    }),
+                  ),
+                ),
+              ],
+            },
+          )
+      },
+    })
+
+    const wrapper = await mountSuspended(ProviderHarness)
+    await flushPromises()
+
+    const input = wrapper.find('input[data-part="input"]')
+    const firstItem = wrapper.find('[data-part="item"]')
+    await input.trigger('keydown', { key: 'ArrowDown' })
+    await flushPromises()
+
+    const activeDescendant = input.attributes('aria-activedescendant')
+    expect(activeDescendant).toBe(firstItem.attributes('id'))
+    await input.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+
+    expect(providerApi?.value.value).toEqual(['vite'])
+  })
+
   it('clears the input when clear trigger is clicked', async () => {
     const wrapper = await mountSuspended(UIFormCombobox, {
       props: {

@@ -23,24 +23,33 @@ const props = withDefaults(defineProps<TreeViewNodeCheckboxIndicatorProps>(), {
 })
 
 const attrs = useAttrs()
-const indicatorProps = computed(() => pick(props, ['asChild']))
+const indicatorAttrs = computed(() => {
+  const { class: _class, asChild: _asChild, ...rest } = attrs
+  return rest
+})
+const indicatorClass = computed(() =>
+  cn(treeNodeCheckboxIndicatorCVA(), attrs.class as ClassValue, props.ui?.root),
+)
 </script>
 
 <template>
-  <ArkTreeView.NodeCheckboxIndicator
-    v-bind="{ ...indicatorProps, ...attrs }"
-    :class="cn(treeNodeCheckboxIndicatorCVA(), ui?.root)"
-  >
-    <slot>
-      <Icon name="tabler:check" class="size-3 shrink-0" />
-    </slot>
-    <template #indeterminate>
-      <slot name="indeterminate">
-        <Icon name="tabler:minus" class="size-3 shrink-0" />
+  <ArkTreeView.NodeCheckboxIndicator>
+    <span v-bind="indicatorAttrs" :class="indicatorClass">
+      <slot>
+        <Icon name="tabler:check" class="size-3 shrink-0" />
       </slot>
+    </span>
+    <template #indeterminate>
+      <span v-bind="indicatorAttrs" :class="indicatorClass">
+        <slot name="indeterminate">
+          <Icon name="tabler:minus" class="size-3 shrink-0" />
+        </slot>
+      </span>
     </template>
     <template #fallback>
-      <slot name="fallback" />
+      <span v-bind="indicatorAttrs" :class="indicatorClass">
+        <slot name="fallback" />
+      </span>
     </template>
   </ArkTreeView.NodeCheckboxIndicator>
 </template>

@@ -1,6 +1,6 @@
 import { useTreeView } from '@ark-ui/vue/tree-view'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
 
 import UIFormTreeView from '~ui/app/components/Form/TreeView/index.vue'
@@ -60,6 +60,24 @@ describe('UITreeView', () => {
 
     expect(wrapper.find('[data-part="node-checkbox"]').exists()).toBe(true)
     expect(wrapper.find('[data-part="branch-trigger"]').exists()).toBe(true)
+  })
+
+  it('does not warn about checkbox indicator fallthrough attributes', async () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+    try {
+      await mountSuspended(UITreeView, {
+        props: {
+          defaultExpandedValue: ['src'],
+          items: treeItems,
+          mode: 'checkbox',
+        },
+      })
+
+      expect(warning.mock.calls.flat().join(' ')).not.toContain('Extraneous non-props attributes')
+    } finally {
+      warning.mockRestore()
+    }
   })
 
   it('expands a branch when clicking the branch trigger in checkbox mode', async () => {

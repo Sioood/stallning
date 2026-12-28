@@ -15,6 +15,7 @@ type Project = {
 }
 
 const UIBadge = resolveComponent('UIBadge')
+const UIButton = resolveComponent('UIButton')
 const UIAvatar = resolveComponent('UIAvatar')
 
 const activeTab = ref('overview')
@@ -165,20 +166,18 @@ const columns = computed<UITableColumn<Project>[]>(() => [
   {
     accessorKey: 'description',
     cell: ({ row }) =>
-      h(
-        'button',
-        {
-          'aria-label': `Ouvrir ${row.original.name}`,
-          class:
-            'txt-caption text-neutral-text-subtle transition-colors hover:text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-border',
-          onClick: () => {
-            notice.value = `Projet sélectionné : ${row.original.name}`
-          },
-          title: row.original.description,
-          type: 'button',
+      h(UIButton, {
+        'aria-label': `Ouvrir ${row.original.name}`,
+        class: 'txt-caption text-neutral-text-subtle',
+        intent: 'neutral',
+        onClick: () => {
+          notice.value = `Projet sélectionné : ${row.original.name}`
         },
-        'Ouvrir',
-      ),
+        size: 'sm',
+        text: 'Ouvrir',
+        title: row.original.description,
+        variant: 'ghost',
+      }),
     header: '',
   },
 ])

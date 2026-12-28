@@ -939,7 +939,7 @@ const traceColumns: UITableColumn<TraceRow>[] = [
               Effacer les filtres
             </UIButton>
           </div>
-          <div class="overflow-x-auto border border-[var(--line)]">
+          <div v-if="pageState === 'ready'" class="overflow-x-auto border border-[var(--line)]">
             <UITable
               :key="`${range}:${activeService}:${query}`"
               :data="filteredTraces"

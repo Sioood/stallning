@@ -698,13 +698,13 @@ TRACE tr_8f31c4a2
   --paper: var(--color-primary-bg);
   --wash: var(--color-primary-bg-subtle);
 }
-:deep(.span-track .bar--error) {
+:deep(.span-accordion .bar--error) {
   background: var(--color-error-fill);
 }
-:deep(.span-track .bar--warning) {
+:deep(.span-accordion .bar--warning) {
   background: var(--color-warning-fill);
 }
-:deep(.span-track .bar--muted) {
+:deep(.span-accordion .bar--muted) {
   background: var(--color-neutral-fill);
 }
 :deep(.span-result--error) {

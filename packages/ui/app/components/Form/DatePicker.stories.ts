@@ -1,5 +1,5 @@
 import { parseDate } from '@internationalized/date'
-import { expect, userEvent } from 'storybook/test'
+import { expect, userEvent, waitFor } from 'storybook/test'
 
 import { createGalleryStory } from '~/utils/storybook'
 
@@ -33,6 +33,16 @@ export const KeyboardSelectionAndClear: Story = {
 
     const initialValue = input.value
     await userEvent.click(trigger)
+
+    const selectedDate = await waitFor(() => {
+      const element = canvasElement.ownerDocument.querySelector<HTMLElement>(
+        '[data-part="table-cell-trigger"][data-selected]',
+      )
+      if (!element) throw new Error('Selected date cell not found')
+      return element
+    })
+    selectedDate.focus()
+
     await userEvent.keyboard('{ArrowRight}{Enter}')
     await expect(input).not.toHaveValue(initialValue)
 

@@ -4,7 +4,7 @@ import { computed, shallowRef } from 'vue'
 import UIBadge from '~ui/app/components/Badge.vue'
 import UIButton from '~ui/app/components/Button.vue'
 import UICardBase from '~ui/app/components/Card/Base.vue'
-import UIFormInput from '~ui/app/components/Form/Input.vue'
+import UIFormSearchInput from '~ui/app/components/Form/SearchInput.vue'
 
 interface MediaItem {
   category: 'Image' | 'Vidéo' | 'Document'
@@ -140,9 +140,8 @@ function selectMedia(item: MediaItem) {
             </p>
           </div>
           <div class="w-full max-w-xs sm:w-64">
-            <UIFormInput
+            <UIFormSearchInput
               v-model="query"
-              type="search"
               label="Rechercher"
               placeholder="Nom ou type de fichier"
               size="sm"
@@ -158,6 +157,7 @@ function selectMedia(item: MediaItem) {
             :intent="activeFilter === filter ? 'primary' : 'neutral'"
             :variant="activeFilter === filter ? 'solid' : 'subtle'"
             size="sm"
+            :aria-pressed="activeFilter === filter"
             @click="activeFilter = filter"
             >{{ filter }}</UIButton
           >

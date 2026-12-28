@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import MediaPage from './MediaPage.vue'
 
@@ -31,12 +31,14 @@ export const SearchAndFilterMedia: Story = {
     await expect(canvas.getByRole('heading', { name: 'Médiathèque' })).toBeVisible()
     await expect(canvas.getByText('6 éléments affichés')).toBeVisible()
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Image' }))
+    const imageFilter = canvas.getByRole('button', { name: 'Image' })
+    await userEvent.click(imageFilter)
+    await expect(imageFilter).toHaveAttribute('aria-pressed', 'true')
     await expect(canvas.getByText('3 éléments affichés')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Ouvrir Campagne été · hero' })).toBeVisible()
 
     await userEvent.type(canvas.getByPlaceholderText('Nom ou type de fichier'), 'portrait')
-    await expect(canvas.getByText('1 élément affiché')).toBeVisible()
+    await waitFor(() => expect(canvas.getByText('1 élément affiché')).toBeVisible())
     await expect(canvas.getByRole('button', { name: 'Ouvrir Portrait équipe' })).toBeVisible()
 
     await userEvent.clear(canvas.getByPlaceholderText('Nom ou type de fichier'))

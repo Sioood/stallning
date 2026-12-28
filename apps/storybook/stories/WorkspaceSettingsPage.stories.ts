@@ -42,6 +42,16 @@ export const WorkspaceSettingsAreEditable: Story = {
       'Les paramètres de l’espace ont été enregistrés.',
     )
 
+    await waitFor(() => expect(canvas.getAllByRole('combobox')).toHaveLength(3))
+    const [, , roleSelect] = canvas.getAllByRole('combobox')
+    if (!roleSelect) throw new Error('Member role select not found')
+    await userEvent.click(roleSelect)
+    const roleOptions = within(await within(document.body).findByRole('dialog'))
+    await userEvent.click(roleOptions.getByText('Administrateur', { exact: true }))
+    await waitFor(() =>
+      expect(canvas.getAllByRole('combobox')[2]).toHaveTextContent('Administrateur'),
+    )
+
     await userEvent.type(
       canvas.getByRole('textbox', { name: 'Inviter par e-mail' }),
       'lea@exemple.fr',
@@ -49,14 +59,6 @@ export const WorkspaceSettingsAreEditable: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Inviter' }))
     await expect(canvas.getByText('4 membres · gérez les personnes qui ont accès.')).toBeVisible()
     await expect(canvas.getByText('lea@exemple.fr')).toBeVisible()
-
-    const [, , roleSelect] = canvas.getAllByRole('combobox')
-    if (!roleSelect) throw new Error('Member role select not found')
-    await userEvent.click(roleSelect)
-    await userEvent.keyboard('{ArrowUp}{Enter}')
-    await waitFor(() =>
-      expect(canvas.getAllByRole('combobox')[2]).toHaveTextContent('Administrateur'),
-    )
 
     const guestsSwitch = canvas.getByRole('checkbox', { name: 'Invités externes' })
     await expect(guestsSwitch).not.toBeChecked()

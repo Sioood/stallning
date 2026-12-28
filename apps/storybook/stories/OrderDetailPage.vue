@@ -9,6 +9,7 @@ type PageState = 'ready' | 'loading' | 'empty' | 'error'
 
 const props = withDefaults(defineProps<{ state?: PageState }>(), { state: 'ready' })
 const copied = shallowRef(false)
+const copyFailed = shallowRef(false)
 const statusIntent = { delivered: 'success', transit: 'info' } as const
 const isReady = computed(() => props.state === 'ready')
 const items = [
@@ -43,8 +44,16 @@ const events = [
   },
 ]
 
-function copyOrderNumber() {
-  copied.value = true
+async function copyOrderNumber() {
+  copied.value = false
+  copyFailed.value = false
+
+  try {
+    await navigator.clipboard.writeText('AU-10482')
+    copied.value = true
+  } catch {
+    copyFailed.value = true
+  }
 }
 </script>
 
@@ -105,7 +114,13 @@ function copyOrderNumber() {
             variant="outline"
             size="sm"
             @click="copyOrderNumber"
-            >{{ copied ? 'Order number copied' : 'Copy order number' }}</UIButton
+            >{{
+              copied
+                ? 'Order number copied'
+                : copyFailed
+                  ? 'Could not copy order number'
+                  : 'Copy order number'
+            }}</UIButton
           >
         </section>
 

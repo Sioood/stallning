@@ -31,7 +31,28 @@ export const CopyOrderNumber: Story = {
   args: { state: 'ready' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole('button', { name: 'Copy order number' }))
-    await expect(canvas.getByRole('button', { name: 'Order number copied' })).toBeVisible()
+    const originalClipboard = navigator.clipboard
+    let copiedValue = ''
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async (value: string) => {
+          copiedValue = value
+        },
+      },
+    })
+
+    try {
+      const copyButton = canvas.getByRole('button', { name: 'Copy order number' })
+      copyButton.focus()
+      await userEvent.keyboard('{Enter}')
+      await expect(canvas.getByRole('button', { name: 'Order number copied' })).toBeVisible()
+      await expect(copiedValue).toBe('AU-10482')
+    } finally {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: originalClipboard,
+      })
+    }
   },
 }

@@ -173,6 +173,7 @@ const toastLayerRef = useLayerZIndexRef('toast')
 
         <ArkToast.ActionTrigger
           v-if="toast.action"
+          as-child
           :class="cn(toastActionCVA({ size }), ui?.action)"
         >
           <UIButton size="sm" :intent="getType(toast.meta?.type ?? toast.type)">
@@ -182,6 +183,7 @@ const toastLayerRef = useLayerZIndexRef('toast')
 
         <ArkToast.CloseTrigger
           v-if="toast.closable"
+          as-child
           :class="cn(toastErrorCVA({ size }), ui?.closeTrigger)"
         >
           <UIButton

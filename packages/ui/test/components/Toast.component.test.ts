@@ -46,7 +46,7 @@ describe('Toast', () => {
         expect(document.body.textContent).toContain('Toast body')
         expect(
           document.body
-            .querySelector('[data-part="close-trigger"] .size-8')
+            .querySelector('[data-part="close-trigger"].size-8')
             ?.classList.contains('shrink-0'),
         ).toBe(true)
       },

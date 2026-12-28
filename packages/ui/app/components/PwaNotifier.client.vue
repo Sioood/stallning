@@ -10,34 +10,35 @@ const hasShownOfflineReadyToast = ref(false)
 const hasShownUpdateToast = ref(false)
 
 watch(
-  () => $pwa?.offlineReady,
-  (offlineReady) => {
-    if (!offlineReady || hasShownOfflineReadyToast.value) {
+  [() => $pwa?.offlineReady, toaster],
+  ([offlineReady, toasterInstance]) => {
+    if (!offlineReady || !toasterInstance || hasShownOfflineReadyToast.value) {
       return
     }
 
-    toaster.value?.success({
+    toasterInstance.success({
       closable: true,
       description: t('pwa:offlineReady.description'),
       title: t('pwa:offlineReady.title'),
     })
     hasShownOfflineReadyToast.value = true
   },
+  { immediate: true },
 )
 
 watch(
-  () => $pwa?.needRefresh,
-  (needRefresh) => {
+  [() => $pwa?.needRefresh, toaster],
+  ([needRefresh, toasterInstance]) => {
     if (!needRefresh) {
       hasShownUpdateToast.value = false
       return
     }
 
-    if (hasShownUpdateToast.value) {
+    if (!toasterInstance || hasShownUpdateToast.value) {
       return
     }
 
-    toaster.value?.create({
+    toasterInstance.create({
       action: {
         label: t('pwa:updateAvailable.reloadLabel'),
         onClick: () => {
@@ -52,6 +53,7 @@ watch(
 
     hasShownUpdateToast.value = true
   },
+  { immediate: true },
 )
 </script>
 

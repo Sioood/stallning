@@ -1,6 +1,6 @@
 import { useTour, type TourStepDetails } from '@ark-ui/vue/tour'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, nextTick } from 'vue'
 
 import Tour from '~ui/app/components/Tour/index.vue'
@@ -53,6 +53,40 @@ const stepsWithPrevLast: TourStepDetails[] = [
 ]
 
 describe('Tour', () => {
+  it('does not forward unsupported root attrs to Ark Tour.Root', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      await mountSuspended(
+        defineComponent({
+          name: 'TourTestHarness',
+          components: { Tour },
+          setup() {
+            const tour = useTour({ steps })
+            return { tour }
+          },
+          template: `
+            <Tour :tour="tour" as-child class="tour-root">
+              <div id="target">Target</div>
+            </Tour>
+          `,
+        }),
+      )
+
+      expect(
+        warn.mock.calls.some((args) =>
+          args.some(
+            (message) =>
+              typeof message === 'string' &&
+              message.includes('Extraneous non-props attributes') &&
+              (message.includes('asChild') || message.includes('class')),
+          ),
+        ),
+      ).toBe(false)
+    } finally {
+      warn.mockRestore()
+    }
+  })
+
   it('mounts without errors', async () => {
     const wrapper = await mountSuspended(
       defineComponent({

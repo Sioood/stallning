@@ -19,20 +19,6 @@ export type { TourStepDetails }
 
 type TourIntent = 'neutral' | 'primary' | 'secondary' | 'accent'
 
-const tourRootCVA = cva('flex flex-col', {
-  defaultVariants: {
-    intent: 'neutral',
-  },
-  variants: {
-    intent: {
-      accent: '',
-      neutral: '',
-      primary: '',
-      secondary: '',
-    } satisfies Record<TourIntent, string>,
-  },
-})
-
 /**
  * The backdrop dims the page and is intentionally not intent-tinted: the previous
  * per-intent `bg-*-bg-inverse/80` inverted between themes, so the dimmer turned
@@ -258,20 +244,12 @@ const rootProps = computed(() => ({
   ...pick(props, ['lazyMount', 'unmountOnExit']),
 }))
 
-const arkAttrs = computed(() => splitArkAttrs(attrs))
+const arkAttrs = computed(() => splitArkAttrs(attrs, ['class', 'asChild']))
 
-const rootBindings = computed(() => {
-  const base: Record<string, unknown> = {
-    ...arkAttrs.value,
-    ...rootProps.value,
-    class: cn(
-      tourRootCVA({ intent: props.intent }),
-      arkAttrs.value.class as ClassValue,
-      props.ui?.root,
-    ),
-  }
-  return base
-})
+const rootBindings = computed(() => ({
+  ...arkAttrs.value,
+  ...rootProps.value,
+}))
 
 const backdropLayerRef = useLayerZIndexRef('modal')
 const spotlightLayerRef = useLayerZIndexRef('modal')

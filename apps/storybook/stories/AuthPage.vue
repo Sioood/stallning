@@ -181,6 +181,7 @@ function sendResetLink() {
               intent="success"
               title="Étape enregistrée"
               :description="notice"
+              closable
             />
             <UIButton class="mt-1 w-full" type="submit" intent="primary" :disabled="busy">{{
               busy ? 'Veuillez patienter…' : submitLabel

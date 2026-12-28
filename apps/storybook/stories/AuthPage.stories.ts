@@ -34,6 +34,9 @@ export const AuthenticationFlows: Story = {
     await expect(remember).toBeChecked()
     await userEvent.click(remember)
     await expect(remember).not.toBeChecked()
+    remember.focus()
+    await userEvent.keyboard(' ')
+    await expect(remember).toBeChecked()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Se connecter' }))
     await expect(canvas.getByRole('status')).toHaveTextContent(
@@ -49,8 +52,18 @@ export const AuthenticationFlows: Story = {
 
     await userEvent.click(canvas.getByRole('radio', { name: 'Connexion' }))
     await userEvent.click(canvas.getByRole('button', { name: 'Mot de passe oublié ?' }))
-    await expect(canvas.getByRole('status')).toHaveTextContent(
+    const resetNotice = canvas.getByRole('status')
+    await expect(resetNotice).toHaveTextContent(
       'Un lien de réinitialisation sera envoyé à camille@northstar.studio.',
     )
+    await userEvent.click(within(resetNotice).getByRole('button', { name: 'Dismiss alert' }))
+    await expect(canvas.queryByRole('status')).not.toBeInTheDocument()
+
+    const signIn = canvas.getByRole('radio', { name: 'Connexion' })
+    signIn.focus()
+    await userEvent.keyboard('{ArrowRight}')
+    await expect(canvas.getByRole('radio', { name: 'Créer un compte' })).toBeChecked()
+    await userEvent.keyboard('{ArrowLeft}')
+    await expect(signIn).toBeChecked()
   },
 }

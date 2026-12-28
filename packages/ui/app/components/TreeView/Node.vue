@@ -30,7 +30,7 @@ const hasChildren = computed(() => (props.node.children?.length ?? 0) > 0)
     <UITreeViewNodeContext v-slot="nodeState">
       <UITreeViewBranch v-if="hasChildren">
         <UITreeViewBranchControl>
-          <UITreeViewNodeCheckbox v-if="isCheckboxMode">
+          <UITreeViewNodeCheckbox v-if="isCheckboxMode" :disabled="nodeState.disabled">
             <UITreeViewNodeCheckboxIndicator />
           </UITreeViewNodeCheckbox>
 
@@ -68,7 +68,7 @@ const hasChildren = computed(() => (props.node.children?.length ?? 0) > 0)
 
       <UITreeViewItem v-else-if="node.href" as-child>
         <NuxtLink :to="node.href" v-bind="attrs">
-          <UITreeViewNodeCheckbox v-if="isCheckboxMode">
+          <UITreeViewNodeCheckbox v-if="isCheckboxMode" :disabled="nodeState.disabled">
             <UITreeViewNodeCheckboxIndicator />
           </UITreeViewNodeCheckbox>
 
@@ -80,7 +80,7 @@ const hasChildren = computed(() => (props.node.children?.length ?? 0) > 0)
       </UITreeViewItem>
 
       <UITreeViewItem v-else>
-        <UITreeViewNodeCheckbox v-if="isCheckboxMode">
+        <UITreeViewNodeCheckbox v-if="isCheckboxMode" :disabled="nodeState.disabled">
           <UITreeViewNodeCheckboxIndicator />
         </UITreeViewNodeCheckbox>
 

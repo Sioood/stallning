@@ -17,12 +17,14 @@ export interface UITreeViewNodeCheckboxSlots {
 }
 
 export interface TreeViewNodeCheckboxProps extends TreeViewNodeCheckboxBaseProps {
+  disabled?: boolean
   intent?: TreeViewIntent
   size?: TreeViewSize
   ui?: Partial<UITreeViewNodeCheckboxSlots>
 }
 
 const props = withDefaults(defineProps<TreeViewNodeCheckboxProps>(), {
+  disabled: undefined,
   intent: undefined,
   size: undefined,
   ui: undefined,
@@ -34,7 +36,7 @@ const chrome = inject(treeViewChromeKey, null)
 const intent = computed<TreeViewIntent>(() => props.intent ?? chrome?.intent.value ?? 'primary')
 const size = computed<TreeViewSize>(() => props.size ?? chrome?.size.value ?? 'md')
 const invalid = computed(() => Boolean(chrome?.invalid.value ?? false))
-const disabled = computed(() => false)
+const disabled = computed(() => props.disabled ?? false)
 
 const checkboxProps = computed(() => pick(props, ['asChild']))
 </script>

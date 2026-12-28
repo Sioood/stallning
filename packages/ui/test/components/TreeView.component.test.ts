@@ -79,6 +79,72 @@ describe('UITreeView', () => {
     expect(branchContent.attributes('data-state')).toBe('open')
   })
 
+  it.each(['normal', 'checkbox'] as const)(
+    'supports keyboard navigation and activation in %s mode',
+    async (mode) => {
+      const wrapper = await mountSuspended(UITreeView, {
+        props: {
+          items: treeItems,
+          mode,
+        },
+      })
+
+      const branch = wrapper.find('[data-part="branch-control"]')
+      await branch.trigger('focus')
+      await branch.trigger('keydown', { key: 'ArrowRight' })
+      await nextTick()
+
+      expect(wrapper.find('[data-part="branch-content"]').attributes('data-state')).toBe('open')
+
+      await branch.trigger('keydown', { key: 'ArrowLeft' })
+      await nextTick()
+
+      expect(wrapper.find('[data-part="branch-content"]').attributes('data-state')).toBe('closed')
+
+      await branch.trigger('keydown', { key: 'ArrowRight' })
+      await nextTick()
+
+      expect(wrapper.find('[data-part="branch-content"]').attributes('data-state')).toBe('open')
+
+      if (mode === 'normal') {
+        const firstLeaf = wrapper.find('[data-part="item"][data-value="src/main.ts"]')
+        await firstLeaf.trigger('keydown', { key: 'Enter' })
+        expect(firstLeaf.attributes('aria-selected')).toBe('true')
+      }
+    },
+  )
+
+  it.each(['normal', 'checkbox'] as const)(
+    'propagates disabled state and blocks activation in %s mode',
+    async (mode) => {
+      const wrapper = await mountSuspended(UITreeView, {
+        props: {
+          items: [{ id: 'blocked', label: 'No', disabled: true }],
+          mode,
+        },
+      })
+
+      const disabledItem = wrapper.find('[data-part="item"][data-value="blocked"]')
+      expect(disabledItem.attributes('data-disabled')).toBe('')
+
+      if (mode === 'checkbox') {
+        const checkbox = disabledItem.find('[data-part="node-checkbox"]')
+        expect(checkbox.attributes('data-disabled')).toBe('')
+        expect(checkbox.classes()).not.toContain('cursor-pointer')
+
+        await checkbox.trigger('click')
+        await disabledItem.trigger('keydown', { key: ' ' })
+
+        expect(checkbox.attributes('aria-checked')).toBe('false')
+      } else {
+        await disabledItem.trigger('click')
+        await disabledItem.trigger('keydown', { key: 'Enter' })
+
+        expect(disabledItem.attributes('aria-selected')).not.toBe('true')
+      }
+    },
+  )
+
   it('uses RootProvider mode when value prop is provided', async () => {
     const wrapper = await mountSuspended(
       defineComponent({

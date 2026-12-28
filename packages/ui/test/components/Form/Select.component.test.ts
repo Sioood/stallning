@@ -61,6 +61,29 @@ describe('UIFormSelect', () => {
     expect(onUpdateModelValue).toHaveBeenCalledWith(['1'])
   })
 
+  it('selects an option with the keyboard', async () => {
+    const onUpdateModelValue = vi.fn()
+    const wrapper = await mountSuspended(UIFormSelect, {
+      props: {
+        items,
+        'onUpdate:modelValue': onUpdateModelValue,
+        portalled: false,
+      },
+      attachTo: document.body,
+    })
+
+    await wrapper.find('button[data-part="trigger"]').trigger('click')
+    await flushPromises()
+
+    const content = wrapper.find('[data-part="content"]')
+    await content.trigger('keydown', { code: 'ArrowDown', key: 'ArrowDown' })
+    await flushPromises()
+    await content.trigger('keydown', { code: 'Enter', key: 'Enter' })
+    await flushPromises()
+
+    expect(onUpdateModelValue).toHaveBeenCalledWith(['1'])
+  })
+
   it('handles multiple selection', async () => {
     const onUpdateModelValue = vi.fn()
     const wrapper = await mountSuspended(UIFormSelect, {

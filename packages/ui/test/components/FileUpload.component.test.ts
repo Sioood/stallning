@@ -75,7 +75,6 @@ describe('FileUpload', () => {
     const root = wrapper.find('[data-part="root"]')
     expect(root.attributes('data-disabled')).toBeDefined()
   })
-
   it('renders helper text when provided', async () => {
     const wrapper = await mountSuspended(FileUpload, {
       props: { helperText: 'Max 5 files allowed', label: 'Upload' },

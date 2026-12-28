@@ -1,3 +1,5 @@
+import { expect, userEvent, within } from 'storybook/test'
+
 import RadioGroup from './RadioGroup.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -24,6 +26,36 @@ type Story = StoryObj<typeof meta>
 
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
+/**
+ * ArrowRight advances selection and skips a disabled option.
+ *
+ * Uses the UIFormRadioGroup component so keyboard behavior is exercised through its Ark primitive.
+ */
+export const KeyboardNavigation: Story = {
+  args: {
+    items: [
+      { label: 'Team', value: 'team' },
+      { disabled: true, label: 'Business', value: 'business' },
+      { label: 'Entreprise', value: 'enterprise' },
+    ],
+    modelValue: 'team',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const team = canvas.getByRole('radio', { name: 'Team' })
+    const business = canvas.getByRole('radio', { name: 'Business' })
+    const enterprise = canvas.getByRole('radio', { name: 'Entreprise' })
+
+    await expect(team).toBeChecked()
+    await expect(business).not.toBeChecked()
+    await expect(business).toBeDisabled()
+    await userEvent.click(team)
+    await userEvent.keyboard('{ArrowRight}')
+
+    await expect(enterprise).toBeChecked()
+    await expect(business).not.toBeChecked()
+  },
+}
 
 /**
  * Every intent × size combination renders styled.

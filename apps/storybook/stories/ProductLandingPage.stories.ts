@@ -32,7 +32,12 @@ export const SelectGlazeAndAddToBag: Story = {
       'aria-pressed',
       'true',
     )
-    await userEvent.click(canvas.getByRole('button', { name: 'Add to bag — $68' }))
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Clay' })).toHaveFocus()
+    await userEvent.tab()
+    const addToBag = canvas.getByRole('button', { name: 'Add to bag — $68' })
+    await expect(addToBag).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
     await expect(canvas.getByRole('button', { name: 'Added to bag ✓' })).toBeVisible()
   },
 }

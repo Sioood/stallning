@@ -30,6 +30,21 @@ export const NoDebounce: Story = {
   args: { debounce: 0 },
 }
 
+export const Clearable: Story = {
+  args: { modelValue: 'query' },
+  play: async ({ canvasElement }) => {
+    const input = canvasElement.querySelector<HTMLInputElement>('input[role="searchbox"]')
+    const clearButton = canvasElement.querySelector<HTMLButtonElement>(
+      'button[aria-label="Clear input"]',
+    )
+    if (!input || !clearButton) throw new Error('Search input clear control not found')
+
+    await expect(clearButton).toBeVisible()
+    await userEvent.click(clearButton)
+    await expect(input).toHaveValue('')
+  },
+}
+
 export const Disabled: Story = {
   args: { disabled: true },
   play: async ({ canvasElement }) => {

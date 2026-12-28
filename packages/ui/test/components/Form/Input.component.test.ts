@@ -47,9 +47,10 @@ describe('UIFormInput', () => {
       },
     })
 
-    const buttons = wrapper.findAll('button')
-    const clearButton = buttons.find((b) => b.text().trim() === '')
-    expect(clearButton).toBeDefined()
+    const clearButton = wrapper.find('button[aria-label="Clear input"]')
+    expect(clearButton.exists()).toBe(true)
+    await clearButton.trigger('click')
+    expect(wrapper.find('input').element.value).toBe('')
   })
 
   it('hides clear button when clearable is true but value is empty', async () => {

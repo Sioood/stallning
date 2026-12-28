@@ -153,6 +153,7 @@ defineExpose({
         intent="error"
         icon-only
         icon="tabler:x"
+        aria-label="Clear input"
         :disabled="disabled || readOnly"
         :ui="{
           root: 'h-full',

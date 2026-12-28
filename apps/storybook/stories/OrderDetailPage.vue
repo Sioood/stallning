@@ -297,7 +297,6 @@ function copyOrderNumber() {
   min-height: 100vh;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
 }
-.order-page :deep(button:focus-visible),
 .order-page a:focus-visible {
   outline: 2px solid var(--color-success-border);
   outline-offset: 3px;

@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import AccordionPage from './AccordionPage.vue'
 
@@ -53,7 +53,7 @@ export const Default: Story = {
     await expect(componentTrigger.getAttribute('aria-expanded')).toBe('true')
     await expect(multipleTrigger.getAttribute('aria-expanded')).toBe('false')
     await userEvent.click(multipleTrigger)
-    await expect(multipleTrigger.getAttribute('aria-expanded')).toBe('true')
+    await waitFor(() => expect(multipleTrigger.getAttribute('aria-expanded')).toBe('true'))
 
     for (const intent of ['neutral', 'primary', 'secondary', 'accent'] as const) {
       const intentTrigger = canvas.getByRole('button', { name: `${intent} intent` })

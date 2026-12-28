@@ -317,6 +317,7 @@ function placeOrder() {
               aria-label="Code promo"
               name="promo"
               placeholder="Ex. NORTHSTAR10"
+              clearable
             />
             <UIButton type="button" size="sm" intent="neutral" variant="subtle" @click="applyPromo"
               >Appliquer</UIButton

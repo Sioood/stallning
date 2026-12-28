@@ -34,10 +34,21 @@ export const OrderCanBeReviewedAndConfirmed: Story = {
     await expect(canvas.getByText('2', { exact: true })).toBeVisible()
     await expect(canvas.getByText('100,00 €', { exact: true })).toBeVisible()
 
-    await userEvent.type(canvas.getByRole('textbox', { name: 'Code promo' }), 'NORTHSTAR10')
+    const promoInput = canvas.getByRole('textbox', { name: 'Code promo' })
+    await userEvent.type(promoInput, 'NORTHSTAR10')
     await userEvent.click(canvas.getByRole('button', { name: 'Appliquer' }))
     await expect(canvas.getByText('Code appliqué : −8,00 €')).toBeVisible()
     await expect(canvas.getByText('92,00 €', { exact: true })).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Clear input' }))
+    await expect(promoInput).toHaveValue('')
+    await userEvent.type(promoInput, 'NORTHSTAR10')
+    await expect(promoInput).toHaveValue('NORTHSTAR10')
+    await userEvent.tab()
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    await expect(canvas.getByText('Code appliqué : −8,00 €')).toBeVisible()
+    await expect(promoInput).toHaveValue('NORTHSTAR10')
 
     await userEvent.click(canvas.getByRole('button', { name: /Confirmer et payer/ }))
     await expect(

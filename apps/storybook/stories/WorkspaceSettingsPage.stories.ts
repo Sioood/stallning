@@ -32,12 +32,14 @@ export const WorkspaceSettingsAreEditable: Story = {
     await expect(canvas.getByText('3 membres · gérez les personnes qui ont accès.')).toBeVisible()
 
     const nameInput = canvas.getByRole('textbox', { name: 'Nom de l’espace' })
+    const slugInput = canvas.getByRole('textbox', { name: 'Adresse de l’espace' })
     await userEvent.clear(nameInput)
     await userEvent.type(nameInput, 'Équipe Étoile')
-    await userEvent.click(canvas.getByRole('button', { name: 'Enregistrer' }))
-    await expect(canvas.getByRole('textbox', { name: 'Adresse de l’espace' })).toHaveValue(
-      'equipe-etoile',
-    )
+    await userEvent.tab()
+    await expect(document.activeElement).toBe(slugInput)
+    canvas.getByRole('button', { name: 'Enregistrer' }).focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(slugInput).toHaveValue('equipe-etoile')
     await expect(canvas.getByRole('status')).toHaveTextContent(
       'Les paramètres de l’espace ont été enregistrés.',
     )

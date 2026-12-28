@@ -6,6 +6,7 @@ import UIBadge from '~ui/app/components/Badge.vue'
 import UIButton from '~ui/app/components/Button.vue'
 import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormSearchInput from '~ui/app/components/Form/SearchInput.vue'
+import UISegmentGroup from '~ui/app/components/SegmentGroup/index.vue'
 import UIChartLegend from '~ui/app/components/Chart/Legend.vue'
 import UIChartStackedBar from '~ui/app/components/Chart/StackedBar.vue'
 import UIProgress from '~ui/app/components/Progress/index.vue'
@@ -64,6 +65,11 @@ const projects = ref<Project[]>([
 const query = ref('')
 const projectFilter = ref<ProjectFilter>('all')
 const announcement = ref('')
+const projectFilterOptions = [
+  { label: 'Tous les projets', value: 'all' },
+  { label: 'En cours', value: 'active' },
+  { label: 'À suivre', value: 'attention' },
+] satisfies { label: string; value: ProjectFilter }[]
 
 const visibleProjects = computed(() => {
   const normalizedQuery = query.value.trim().toLocaleLowerCase('fr-FR')
@@ -413,32 +419,13 @@ function createProject() {
               <UIFormSearchInput v-model="query" placeholder="Rechercher un projet…" />
             </label>
           </div>
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les projets">
-            <UIButton
-              size="sm"
-              :intent="projectFilter === 'all' ? 'primary' : 'neutral'"
-              :variant="projectFilter === 'all' ? 'default' : 'subtle'"
-              text="Tous les projets"
-              :aria-pressed="projectFilter === 'all'"
-              @click="projectFilter = 'all'"
-            />
-            <UIButton
-              size="sm"
-              :intent="projectFilter === 'active' ? 'primary' : 'neutral'"
-              :variant="projectFilter === 'active' ? 'default' : 'subtle'"
-              text="En cours"
-              :aria-pressed="projectFilter === 'active'"
-              @click="projectFilter = 'active'"
-            />
-            <UIButton
-              size="sm"
-              :intent="projectFilter === 'attention' ? 'primary' : 'neutral'"
-              :variant="projectFilter === 'attention' ? 'default' : 'subtle'"
-              text="À suivre"
-              :aria-pressed="projectFilter === 'attention'"
-              @click="projectFilter = 'attention'"
-            />
-          </div>
+          <UISegmentGroup
+            v-model="projectFilter"
+            :options="projectFilterOptions"
+            aria-label="Filtrer les projets"
+            size="sm"
+            variant="pill-subtle"
+          />
           <div class="min-w-0 overflow-x-auto rounded-sm border border-neutral-border-subtle">
             <UITable
               :key="visibleProjectKey"

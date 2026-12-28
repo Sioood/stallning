@@ -42,7 +42,7 @@ export const FiltersAndCreatesProjects: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('heading', { name: 'Vue d’ensemble' })).toBeVisible()
-    await userEvent.click(canvas.getByRole('button', { name: 'À suivre' }))
+    await userEvent.click(canvas.getByRole('radio', { name: 'À suivre' }))
     await expect(canvas.getByText('Plateforme', { exact: true })).toBeVisible()
     await waitFor(() => expect(canvas.queryByText('Portail client', { exact: true })).toBeNull())
 

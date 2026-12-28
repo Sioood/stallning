@@ -38,6 +38,20 @@ describe('QRCode', () => {
     expect(wrapper.find('.qrCodeFrame').classes().join(' ')).toMatch(/bg-primary-fill-subtle/)
   })
 
+  it('provides a default accessible name and allows it to be customized', async () => {
+    const defaultWrapper = await mountSuspended(QRCode, {
+      props: downloadDefaults,
+    })
+    expect(defaultWrapper.find('svg').attributes('aria-label')).toBe('QR code')
+
+    const customWrapper = await mountSuspended(QRCode, {
+      props: { ...downloadDefaults, label: 'QR code for event registration' },
+    })
+    expect(customWrapper.find('svg').attributes('aria-label')).toBe(
+      'QR code for event registration',
+    )
+  })
+
   it('renders a QR pattern path inside the frame', async () => {
     const wrapper = await mountSuspended(QRCode, {
       props: {

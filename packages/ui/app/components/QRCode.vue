@@ -65,6 +65,7 @@ interface QrCodeProps
   value?: UseQrCodeReturn['value']
   downloadable?: boolean
   downloadLabel?: string
+  label?: string
   intent?: QrCodeRootCVAProps['intent']
   size?: QrCodeRootCVAProps['size']
   ui?: Partial<UIQrCodeSlots>
@@ -81,6 +82,7 @@ const props = withDefaults(defineProps<QrCodeProps>(), {
   encoding: () => ({ boostEcc: true, ecc: 'M' }),
   fileName: 'qr-code.png',
   intent: 'neutral',
+  label: 'QR code',
   mimeType: 'image/png',
   quality: 1,
   size: 'md',
@@ -130,7 +132,7 @@ const downloadTriggerProps = computed(() => ({
     :class="cn(qrCodeRootCVA({ intent, size }), ui?.root)"
   >
     <div class="relative size-full">
-      <ArkQrCode.Frame :class="cn(qrCodeFrameCVA({ intent }), ui?.frame)">
+      <ArkQrCode.Frame :class="cn(qrCodeFrameCVA({ intent }), ui?.frame)" :aria-label="label">
         <ArkQrCode.Pattern :class="cn(ui?.pattern)" />
       </ArkQrCode.Frame>
       <ArkQrCode.Overlay

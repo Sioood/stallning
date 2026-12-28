@@ -3,7 +3,10 @@ import { computed, shallowRef, useTemplateRef } from 'vue'
 
 import UIButton from '~ui/app/components/Button.vue'
 import UICardBase from '~ui/app/components/Card/Base.vue'
+import UITable from '~ui/app/components/Table/index.vue'
 import UIFormInput, { type UIFormInputExpose } from '~ui/app/components/Form/Input.vue'
+
+import type { UITableColumn } from '~ui/app/utils/Components/Table/types'
 
 interface Member {
   email: string
@@ -48,6 +51,21 @@ const members = shallowRef<Member[]>([
     tone: 'amber',
   },
 ])
+const memberColumns: UITableColumn<Member>[] = [
+  {
+    accessorKey: 'name',
+    header: 'Membre',
+  },
+  {
+    accessorKey: 'role',
+    header: 'Rôle',
+  },
+  {
+    accessorKey: 'status',
+    header: 'Statut',
+  },
+]
+const tableMembers = computed(() => [...members.value])
 const inviteEmail = shallowRef('')
 const inviteInput = useTemplateRef<UIFormInputExpose>('inviteInput')
 const announcement = shallowRef('')
@@ -67,6 +85,9 @@ function changeRole(member: Member, [role]: string[]) {
     current.email === member.email ? { ...current, role } : current,
   )
   announcement.value = `Rôle de ${member.name} modifié : ${role}`
+}
+function currentRole(email: string) {
+  return members.value.find((member) => member.email === email)?.role
 }
 
 function inviteMember() {
@@ -191,38 +212,53 @@ function inviteMember() {
               >{{ members.length }} membres</span
             >
           </div>
-          <div class="member-list">
-            <div
-              v-for="member in members"
-              :key="member.email"
-              class="member-row grid grid-cols-[minmax(0,1fr)_170px_135px] items-center gap-4 border-b border-[var(--line)] px-5 py-4 last:border-b-0 max-[650px]:grid-cols-[minmax(0,1fr)_120px] max-[460px]:grid-cols-1"
-            >
+          <UITable
+            :key="tableMembers.length"
+            :data="tableMembers"
+            :columns="memberColumns"
+            :ui="{
+              table: 'w-full',
+              th: 'px-5 py-3 text-left text-xs font-semibold text-[var(--muted)]',
+              td: 'border-t border-[var(--line)] px-5 py-4 align-middle',
+            }"
+            :get-row-id="(member: Member) => member.email"
+          >
+            <template #name-cell="{ row }">
               <div class="flex min-w-0 items-center gap-3">
-                <span class="member-avatar" :class="member.tone">{{ member.initials }}</span>
+                <span class="member-avatar" :class="row.original.tone">{{
+                  row.original.initials
+                }}</span>
                 <div class="min-w-0">
-                  <p class="m-0 truncate text-sm font-semibold">{{ member.name }}</p>
-                  <p class="m-0 mt-0.5 truncate text-xs text-[var(--muted)]">{{ member.email }}</p>
+                  <p class="m-0 truncate text-sm font-semibold">{{ row.original.name }}</p>
+                  <p class="m-0 mt-0.5 truncate text-xs text-[var(--muted)]">
+                    {{ row.original.email }}
+                  </p>
                 </div>
               </div>
-              <label class="sr-only" :for="`select:role-${member.email}:trigger`"
-                >Rôle de {{ member.name }}</label
-              ><UIFormSelect
-                :id="`role-${member.email}`"
-                :model-value="[member.role]"
+            </template>
+            <template #role-cell="{ row }">
+              <label class="sr-only" :for="`select:role-${row.original.email}:trigger`">
+                Rôle de {{ row.original.name }}
+              </label>
+              <UIFormSelect
+                :id="`role-${row.original.email}`"
+                :model-value="[currentRole(row.original.email) ?? row.original.role]"
                 :items="[
                   { label: 'Admin', value: 'Admin' },
                   { label: 'Editor', value: 'Editor' },
                   { label: 'Viewer', value: 'Viewer' },
                 ]"
-                :label="`Rôle de ${member.name}`"
+                :label="`Rôle de ${row.original.name}`"
                 size="sm"
-                @update:model-value="changeRole(member, $event)"
+                @update:model-value="changeRole(row.original, $event)"
               />
-              <span class="status" :class="{ pending: member.status !== 'Actif' }"
-                ><i aria-hidden="true"></i>{{ member.status }}</span
-              >
-            </div>
-          </div>
+            </template>
+            <template #status-cell="{ row }">
+              <span class="status" :class="{ pending: row.original.status !== 'Actif' }">
+                <i aria-hidden="true"></i>{{ row.original.status }}
+              </span>
+            </template>
+          </UITable>
           <form
             class="invite-form flex flex-wrap items-end gap-3 border-t border-[var(--line)] bg-[var(--wash)] px-5 py-4"
             @submit.prevent="inviteMember"

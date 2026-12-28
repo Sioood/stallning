@@ -28,6 +28,13 @@ export const AuthenticationFlows: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('heading', { name: 'Ravi de vous revoir' })).toBeVisible()
+    const remember = canvas.getByRole('checkbox', {
+      name: 'Rester connecté sur cet appareil',
+    })
+    await expect(remember).toBeChecked()
+    await userEvent.click(remember)
+    await expect(remember).not.toBeChecked()
+
     await userEvent.click(canvas.getByRole('button', { name: 'Se connecter' }))
     await expect(canvas.getByRole('status')).toHaveTextContent(
       'Connexion de démonstration prête pour camille@northstar.studio.',

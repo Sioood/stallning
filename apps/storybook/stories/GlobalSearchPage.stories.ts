@@ -36,7 +36,10 @@ export const SearchAndKeyboardNavigation: Story = {
     await userEvent.click(search)
     await userEvent.keyboard('{ArrowDown}{Enter}')
     await expect(canvas.getByRole('status')).toHaveTextContent('search-indexer sélectionné')
+    await userEvent.type(search, 'service')
+    await expect(search).toHaveValue('service')
     await userEvent.keyboard('{Escape}')
+    await expect(search).toHaveValue('')
     await expect(search).not.toHaveFocus()
   },
 }

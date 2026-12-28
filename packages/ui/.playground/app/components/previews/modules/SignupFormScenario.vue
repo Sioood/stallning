@@ -61,7 +61,15 @@ const fields: SchemaFieldsMap<FormValues> = {
   },
   phone: {
     as: UIFormPhoneInput,
-    props: { label: 'Téléphone', required: true },
+    props: {
+      items: [
+        { label: '+33 France', value: '+33' },
+        { label: '+32 Belgique', value: '+32' },
+        { label: '+41 Suisse', value: '+41' },
+      ],
+      label: 'Téléphone',
+      required: true,
+    },
   },
   plan: {
     as: UIFormRadioGroup,

@@ -58,3 +58,36 @@ export const CategoryAndSearch: Story = {
     await expect(canvas.queryByText('Taux d’erreur élevé', { exact: true })).toBeNull()
   },
 }
+export const KeyboardControls: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const unreadFilter = canvas.getByRole('button', { name: 'Non lues 2' })
+    const search = canvas.getByRole('searchbox')
+    const markRead = canvas.getByRole('button', {
+      name: 'Marquer « Taux d’erreur élevé » comme lue',
+    })
+
+    await userEvent.tab()
+    await expect(canvas.getByRole('link', { name: /Northstar Studio/ })).toHaveFocus()
+    await userEvent.tab()
+    await userEvent.tab()
+    await userEvent.tab()
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Tout marquer comme lu' })).toHaveFocus()
+    await userEvent.tab()
+    await userEvent.tab()
+    await expect(unreadFilter).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(unreadFilter).toHaveAttribute('aria-pressed', 'true')
+
+    await userEvent.tab()
+    await expect(search).toHaveFocus()
+    await userEvent.type(search, 'checkout')
+    await expect(canvas.getByText('Taux d’erreur élevé', { exact: true })).toBeVisible()
+    await userEvent.keyboard('{Control>}a{/Control}{Backspace}')
+    await userEvent.tab()
+    await expect(markRead).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(canvas.getByRole('status').textContent).toBe('Notification marquée comme lue.')
+  },
+}

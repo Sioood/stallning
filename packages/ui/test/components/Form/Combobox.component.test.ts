@@ -1,8 +1,16 @@
+import { type UseComboboxReturn, useCombobox, useListCollection } from '@ark-ui/vue/combobox'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import { defineComponent, h } from 'vue'
 
+import UIFormComboboxContent from '~ui/app/components/Form/Combobox/Content.vue'
+import UIFormComboboxControl from '~ui/app/components/Form/Combobox/Control.vue'
 import UIFormCombobox from '~ui/app/components/Form/Combobox/index.vue'
+import UIFormComboboxInput from '~ui/app/components/Form/Combobox/Input.vue'
+import UIFormComboboxListContent from '~ui/app/components/Form/Combobox/ListContent.vue'
+import UIFormComboboxPositioner from '~ui/app/components/Form/Combobox/Positioner.vue'
+import UIFormComboboxRoot from '~ui/app/components/Form/Combobox/Root.vue'
 
 const items = [
   { label: 'React', value: 'react' },
@@ -73,6 +81,60 @@ describe('UIFormCombobox', () => {
     await flushPromises()
 
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([['vue']])
+  })
+
+  it('selects an externally provided custom collection item with Enter', async () => {
+    const providerItems = [
+      { label: 'Build tool: Vite', value: 'vite' },
+      { label: 'Test runner: Vitest', value: 'vitest' },
+    ]
+    let providerApi: UseComboboxReturn<(typeof providerItems)[number]> | undefined
+
+    const ProviderHarness = defineComponent({
+      name: 'ComboboxProviderHarness',
+      setup() {
+        const collection = useListCollection({ initialItems: providerItems })
+        const api = useCombobox({
+          collection: collection.collection.value,
+          defaultHighlightedValue: 'vite',
+          defaultOpen: true,
+        })
+        providerApi = api
+
+        return () =>
+          h(
+            UIFormComboboxRoot,
+            { value: api.value },
+            {
+              default: () => [
+                h(UIFormComboboxControl, {}, () => h(UIFormComboboxInput)),
+                h(UIFormComboboxPositioner, {}, () =>
+                  h(UIFormComboboxContent, {}, () =>
+                    h(UIFormComboboxListContent, {
+                      collection: collection.collection.value,
+                      emptyText: 'No results',
+                      intent: 'primary',
+                      isGrouped: false,
+                      loading: false,
+                      loadingText: 'Loading',
+                      size: 'md',
+                    }),
+                  ),
+                ),
+              ],
+            },
+          )
+      },
+    })
+
+    const wrapper = await mountSuspended(ProviderHarness)
+    await flushPromises()
+
+    const input = wrapper.find('input[data-part="input"]')
+    await input.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+
+    expect(providerApi?.value.value).toEqual(['vite'])
   })
 
   it('clears the input when clear trigger is clicked', async () => {

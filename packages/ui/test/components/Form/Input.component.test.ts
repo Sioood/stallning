@@ -51,6 +51,7 @@ describe('UIFormInput', () => {
     expect(clearButton.exists()).toBe(true)
     await clearButton.trigger('click')
     expect(wrapper.find('input').element.value).toBe('')
+    expect(wrapper.emitted('update:modelValue')).toEqual([['']])
   })
 
   it('hides clear button when clearable is true but value is empty', async () => {

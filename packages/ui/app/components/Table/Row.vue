@@ -40,6 +40,21 @@ const rowStyle = computed(() => ({
   ...getRowPinningStyles(props.row),
   ...resolveMetaStyleValue<TData>(tableMeta.value?.style?.tr, props.row),
 }))
+
+function handleKeydown(event: KeyboardEvent) {
+  if (!props.selectable || (event.key !== 'Enter' && event.key !== ' ')) return
+
+  const { target } = event
+  if (
+    target instanceof Element &&
+    target.closest('a, button, input, select, textarea, [contenteditable="true"]')
+  ) {
+    return
+  }
+
+  event.preventDefault()
+  emit('select', event, props.row)
+}
 </script>
 
 <template>
@@ -50,7 +65,9 @@ const rowStyle = computed(() => ({
     :data-selectable="selectable || undefined"
     :data-pinned="isPinned || undefined"
     :data-expanded="row.getIsExpanded() || undefined"
+    :tabindex="selectable ? 0 : undefined"
     @click="emit('select', $event, row)"
+    @keydown="handleKeydown"
     @mouseenter="emit('hover', $event, row)"
     @mouseleave="emit('hover', $event, null)"
     @contextmenu="emit('contextmenu', $event, row)"

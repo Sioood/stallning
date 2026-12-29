@@ -57,6 +57,74 @@ describe('UITable (assembled)', () => {
     expect(wrapper.text()).toContain('No payments yet')
   })
 
+  it('selects selectable rows with Enter and Space', async () => {
+    const onSelect = vi.fn()
+    const wrapper = await mountSuspended(UITable, {
+      props: {
+        columns: [{ accessorKey: 'email', header: 'Email' }],
+        data: sampleData,
+        onSelect,
+        selectable: true,
+      },
+    })
+    const row = wrapper.find('tbody tr')
+
+    expect(row.attributes('tabindex')).toBe('0')
+    await row.trigger('keydown', { key: 'Enter' })
+    await row.trigger('keydown', { key: ' ' })
+
+    expect(onSelect).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps nonselectable rows out of keyboard navigation', async () => {
+    const onSelect = vi.fn()
+    const wrapper = await mountSuspended(UITable, {
+      props: {
+        columns: [{ accessorKey: 'email', header: 'Email' }],
+        data: sampleData,
+        onSelect,
+      },
+    })
+    const row = wrapper.find('tbody tr')
+
+    expect(row.attributes('tabindex')).toBeUndefined()
+    await row.trigger('keydown', { key: 'Enter' })
+    await row.trigger('keydown', { key: ' ' })
+
+    expect(onSelect).not.toHaveBeenCalled()
+  })
+
+  it('does not select a row from nested interactive targets', async () => {
+    const onSelect = vi.fn()
+    const wrapper = await mountSuspended(UITable, {
+      props: {
+        columns: [
+          {
+            accessorKey: 'email',
+            cell: () =>
+              h('div', [
+                h('button', { 'data-testid': 'nested-button' }),
+                h('a', { 'data-testid': 'nested-link', href: '#' }),
+                h('input', { 'data-testid': 'nested-input' }),
+                h('input', { 'data-testid': 'nested-checkbox', type: 'checkbox' }),
+              ]),
+            header: 'Email',
+          },
+        ],
+        data: sampleData,
+        onSelect,
+        selectable: true,
+      },
+    })
+
+    for (const target of wrapper.findAll('button, a, input')) {
+      await target.trigger('keydown', { key: 'Enter' })
+      await target.trigger('keydown', { key: ' ' })
+    }
+
+    expect(onSelect).not.toHaveBeenCalled()
+  })
+
   it('supports custom cell slots', async () => {
     const wrapper = await mountSuspended(
       defineComponent({

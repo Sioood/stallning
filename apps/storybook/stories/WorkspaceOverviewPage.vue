@@ -178,18 +178,21 @@ const columns: UITableColumn<Project>[] = [
     accessorKey: 'description',
     cell: ({ row }) =>
       h(
-        'button',
+        UIButton,
         {
           'aria-label': `Ouvrir ${row.original.name}`,
           class:
             'txt-caption text-neutral-text-subtle transition-colors hover:text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-border',
+          intent: 'neutral',
           onClick: () => {
             announcement.value = `Projet sélectionné : ${row.original.name}`
           },
+          size: 'sm',
           title: row.original.description,
           type: 'button',
+          variant: 'ghost',
         },
-        'Ouvrir',
+        { default: () => 'Ouvrir' },
       ),
     header: '',
   },

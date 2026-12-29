@@ -75,7 +75,7 @@ export const KeyboardControls: Story = {
     const selectTrigger = canvasElement.querySelector<HTMLElement>('[data-part="trigger"]')
     if (!selectTrigger) throw new Error('Catalog sort trigger was not rendered.')
     selectTrigger.focus()
-    await userEvent.keyboard('{Enter}{ArrowDown}{Enter}')
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}')
     await expect(
       canvas.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent),
     ).toEqual(['Aegis', 'Atlas', 'Pulse', 'Relay', 'Signal', 'Trace'])

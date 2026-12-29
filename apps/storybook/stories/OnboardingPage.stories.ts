@@ -48,3 +48,23 @@ export const CompletesSetupChecklist: Story = {
     await expect(canvas.getByRole('button', { name: 'Terminer la configuration' })).toBeVisible()
   },
 }
+export const CompletesSetupChecklistWithKeyboard: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const checkbox = canvas.getByRole('checkbox', {
+      name: 'Marquer Créez votre premier projet terminé',
+    })
+
+    checkbox.focus()
+    await expect(checkbox).toHaveFocus()
+    await userEvent.keyboard(' ')
+    await expect(checkbox).toBeChecked()
+    await expect(canvas.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2')
+
+    const continueButton = canvas.getByRole('button', { name: 'Continuer' })
+    continueButton.focus()
+    await expect(continueButton).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(canvas.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '3')
+  },
+}

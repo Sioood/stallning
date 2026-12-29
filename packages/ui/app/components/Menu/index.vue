@@ -228,9 +228,9 @@ const styledTriggerClass = computed(() =>
       >
         <template v-if="showBuiltInTrigger">
           <ArkMenu.Trigger v-if="hasTriggerSlot" as-child>
-            <span :class="unstyledTriggerClass">
+            <button type="button" :class="unstyledTriggerClass">
               <slot name="trigger" />
-            </span>
+            </button>
           </ArkMenu.Trigger>
           <ArkMenu.Trigger v-else :class="styledTriggerClass">
             <slot name="trigger">{{ triggerText }}</slot>

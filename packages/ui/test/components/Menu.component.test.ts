@@ -43,6 +43,38 @@ describe('Menu', () => {
     await flushPromises()
   })
 
+  it('provides an accessible, keyboard-operable custom trigger', async () => {
+    const wrapper = await mountSuspended(Menu, {
+      attachTo: document.body,
+      props: {
+        items: [{ label: 'Profile', value: 'profile' }],
+        portalled: false,
+      },
+      slots: {
+        trigger: '<span class="sr-only">Account menu for Ada</span>',
+      },
+    })
+
+    const trigger = wrapper.find('[data-part="trigger"]')
+    expect(trigger.element.tagName).toBe('BUTTON')
+    expect(trigger.attributes('type')).toBe('button')
+    expect(trigger.text()).toContain('Account menu for Ada')
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+    expect(trigger.attributes('tabindex')).not.toBe('-1')
+
+    trigger.element.focus()
+    expect(document.activeElement).toBe(trigger.element)
+
+    await trigger.trigger('keydown', { code: 'ArrowDown', key: 'ArrowDown' })
+    await flushPromises()
+
+    expect(trigger.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.find('[data-part="content"][data-state="open"]').exists()).toBe(true)
+
+    wrapper.unmount()
+    await flushPromises()
+  })
+
   it('closes menu after item select when open is uncontrolled', async () => {
     const wrapper = await mountSuspended(Menu, {
       props: {
@@ -439,7 +471,8 @@ describe('Menu', () => {
     })
 
     const trigger = wrapper.find('[data-part="trigger"]')
-    expect(trigger.element.tagName).toBe('SPAN')
+    expect(trigger.element.tagName).toBe('BUTTON')
+    expect(trigger.attributes('type')).toBe('button')
     expect(trigger.classes()).toContain('w-fit')
     expect(trigger.find('.custom-menu-trigger').exists()).toBe(true)
     expect(trigger.classes().join(' ')).not.toMatch(/primary-fill|neutral-fill-subtle/)

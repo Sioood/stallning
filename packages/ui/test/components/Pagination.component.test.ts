@@ -89,6 +89,39 @@ describe('UIPagination (assembled)', () => {
     expect(buttons.length).toBeGreaterThan(2)
   })
 
+  it('navigates with accessible previous and next actions', async () => {
+    const page = ref(2)
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'AccessibleActionsHarness',
+        setup() {
+          return () =>
+            h(UIPagination, {
+              count: 100,
+              'onUpdate:page': (value: number) => {
+                page.value = value
+              },
+              page: page.value,
+              'page-size': 10,
+            })
+        },
+      }),
+    )
+
+    const previous = wrapper.find('button[aria-label="Previous page"]')
+    const next = wrapper.find('button[aria-label="Next page"]')
+    expect(previous.exists()).toBe(true)
+    expect(next.exists()).toBe(true)
+
+    await next.trigger('click')
+    await nextTick()
+    expect(page.value).toBe(3)
+
+    await previous.trigger('click')
+    await nextTick()
+    expect(page.value).toBe(2)
+  })
+
   it('navigates to a different page when clicking a page button', async () => {
     const wrapper = await mountSuspended(
       defineComponent({

@@ -51,13 +51,20 @@ const triggerAttrs = computed(() => {
   <ArkPagination.PrevTrigger
     v-if="triggerProps.asChild"
     v-bind="{ ...triggerProps, ...triggerAttrs }"
+    :aria-label="triggerAttrs['aria-label'] ?? 'Previous page'"
     :class="ui?.root"
   >
     <slot>
       <Icon name="tabler:chevron-left" class="size-4 shrink-0" />
     </slot>
   </ArkPagination.PrevTrigger>
-  <ArkPagination.PrevTrigger v-else v-bind="triggerAttrs" as-child :class="ui?.root">
+  <ArkPagination.PrevTrigger
+    v-else
+    v-bind="triggerAttrs"
+    :aria-label="triggerAttrs['aria-label'] ?? 'Previous page'"
+    as-child
+    :class="ui?.root"
+  >
     <UIButton :variant="'subtle'" :intent :size>
       <slot>
         <Icon name="tabler:chevron-left" class="size-4 shrink-0" />

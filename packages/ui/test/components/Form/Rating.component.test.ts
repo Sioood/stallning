@@ -66,6 +66,16 @@ describe('UIFormRating', () => {
     expect(hidden.element.value).toBe('2')
   })
 
+  it('exposes a keyboard-focusable selected rating item', async () => {
+    const wrapper = await mountSuspended(UIFormRating, {
+      props: { count: 5, defaultValue: 2 },
+    })
+
+    const [, selectedItem] = wrapper.findAll('[data-part="item"]')
+    expect(selectedItem.attributes('role')).toBe('radio')
+    expect(selectedItem.attributes('tabindex')).toBe('0')
+  })
+
   it('respects disabled state on items', async () => {
     const wrapper = await mountSuspended(UIFormRating, {
       props: { count: 5, disabled: true },

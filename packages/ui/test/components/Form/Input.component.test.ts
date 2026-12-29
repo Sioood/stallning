@@ -87,11 +87,14 @@ describe('UIFormInput', () => {
         label: 'Search',
         modelValue: 'test',
         name: 'search',
+        type: 'password',
       },
     })
 
     const input = wrapper.find('input')
     expect(input.attributes('disabled')).toBeDefined()
+    expect(wrapper.find('button[aria-label="Clear input"]').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('button[aria-label="Show password"]').attributes('disabled')).toBeDefined()
   })
 
   it('renders clearable input with readOnly state', async () => {
@@ -102,10 +105,13 @@ describe('UIFormInput', () => {
         modelValue: 'test',
         name: 'search',
         readOnly: true,
+        type: 'password',
       },
     })
 
     const input = wrapper.find('input')
     expect(input.attributes('readonly')).toBeDefined()
+    expect(wrapper.find('button[aria-label="Clear input"]').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('button[aria-label="Show password"]').attributes('disabled')).toBeDefined()
   })
 })

@@ -32,16 +32,27 @@ export const SearchAndFilterMedia: Story = {
     await expect(canvas.getByText('6 éléments affichés')).toBeVisible()
 
     const imageFilter = canvas.getByRole('button', { name: 'Image' })
-    await userEvent.click(imageFilter)
+    imageFilter.focus()
+    await userEvent.keyboard('{Enter}')
     await expect(imageFilter).toHaveAttribute('aria-pressed', 'true')
     await expect(canvas.getByText('3 éléments affichés')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Ouvrir Campagne été · hero' })).toBeVisible()
 
-    await userEvent.type(canvas.getByPlaceholderText('Nom ou type de fichier'), 'portrait')
+    const searchbox = canvas.getByPlaceholderText('Nom ou type de fichier')
+    searchbox.focus()
+    await userEvent.type(searchbox, 'portrait')
+    await userEvent.keyboard('{Enter}')
     await waitFor(() => expect(canvas.getByText('1 élément affiché')).toBeVisible())
-    await expect(canvas.getByRole('button', { name: 'Ouvrir Portrait équipe' })).toBeVisible()
+    const portraitCard = canvas.getByRole('button', { name: 'Ouvrir Portrait équipe' })
+    await expect(portraitCard).toBeVisible()
 
-    await userEvent.clear(canvas.getByPlaceholderText('Nom ou type de fichier'))
+    await userEvent.clear(searchbox)
+    await expect(searchbox).toHaveValue('')
+
+    portraitCard.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(canvas.getByRole('status')).toHaveTextContent('Portrait équipe sélectionné.')
+
     await userEvent.click(canvas.getByRole('button', { name: 'Importer des fichiers' }))
     await expect(canvas.getByRole('status')).toHaveTextContent(
       'Sélecteur de fichiers prêt pour l’import.',

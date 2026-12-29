@@ -57,3 +57,39 @@ export const SortsAlphabetically: Story = {
     await expect(headings).toEqual(['Aegis', 'Atlas', 'Pulse', 'Relay', 'Signal', 'Trace'])
   },
 }
+
+export const KeyboardControls: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const searchbox = canvas.getByRole('searchbox')
+    searchbox.focus()
+    await userEvent.keyboard('atlas')
+    await expect(canvas.getByRole('heading', { name: 'Atlas' })).toBeVisible()
+    await expect(canvas.queryByRole('heading', { name: 'Relay' })).toBeNull()
+
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Clear input' })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(searchbox).toHaveValue('')
+
+    const selectTrigger = canvasElement.querySelector<HTMLElement>('[data-part="trigger"]')
+    if (!selectTrigger) throw new Error('Catalog sort trigger was not rendered.')
+    selectTrigger.focus()
+    await userEvent.keyboard('{Enter}{ArrowDown}{Enter}')
+    await expect(
+      canvas.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent),
+    ).toEqual(['Aegis', 'Atlas', 'Pulse', 'Relay', 'Signal', 'Trace'])
+
+    const securityFilter = canvas.getByRole('button', { name: 'Sécurité' })
+    securityFilter.focus()
+    await userEvent.keyboard(' ')
+    await expect(securityFilter).toHaveAttribute('aria-pressed', 'true')
+    await expect(canvas.getByRole('heading', { name: 'Aegis' })).toBeVisible()
+
+    const addButton = canvas.getByRole('button', { name: 'Ajouter à mes outils' })
+    addButton.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(addButton).toHaveAttribute('aria-pressed', 'true')
+    await expect(canvas.getByRole('status').textContent).toBe('Aegis ajouté à vos outils.')
+  },
+}

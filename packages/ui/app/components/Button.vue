@@ -190,6 +190,7 @@ defineExpose({
       isLink
         ? linkRootProps
         : mergeProps(buttonRootAttrs, {
+            'aria-busy': effectiveState === 'loading' ? 'true' : attrs['aria-busy'],
             disabled: props.disabled || effectiveState === 'loading',
             onClick: handleClick,
             type,

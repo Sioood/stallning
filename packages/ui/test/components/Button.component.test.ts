@@ -80,6 +80,27 @@ describe('Button', () => {
     )
   })
 
+  it('exposes loading state to assistive technology while the action is pending', async () => {
+    const { promise, resolve } = Promise.withResolvers<void>()
+    const onClick = vi.fn(() => promise)
+    const wrapper = await mountSuspended(Button, {
+      props: { handleLoadingState: true, onClick, text: 'Save' },
+    })
+    const button = wrapper.get('button')
+
+    await button.trigger('click')
+    await flushPromises()
+
+    expect(button.attributes('disabled')).toBeDefined()
+    expect(button.attributes('aria-busy')).toBe('true')
+
+    resolve()
+    await flushPromises()
+
+    expect(button.attributes('disabled')).toBeUndefined()
+    expect(button.attributes('aria-busy')).toBeUndefined()
+  })
+
   it('does not run async state machine when handleLoadingState is false', async () => {
     const onClick = vi.fn(() => Promise.resolve())
     const onStateChange = vi.fn()

@@ -130,7 +130,9 @@ async function copyOrderNumber() {
           <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">
             <UICardBase
               variant="default"
-              class="min-w-0 overflow-hidden border border-[var(--line)] bg-[var(--color-primary-bg)] shadow-none max-[420px]:px-2"
+              intent="neutral"
+              size="none"
+              class="min-w-0 overflow-hidden max-[420px]:px-2"
               :ui="{ root: 'rounded-none min-w-0 max-w-full self-stretch' }"
             >
               <div
@@ -191,7 +193,8 @@ async function copyOrderNumber() {
 
             <UICardBase
               variant="default"
-              class="border border-[var(--line)] bg-[var(--color-primary-bg)] shadow-none"
+              intent="neutral"
+              size="none"
               :ui="{ root: 'rounded-none' }"
             >
               <div

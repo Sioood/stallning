@@ -1,4 +1,5 @@
-import { expect, userEvent } from 'storybook/test'
+import { expect, userEvent, within } from 'storybook/test'
+import { h } from 'vue'
 
 import { createGalleryStory } from '~/utils/storybook'
 
@@ -50,6 +51,25 @@ export const TogglesOnClick: Story = {
     await userEvent.click(track)
     await expect(track).toHaveAttribute('data-state', 'unchecked')
   },
+}
+/**
+ * Space toggles a focused, enabled switch through the native switch input.
+ */
+export const TogglesOnSpace: Story = {
+  play: async ({ canvasElement }) => {
+    const enabled = within(canvasElement).getByRole('checkbox', { name: 'Enabled' })
+
+    enabled.focus()
+    await expect(enabled).toHaveFocus()
+    await expect(enabled).not.toBeChecked()
+    await userEvent.keyboard(' ')
+    await expect(enabled).toBeChecked()
+    await userEvent.keyboard(' ')
+    await expect(enabled).not.toBeChecked()
+  },
+  render: () => ({
+    setup: () => () => h(Component, { label: 'Enabled' }),
+  }),
 }
 
 /** A disabled switch must not respond to clicks. */

@@ -61,6 +61,7 @@ const props = withDefaults(defineProps<ToggleGroupProps>(), {
   intent: 'primary',
   options: () => [],
   orientation: 'horizontal',
+  rovingFocus: true,
   size: 'sm',
   ui: undefined,
   value: undefined,

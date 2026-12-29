@@ -347,22 +347,36 @@ describe('UITabs', () => {
     const first = triggers[0]!
     const disabled = triggers[1]!
     const last = triggers[2]!
+    const panelFor = (trigger: (typeof triggers)[number]) =>
+      document.getElementById(trigger.attributes('aria-controls')!)
 
     expect(first.attributes('tabindex')).toBe('0')
     expect(disabled.attributes('tabindex')).toBe('-1')
+    expect(first.attributes('aria-selected')).toBe('true')
+    expect(panelFor(first)?.getAttribute('aria-labelledby')).toBe(first.attributes('id'))
 
     first.element.focus()
     await first.trigger('keydown', { key: 'ArrowRight' })
     await expect.poll(() => document.activeElement).toBe(last.element)
     await expect.poll(() => last.attributes('aria-selected')).toBe('true')
+    await expect.poll(() => first.attributes('aria-selected')).toBe('false')
+    await expect
+      .poll(() => panelFor(last)?.getAttribute('aria-labelledby'))
+      .toBe(last.attributes('id'))
 
     await last.trigger('keydown', { key: 'ArrowRight' })
     await expect.poll(() => document.activeElement).toBe(first.element)
     await expect.poll(() => first.attributes('aria-selected')).toBe('true')
+    await expect
+      .poll(() => panelFor(first)?.getAttribute('aria-labelledby'))
+      .toBe(first.attributes('id'))
 
     await first.trigger('keydown', { key: 'ArrowLeft' })
     await expect.poll(() => document.activeElement).toBe(last.element)
     await expect.poll(() => last.attributes('aria-selected')).toBe('true')
+    await expect
+      .poll(() => panelFor(last)?.getAttribute('aria-labelledby'))
+      .toBe(last.attributes('id'))
 
     await last.trigger('keydown', { key: 'Home' })
     await expect.poll(() => document.activeElement).toBe(first.element)

@@ -43,12 +43,9 @@ describe('UIFormTagsInput', () => {
       },
     })
 
-    const reactChip = wrapper
-      .findAll('.group')
-      .find((node) => node.text().includes('react') && node.text().includes('vue') === false)
+    const reactRemoveButton = wrapper.get('button[aria-label="react action"]')
 
-    expect(reactChip).toBeDefined()
-    await reactChip?.find('.cursor-pointer')?.trigger('click')
+    await reactRemoveButton.trigger('click')
     await flushPromises()
 
     expect(onUpdateModelValue).toHaveBeenCalledWith(['vue'])

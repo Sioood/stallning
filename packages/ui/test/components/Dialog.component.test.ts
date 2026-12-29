@@ -39,6 +39,32 @@ describe('UIDialog', () => {
     wrapper.unmount()
   })
 
+  it('closes on Escape and restores focus to its trigger', async () => {
+    const wrapper = await mountSuspended(UIDialog, {
+      attachTo: document.body,
+      props: {
+        description: 'Irreversible',
+        title: 'Confirm',
+      },
+    })
+
+    const trigger = document.querySelector<HTMLButtonElement>('button')
+    expect(trigger).not.toBeNull()
+    trigger?.focus()
+    await trigger?.click()
+
+    const content = document.querySelector<HTMLElement>('[data-part="content"]')
+    expect(content).not.toBeNull()
+    await expect.poll(() => content?.contains(document.activeElement)).toBe(true)
+
+    content?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'Escape' }))
+
+    await expect.poll(() => document.querySelector('[data-part="content"]')).toBeNull()
+    await expect.poll(() => document.activeElement).toBe(trigger)
+
+    wrapper.unmount()
+  })
+
   it('renders a portalled modal with an accessible title and description', async () => {
     const wrapper = await mountSuspended(UIDialog, {
       props: {

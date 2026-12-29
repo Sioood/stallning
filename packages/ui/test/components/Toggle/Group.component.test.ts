@@ -157,6 +157,30 @@ describe('Toggle/Group', () => {
     expect(buttons[1]!.attributes('data-state')).toBe('on')
   })
 
+  it('moves focus to the next enabled item with ArrowRight', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, {
+      attachTo: document.body,
+      props: {
+        options: [
+          { title: 'Left', value: 'left' },
+          { disabled: true, title: 'Disabled', value: 'disabled' },
+          { title: 'Right', value: 'right' },
+        ],
+      },
+    })
+    const buttons = wrapper.findAll('button')
+    const first = buttons[0]!
+    const disabled = buttons[1]!
+    const nextEnabled = buttons[2]!
+
+    expect(disabled.attributes('disabled')).toBeDefined()
+    first.element.focus()
+    await first.trigger('keydown', { key: 'ArrowRight' })
+    await expect.poll(() => document.activeElement).toBe(nextEnabled.element)
+
+    wrapper.unmount()
+  })
+
   it('does not emit selection for disabled option', async () => {
     const wrapper = await mountSuspended(ToggleGroup, {
       props: {

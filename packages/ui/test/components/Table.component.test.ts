@@ -7,6 +7,7 @@ import ExpandToggle from '~ui/app/components/Table/helpers/ExpandToggle.vue'
 import RowContextMenu from '~ui/app/components/Table/helpers/RowContextMenu.vue'
 import RowSelectionCell from '~ui/app/components/Table/helpers/RowSelectionCell.vue'
 import RowSelectionHeader from '~ui/app/components/Table/helpers/RowSelectionHeader.vue'
+import SortHeader from '~ui/app/components/Table/helpers/SortHeader.vue'
 import UITable from '~ui/app/components/Table/index.vue'
 import { useUITable } from '~ui/app/composables/useUITable'
 
@@ -125,6 +126,59 @@ describe('UITable (assembled)', () => {
     await flushPromises()
     expect(sorting.value).toEqual([{ desc: true, id: 'email' }])
     expect(wrapper.find('[data-testid="first-email"]').text()).toBe('bob@example.com')
+  })
+
+  it('announces active sorting on the owning header cell', async () => {
+    const sorting = ref<{ desc: boolean; id: string }[]>([])
+    const data = ref(sampleData)
+    const columns = ref<UITableColumn<Payment>[]>([
+      {
+        accessorKey: 'email',
+        enableSorting: true,
+        header: ({ column }) => h(SortHeader, { column, label: 'Email' }),
+      },
+      {
+        accessorKey: 'amount',
+        enableSorting: false,
+        header: ({ column }) => h(SortHeader, { column, label: 'Amount' }),
+      },
+    ])
+
+    const wrapper = await mountSuspended(
+      defineComponent({
+        setup() {
+          return () =>
+            h(UITable, {
+              columns: columns.value,
+              data: data.value,
+              sorting: sorting.value,
+              'onUpdate:sorting': (value) => {
+                sorting.value = value
+              },
+            })
+        },
+      }),
+    )
+
+    const [sortableHeader, nonSortableHeader] = wrapper.findAll('thead th')
+    const sortableButton = sortableHeader?.get('button')
+
+    expect(sortableHeader?.attributes('aria-sort')).toBeUndefined()
+    expect(nonSortableHeader?.attributes('aria-sort')).toBeUndefined()
+    expect(sortableButton?.attributes('aria-sort')).toBeUndefined()
+
+    await sortableButton?.trigger('click')
+    await flushPromises()
+    expect(sortableHeader?.attributes('aria-sort')).toBe('ascending')
+
+    await sortableButton?.trigger('click')
+    await flushPromises()
+    expect(sortableHeader?.attributes('aria-sort')).toBe('descending')
+
+    await sortableButton?.trigger('click')
+    await flushPromises()
+    expect(sorting.value).toEqual([])
+    expect(sortableHeader?.attributes('aria-sort')).toBeUndefined()
   })
 
   it('updates row selection through the table api', async () => {

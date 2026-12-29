@@ -26,6 +26,7 @@ const meta = computed(() => props.header.column.columnDef.meta)
 const isPinned = computed(() => props.header.column.getIsPinned())
 const headerSlotName = computed(() => tableHeaderSlotName(props.header.column.id))
 const headerRenderer = computed(() => slotRenderers.value[headerSlotName.value])
+const sorted = computed(() => props.header.column.getIsSorted())
 </script>
 
 <template>
@@ -35,6 +36,7 @@ const headerRenderer = computed(() => slotRenderers.value[headerSlotName.value])
     :class="cn(tableHeadCVA({ intent, size, pinned: Boolean(isPinned) }), meta?.class?.th, ui?.th)"
     :style="{ ...getColumnPinningStyles(header.column), ...meta?.style?.th }"
     :data-pinned="isPinned || undefined"
+    :aria-sort="sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : undefined"
   >
     <UITableRenderSlot
       v-if="headerRenderer"

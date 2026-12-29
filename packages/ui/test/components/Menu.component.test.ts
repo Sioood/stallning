@@ -6,6 +6,43 @@ import { defineComponent, h, ref } from 'vue'
 import Menu from '~ui/app/components/Menu/index.vue'
 
 describe('Menu', () => {
+  it('opens, navigates, and selects items with the keyboard', async () => {
+    const onSelect = vi.fn()
+    const wrapper = await mountSuspended(Menu, {
+      attachTo: document.body,
+      props: {
+        items: [
+          { label: 'First', value: 'first' },
+          { label: 'Second', value: 'second' },
+        ],
+        portalled: false,
+        onSelect,
+      },
+    })
+
+    const trigger = wrapper.find('[data-part="trigger"]')
+    trigger.element.focus()
+    await trigger.trigger('keydown', { code: 'ArrowDown', key: 'ArrowDown' })
+    await flushPromises()
+
+    const content = wrapper.find('[data-part="content"]')
+    expect(content.attributes('data-state')).toBe('open')
+
+    await content.trigger('keydown', { code: 'ArrowDown', key: 'ArrowDown' })
+    await flushPromises()
+
+    const secondItem = wrapper.find('[data-part="item"][data-value="second"]')
+    expect(secondItem.attributes('data-highlighted')).toBeDefined()
+
+    await content.trigger('keydown', { code: 'Enter', key: 'Enter' })
+    await flushPromises()
+
+    expect(onSelect).toHaveBeenCalledWith({ value: 'second' })
+    expect(wrapper.find('[data-part="content"][data-state="open"]').exists()).toBe(false)
+    wrapper.unmount()
+    await flushPromises()
+  })
+
   it('closes menu after item select when open is uncontrolled', async () => {
     const wrapper = await mountSuspended(Menu, {
       props: {

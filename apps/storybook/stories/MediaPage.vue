@@ -175,9 +175,11 @@ function selectMedia(item: MediaItem) {
             size="none"
             class="overflow-hidden"
           >
-            <button
+            <UIButton
               type="button"
-              class="media-card group block w-full min-w-0 text-left focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary-border"
+              intent="neutral"
+              variant="ghost"
+              class="media-card group block h-auto min-h-0 w-full min-w-0 rounded-none border-0 p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary-border"
               :aria-label="`Ouvrir ${item.name}`"
               @click="selectMedia(item)"
             >
@@ -224,7 +226,7 @@ function selectMedia(item: MediaItem) {
                   >
                 </div>
               </div>
-            </button>
+            </UIButton>
           </UICardBase>
         </div>
         <UICardBase v-else variant="default" intent="neutral" size="md" class="p-8 text-center">

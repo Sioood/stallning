@@ -156,7 +156,7 @@ overrides:
   happy-dom: '>=21.0.4'
   launch-editor: '>=2.14.2'
   maplibre-gl: '>=5.24.1'
-  node-forge: '>=1.4.1'
+  node-forge: '>=1.5.0'
   seroval: '>=1.6.8'
   shell-quote: '>=1.11.0'
   source-map-js: '>=1.2.2'

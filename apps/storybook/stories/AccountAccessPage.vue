@@ -1,18 +1,30 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
 
+import UIAlert from '~ui/app/components/Alert.vue'
+import UIAvatar from '~ui/app/components/Avatar/index.vue'
 import UIBadge from '~ui/app/components/Badge.vue'
 import UIButton from '~ui/app/components/Button.vue'
 import UICardBase from '~ui/app/components/Card/Base.vue'
-import UIAvatar from '~ui/app/components/Avatar/index.vue'
+import UIDialog from '~ui/app/components/Dialog/index.vue'
 import UIFormCheckbox from '~ui/app/components/Form/Checkbox.vue'
 import UIFormInput from '~ui/app/components/Form/Input.vue'
 import UIFormSelect from '~ui/app/components/Form/Select/index.vue'
 
+type NoticeTone = 'error' | 'success'
+interface Notice {
+  message: string
+  tone: NoticeTone
+}
+
 const code = shallowRef('')
-const codeNotice = shallowRef('')
+const codeNotice = shallowRef<Notice | null>(null)
 const shareEmail = shallowRef('')
-const inviteNotice = shallowRef('')
+const inviteNotice = shallowRef<Notice | null>(null)
+const profileName = shallowRef('Camille Durand')
+const profileEmail = shallowRef('camille@atelier.fr')
+const profileTitle = shallowRef('Direction produit')
+const profileNotice = shallowRef('')
 const linkCopied = shallowRef(false)
 const deleteOpen = shallowRef(false)
 const deleted = shallowRef(false)
@@ -39,18 +51,22 @@ const visibleMembers = computed(() => {
 
 function verifyCode() {
   codeNotice.value = /^\d{6}$/.test(code.value)
-    ? 'Code vérifié. Votre compte est sécurisé.'
-    : 'Saisissez les 6 chiffres du code.'
+    ? { message: 'Code vérifié. Votre compte est sécurisé.', tone: 'success' }
+    : { message: 'Saisissez les 6 chiffres du code.', tone: 'error' }
 }
 
 function inviteMember() {
   const email = shareEmail.value.trim()
   if (!email || !email.includes('@')) {
-    inviteNotice.value = 'Saisissez une adresse e-mail valide.'
+    inviteNotice.value = { message: 'Saisissez une adresse e-mail valide.', tone: 'error' }
     return
   }
-  inviteNotice.value = `Invitation prête pour ${email}.`
+  inviteNotice.value = { message: `Invitation prête pour ${email}.`, tone: 'success' }
   shareEmail.value = ''
+}
+
+function saveProfile() {
+  profileNotice.value = 'Profil enregistré localement.'
 }
 
 function updateRole(email: string, role: string) {
@@ -117,7 +133,7 @@ function confirmDelete() {
       </div>
 
       <div class="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12">
-        <UICardBase intent="neutral" class="min-w-0 xl:col-span-5" :ui="{ body: 'p-5 sm:p-6' }">
+        <UICardBase intent="neutral" :ui="{ root: 'min-w-0 xl:col-span-5', body: 'p-5 sm:p-6' }">
           <section aria-labelledby="profile-title">
             <div class="mb-5 flex items-center justify-between gap-3">
               <div>
@@ -136,25 +152,25 @@ function confirmDelete() {
             <div class="grid gap-4 sm:grid-cols-2">
               <UIFormInput
                 id="profile-name"
+                v-model="profileName"
                 label="Nom complet"
                 aria-label="Nom complet"
-                model-value="Camille Durand"
                 autocomplete="name"
               />
               <UIFormInput
                 id="profile-email"
+                v-model="profileEmail"
                 label="Adresse e-mail"
                 aria-label="Adresse e-mail"
-                model-value="camille@atelier.fr"
                 type="email"
                 autocomplete="email"
               />
               <UIFormInput
                 id="profile-title-field"
-                class="sm:col-span-2"
+                v-model="profileTitle"
                 label="Fonction"
                 aria-label="Fonction"
-                model-value="Direction produit"
+                :ui="{ root: 'sm:col-span-2' }"
               />
             </div>
             <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
@@ -164,14 +180,15 @@ function confirmDelete() {
                 label="Recevoir le résumé hebdomadaire"
                 size="sm"
               />
-              <UIButton size="sm" @click="inviteNotice = 'Profil enregistré localement.'"
-                >Enregistrer le profil</UIButton
-              >
+              <UIButton size="sm" @click="saveProfile">Enregistrer le profil</UIButton>
             </div>
+            <p v-if="profileNotice" class="mt-3 txt-caption text-success-text" role="status">
+              {{ profileNotice }}
+            </p>
           </section>
         </UICardBase>
 
-        <UICardBase intent="neutral" class="min-w-0 xl:col-span-4" :ui="{ body: 'p-5 sm:p-6' }">
+        <UICardBase intent="neutral" :ui="{ root: 'min-w-0 xl:col-span-4', body: 'p-5 sm:p-6' }">
           <section aria-labelledby="verify-title">
             <div class="mb-5 flex items-start justify-between gap-3">
               <div>
@@ -205,16 +222,21 @@ function confirmDelete() {
                 Vous pouvez demander un nouveau code dans 00:28.
               </p>
               <UIButton class="mt-4 w-full" type="submit">Vérifier le code</UIButton>
-              <p v-if="codeNotice" class="mt-3 txt-caption" role="status">{{ codeNotice }}</p>
+              <p
+                v-if="codeNotice"
+                class="mt-3 txt-caption"
+                :class="codeNotice.tone === 'success' ? 'text-success-text' : 'text-error-text'"
+                role="status"
+              >
+                {{ codeNotice.message }}
+              </p>
             </form>
           </section>
         </UICardBase>
 
         <UICardBase
-          intent="error"
-          variant="subtle"
-          class="min-w-0 md:col-span-2 xl:col-span-3"
-          :ui="{ body: 'p-5 sm:p-6' }"
+          intent="neutral"
+          :ui="{ root: 'min-w-0 md:col-span-2 xl:col-span-3', body: 'p-5 sm:p-6' }"
         >
           <section aria-labelledby="delete-title">
             <p class="txt-caption font-semibold uppercase tracking-wide text-error-text">
@@ -224,43 +246,51 @@ function confirmDelete() {
             <p class="mt-2 txt-caption text-neutral-text-subtle">
               Cette action retire votre profil de l’espace et ne peut pas être annulée.
             </p>
-            <div
-              class="mt-5 rounded-sm border border-error-border bg-error-bg-subtle p-3 txt-caption text-error-text"
-            >
-              Les projets partagés restent accessibles à l’équipe.
-            </div>
-            <UIButton
+            <UIAlert
               class="mt-5"
               intent="error"
-              variant="subtle"
-              :disabled="deleted"
-              @click="deleteOpen = true"
-              >{{ deleted ? 'Compte supprimé' : 'Supprimer le compte' }}</UIButton
+              title="Projets partagés"
+              description="Les projets partagés restent accessibles à l’équipe."
+            />
+            <UIDialog
+              v-model:open="deleteOpen"
+              role="alertdialog"
+              intent="neutral"
+              size="sm"
+              title="Confirmer la suppression ?"
+              :close-on-interact-outside="false"
+              :show-close-trigger="false"
             >
-            <div
-              v-if="deleteOpen"
-              class="mt-4 rounded-sm border border-error-border bg-neutral-surface p-4"
-              role="group"
-              aria-labelledby="delete-confirm-title"
-            >
-              <h3 id="delete-confirm-title" class="txt-label">Confirmer la suppression ?</h3>
-              <p class="mt-1 txt-caption text-neutral-text-subtle">
+              <template #trigger>
+                <UIButton class="mt-5" intent="error" variant="subtle" :disabled="deleted">{{
+                  deleted ? 'Compte supprimé' : 'Supprimer le compte'
+                }}</UIButton>
+              </template>
+              <p class="txt-caption text-neutral-text-subtle">
                 Vous serez déconnecté de cet espace.
               </p>
-              <div class="mt-3 flex flex-wrap gap-2">
-                <UIButton size="sm" intent="error" @click="confirmDelete">Oui, supprimer</UIButton
-                ><UIButton size="sm" variant="subtle" intent="neutral" @click="deleteOpen = false"
-                  >Annuler</UIButton
-                >
-              </div>
-            </div>
+              <template #footer="{ dialog }">
+                <div class="flex flex-wrap justify-end gap-2">
+                  <UIButton
+                    type="button"
+                    size="sm"
+                    variant="subtle"
+                    intent="neutral"
+                    @click="dialog.setOpen(false)"
+                    >Annuler</UIButton
+                  >
+                  <UIButton type="button" size="sm" intent="error" @click="confirmDelete"
+                    >Oui, supprimer</UIButton
+                  >
+                </div>
+              </template>
+            </UIDialog>
           </section>
         </UICardBase>
 
         <UICardBase
           intent="neutral"
-          class="min-w-0 md:col-span-2 xl:col-span-5"
-          :ui="{ body: 'p-5 sm:p-6' }"
+          :ui="{ root: 'min-w-0 md:col-span-2 xl:col-span-5', body: 'p-5 sm:p-6' }"
         >
           <section aria-labelledby="share-title">
             <div class="flex flex-wrap items-start justify-between gap-3">
@@ -279,16 +309,23 @@ function confirmDelete() {
               <UIFormInput
                 id="share-email"
                 v-model="shareEmail"
-                class="min-w-0 flex-1"
                 label="E-mail de l’invité"
                 aria-label="E-mail de l’invité"
                 type="email"
                 autocomplete="email"
                 placeholder="nom@exemple.fr"
+                :ui="{ root: 'min-w-0 flex-1' }"
               />
               <UIButton type="submit">Envoyer l’invitation</UIButton>
             </form>
-            <p v-if="inviteNotice" class="mt-2 txt-caption" role="status">{{ inviteNotice }}</p>
+            <p
+              v-if="inviteNotice"
+              class="mt-2 txt-caption"
+              :class="inviteNotice.tone === 'success' ? 'text-success-text' : 'text-error-text'"
+              role="status"
+            >
+              {{ inviteNotice.message }}
+            </p>
             <div
               class="mt-5 flex flex-col gap-3 rounded-sm border border-neutral-border-subtle bg-neutral-surface-subtle p-4 sm:flex-row sm:items-center sm:justify-between"
             >
@@ -312,8 +349,7 @@ function confirmDelete() {
 
         <UICardBase
           intent="neutral"
-          class="min-w-0 md:col-span-2 xl:col-span-7"
-          :ui="{ body: 'p-5 sm:p-6' }"
+          :ui="{ root: 'min-w-0 md:col-span-2 xl:col-span-7', body: 'p-5 sm:p-6' }"
         >
           <section aria-labelledby="directory-title">
             <div class="flex flex-wrap items-end justify-between gap-3">
@@ -326,11 +362,11 @@ function confirmDelete() {
               <UIFormInput
                 id="member-search"
                 v-model="directoryFilter"
-                class="w-full sm:max-w-56"
                 label="Rechercher un membre"
                 aria-label="Rechercher un membre"
                 type="search"
                 placeholder="Nom ou e-mail"
+                :ui="{ root: 'w-full sm:max-w-56' }"
               />
             </div>
             <ul class="mt-4 divide-y divide-neutral-border-subtle" aria-label="Membres de l’équipe">
@@ -349,18 +385,21 @@ function confirmDelete() {
                   <p class="truncate txt-label">{{ member.name }}</p>
                   <p class="truncate txt-caption text-neutral-text-subtle">{{ member.email }}</p>
                 </div>
-                <label class="sr-only" :for="`select:role-${member.initials}:trigger`">
-                  Rôle de {{ member.name }}
-                </label>
-                <UIFormSelect
-                  :id="`role-${member.initials}`"
-                  :model-value="[member.role]"
-                  :items="roleOptions"
-                  :disabled="member.role === 'Propriétaire'"
-                  :label="`Rôle de ${member.name}`"
-                  size="sm"
-                  @update:model-value="updateRole(member.email, $event[0] ?? member.role)"
-                />
+                <div class="flex shrink-0 flex-col gap-2">
+                  <label
+                    class="txt-caption text-neutral-text-subtle"
+                    :for="`select:role-${member.initials}:trigger`"
+                    >Rôle de {{ member.name }}</label
+                  >
+                  <UIFormSelect
+                    :id="`role-${member.initials}`"
+                    :model-value="[member.role]"
+                    :items="roleOptions"
+                    :disabled="member.role === 'Propriétaire'"
+                    size="sm"
+                    @update:model-value="updateRole(member.email, $event[0] ?? member.role)"
+                  />
+                </div>
               </li>
               <li
                 v-if="visibleMembers.length === 0"
@@ -375,8 +414,8 @@ function confirmDelete() {
         <UICardBase
           intent="neutral"
           variant="subtle"
-          class="min-w-0 md:col-span-2 xl:col-span-12"
           :ui="{
+            root: 'min-w-0 md:col-span-2 xl:col-span-12',
             body: 'flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6',
           }"
         >

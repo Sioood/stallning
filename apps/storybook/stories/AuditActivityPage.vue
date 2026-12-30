@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import { getCoreRowModel, useVueTable } from '@tanstack/vue-table'
 import { computed, h, shallowRef } from 'vue'
 
+import UIAlert from '~ui/app/components/Alert.vue'
+import UIBadge from '~ui/app/components/Badge.vue'
 import UIButton from '~ui/app/components/Button.vue'
+import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormSearchInput from '~ui/app/components/Form/SearchInput.vue'
 import UIFormSelect from '~ui/app/components/Form/Select/index.vue'
 import UITable from '~ui/app/components/Table/index.vue'
@@ -88,28 +92,43 @@ const visibleActivities = computed(() => {
 const activityColumns: UITableColumn<Activity>[] = [
   {
     accessorKey: 'actor',
-    cell: ({ row }) => h('span', { class: 'font-semibold' }, row.original.actor),
+    cell: ({ row }) => h('span', { class: 'font-semibold text-neutral-text' }, row.original.actor),
     header: 'MEMBRE',
   },
   { accessorKey: 'detail', header: 'ÉVÉNEMENT' },
   {
     accessorKey: 'kind',
     cell: ({ row }) =>
-      h('span', { class: 'border border-[var(--line)] px-1.5 py-0.5' }, row.original.kind),
+      h(UIBadge, {
+        intent: 'neutral',
+        label: row.original.kind,
+        size: 'sm',
+        variant: 'subtle',
+      }),
     header: 'TYPE',
   },
   {
     accessorKey: 'id',
-    cell: ({ row }) => h('span', { class: 'font-[ui-monospace,monospace]' }, row.original.id),
+    cell: ({ row }) => h('span', { class: 'txt-mono-caption' }, row.original.id),
     header: 'IDENTIFIANT',
   },
   {
     accessorKey: 'time',
     cell: ({ row }) =>
-      h('time', { class: 'whitespace-nowrap text-[var(--muted)]' }, row.original.time),
+      h('time', { class: 'whitespace-nowrap text-neutral-text-subtle' }, row.original.time),
     header: 'DATE',
   },
 ]
+
+const activityTable = useVueTable<Activity>({
+  get columns() {
+    return activityColumns
+  },
+  get data() {
+    return visibleActivities.value
+  },
+  getCoreRowModel: getCoreRowModel(),
+})
 
 function exportActivity() {
   const count = visibleActivities.value.length
@@ -124,46 +143,35 @@ function clearFilters() {
 
 <template>
   <main
-    class="audit min-h-screen bg-[var(--color-primary-bg)] font-[Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe_UI,sans-serif] text-sm leading-[1.45] text-[var(--color-neutral-text)] [--ink:var(--color-neutral-text)] [--muted:var(--color-neutral-text-muted)] [--line:var(--color-neutral-border)] [--paper:var(--color-primary-bg)] [--wash:var(--color-primary-bg-subtle)]"
+    class="min-h-screen bg-primary-bg txt-label text-neutral-text"
     aria-labelledby="audit-title"
   >
     <header
-      class="flex h-14 items-center justify-between border-b border-[var(--line)] px-8 max-[600px]:px-4"
+      class="flex h-14 items-center justify-between gap-3 border-b border-neutral-border px-4 sm:px-8"
     >
-      <nav class="flex items-center gap-2 text-xs text-[var(--muted)]" aria-label="Fil d’Ariane">
+      <nav
+        class="flex min-w-0 items-center gap-2 txt-caption text-neutral-text-subtle"
+        aria-label="Fil d’Ariane"
+      >
         <span>Workspace</span><span aria-hidden="true">/</span
-        ><span class="font-semibold text-[var(--ink)]">Activité</span>
+        ><span class="font-semibold text-neutral-text">Activité</span>
       </nav>
-      <span class="text-[10px] tracking-[0.08em] text-[var(--color-success-text)]"
-        >JOURNAL LOCAL</span
-      >
+      <span class="shrink-0 txt-overline text-success-text">JOURNAL LOCAL</span>
     </header>
-    <div class="mx-auto w-[min(100%,1120px)] px-8 pt-9 pb-10 max-[700px]:px-4 max-[700px]:pt-6">
-      <div
-        class="activity-heading mb-7 flex items-end justify-between gap-4 max-[600px]:items-start max-[600px]:flex-col"
-      >
+    <div class="mx-auto w-full max-w-[1120px] px-4 pt-6 pb-10 sm:px-8 sm:pt-9">
+      <div class="mb-7 flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="m-0 text-[10px] font-bold tracking-[0.13em] text-[var(--muted)]">
-            SÉCURITÉ & TRANSPARENCE
-          </p>
-          <h1
-            id="audit-title"
-            class="mt-2 mb-1 text-[clamp(26px,4vw,34px)] font-semibold tracking-[-0.045em]"
-          >
-            Audit & activité
-          </h1>
-          <p class="m-0 text-sm text-[var(--muted)]">
+          <p class="m-0 txt-overline text-neutral-text-subtle">SÉCURITÉ & TRANSPARENCE</p>
+          <h1 id="audit-title" class="mt-2 mb-1 txt-h4">Audit & activité</h1>
+          <p class="m-0 txt-base text-neutral-text-subtle">
             Suivez les changements importants dans votre espace de travail.
           </p>
         </div>
-        <UIButton intent="neutral" variant="outline" size="sm" @click="exportActivity"
+        <UIButton intent="neutral" variant="subtle" size="sm" @click="exportActivity"
           >Exporter le journal</UIButton
         >
       </div>
-      <section
-        class="summary-grid mb-6 grid grid-cols-3 gap-3 max-[600px]:grid-cols-1"
-        aria-label="Résumé du journal"
-      >
+      <section class="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Résumé du journal">
         <article
           v-for="summary in [
             { label: 'ÉVÉNEMENTS · 30 JOURS', value: '128' },
@@ -172,97 +180,80 @@ function clearFilters() {
           ]"
           :key="summary.label"
         >
-          <UICardBase
-            intent="neutral"
-            variant="default"
-            size="sm"
-            :ui="{
-              root: 'rounded-none border border-[var(--line)] bg-[var(--paper)]',
-              body: 'px-4 py-3',
-            }"
-          >
-            <p class="m-0 text-[10px] font-bold tracking-[0.1em] text-[var(--muted)]">
-              {{ summary.label }}
-            </p>
-            <strong class="mt-2 block text-lg font-semibold">{{ summary.value }}</strong>
+          <UICardBase intent="neutral" variant="default" size="sm">
+            <p class="m-0 txt-overline text-neutral-text-subtle">{{ summary.label }}</p>
+            <strong class="mt-2 block txt-h6 font-semibold">{{ summary.value }}</strong>
           </UICardBase>
         </article>
       </section>
       <section
-        class="border border-[var(--line)] bg-[var(--paper)]"
+        class="overflow-hidden rounded-xs border border-neutral-border bg-neutral-surface"
         aria-labelledby="activity-list-title"
       >
         <div
-          class="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--wash)] px-4 py-3 max-[560px]:items-start max-[560px]:flex-col"
+          class="flex flex-col items-start gap-3 border-b border-neutral-border bg-primary-bg-subtle px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
         >
           <div>
-            <h2 id="activity-list-title" class="m-0 text-sm font-semibold">Activité récente</h2>
-            <p class="mt-1 mb-0 text-[11px] text-[var(--muted)]">
+            <h2 id="activity-list-title" class="m-0 txt-label font-semibold">Activité récente</h2>
+            <p class="mt-1 mb-0 txt-caption text-neutral-text-subtle">
               Événements enregistrés · fuseau horaire local
             </p>
           </div>
-          <span class="text-[11px] text-[var(--muted)]"
+          <span class="txt-caption text-neutral-text-subtle"
             >{{ visibleActivities.length }} résultat{{
               visibleActivities.length > 1 ? 's' : ''
             }}</span
           >
         </div>
         <div
-          class="grid grid-cols-[minmax(160px,1fr)_190px_auto] gap-3 border-b border-[var(--line)] p-4 max-[600px]:grid-cols-1"
+          class="grid grid-cols-1 gap-3 border-b border-neutral-border p-4 sm:grid-cols-[minmax(160px,1fr)_190px_auto]"
         >
-          <UIFormSearchInput
-            v-model="query"
-            :debounce="0"
-            label="Rechercher"
-            placeholder="Nom, action ou identifiant"
-          />
-          <UIFormSelect
-            v-model="kindFilter"
-            :items="kindOptions"
-            label="Type d’événement"
-            size="sm"
-            :portalled="false"
-          /><UIButton
+          <label class="flex min-w-0 flex-col gap-2">
+            <span class="txt-caption text-primary-text">Rechercher</span>
+            <UIFormSearchInput
+              v-model="query"
+              :debounce="0"
+              placeholder="Nom, action ou identifiant"
+            />
+          </label>
+          <div class="flex min-w-0 flex-col gap-2">
+            <label class="txt-caption text-primary-text" for="select:audit-kind-filter:trigger"
+              >Type d’événement</label
+            >
+            <UIFormSelect
+              id="audit-kind-filter"
+              v-model="kindFilter"
+              :items="kindOptions"
+              size="sm"
+              :portalled="false"
+            />
+          </div>
+          <UIButton
             type="button"
             intent="neutral"
-            variant="outline"
+            variant="subtle"
             size="sm"
-            class="self-end max-[600px]:justify-self-start"
+            class="justify-self-start sm:self-end"
             @click="clearFilters"
           >
             Effacer
           </UIButton>
         </div>
-        <div class="overflow-x-auto">
-          <UITable
-            :key="`${query}:${kindFilter[0]}`"
-            :data="visibleActivities"
-            :columns="activityColumns"
-            caption="Activité récente"
-            empty="Aucun événement ne correspond à ces filtres."
-            class="min-w-[48rem] text-xs"
-          />
-        </div>
+        <UITable
+          :value="activityTable"
+          caption="Activité récente"
+          empty="Aucun événement ne correspond à ces filtres."
+          aria-label="Journal d’activité"
+          role="region"
+          tabindex="0"
+          :ui="{ base: 'min-w-[48rem]' }"
+        />
       </section>
-      <p v-if="notice" class="mt-4 mb-0 text-xs text-[var(--color-success-text)]" role="status">
-        {{ notice }}
-      </p>
-      <p class="mt-4 mb-0 text-[11px] text-[var(--muted)]">
+      <UIAlert v-if="notice" class="mt-4" intent="success" :title="notice" />
+      <p class="mt-4 mb-0 txt-caption text-neutral-text-subtle">
         Les événements sont conservés pendant 12 mois. Les heures sont affichées selon les
         préférences de votre navigateur.
       </p>
     </div>
   </main>
 </template>
-<style scoped>
-@media (max-width: 600px) {
-  .activity-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .summary-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-</style>

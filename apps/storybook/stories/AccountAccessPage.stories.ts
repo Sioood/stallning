@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import AccountAccessPage from './AccountAccessPage.vue'
 
@@ -51,11 +51,25 @@ export const AccountAndAccessFlows: Story = {
       canvas.getByRole('combobox', { name: 'Rôle de Nicolas Bernard' }),
     ).toHaveTextContent('Lecteur')
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Supprimer le compte' }))
-    await expect(canvas.getByRole('group', { name: 'Confirmer la suppression ?' })).toBeVisible()
-    await userEvent.click(canvas.getByRole('button', { name: 'Annuler' }))
-    await expect(
-      canvas.queryByRole('group', { name: 'Confirmer la suppression ?' }),
-    ).not.toBeInTheDocument()
+    const deleteTrigger = canvas.getByRole('button', { name: 'Supprimer le compte' })
+    await userEvent.click(deleteTrigger)
+    const body = within(document.body)
+    const confirmDialog = await body.findByRole('alertdialog', {
+      name: 'Confirmer la suppression ?',
+    })
+    await waitFor(() => {
+      expect(confirmDialog).toBeVisible()
+      expect(getComputedStyle(confirmDialog).opacity).toBe('1')
+    })
+    await waitFor(() =>
+      expect(within(confirmDialog).getByText('Vous serez déconnecté de cet espace.')).toBeVisible(),
+    )
+    await userEvent.click(within(confirmDialog).getByRole('button', { name: 'Annuler' }))
+    await waitFor(() =>
+      expect(
+        body.queryByRole('alertdialog', { name: 'Confirmer la suppression ?' }),
+      ).not.toBeInTheDocument(),
+    )
+    await waitFor(() => expect(document.activeElement).toBe(deleteTrigger))
   },
 }

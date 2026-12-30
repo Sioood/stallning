@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import BillingPage from './BillingPage.vue'
 
@@ -35,8 +35,8 @@ export const InvoiceFilteringAndDownload: Story = {
     const paidOption = canvasElement.querySelector('[data-part="item"][data-value="Payée"]')
     if (!paidOption) throw new Error('Paid invoice option was not rendered.')
     await userEvent.click(paidOption)
-    await expect(canvas.getAllByRole('row')).toHaveLength(4)
-    await expect(canvas.queryByText('INV-2024-006')).toBeNull()
+    await waitFor(() => expect(canvas.getAllByRole('row')).toHaveLength(4))
+    await waitFor(() => expect(canvas.queryByText('INV-2024-006')).toBeNull())
     await userEvent.click(
       canvas.getByRole('button', { name: 'Télécharger la facture INV-2024-005' }),
     )

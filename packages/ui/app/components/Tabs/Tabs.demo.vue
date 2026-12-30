@@ -24,7 +24,9 @@ function onValueChange(d: TabsValueChangeDetails) {
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-3xl flex-col gap-12 p-6">
+  <div
+    class="tabs-gallery mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-12 overflow-x-auto p-6"
+  >
     <!-- Basic -->
     <section class="flex flex-col gap-4">
       <div class="flex flex-col gap-1">

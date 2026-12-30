@@ -31,7 +31,29 @@ type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
 
 /** Multi-section showcase (former Compodium example). */
-export const Gallery = createGalleryStory(TabsDemo)
+export const Gallery: Story = {
+  ...createGalleryStory(TabsDemo),
+  play: async ({ canvasElement }) => {
+    const gallery = canvasElement.querySelector<HTMLElement>('.tabs-gallery')
+    if (!gallery) throw new Error('Tabs Gallery container not found')
+
+    const originalWidth = gallery.style.width
+    gallery.style.width = '320px'
+
+    try {
+      await expect(gallery.scrollWidth).toBeGreaterThan(gallery.clientWidth)
+      await expect(gallery.ownerDocument.documentElement.scrollWidth).toBeLessThanOrEqual(
+        gallery.ownerDocument.documentElement.clientWidth,
+      )
+      const tabLabels = within(canvasElement)
+        .getAllByRole('tab')
+        .map((tab) => tab.textContent?.trim())
+      await expect(tabLabels).toEqual(expect.arrayContaining(['React', 'Solid', 'Svelte', 'Vue']))
+    } finally {
+      gallery.style.width = originalWidth
+    }
+  },
+}
 
 /** Interaction test: clicking a tab selects it and deselects the previous one. */
 export const SelectsOnClick: Story = {

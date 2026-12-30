@@ -60,6 +60,29 @@ describe('Button', () => {
     },
   )
 
+  it.each([
+    { props: { size: 'sm', text: 'Action', variant: 'default' } },
+    { props: { size: 'md', text: 'Action', variant: 'subtle' } },
+    { props: { size: 'lg', text: 'Action', variant: 'ghost' } },
+    { props: { 'aria-label': 'Add', icon: 'tabler:plus', leading: true } },
+  ] as const)('keeps the pressed scale utility for $props', async ({ props }) => {
+    const wrapper = await mountSuspended(Button, { props })
+    const classes = wrapper.get('button').classes()
+
+    expect(classes).toContain('active:motion-safe:scale-97')
+  })
+
+  it('drops the pressed scale utility when disabled or non-default', async () => {
+    const wrapper = await mountSuspended(Button, { props: { text: 'Action' } })
+    expect(wrapper.get('button').classes()).toContain('active:motion-safe:scale-97')
+
+    await wrapper.setProps({ disabled: true })
+    expect(wrapper.get('button').classes()).not.toContain('active:motion-safe:scale-97')
+
+    const loading = await mountSuspended(Button, { props: { state: 'loading', text: 'Action' } })
+    expect(loading.get('button').classes()).not.toContain('active:motion-safe:scale-97')
+  })
+
   it('calls onClick when used as a button', async () => {
     const onClick = vi.fn()
     const wrapper = await mountSuspended(Button, {

@@ -113,6 +113,9 @@ const rootClass = computed(() =>
     }),
     'rounded-[1px] focus-visible:focus-ring focus-visible:max-sm:outline-2! focus-visible:max-sm:outline-offset-2! focus-visible:max-sm:outline-primary-border-strong! focus-visible:max-sm:outline-solid! focus-visible:forced-colors:[outline:2px_solid_Highlight]! focus-visible:forced-colors:outline-offset-2',
     {
+      'active:motion-safe:scale-97': !props.disabled && effectiveState.value === 'default',
+    },
+    {
       lg: `${controlHeightBySize.lg} gap-2 px-4`,
       md: `${controlHeightBySize.md} gap-2 px-3`,
       sm: `${controlHeightBySize.sm} gap-1 px-2`,

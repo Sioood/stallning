@@ -34,6 +34,7 @@ describe('UITreeView', () => {
     })
 
     expect(wrapper.text()).toContain('Files')
+    expect(wrapper.find('[role="tree"]').attributes('aria-label')).toBe('Tree View')
     expect(wrapper.text()).toContain('src')
     expect(wrapper.text()).toContain('main.ts')
   })
@@ -201,12 +202,13 @@ describe('UIFormTreeView', () => {
     const wrapper = await mountSuspended(UIFormTreeView, {
       props: {
         items: treeItems,
-        label: 'Permissions',
+        label: 'Accessible routes',
         modelValue: emptyTreeViewCheckedState(),
       },
     })
 
-    expect(wrapper.text()).toContain('Permissions')
+    expect(wrapper.text()).toContain('Accessible routes')
+    expect(wrapper.find('[role="tree"]').attributes('aria-label')).toBe('Accessible routes')
     expect(wrapper.text()).toContain('src')
     expect(wrapper.find('[data-part="node-checkbox"]').exists()).toBe(true)
   })

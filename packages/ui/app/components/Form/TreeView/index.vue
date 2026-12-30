@@ -113,6 +113,7 @@ function handleContextReady(context: UseTreeViewContext<TreeViewItem>) {
       mode="checkbox"
       :collection="collection"
       :selection-mode="selectionMode"
+      :translations="props.label === undefined ? undefined : { treeLabel: props.label }"
       :invalid="shellProps.invalid"
       :ui="{ root: cn('max-w-none', ui?.tree) }"
       @checked-change="handleCheckedChange"

@@ -91,6 +91,7 @@ const rootProps = computed(() => {
     'loadChildren',
     'scrollToIndexFn',
     'selectionMode',
+    'translations',
     'typeahead',
     'unmountOnExit',
   ])

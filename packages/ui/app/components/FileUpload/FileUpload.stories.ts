@@ -2,7 +2,8 @@ import { expect, userEvent, waitFor } from 'storybook/test'
 
 import { createGalleryStory } from '~/utils/storybook'
 
-import FileUploadDemo from './FileUpload.demo.vue'
+import FileUploadDemo from '../../../../../apps/storybook/stories/gallery/FileUpload/FileUploadGallery.vue'
+
 import Component from './index.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -19,7 +20,7 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
-/** Multi-section showcase (former Compodium example). */
+/** Multi-section showcase (Storybook gallery fixture). */
 export const Gallery = createGalleryStory(FileUploadDemo)
 
 /** The dropzone keyboard controls activate the hidden file input without opening a picker. */

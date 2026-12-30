@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { musicFormatSeries } from './stacked-bar-data'
+import { musicFormatSeries } from '~ui/app/components/Chart/stacked-bar-data'
 </script>
 
 <template>

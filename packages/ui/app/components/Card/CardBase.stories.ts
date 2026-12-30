@@ -1,7 +1,8 @@
 import { createGalleryStory } from '~/utils/storybook'
 
+import CardBaseDemo from '../../../../../apps/storybook/stories/gallery/Card/CardBaseGallery.vue'
+
 import Component from './Base.vue'
-import CardBaseDemo from './CardBase.demo.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
 
@@ -35,5 +36,5 @@ export const Playground: Story = {
   }),
 }
 
-/** Multi-section showcase (former Compodium example). */
+/** Multi-section showcase (Storybook gallery fixture). */
 export const Gallery = createGalleryStory(CardBaseDemo)

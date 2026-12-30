@@ -7,9 +7,9 @@ import {
   useDrawer,
 } from '@ark-ui/vue/drawer'
 
-import UIDrawerIndent from '@/components/Drawer/Indent.vue'
-import UIDrawerIndentBackground from '@/components/Drawer/IndentBackground.vue'
-import UIDrawerStack from '@/components/Drawer/Stack.vue'
+import UIDrawerIndent from '~ui/app/components/Drawer/Indent.vue'
+import UIDrawerIndentBackground from '~ui/app/components/Drawer/IndentBackground.vue'
+import UIDrawerStack from '~ui/app/components/Drawer/Stack.vue'
 
 // Controlled state example
 const isOpen = ref(false)

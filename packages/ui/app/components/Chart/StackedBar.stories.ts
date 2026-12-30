@@ -1,12 +1,13 @@
 import { createGalleryStory } from '~/utils/storybook'
 
+import StackedBarDemo from '../../../../../apps/storybook/stories/gallery/Chart/StackedBarGallery.vue'
+
 import {
   formatMusicRevenue,
   musicFormatData,
   musicFormatSeries,
   type MusicFormatRecord,
 } from './stacked-bar-data'
-import StackedBarDemo from './StackedBar.demo.vue'
 import Component from './StackedBar.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -31,5 +32,5 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
-/** Multi-section showcase (former Compodium example). */
+/** Multi-section showcase (Storybook gallery fixture). */
 export const Gallery = createGalleryStory(StackedBarDemo)

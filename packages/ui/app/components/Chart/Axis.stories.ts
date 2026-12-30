@@ -2,7 +2,8 @@ import { VisLine, VisXYContainer } from '@unovis/vue'
 
 import { createGalleryStory } from '~/utils/storybook'
 
-import AxisDemo from './Axis.demo.vue'
+import AxisDemo from '../../../../../apps/storybook/stories/gallery/Chart/AxisGallery.vue'
+
 import Component from './Axis.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -56,5 +57,5 @@ export const Playground: Story = {
   }),
 }
 
-/** Multi-section showcase (former Compodium example). */
+/** Multi-section showcase (Storybook gallery fixture). */
 export const Gallery = createGalleryStory(AxisDemo)

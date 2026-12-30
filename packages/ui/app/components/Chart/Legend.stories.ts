@@ -1,6 +1,7 @@
 import { createGalleryStory } from '~/utils/storybook'
 
-import LegendDemo from './Legend.demo.vue'
+import LegendDemo from '../../../../../apps/storybook/stories/gallery/Chart/LegendGallery.vue'
+
 import Component from './Legend.vue'
 import { musicFormatSeries } from './stacked-bar-data'
 
@@ -24,5 +25,5 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
-/** Multi-section showcase (former Compodium example). */
+/** Multi-section showcase (Storybook gallery fixture). */
 export const Gallery = createGalleryStory(LegendDemo)

@@ -7,7 +7,7 @@ import {
   musicFormatData,
   musicFormatSeries,
   type MusicFormatRecord,
-} from './stacked-bar-data'
+} from '~ui/app/components/Chart/stacked-bar-data'
 
 const x = (d: MusicFormatRecord) => d.year
 

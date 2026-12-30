@@ -1,6 +1,7 @@
 import { createGalleryStory } from '~/utils/storybook'
 
-import BarDemo from './Bar.demo.vue'
+import BarDemo from '../../../../../apps/storybook/stories/gallery/Filter/BarGallery.vue'
+
 import Component from './Bar.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -82,5 +83,5 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
-/** Multi-section showcase (former Compodium example). */
+/** Multi-section showcase (Storybook gallery fixture). */
 export const Gallery = createGalleryStory(BarDemo)

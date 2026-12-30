@@ -8,7 +8,7 @@ import {
   trafficSourceSeries,
   value,
   type TrafficSourceRecord,
-} from './donut-data'
+} from '~ui/app/components/Chart/donut-data'
 
 const segmentEvents = {
   [Donut.selectors.segment]: {

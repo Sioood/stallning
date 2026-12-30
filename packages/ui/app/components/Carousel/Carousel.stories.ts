@@ -1,6 +1,7 @@
 import { createGalleryStory } from '~/utils/storybook'
 
-import CarouselDemo from './Carousel.demo.vue'
+import CarouselDemo from '../../../../../apps/storybook/stories/gallery/Carousel/CarouselGallery.vue'
+
 import Component from './index.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'

@@ -116,17 +116,6 @@ const rootClass = computed(() =>
       md: 'min-h-10 gap-2 px-3',
       sm: 'min-h-8 gap-1 px-2',
     }[props.size ?? 'md'],
-    {
-      'active:border-primary-border-subtle-active!':
-        props.variant === 'subtle' && props.intent === 'primary',
-      'active:border-secondary-border-subtle-active!':
-        props.variant === 'subtle' && props.intent === 'secondary',
-      'border-neutral-border': props.variant === 'subtle' && props.intent === 'primary',
-      'hover:border-primary-border!': props.variant === 'subtle' && props.intent === 'primary',
-    },
-    props.variant === 'subtle' && props.intent === 'secondary'
-      ? 'border-secondary-border hover:border-secondary-border! hover:dark:border-primary-border! hover:active:dark:border-secondary-border-subtle-active!'
-      : undefined,
     attrs.class as ClassValue,
     props.ui?.root,
   ),

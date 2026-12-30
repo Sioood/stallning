@@ -15,23 +15,31 @@ describe('Button', () => {
   it.each([
     {
       expected: [
+        'border-primary-border',
+        'hover:border-primary-border-hover',
+        'active:border-primary-border-strong-active',
+      ],
+      intent: 'primary',
+      unexpected: [
         'active:border-primary-border-subtle-active!',
         'border-neutral-border',
         'hover:border-primary-border!',
       ],
-      intent: 'primary',
-      unexpected: ['border-primary-border'],
     },
     {
       expected: [
         'border-secondary-border',
+        'hover:border-secondary-border-hover',
+        'active:border-secondary-border-strong-active',
+      ],
+      intent: 'secondary',
+      unexpected: [
+        'border-secondary-border-subtle',
         'hover:border-secondary-border!',
         'hover:dark:border-primary-border!',
         'active:border-secondary-border-subtle-active!',
         'hover:active:dark:border-secondary-border-subtle-active!',
       ],
-      intent: 'secondary',
-      unexpected: ['border-secondary-border-subtle'],
     },
   ] as const)(
     'uses the subtle boundary mapping for $intent while retaining focus and disabled classes',

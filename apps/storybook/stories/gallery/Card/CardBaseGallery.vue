@@ -22,7 +22,8 @@
       </template>
 
       <p class="txt-label text-neutral-text-subtle">
-        A lighter, dashed frame separates supporting information without adding visual weight.
+        A lighter, solid hairline frame separates supporting information without adding visual
+        weight.
       </p>
       <div class="flex justify-end">
         <UIButton class="-mr-4" size="sm" variant="subtle">Review trace</UIButton>

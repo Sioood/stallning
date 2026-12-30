@@ -55,7 +55,7 @@ describe('buttonVariants', () => {
   it('generates compound variant for default + primary intent', () => {
     const result = button({ intent: 'primary', variant: 'default' })
     expect(result).toContain('bg-primary-fill')
-    expect(result).toContain('border-primary-border')
+    expect(result).toContain('border-primary-fill')
     expect(result).toContain('text-primary-on-fill')
     expect(result).toContain('disabled:opacity-40')
   })

@@ -15,27 +15,27 @@ const cardFrameCVA = cva(
   'relative isolate flex w-full flex-col rounded-xs bg-neutral-surface text-neutral-text focus-within:focus-ring',
   {
     compoundVariants: [
-      { class: 'border border-neutral-border', intent: 'neutral', variant: 'default' },
-      { class: 'border border-primary-border', intent: 'primary', variant: 'default' },
-      { class: 'border border-secondary-border', intent: 'secondary', variant: 'default' },
-      { class: 'border border-accent-border', intent: 'accent', variant: 'default' },
+      { class: 'border border-neutral-border-frame', intent: 'neutral', variant: 'default' },
+      { class: 'border border-primary-border-frame', intent: 'primary', variant: 'default' },
+      { class: 'border border-secondary-border-frame', intent: 'secondary', variant: 'default' },
+      { class: 'border border-accent-border-frame', intent: 'accent', variant: 'default' },
       {
-        class: 'border border-dashed border-neutral-border-subtle',
+        class: 'border border-neutral-border-subtle',
         intent: 'neutral',
         variant: 'subtle',
       },
       {
-        class: 'border border-dashed border-primary-border-subtle',
+        class: 'border border-primary-border-subtle',
         intent: 'primary',
         variant: 'subtle',
       },
       {
-        class: 'border border-dashed border-secondary-border-subtle',
+        class: 'border border-secondary-border-subtle',
         intent: 'secondary',
         variant: 'subtle',
       },
       {
-        class: 'border border-dashed border-accent-border-subtle',
+        class: 'border border-accent-border-subtle',
         intent: 'accent',
         variant: 'subtle',
       },
@@ -69,22 +69,22 @@ const cardCVA = cva('', {
   compoundVariants: [
     /** default */
     {
-      class: 'border-neutral-border bg-neutral-surface text-neutral-text',
+      class: 'border-neutral-border-frame bg-neutral-surface text-neutral-text',
       intent: 'neutral',
       variant: 'default',
     },
     {
-      class: 'border-primary-border bg-primary-surface text-primary-text',
+      class: 'border-primary-border-frame bg-primary-surface text-primary-text',
       intent: 'primary',
       variant: 'default',
     },
     {
-      class: 'border-secondary-border bg-secondary-surface text-secondary-text',
+      class: 'border-secondary-border-frame bg-secondary-surface text-secondary-text',
       intent: 'secondary',
       variant: 'default',
     },
     {
-      class: 'border-accent-border bg-accent-surface text-accent-text',
+      class: 'border-accent-border-frame bg-accent-surface text-accent-text',
       intent: 'accent',
       variant: 'default',
     },
@@ -185,22 +185,22 @@ const cardHeaderFooterCVA = cva('', {
   compoundVariants: [
     /** default */
     {
-      class: 'border-neutral-border bg-neutral-surface text-neutral-text',
+      class: 'border-neutral-border-frame bg-neutral-surface text-neutral-text',
       intent: 'neutral',
       variant: 'default',
     },
     {
-      class: 'border-primary-border bg-primary-surface text-primary-text',
+      class: 'border-primary-border-frame bg-primary-surface text-primary-text',
       intent: 'primary',
       variant: 'default',
     },
     {
-      class: 'border-secondary-border bg-secondary-surface text-secondary-text',
+      class: 'border-secondary-border-frame bg-secondary-surface text-secondary-text',
       intent: 'secondary',
       variant: 'default',
     },
     {
-      class: 'border-accent-border bg-accent-surface text-accent-text',
+      class: 'border-accent-border-frame bg-accent-surface text-accent-text',
       intent: 'accent',
       variant: 'default',
     },
@@ -328,7 +328,7 @@ const bodyAttrs = computed(() => {
       v-if="$slots.header"
       :class="
         cn(
-          'card-header flex min-w-0 items-center gap-3 rounded-t-xs border-b border-neutral-border-subtle bg-neutral-surface-subtle font-mono text-xs font-medium tracking-widest uppercase',
+          'card-header flex min-w-0 items-center gap-3 rounded-t-xs border-b border-neutral-border-frame bg-neutral-surface-subtle font-mono text-xs font-medium tracking-widest uppercase',
           cardHeaderFooterCVA({ variant, intent, size }),
           ui?.header,
         )
@@ -358,7 +358,7 @@ const bodyAttrs = computed(() => {
       v-if="$slots.footer"
       :class="
         cn(
-          'card-footer flex min-w-0 items-center gap-3 rounded-b-xs border-t border-neutral-border-subtle bg-neutral-surface-subtle font-mono text-xs font-medium tracking-widest uppercase',
+          'card-footer flex min-w-0 items-center gap-3 rounded-b-xs border-t border-neutral-border-frame bg-neutral-surface-subtle font-mono text-xs font-medium tracking-widest uppercase',
           cardHeaderFooterCVA({ variant, intent, size }),
           ui?.footer,
         )

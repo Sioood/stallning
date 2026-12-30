@@ -12,7 +12,7 @@ export const buttonCVA = cva('inline-flex h-full items-center justify-center', {
     },
     {
       class:
-        'border-primary-border bg-primary-fill text-primary-on-fill hover:border-primary-border-hover hover:bg-primary-fill-hover active:border-primary-border-active active:bg-primary-fill-active active:text-primary-on-fill-active disabled:pointer-events-none disabled:opacity-40',
+        'border-primary-fill bg-primary-fill text-primary-on-fill hover:border-primary-fill-hover hover:bg-primary-fill-hover active:border-primary-fill-active active:bg-primary-fill-active active:text-primary-on-fill-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'primary',
       variant: 'default',
     },
@@ -54,13 +54,13 @@ export const buttonCVA = cva('inline-flex h-full items-center justify-center', {
     },
     {
       class:
-        'border-primary-border bg-primary-fill-subtle text-primary-on-fill-subtle hover:bg-primary-fill-subtle-hover hover:text-primary-on-fill-subtle-hover active:bg-primary-fill-subtle-active active:text-primary-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'border-primary-border bg-primary-fill-subtle text-primary-on-fill-subtle hover:border-primary-border-hover hover:bg-primary-fill-subtle-hover hover:text-primary-on-fill-subtle-hover active:border-primary-border-strong-active active:bg-primary-fill-subtle-active active:text-primary-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'primary',
       variant: 'subtle',
     },
     {
       class:
-        'border-secondary-border-subtle bg-secondary-fill-subtle text-secondary-on-fill-subtle hover:border-secondary-border-subtle-hover hover:bg-secondary-fill-subtle-hover hover:text-secondary-on-fill-subtle-hover active:border-secondary-border-subtle-active active:bg-secondary-fill-subtle-active active:text-secondary-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
+        'border-secondary-border bg-secondary-fill-subtle text-secondary-on-fill-subtle hover:border-secondary-border-hover hover:bg-secondary-fill-subtle-hover hover:text-secondary-on-fill-subtle-hover active:border-secondary-border-strong-active active:bg-secondary-fill-subtle-active active:text-secondary-on-fill-subtle-active disabled:pointer-events-none disabled:opacity-40',
       intent: 'secondary',
       variant: 'subtle',
     },

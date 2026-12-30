@@ -38,11 +38,21 @@ describe('Card/Base', () => {
     expect(body.classes()).toContain('bg-primary-surface')
   })
 
+  it('applies default neutral frame using the frame role', async () => {
+    const wrapper = await mountSuspended(CardBase, {
+      props: { intent: 'neutral', variant: 'default' },
+    })
+    expect(wrapper.find('[data-slot="card"]').classes()).toContain('border-neutral-border-frame')
+    expect(wrapper.find('.card-body').classes()).toContain('border-neutral-border-frame')
+  })
+
   it('applies subtle neutral frame and body classes', async () => {
     const wrapper = await mountSuspended(CardBase, {
       props: { intent: 'neutral', variant: 'subtle' },
     })
-    expect(wrapper.find('[data-slot="card"]').classes()).toContain('border-dashed')
+    expect(wrapper.find('[data-slot="card"]').classes()).not.toContain('border-dashed')
+    expect(wrapper.find('[data-slot="card"]').classes()).toContain('border')
+    expect(wrapper.find('[data-slot="card"]').classes()).toContain('border-neutral-border-subtle')
     expect(wrapper.find('.card-body').classes()).toContain('bg-neutral-surface-subtle')
     expect(wrapper.find('.card-body').classes()).not.toContain('border-l')
   })

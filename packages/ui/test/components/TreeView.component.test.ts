@@ -63,6 +63,46 @@ describe('UITreeView', () => {
     expect(wrapper.find('[data-part="branch-trigger"]').exists()).toBe(true)
   })
 
+  it('names checkboxes and branch triggers and keeps checkboxes out of focus order', async () => {
+    const wrapper = await mountSuspended(UITreeView, {
+      props: {
+        defaultExpandedValue: ['src'],
+        items: treeItems,
+        mode: 'checkbox',
+      },
+    })
+
+    const checkboxes = wrapper.findAll('[data-part="node-checkbox"]')
+    expect(checkboxes.map((checkbox) => checkbox.attributes('aria-label'))).toEqual([
+      'Toggle src',
+      'Toggle main.ts',
+      'Toggle app.vue',
+      'Toggle package.json',
+    ])
+    expect(checkboxes.every((checkbox) => checkbox.attributes('tabindex') === undefined)).toBe(true)
+
+    const trigger = wrapper.find('[data-part="branch-trigger"]')
+    expect(trigger.attributes('aria-label')).toBe('Collapse src')
+    expect(wrapper.find('[role="treeitem"][aria-label="src"]').exists()).toBe(true)
+    expect(wrapper.find('[data-part="branch-control"]').attributes('aria-label')).toBe('src')
+
+    await trigger.trigger('click')
+    await nextTick()
+
+    expect(trigger.attributes('aria-label')).toBe('Expand src')
+  })
+
+  it('names branch triggers in normal mode', async () => {
+    const wrapper = await mountSuspended(UITreeView, {
+      props: {
+        items: treeItems,
+      },
+    })
+
+    expect(wrapper.find('[data-part="branch-trigger"]').attributes('aria-label')).toBe('Expand src')
+    expect(wrapper.find('[data-part="branch-control"]').attributes('aria-label')).toBe('src')
+  })
+
   it('does not warn about checkbox indicator fallthrough attributes', async () => {
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
 

@@ -35,6 +35,7 @@ export interface ComboboxRootProps
 }
 
 const props = withDefaults(defineProps<ComboboxRootProps>(), {
+  composite: true,
   intent: 'primary',
   size: 'md',
   ui: undefined,

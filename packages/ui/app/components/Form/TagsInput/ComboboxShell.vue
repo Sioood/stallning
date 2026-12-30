@@ -10,6 +10,7 @@ import {
 } from '~/utils/Components/Form/Combobox/collection'
 import { resolveComboboxEnterMatch } from '~/utils/Components/Form/Combobox/match-item'
 
+import type { TagsInputRootBaseProps } from '@ark-ui/vue/tags-input'
 import type { ComboboxItem } from '~/utils/Components/Form/Combobox/context'
 import type {
   TagsInputIntent,
@@ -20,6 +21,10 @@ import type {
 defineOptions({ inheritAttrs: false })
 
 export interface TagsInputComboboxShellProps {
+  /** Id forwarded to the field root/label association (defaults to the input id). */
+  id?: string
+  /** Shared element ids; `label` names the field label, `input`/`control` wire the combobox input. */
+  ids?: TagsInputRootBaseProps['ids']
   items?: ComboboxItem[] | null
   label?: string
   helperText?: string
@@ -62,6 +67,8 @@ const props = withDefaults(defineProps<TagsInputComboboxShellProps>(), {
   emptyText: 'tagsInput.noOptions',
   error: undefined,
   helperText: undefined,
+  id: undefined,
+  ids: undefined,
   intent: 'primary',
   items: () => [],
   label: undefined,
@@ -96,13 +103,17 @@ const collection = computed(() => {
   return createComboboxCollection(filtered)
 })
 
-const { tagsInput, combobox } = useFormTagsInputCombobox({
+const { tagsInput, combobox, sharedIds } = useFormTagsInputCombobox({
   allowCustomValue: props.allowCustomValue,
   collection,
   combobox: {
     onInputValueChange: (details: ComboboxInputValueChangeDetails) => {
       inputValue.value = details.inputValue
     },
+  },
+  ids: {
+    control: props.ids?.control,
+    input: props.ids?.input ?? props.id,
   },
   tagsInput: {
     addOnPaste: props.addOnPaste,
@@ -186,9 +197,12 @@ const shellProps = computed<FormControlShellProps>(() => ({
   disabled: props.disabled,
   error: props.error,
   helperText: props.helperText,
+  id: props.id ?? sharedIds.input,
+  ids: props.ids ? { control: props.ids.control, label: props.ids.label } : undefined,
   intent: props.intent,
   invalid: props.invalid || String(props.error ?? '').length > 0,
   label: props.label,
+  labelAssociatesControl: true,
   readOnly: props.readOnly,
   required: props.required,
   size: props.size,

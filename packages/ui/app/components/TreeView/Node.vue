@@ -23,18 +23,33 @@ const chrome = inject(treeViewChromeKey, null)
 const resolvedMode = computed<TreeViewMode>(() => props.mode ?? chrome?.mode.value ?? 'normal')
 const isCheckboxMode = computed(() => resolvedMode.value === 'checkbox')
 const hasChildren = computed(() => (props.node.children?.length ?? 0) > 0)
+
+function branchToggleLabel(expanded: boolean, label: string) {
+  return expanded ? `Collapse ${label}` : `Expand ${label}`
+}
+
+function nodeCheckboxLabel(label: string) {
+  return `Toggle ${label}`
+}
 </script>
 
 <template>
   <UITreeViewNodeProvider :node="node" :index-path="indexPath">
     <UITreeViewNodeContext v-slot="nodeState">
-      <UITreeViewBranch v-if="hasChildren">
-        <UITreeViewBranchControl>
-          <UITreeViewNodeCheckbox v-if="isCheckboxMode" :disabled="nodeState.disabled">
+      <UITreeViewBranch v-if="hasChildren" :aria-label="node.label">
+        <UITreeViewBranchControl :aria-label="node.label">
+          <UITreeViewNodeCheckbox
+            v-if="isCheckboxMode"
+            :disabled="nodeState.disabled"
+            :aria-label="nodeCheckboxLabel(node.label)"
+          >
             <UITreeViewNodeCheckboxIndicator />
           </UITreeViewNodeCheckbox>
 
-          <UITreeViewBranchTrigger v-if="!isCheckboxMode">
+          <UITreeViewBranchTrigger
+            v-if="!isCheckboxMode"
+            :aria-label="branchToggleLabel(nodeState.expanded, node.label)"
+          >
             <UITreeViewBranchIndicator />
           </UITreeViewBranchTrigger>
 
@@ -47,7 +62,11 @@ const hasChildren = computed(() => (props.node.children?.length ?? 0) > 0)
             {{ node.label }}
           </UITreeViewBranchText>
 
-          <UITreeViewBranchTrigger v-if="isCheckboxMode" class="ms-auto">
+          <UITreeViewBranchTrigger
+            v-if="isCheckboxMode"
+            class="ms-auto"
+            :aria-label="branchToggleLabel(nodeState.expanded, node.label)"
+          >
             <UITreeViewBranchIndicator />
           </UITreeViewBranchTrigger>
 
@@ -66,9 +85,13 @@ const hasChildren = computed(() => (props.node.children?.length ?? 0) > 0)
         </UITreeViewBranchContent>
       </UITreeViewBranch>
 
-      <UITreeViewItem v-else-if="node.href" as-child>
+      <UITreeViewItem v-else-if="node.href" :aria-label="node.label" as-child>
         <NuxtLink :to="node.href" v-bind="attrs">
-          <UITreeViewNodeCheckbox v-if="isCheckboxMode" :disabled="nodeState.disabled">
+          <UITreeViewNodeCheckbox
+            v-if="isCheckboxMode"
+            :disabled="nodeState.disabled"
+            :aria-label="nodeCheckboxLabel(node.label)"
+          >
             <UITreeViewNodeCheckboxIndicator />
           </UITreeViewNodeCheckbox>
 
@@ -79,8 +102,12 @@ const hasChildren = computed(() => (props.node.children?.length ?? 0) > 0)
         </NuxtLink>
       </UITreeViewItem>
 
-      <UITreeViewItem v-else>
-        <UITreeViewNodeCheckbox v-if="isCheckboxMode" :disabled="nodeState.disabled">
+      <UITreeViewItem v-else :aria-label="node.label">
+        <UITreeViewNodeCheckbox
+          v-if="isCheckboxMode"
+          :disabled="nodeState.disabled"
+          :aria-label="nodeCheckboxLabel(node.label)"
+        >
           <UITreeViewNodeCheckboxIndicator />
         </UITreeViewNodeCheckbox>
 

@@ -23,6 +23,26 @@ describe('UIFormTagsInput', () => {
     expect(wrapper.find('input[data-part="input"]').attributes('placeholder')).toBe('Add tag…')
   })
 
+  it('associates the label and custom ids with the combobox input', async () => {
+    const wrapper = await mountSuspended(UIFormTagsInput, {
+      props: {
+        ids: { input: 'custom-tags-input', label: 'custom-tags-label' },
+        items,
+        label: 'Tags',
+        portalled: false,
+      },
+    })
+
+    await flushPromises()
+
+    const input = wrapper.find('input[data-part="input"]')
+    const label = wrapper.find('label')
+
+    expect(input.attributes('id')).toBe('custom-tags-input')
+    expect(label.attributes('id')).toBe('custom-tags-label')
+    expect(label.attributes('for')).toBe('custom-tags-input')
+  })
+
   it('renders existing tags as chips', async () => {
     const wrapper = await mountSuspended(UIFormTagsInput, {
       props: {

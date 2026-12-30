@@ -39,11 +39,16 @@ const invalid = computed(() => Boolean(chrome?.invalid.value ?? false))
 const disabled = computed(() => props.disabled ?? false)
 
 const checkboxProps = computed(() => pick(props, ['asChild']))
+
+// Ark sets `tabindex="-1"` on the checkbox; inside the branch trigger/control button that
+// makes the checkbox a focusable interactive descendant and triggers nested-interactive.
+// The tree item/control is the focus target; the checkbox stays pointer-operable.
+const checkboxAttrs = computed(() => ({ ...attrs, tabindex: undefined }))
 </script>
 
 <template>
   <ArkTreeView.NodeCheckbox
-    v-bind="{ ...checkboxProps, ...attrs }"
+    v-bind="{ ...checkboxProps, ...checkboxAttrs }"
     :class="cn(treeNodeCheckboxCVA({ intent, size, disabled, invalid }), ui?.root)"
   >
     <slot />

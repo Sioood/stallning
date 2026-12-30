@@ -21,6 +21,8 @@ export const formTagsInputComboboxPositioning = {
 
 export interface UseFormTagsInputComboboxOptions<T extends { label: string; value: string }> {
   collection: MaybeRefOrGetter<ListCollection<T>>
+  /** Shared ids for the tags input and combobox parts (keeps input/control paired). */
+  ids?: { control?: string; input?: string }
   tagsInput?: Omit<TagsInputRootProps, 'ids'>
   combobox?: Omit<ComboboxRootProps<T>, 'ids' | 'collection' | 'value' | 'selectionBehavior'>
   allowCustomValue?: boolean
@@ -43,8 +45,8 @@ export function useFormTagsInputCombobox<T extends { label: string; value: strin
 ): UseFormTagsInputComboboxReturn<T> {
   const uid = useId()
   const sharedIds = {
-    control: `tags-combobox-control_${uid}`,
-    input: `tags-combobox-input_${uid}`,
+    control: options.ids?.control ?? `tags-combobox-control_${uid}`,
+    input: options.ids?.input ?? `tags-combobox-input_${uid}`,
   }
 
   const tagsInput = useTagsInput({

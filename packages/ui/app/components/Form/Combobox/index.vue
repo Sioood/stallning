@@ -59,6 +59,7 @@ const inputValue = defineModel<string>('inputValue', { default: '' })
 const props = withDefaults(defineProps<ComboboxProps>(), {
   allowCustomValue: false,
   closeOnSelect: undefined,
+  composite: true,
   emptyText: 'combobox.noOptions',
   error: undefined,
   filterDebounceMs: 250,

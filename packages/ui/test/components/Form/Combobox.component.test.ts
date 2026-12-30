@@ -32,6 +32,25 @@ describe('UIFormCombobox', () => {
     expect(wrapper.find('input[data-part="input"]').attributes('placeholder')).toBe('Search…')
   })
 
+  it('renders options inside a listbox by default', async () => {
+    const wrapper = await mountSuspended(UIFormCombobox, {
+      props: {
+        items,
+        open: true,
+        portalled: false,
+      },
+    })
+
+    await flushPromises()
+
+    const content = wrapper.find('[data-part="content"]')
+    expect(content.attributes('role')).toBe('listbox')
+
+    const options = wrapper.findAll('[role="option"]')
+    expect(options.length).toBeGreaterThan(0)
+    expect(options[0]?.element.closest('[role="listbox"]')).toBe(content.element)
+  })
+
   it('filters and shows items when typing', async () => {
     const wrapper = await mountSuspended(UIFormCombobox, {
       props: {

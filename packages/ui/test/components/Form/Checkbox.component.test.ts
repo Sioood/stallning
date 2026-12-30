@@ -19,6 +19,18 @@ describe('UIFormCheckbox', () => {
     expect(hidden.attributes('name')).toBe('terms')
   })
 
+  it('applies focus-visible styling to the visible control', async () => {
+    const wrapper = await mountSuspended(Checkbox, {
+      props: {
+        label: 'Focus checkbox',
+        name: 'focus',
+      },
+    })
+
+    const control = wrapper.find('[data-scope="checkbox"][data-part="control"]')
+    expect(control.classes()).toContain('group-data-[focus-visible]:focus-ring')
+  })
+
   it('reflects checked state from modelValue', async () => {
     const wrapperChecked = await mountSuspended(Checkbox, {
       props: {

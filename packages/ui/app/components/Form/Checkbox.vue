@@ -186,7 +186,11 @@ const [DefineCheckboxControl, ReuseCheckboxControl] =
     >
       <ArkCheckbox.Control
         :class="
-          cn(checkboxControlCVA({ intent, size, disabled, invalid: invalidState }), ui?.control)
+          cn(
+            checkboxControlCVA({ intent, size, disabled, invalid: invalidState }),
+            'group-data-[focus-visible]:focus-ring',
+            ui?.control,
+          )
         "
       >
         <ArkCheckbox.Indicator

@@ -427,6 +427,8 @@ if (!isProvider.value && modelValue.value !== undefined) {
 }
 ```
 
+The public wrapper API is `v-model` / `modelValue`; consumers do not use `v-model:checked`.
+
 ### Collapsible — `open` vs `modelValue`
 
 `ArkCollapsible.Root` uses `open` (not `modelValue`) and emits `update:open`.
@@ -518,4 +520,4 @@ Before shipping any new Ark UI component, verify:
 - [ ] `rootProps` pick is complete — compare against Ark MCP `get_component_props` output
 - [ ] SegmentGroup/RadioGroup items include `ItemHiddenInput`
 - [ ] Ark `Positioner` / modal backdrop uses `useLayerZIndexRef` (Tailwind `z-*` alone is not enough)
-- [ ] Co-located `*.stories.ts` with **Playground** (Controls) + optional **Gallery** (`*.demo.vue`)
+- [ ] Co-located `*.stories.ts` with **Playground** (Controls) + optional **Gallery** (`*.demo.vue`); Storybook is the single showcase (page/bento previews under `apps/storybook/stories/**`, never a separate showcase app)

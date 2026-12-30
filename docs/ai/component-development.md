@@ -9,9 +9,21 @@ There are two distinct types of components in this library:
 
 ---
 
+## Check existing public components first
+
+Existing public design-system components and compositions are always the first priority:
+
+1. Inspect Storybook (`pnpm storybook` / `pnpm --filter @stallning/storybook-app dev`) and co-located stories (`packages/ui/app/components/**/*.stories.ts`).
+2. Read the SFC `<script setup>` props/types and public exports. Discover components from stories/types, the `UI*` auto-import convention, and explicit `~ui/app/components/...` imports — not from the gitignored generated `.nuxt/components.d.ts`.
+3. Reuse or compose the existing public component. Create a new component only when no equivalent exists; state the explicit justification in the change/story description.
+
+`Icon` is `@nuxt/icon`'s global component, not `UIIcon`. Storybook is the single showcase: add component stories beside sources and page/bento previews under `apps/storybook/stories/**`, never a separate showcase app.
+
+---
+
 ## Workflow
 
-1. Create component file in `packages/ui/app/components/`
+1. Check existing public components/Storybook first (above); create a component file in `packages/ui/app/components/` only when justified
 2. Create a co-located Storybook story in `packages/ui/app/components/` (`Name.stories.ts`, optional `Name.demo.vue`)
 3. Create component test in `packages/ui/test/components/`
 4. Run mutation testing if adding utils/composables logic
@@ -159,15 +171,17 @@ switch (entry.type) {
 
 ## File Naming
 
-| Type             | Location                                 | Convention                          |
-| ---------------- | ---------------------------------------- | ----------------------------------- |
-| Simple component | `app/components/Name.vue`                | PascalCase                          |
-| Feature folder   | `app/components/Name/index.vue`          | Folder + index                      |
-| Sub-component    | `app/components/Name/Part.vue`           | Internal only                       |
-| Storybook story  | `app/components/Name.stories.ts`         | CSF3: Playground + optional Gallery |
-| Storybook demo   | `app/components/Name.demo.vue`           | Optional Gallery showcase           |
-| Component test   | `test/components/Name.component.test.ts` | `.component.test.ts`                |
-| Unit test        | `test/utils/name.test.ts`                | `.test.ts`                          |
+| Type             | Location                                                        | Convention                          |
+| ---------------- | --------------------------------------------------------------- | ----------------------------------- |
+| Simple component | `app/components/Name.vue`                                       | PascalCase                          |
+| Feature folder   | `app/components/Name/index.vue`                                 | Folder + index                      |
+| Sub-component    | `app/components/Name/Part.vue`                                  | Internal only                       |
+| Storybook story  | `app/components/Name.stories.ts`                                | CSF3: Playground + optional Gallery |
+| Storybook demo   | `app/components/Name.demo.vue`                                  | Optional Gallery showcase           |
+| Page preview     | `apps/storybook/stories/NamePage.vue` + `.stories.ts`           | `Pages/...`, fullscreen             |
+| Bento scenario   | `apps/storybook/stories/bento/NameScenario.vue` + `.stories.ts` | `Bento/...`, padded                 |
+| Component test   | `test/components/Name.component.test.ts`                        | `.component.test.ts`                |
+| Unit test        | `test/utils/name.test.ts`                                       | `.test.ts`                          |
 
 ---
 
@@ -251,15 +265,17 @@ The `#inner-leading` slot places the select **inside** the shell border, sharing
 
 ## Storybook Convention
 
+Storybook is the single design-system and web showcase/reference: component stories, page previews, bento scenarios, and interactive examples. Preserve existing `Playground` stories.
+
 Storybook distinguishes **Docs** from individual **stories**:
 
-| Surface        | Role                                                                                    |
-| -------------- | --------------------------------------------------------------------------------------- |
-| **Docs**       | Autodocs page: props/description + every named story rendered as examples               |
-| **Playground** | Controllable story — tweak props in the Controls panel                                  |
-| **Gallery**    | Optional rich multi-section `*.demo.vue` (former Compodium example) — Controls disabled |
+| Surface        | Role                                                                      |
+| -------------- | ------------------------------------------------------------------------- |
+| **Docs**       | Autodocs page: props/description + every named story rendered as examples |
+| **Playground** | Controllable story — tweak props in the Controls panel                    |
+| **Gallery**    | Optional rich multi-section `*.demo.vue` showcase — Controls disabled     |
 
-Always set `meta.component` to the **real UI SFC** (not the demo). Tag with `autodocs`.
+For component stories, set `meta.component` to the **real UI SFC** (not the demo) and tag with `autodocs`. Page previews (`apps/storybook/stories/NamePage.vue` + `NamePage.stories.ts`) use `Pages/...` titles, `layout: 'fullscreen'`, and their preview SFC as `component` (preserved exception: `AccordionPage.stories.ts` keeps `UI/Accordion/Accordion`); bento scenarios (`apps/storybook/stories/bento/NameScenario.vue` + `*.stories.ts`) use `Bento/...`, `layout: 'padded'`, and the `bentoShell` decorator. Preview SFCs explicitly import DS components from `~ui/app/components/...`; do not put showcase-only SFCs in `packages/ui/app/components` (auto-imported as `UI*`). Interactive stories use `play` from `storybook/test`. Add new scenarios under `apps/storybook/stories/**`, never a separate showcase app.
 
 Controls are generated automatically from SFC props by `@stallning/storybook`'s own
 `vue-component-meta` pipeline (`docgen.ts` + `argTypesEnhancer.ts`); the framework's built-in
@@ -299,6 +315,10 @@ export const Playground: Story = {}
 /** Multi-section showcase. */
 export const Gallery = createGalleryStory(MyComponentDemo)
 ```
+
+### Known DS prop and accessibility pitfalls
+
+See the authoritative [public component discovery and API rules](../../packages/ui/AGENTS.md#public-component-discovery-and-api-rules) for variants/sizes, `UIAlert` type/intent, `UISwitch` `v-model`, per-component form-label mechanisms (`UIFormInput`, `UIFormSearchInput`, `UIFormSelect`, grouped `UIFormControlShell` fields), `UIProgress` accessible names, `UILink` attr forwarding, and `Icon` vs `UIIcon`. Component Storybook stories and SFC types remain the source of truth for current props; run `pnpm --filter @stallning/storybook-app test:storybook` for `play` interaction coverage (page/bento previews are shown by the main host `pnpm storybook` on port 6006; the web-only host on 6007 excludes them).
 
 For components that need slots in Playground, provide a `render` function:
 

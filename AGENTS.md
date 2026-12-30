@@ -8,6 +8,8 @@ Stallning is a **pnpm workspace monorepo** orchestrated with **Turborepo**. It c
 
 ## Principles
 
+- Existing public design-system components and compositions are always the first priority: inspect Storybook stories, public component exports/types, and `UI*` auto-imports before creating or duplicating a component. Create a new component only when no equivalent exists, and state the explicit justification in the change.
+- Storybook (`apps/storybook`) is the single design-system and web showcase/reference. Component stories live beside their sources (`packages/ui/app/components/**/*.stories.ts`, `apps/web/app/**/*.stories.ts`); page previews and bento scenarios live in `apps/storybook/stories/**`. Add showcases there, never a separate showcase app.
 - Prefer the simplest implementation that fully meets current requirements. Avoid speculative abstractions, config, and indirection.
 - Grow in layers: ship the smallest end-to-end version first; add capabilities on a working product. Never trade a working product for unfinished complexity.
 - Keep components modular and concerns separated.
@@ -29,12 +31,14 @@ Stallning is a **pnpm workspace monorepo** orchestrated with **Turborepo**. It c
 
 ```
 apps/web                 -> extends packages/ui
+apps/storybook           -> Storybook host (UI/web component stories, page previews, bento scenarios)
 packages/ui              -> extends packages/nuxt-essentials
 packages/nuxt-essentials -> base Nuxt layer (modules, i18n, PWA, security)
 packages/config/*        -> shared eslint, oxlint, typescript configs
 ```
 
 - `apps/` · `packages/` · `packages/config/` (eslint, oxlint, typescript)
+- **Showcase:** Storybook is the single reference for components, variants, states, interactive examples, page previews, and bento scenarios (`pnpm storybook`, port 6006)
 - **Runtime:** Nuxt 4, Vue 3, Pinia, VueUse, Ark UI, TanStack Form, Zod v4
 - **Styling:** Tailwind CSS v4 (Vite plugin), CVA (class-variance-authority), tailwind-merge
 - **Tooling:** pnpm 11+, Turborepo, ESLint (flat config), oxlint, oxfmt, Vitest, Playwright
@@ -111,6 +115,7 @@ Conventional commits enforced by commitlint:
 - **Component tests:** Vitest + `@nuxt/test-utils` + happy-dom for Vue components
 - **Visual regression:** Vitest Browser + Playwright for screenshot comparisons
 - **Mutation testing:** Stryker (incremental) on utils/composables only
+- **Storybook interactions:** CSF3 `play` functions run with `pnpm --filter @stallning/storybook-app test:storybook`
 - **E2E:** Playwright against built app (`pnpm build && pnpm preview`)
 - Coverage thresholds: 75% lines/statements, 65% branches
 
@@ -137,4 +142,5 @@ Detailed implementation guides for common workflows:
 - `.npmrc` uses targeted `public-hoist-pattern` — add new patterns if a dep can't be resolved
 - Tailwind needs full class strings (no dynamic interpolation like `bg-${color}-500`)
 - Security headers only apply in production (`NODE_ENV=production`)
-- Storybook hosts: `@stallning/storybook-app` (UI) and `@stallning/web` (`pnpm storybook`); shared config `@stallning/storybook`
+- Storybook: `pnpm storybook` or `pnpm --filter @stallning/storybook-app dev` → port 6006 (UI + web component stories, page previews, bento scenarios); web-only host `pnpm storybook:web` → port 6007 (web + UI component stories only); shared config `@stallning/storybook`
+- Before creating any UI component or page composition, check existing public exports and Storybook stories first; do not depend on gitignored `.nuxt/components.d.ts`

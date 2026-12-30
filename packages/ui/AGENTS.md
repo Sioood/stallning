@@ -4,12 +4,29 @@ Nuxt 4 design-system layer (`extends` `@stallning/nuxt-essentials`). Ark UI + Ta
 
 Guides: [component development](../../docs/ai/component-development.md) · [Ark UI](../../docs/ai/ark-ui-components.md) · [testing](../../docs/ai/testing.md)
 
+Storybook is the single design-system showcase/reference (`pnpm storybook` or `pnpm --filter @stallning/storybook-app dev`, port 6006); there is no separate showcase app. Component stories live beside sources as `*.stories.ts` (+ optional `*.demo.vue`); `Foundations/Tokens` covers palette, typography, surfaces, contrast audit, role index, and spacing.
+
+## Public component discovery and API rules
+
+- Existing public components and compositions are always first priority. Inspect co-located `*.stories.ts`, the SFC `<script setup>` props/types and public exports before creating anything; create a new component only when no equivalent exists, with an explicit justification.
+- Do not discover names from gitignored generated `.nuxt/components.d.ts`. Use Storybook stories, SFC types/exports, and the `UI*` auto-import convention (explicit `~ui/app/components/...` imports outside `app/` or in Storybook page/preview SFCs).
+- `Icon` is the global `@nuxt/icon` component, not `UIIcon`.
+- `UIButton`: `variant` is `default | subtle | ghost` (not `solid`/`outline`); intents are `neutral | primary | secondary | accent | info | warning | error | success`; sizes are `sm | md | lg`.
+- `UICardBase`: `size` is `sm | md | lg` (not `none`); `variant` is `default | subtle | strong | inverse`; intents are `neutral | primary | secondary | accent`.
+- `UIAlert`: `type` and `intent` accept `neutral | info | success | warning | error`; `type` drives the semantic icon and intent; `title` is required.
+- `UISwitch`: use `v-model` (`modelValue`), not `v-model:checked`.
+- Form labels and accessible names:
+  - `UIFormInput`: `label` alone works via Ark Field; `id`/`ids` are accepted props but not forwarded to the Ark field/input (silently ignored — do not rely on them for association); use `label`, `aria-label`, or a wrapping `<label>` to name the control.
+  - `UIFormSearchInput`: `label` works (forwarded to `UIFormInput`); `aria-label`/`id` attrs are dropped (`inheritAttrs: false` without `$attrs` bind) — use `label` or a wrapping `<label>`.
+  - `UIFormSelect`: visible `label` does NOT name the Ark trigger; pass `ids.label` plus an element with that id (or otherwise give the trigger an accessible name); `aria-label` on the component binds to the Ark root div, not the trigger.
+  - Grouped `UIFormControlShell` fields: one visible label cannot name multiple grouped controls; name each control explicitly.
+- `UIProgress` / `UIProgressCircular`: `label` is visible text only (i18n keys resolve) and no `aria-labelledby` links it to the progressbar; the progressbar accessible name/value string comes from `translations.value` (Ark defaults format the value) — pass `:translations="{ value: () => '…' }"` to name it.
+- `UILink` forwards fallthrough attrs (`class`, `aria-*`, `data-*`, listeners); `to`, `external`, `intent`, `variant` (`default | ghost`) are the wrapper API.
 - Interactive: Ark Root by default; pass `:value` (from `useXxx()`) for RootProvider; forward attrs via `splitArkAttrs`
 - Style with semantic tokens + CVA + `cn()`; Tailwind full class strings only; optional `ui` slot overrides
 - Forms: Zod → `useSchemaForm` / `<UIForm>`; icons `tabler:*`; images via `<NuxtImg>`
 - Discriminated unions + `assertNever`; export types from `<script setup>`; `defineModel` for two-way state
 - Prefer VueUse over custom DOM/reactivity helpers; Storybook stories co-located as `*.stories.ts` (+ optional `*.demo.vue`)
-- Design system Storybook: `pnpm --filter @stallning/storybook-app dev`
 - Tests in `test/` (unit/component/visual); mutation on utils/composables (`pnpm mutation`)
 
 ## Colour tokens are generated — never hand-edit them
@@ -31,8 +48,9 @@ pnpm --filter @stallning/ui tokens:check   # verify (also runs in CI via verify.
   themes clear their WCAG floors from the same eleven stops.
 - Floors are asserted in `test/tokens/contrast.test.ts` — a value change that drops any
   text/surface pair below AA fails the unit suite.
-- The generator also emits `.playground/app/utils/token-index.generated.ts` (which roles read
-  each stop), consumed by the playground's `ColorSwatch`.
+- The generator also emits `app/components/Foundations/token-index.generated.ts` (which roles
+  read each stop), consumed by `Foundations/RoleIndex.demo.vue` and shown in the
+  `Foundations/Tokens` → `RoleIndex` Storybook story.
 - Scalars (radius, type scale, elevation, motion, z-index, scrim) are hand-written in the same
   `@theme` block, outside the markers.
 

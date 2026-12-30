@@ -15,6 +15,7 @@ const pressed = ref(false)
           v-for="intent in intents"
           :key="intent"
           :intent
+          :aria-label="`${intent[0].toUpperCase()}${intent.slice(1)} notifications`"
           active-background
           @pressed-change="(d: boolean) => console.log('pressedChange', intent, d)"
         >
@@ -28,7 +29,14 @@ const pressed = ref(false)
     <section class="flex flex-col gap-4">
       <h3 class="text-lg font-bold">Sizes</h3>
       <div class="flex flex-wrap items-center gap-4">
-        <UIToggle v-for="size in sizes" :key="size" :size active-background intent="primary">
+        <UIToggle
+          v-for="size in sizes"
+          :key="size"
+          :size
+          :aria-label="`${size === 'sm' ? 'Small' : size === 'md' ? 'Medium' : 'Large'} star`"
+          active-background
+          intent="primary"
+        >
           <template #on><Icon name="tabler:star-filled" class="size-full" /></template>
           <template #off><Icon name="tabler:star" class="size-full" /></template>
         </UIToggle>
@@ -41,14 +49,14 @@ const pressed = ref(false)
       <div class="flex flex-wrap gap-6">
         <div class="flex flex-col gap-1">
           <span class="txt-caption text-neutral-text-subtle">Default (no background)</span>
-          <UIToggle>
+          <UIToggle aria-label="Toggle visibility">
             <template #on><Icon name="tabler:eye-off" class="size-5" /></template>
             <template #off><Icon name="tabler:eye" class="size-5" /></template>
           </UIToggle>
         </div>
         <div class="flex flex-col gap-1">
           <span class="txt-caption text-neutral-text-subtle">Disabled</span>
-          <UIToggle disabled :model-value="true">
+          <UIToggle aria-label="Locked state" disabled :model-value="true">
             <template #on><Icon name="tabler:lock" class="size-5" /></template>
             <template #off><Icon name="tabler:lock-open" class="size-5" /></template>
           </UIToggle>
@@ -69,6 +77,7 @@ const pressed = ref(false)
       <div class="flex items-center gap-3">
         <UIToggle
           v-model="pressed"
+          aria-label="Toggle microphone"
           active-background
           intent="accent"
           @pressed-change="(d: boolean) => console.log('pressedChange', d)"
@@ -84,15 +93,15 @@ const pressed = ref(false)
     <section class="flex flex-col gap-4">
       <h3 class="text-lg font-bold">Join Group</h3>
       <div class="join">
-        <UIToggle class="join-item" active-background>
+        <UIToggle class="join-item" aria-label="Bold" active-background>
           <template #on><Icon name="tabler:bold" class="size-4" /></template>
           <template #off><Icon name="tabler:bold" class="size-4" /></template>
         </UIToggle>
-        <UIToggle class="join-item" active-background>
+        <UIToggle class="join-item" aria-label="Italic" active-background>
           <template #on><Icon name="tabler:italic" class="size-4" /></template>
           <template #off><Icon name="tabler:italic" class="size-4" /></template>
         </UIToggle>
-        <UIToggle class="join-item" active-background>
+        <UIToggle class="join-item" aria-label="Underline" active-background>
           <template #on><Icon name="tabler:underline" class="size-4" /></template>
           <template #off><Icon name="tabler:underline" class="size-4" /></template>
         </UIToggle>

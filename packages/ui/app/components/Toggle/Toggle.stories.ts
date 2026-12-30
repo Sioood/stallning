@@ -1,3 +1,5 @@
+import { expect, within } from 'storybook/test'
+
 import { createGalleryStory } from '~/utils/storybook'
 
 import Component from './index.vue'
@@ -39,4 +41,28 @@ export const Playground: Story = {
 }
 
 /** Multi-section showcase (former Compodium example). */
-export const Gallery = createGalleryStory(ToggleDemo)
+export const Gallery: Story = {
+  ...createGalleryStory(ToggleDemo),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const names = [
+      'Neutral notifications',
+      'Primary notifications',
+      'Secondary notifications',
+      'Accent notifications',
+      'Small star',
+      'Medium star',
+      'Large star',
+      'Toggle visibility',
+      'Locked state',
+      'Toggle microphone',
+      'Bold',
+      'Italic',
+      'Underline',
+    ]
+
+    for (const name of names) {
+      await expect(canvas.getByRole('button', { name })).toBeInTheDocument()
+    }
+  },
+}

@@ -15,11 +15,11 @@ const accountUser = { name: 'Marie Dupont' }
 const accountMenuItems: MenuListEntry[] = [
   {
     items: [
-      { label: 'Profile', to: '/previews', type: 'item', value: 'profile' },
-      { label: 'Settings', to: '/previews/bento', type: 'item', value: 'settings' },
+      { label: 'Profile', type: 'item', value: 'profile' },
+      { label: 'Settings', type: 'item', value: 'settings' },
       { label: 'Billing', type: 'item', value: 'billing' },
       { label: 'Notifications', type: 'item', value: 'notifications' },
-      { label: 'Help & support', to: '/previews', type: 'item', value: 'help' },
+      { label: 'Help & support', type: 'item', value: 'help' },
     ],
     label: accountUser.name,
     type: 'group',

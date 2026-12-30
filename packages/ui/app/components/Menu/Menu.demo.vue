@@ -170,13 +170,6 @@ const actionItems = computed<MenuListEntry[]>(() => [
         type: 'item',
         value: 'github',
       },
-      {
-        label: 'Playground',
-        onSelect: () => logAction('open-previews'),
-        to: '/previews',
-        type: 'item',
-        value: 'previews',
-      },
     ],
     label: 'Links',
     type: 'group',
@@ -281,14 +274,12 @@ const accountMenuItems = computed<MenuListEntry[]>(() => [
       {
         label: 'Profile',
         onSelect: () => logAction('account-profile'),
-        to: '/previews',
         type: 'item',
         value: 'profile',
       },
       {
         label: 'Settings',
         onSelect: () => logAction('account-settings'),
-        to: '/previews/bento',
         type: 'item',
         value: 'settings',
       },
@@ -307,7 +298,6 @@ const accountMenuItems = computed<MenuListEntry[]>(() => [
       {
         label: 'Help & support',
         onSelect: () => logAction('account-help'),
-        to: '/previews',
         type: 'item',
         value: 'help',
       },

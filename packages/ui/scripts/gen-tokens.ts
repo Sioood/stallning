@@ -106,9 +106,9 @@ function replaceRegion(source: string, region: string, lines: string[]): string 
 }
 
 /**
- * Reverse index: which roles consume each stop, per theme. The playground renders this
- * so its swatch documentation cannot drift from the tokens (the hand-written version it
- * replaced conflated the light and dark mappings).
+ * Reverse index: which roles consume each stop, per theme. The Storybook role index
+ * renders this so its swatch documentation cannot drift from the tokens (the
+ * hand-written version it replaced conflated the light and dark mappings).
  */
 function emitTokenIndex(): string {
   const build = (theme: Theme) => {

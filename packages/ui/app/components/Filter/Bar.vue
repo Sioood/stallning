@@ -141,7 +141,7 @@ const filterIcon = computed(() =>
   hasActiveFilters.value ? 'tabler:filter-check' : 'tabler:filter',
 )
 
-const controlHeightClass = computed(() => (props.size === 'sm' ? 'h-7' : 'h-8'))
+const controlHeightClass = computed(() => (props.size === 'sm' ? 'h-8' : 'h-10'))
 
 const searchRef = ref<UIFormSearchInputExpose | null>(null)
 
@@ -181,7 +181,7 @@ defineExpose<UIFilterBarExpose>({
         :placeholder="searchSchema?.placeholder"
         :show-pending="showSearchPending"
         :size
-        :ui="{ root: 'min-w-0 flex-1', shell: controlHeightClass }"
+        :ui="{ root: 'min-w-0 flex-1' }"
         @update:model-value="setFieldValue(searchKey, $event)"
       />
 
@@ -219,7 +219,6 @@ defineExpose<UIFilterBarExpose>({
               :placeholder="searchSchema?.placeholder"
               :show-pending="showSearchPending"
               size="sm"
-              :ui="{ shell: 'h-7' }"
               @update:model-value="setFieldValue(searchKey, $event)"
             />
 
@@ -263,7 +262,6 @@ defineExpose<UIFilterBarExpose>({
         :placeholder="searchSchema?.placeholder"
         :show-pending="showSearchPending"
         :size
-        :ui="{ shell: controlHeightClass }"
         @update:model-value="setFieldValue(searchKey, $event)"
       />
 

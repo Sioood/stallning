@@ -4,9 +4,9 @@ import type { SelectIntent, SelectSize } from './context'
 
 export const selectRootCVA = cva('relative flex w-full flex-col gap-1')
 
-export const selectControlCVA = cva('flex items-center gap-1')
+export const selectControlCVA = cva('flex items-center gap-1 self-stretch')
 
-export const selectTriggerCVA = cva('w-full justify-between active:scale-100', {
+export const selectTriggerCVA = cva('w-full justify-between self-stretch active:scale-100', {
   variants: {
     intent: {
       accent: '',

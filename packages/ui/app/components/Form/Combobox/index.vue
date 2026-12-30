@@ -158,7 +158,7 @@ const shellProps = computed<FormControlShellProps>(() => ({
   required: props.required,
   size: props.size,
   ui: {
-    shell: cn('px-1 py-0.5', props.ui?.control),
+    shell: cn('px-1 py-0', props.ui?.control),
   },
 }))
 

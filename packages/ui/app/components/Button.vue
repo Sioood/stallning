@@ -11,6 +11,7 @@ import { cn } from '~ui/app/utils/cn'
 import { pick } from '~ui/app/utils/object'
 
 import { buttonCVA as button } from '~/utils/Components/Button/variants'
+import { controlHeightBySize } from '~/utils/Components/controlHeight'
 
 import Link from './Link.vue'
 
@@ -112,9 +113,9 @@ const rootClass = computed(() =>
     }),
     'rounded-[1px] focus-visible:focus-ring focus-visible:max-sm:outline-2! focus-visible:max-sm:outline-offset-2! focus-visible:max-sm:outline-primary-border-strong! focus-visible:max-sm:outline-solid! focus-visible:forced-colors:[outline:2px_solid_Highlight]! focus-visible:forced-colors:outline-offset-2',
     {
-      lg: 'min-h-12 gap-2 px-4',
-      md: 'min-h-10 gap-2 px-3',
-      sm: 'min-h-8 gap-1 px-2',
+      lg: `${controlHeightBySize.lg} gap-2 px-4`,
+      md: `${controlHeightBySize.md} gap-2 px-3`,
+      sm: `${controlHeightBySize.sm} gap-1 px-2`,
     }[props.size ?? 'md'],
     attrs.class as ClassValue,
     props.ui?.root,

@@ -228,7 +228,7 @@ defineExpose({
               size="sm"
               icon-only
               :disabled="disabled || readOnly"
-              :ui="{ root: 'flex-1 gap-0! rounded-none px-0.5! py-0! join-item' }"
+              :ui="{ root: 'flex-1 min-h-0 gap-0! rounded-none px-0.5! py-0! join-item' }"
               icon="tabler:chevron-up"
             />
           </ArkNumberInput.IncrementTrigger>
@@ -240,7 +240,7 @@ defineExpose({
               size="sm"
               icon-only
               :disabled="disabled || readOnly"
-              :ui="{ root: 'flex-1 gap-0! rounded-none px-0.5! py-0! join-item' }"
+              :ui="{ root: 'flex-1 min-h-0 gap-0! rounded-none px-0.5! py-0! join-item' }"
               icon="tabler:chevron-down"
             />
           </ArkNumberInput.DecrementTrigger>

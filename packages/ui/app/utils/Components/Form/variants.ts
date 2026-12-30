@@ -1,5 +1,7 @@
 import { cva } from 'class-variance-authority'
 
+import { controlHeightBySize } from '~/utils/Components/controlHeight'
+
 import type { FormFieldIntent, FormFieldSize } from './context'
 
 /**
@@ -80,9 +82,9 @@ export const controlShellCVA = cva('flex w-full min-w-0 items-center gap-0.5', {
       true: 'border-error-border!',
     },
     size: {
-      lg: 'rounded-xs border',
-      md: 'rounded-xs border',
-      sm: 'rounded-xs border',
+      lg: `rounded-xs border ${controlHeightBySize.lg}`,
+      md: `rounded-xs border ${controlHeightBySize.md}`,
+      sm: `rounded-xs border ${controlHeightBySize.sm}`,
     } satisfies Record<FormFieldSize, string>,
   },
 })

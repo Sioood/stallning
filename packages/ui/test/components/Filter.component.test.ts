@@ -89,28 +89,61 @@ describe('UIFilterBar', () => {
     vi.unstubAllGlobals()
   })
 
-  it('aligns search, select and toggle-group to the same control height', async () => {
+  it.each([
+    { size: 'sm', minHeight: 'min-h-8', height: 'h-8' },
+    { size: 'md', minHeight: 'min-h-10', height: 'h-10' },
+  ] as const)(
+    'aligns search, select and toggle-group to the $size control height',
+    async ({ size, minHeight, height }) => {
+      vi.stubGlobal('useBreakpoints', () => ({
+        greaterOrEqual: () => ref(true),
+      }))
+
+      const wrapper = await mountSuspended(FilterBar, {
+        props: {
+          layout: ['search', 'status', 'premium', 'category'],
+          schema,
+          size,
+        },
+      })
+
+      const searchShell = wrapper.find('input[inputmode="search"]').element.parentElement
+      expect(searchShell?.className).toContain(minHeight)
+
+      const selectTrigger = wrapper.find('[data-part="trigger"]')
+      expect(selectTrigger.classes()).toContain('h-full')
+      expect(selectTrigger.classes()).toContain('py-0')
+
+      const toggleGroup = wrapper.find('.join')
+      expect(toggleGroup.classes()).toContain(height)
+
+      vi.unstubAllGlobals()
+    },
+  )
+
+  it('aligns an lg-sized filter field to 48px', async () => {
     vi.stubGlobal('useBreakpoints', () => ({
       greaterOrEqual: () => ref(true),
     }))
 
+    const lgSchema = {
+      ...schema,
+      category: {
+        ...schema.category,
+        props: { ...schema.category.props, size: 'lg' as const },
+      },
+    } satisfies FilterSchema<Row>
+
     const wrapper = await mountSuspended(FilterBar, {
       props: {
-        layout: ['search', 'status', 'premium', 'category'],
-        schema,
-        size: 'md',
+        layout: ['category'],
+        schema: lgSchema,
+        size: 'sm',
       },
     })
 
-    const searchShell = wrapper.find('input[inputmode="search"]').element.parentElement
-    expect(searchShell?.className).toContain('h-8')
-
-    const selectTrigger = wrapper.find('[data-part="trigger"]')
-    expect(selectTrigger.classes()).toContain('h-full')
-    expect(selectTrigger.classes()).toContain('py-0')
-
     const toggleGroup = wrapper.find('.join')
-    expect(toggleGroup.classes()).toContain('h-8')
+    expect(toggleGroup.classes()).toContain('h-12')
 
     vi.unstubAllGlobals()
   })

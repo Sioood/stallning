@@ -39,12 +39,12 @@ const resolvedSize = computed((): FilterFieldSize => {
 
 const controlHeightClass = computed(() => {
   if (resolvedSize.value === 'sm') {
-    return 'h-7'
+    return 'h-8'
   }
   if (resolvedSize.value === 'lg') {
-    return 'h-9'
+    return 'h-12'
   }
-  return 'h-8'
+  return 'h-10'
 })
 
 const portalled = computed(() => {
@@ -81,7 +81,7 @@ const fieldRootClass = computed(() => {
     v-bind="config.props ?? {}"
     :size="resolvedSize"
     :class="fieldRootClass"
-    :ui="{ control: controlHeightClass, trigger: 'h-full py-0' }"
+    :ui="{ trigger: 'h-full py-0' }"
   />
 
   <UISwitch

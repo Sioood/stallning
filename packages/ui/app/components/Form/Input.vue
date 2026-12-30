@@ -156,7 +156,7 @@ defineExpose({
         aria-label="Clear input"
         :disabled="disabled || readOnly"
         :ui="{
-          root: 'h-full',
+          root: 'h-full min-h-0',
         }"
         @click="modelValue = ''"
       />

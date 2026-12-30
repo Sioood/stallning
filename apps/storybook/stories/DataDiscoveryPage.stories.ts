@@ -27,12 +27,12 @@ export const Default: Story = {}
 export const SearchFilterAndBrowse: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const range24h = canvas.getByRole('button', { name: '24h' })
-    const range7d = canvas.getByRole('button', { name: '7d' })
-    await expect(range24h).toHaveAttribute('aria-pressed', 'true')
+    const range24h = canvas.getByRole('radio', { name: '24h' })
+    const range7d = canvas.getByRole('radio', { name: '7d' })
+    await expect(range24h).toBeChecked()
     await userEvent.click(range7d)
-    await expect(range7d).toHaveAttribute('aria-pressed', 'true')
-    await expect(range24h).toHaveAttribute('aria-pressed', 'false')
+    await expect(range7d).toBeChecked()
+    await expect(range24h).not.toBeChecked()
 
     const search = canvas.getByRole('searchbox', { name: 'Search orders' })
 
@@ -42,15 +42,19 @@ export const SearchFilterAndBrowse: Story = {
     await expect(canvas.queryByText('Maya Chen')).not.toBeInTheDocument()
     await userEvent.clear(search)
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Processing' }))
+    await userEvent.click(canvas.getByRole('radio', { name: 'Processing' }))
+    await expect(canvas.getByRole('radio', { name: 'Processing' })).toBeChecked()
     await expect(canvas.getByText('Noah Williams')).toBeVisible()
     await expect(canvas.queryByText('Maya Chen')).not.toBeInTheDocument()
 
-    await userEvent.click(canvas.getByRole('button', { name: 'All' }))
+    await userEvent.click(canvas.getByRole('radio', { name: 'All' }))
     await userEvent.click(canvas.getByRole('button', { name: 'Orders page 2' }))
     await expect(canvas.getByText('Iris Park')).toBeVisible()
 
-    await userEvent.selectOptions(canvas.getByRole('combobox', { name: 'Filter traces' }), 'Errors')
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Filter traces' }))
+    const errorsOption = canvasElement.querySelector('[data-part="item"][data-value="Errors"]')
+    if (!errorsOption) throw new Error('Errors trace option was not rendered.')
+    await userEvent.click(errorsOption)
     await expect(canvas.getByText('POST /v1/checkout/confirm')).toBeVisible()
     await expect(canvas.queryByText('GET /v2/catalog/items')).not.toBeInTheDocument()
 

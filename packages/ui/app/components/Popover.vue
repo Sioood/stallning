@@ -102,7 +102,7 @@ const popoverDescriptionCVA = cva('', {
     } satisfies Record<PopoverSize, string>,
   },
 })
-const popoverCloseCVA = cva('absolute top-1 right-1')
+const popoverCloseCVA = cva('absolute top-1 right-1 h-8')
 
 type PopoverCVAProps = VariantProps<typeof popoverContentCVA>
 
@@ -209,7 +209,7 @@ const positionerRef = useFloatingLayerPositionerRef()
         :popover="popover"
         :trigger-value="popoverTriggerValue(popover)"
       >
-        <ArkPopover.Trigger>
+        <ArkPopover.Trigger as-child>
           <slot name="trigger">
             <UIButton type="button" variant="subtle" intent="neutral">Open popover</UIButton>
           </slot>
@@ -234,6 +234,7 @@ const positionerRef = useFloatingLayerPositionerRef()
 
           <ArkPopover.CloseTrigger
             v-if="showCloseTrigger"
+            as-child
             :class="cn(popoverCloseCVA(), ui?.closeTrigger)"
           >
             <slot name="close-trigger">

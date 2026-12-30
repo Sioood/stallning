@@ -151,7 +151,7 @@ export const buttonCVA = cva('inline-flex h-full items-center justify-center', {
   ],
   variants: {
     disabled: {
-      false: 'cursor-pointer active:motion-safe:scale-97',
+      false: 'cursor-pointer',
       true: 'cursor-not-allowed',
     },
     intent: {

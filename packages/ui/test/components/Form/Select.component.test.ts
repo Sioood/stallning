@@ -11,6 +11,18 @@ const items = [
 ]
 
 describe('UIFormSelect', () => {
+  it('does not scale down the trigger on activation', async () => {
+    const wrapper = await mountSuspended(UIFormSelect, {
+      props: {
+        items,
+        portalled: false,
+      },
+    })
+
+    const trigger = wrapper.find('button[data-part="trigger"]')
+    expect(trigger.classes()).not.toContain('active:motion-safe:scale-97')
+  })
+
   it('renders the label and placeholder', async () => {
     const wrapper = await mountSuspended(UIFormSelect, {
       props: {

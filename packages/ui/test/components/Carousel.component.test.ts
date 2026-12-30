@@ -246,6 +246,50 @@ describe('UICarouselRoot (manual composition)', () => {
     expect(wrapper.find('[data-testid="carousel-root"]').exists()).toBe(true)
   })
 
+  it('uses group semantics when the root has no accessible name', async () => {
+    const wrapper = await mountSuspended(carouselRootHarness())
+    const root = wrapper.find('[data-testid="carousel-root"]')
+
+    expect(root.attributes('role')).toBe('group')
+    expect(wrapper.findAll('[role="region"]')).toHaveLength(0)
+  })
+
+  it('keeps region semantics and the supplied name on a named root', async () => {
+    const wrapper = await mountSuspended(carouselRootHarness({ 'aria-label': 'Featured products' }))
+    const root = wrapper.find('[data-testid="carousel-root"]')
+
+    expect(root.attributes('role')).toBe('region')
+    expect(root.attributes('aria-label')).toBe('Featured products')
+  })
+
+  it('keeps region semantics when the root is named with aria-labelledby', async () => {
+    const wrapper = await mountSuspended(
+      carouselRootHarness({ 'aria-labelledby': 'carousel-label' }),
+    )
+    const root = wrapper.find('[data-testid="carousel-root"]')
+
+    expect(root.attributes('role')).toBe('region')
+    expect(root.attributes('aria-labelledby')).toBe('carousel-label')
+  })
+
+  it('does not create duplicate landmarks for unnamed sibling roots', async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'UnnamedCarouselSiblingsHarness',
+        setup() {
+          return () =>
+            h('div', {}, [
+              h(UICarouselRoot, { 'data-testid': 'first-carousel-root', slideCount: 1 }),
+              h(UICarouselRoot, { 'data-testid': 'second-carousel-root', slideCount: 1 }),
+            ])
+        },
+      }),
+    )
+
+    expect(wrapper.findAll('[role="group"]')).toHaveLength(2)
+    expect(wrapper.findAll('[role="region"]')).toHaveLength(0)
+  })
+
   it('navigates via next trigger', async () => {
     const wrapper = await mountSuspended(carouselRootHarness())
 

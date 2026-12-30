@@ -96,6 +96,9 @@ const rootProps = computed(() => {
 })
 
 const arkAttrs = computed(() => splitArkAttrs(attrs))
+const rootRole = computed<'group' | 'region'>(() =>
+  arkAttrs.value['aria-label'] || arkAttrs.value['aria-labelledby'] ? 'region' : 'group',
+)
 
 const rootBindings = computed(() => {
   const base: Record<string, unknown> = {
@@ -106,6 +109,7 @@ const rootBindings = computed(() => {
       arkAttrs.value.class as ClassValue,
       props.ui?.root,
     ),
+    role: rootRole.value,
   }
 
   if (!isProvider.value && page.value !== undefined) {

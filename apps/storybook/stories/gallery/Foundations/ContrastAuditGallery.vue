@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { contrastRatio, gradeRatio, resolveToken } from './contrast'
-import { useDocumentTheme } from './useDocumentTheme'
+import { contrastRatio, gradeRatio, resolveToken } from '~ui/app/components/Foundations/contrast'
+import { useDocumentTheme } from '~ui/app/components/Foundations/useDocumentTheme'
 
 /**
  * Live WCAG audit of the role tokens, measured from the rendered theme.

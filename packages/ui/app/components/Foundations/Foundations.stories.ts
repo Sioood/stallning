@@ -2,11 +2,11 @@ import { expect, userEvent, waitFor } from 'storybook/test'
 
 import { createGalleryStory } from '~/utils/storybook'
 
-import ContrastAuditDemo from './ContrastAudit.demo.vue'
-import PaletteDemo from './Palette.demo.vue'
-import RoleIndexDemo from './RoleIndex.demo.vue'
-import SurfaceDemo from './Surface.demo.vue'
-import TypographyDemo from './Typography.demo.vue'
+import ContrastAuditGallery from '../../../../../apps/storybook/stories/gallery/Foundations/ContrastAuditGallery.vue'
+import PaletteGallery from '../../../../../apps/storybook/stories/gallery/Foundations/PaletteGallery.vue'
+import RoleIndexGallery from '../../../../../apps/storybook/stories/gallery/Foundations/RoleIndexGallery.vue'
+import SurfaceGallery from '../../../../../apps/storybook/stories/gallery/Foundations/SurfaceGallery.vue'
+import TypographyGallery from '../../../../../apps/storybook/stories/gallery/Foundations/TypographyGallery.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
 
@@ -19,28 +19,28 @@ import type { Meta, StoryObj } from '@storybook/vue3'
  * mapping is not a mirror; `RoleIndex` lists which roles read each stop per theme.
  */
 const meta = {
-  component: PaletteDemo,
+  component: PaletteGallery,
   parameters: {
     controls: { disable: true },
   },
   tags: ['autodocs'],
   title: 'Foundations/Tokens',
-} satisfies Meta<typeof PaletteDemo>
+} satisfies Meta<typeof PaletteGallery>
 
 export default meta
 
 /** Surfaces, role tokens per family, and the raw stop scale. */
-export const Palette = createGalleryStory<typeof meta>(PaletteDemo)
+export const Palette = createGalleryStory<typeof meta>(PaletteGallery)
 
 /** The `txt-*` ramp plus the monospace register. */
-export const Typography = createGalleryStory<typeof meta>(TypographyDemo)
+export const Typography = createGalleryStory<typeof meta>(TypographyGallery)
 
 /** Radius, elevation, motion, the paper decorations and spacing. */
 export const Surfaces: StoryObj<typeof meta> = {
-  ...createGalleryStory<typeof meta>(SurfaceDemo),
+  ...createGalleryStory<typeof meta>(SurfaceGallery),
   play: async ({ canvasElement }) => {
     const button = canvasElement.querySelector<HTMLButtonElement>('button')
-    if (!button) throw new Error('Surface demo action button not found')
+    if (!button) throw new Error('Surface gallery action button not found')
 
     await userEvent.tab()
     await expect(button).toHaveFocus()
@@ -51,7 +51,7 @@ export const Surfaces: StoryObj<typeof meta> = {
 
 /** Live WCAG audit per role family, re-measured when the theme changes. */
 export const Contrast: StoryObj<typeof meta> = {
-  ...createGalleryStory<typeof meta>(ContrastAuditDemo),
+  ...createGalleryStory<typeof meta>(ContrastAuditGallery),
   play: async ({ canvasElement }) => {
     const FAMILIES = [
       'primary',
@@ -132,7 +132,7 @@ export const Contrast: StoryObj<typeof meta> = {
 
 /** Role tokens reading each palette stop, refreshed when the theme changes. */
 export const RoleIndex: StoryObj<typeof meta> = {
-  ...createGalleryStory<typeof meta>(RoleIndexDemo),
+  ...createGalleryStory<typeof meta>(RoleIndexGallery),
   play: async ({ canvasElement }) => {
     const trigger = canvasElement.querySelector<HTMLButtonElement>(
       'button[aria-label="primary 900"]',

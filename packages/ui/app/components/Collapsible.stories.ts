@@ -1,6 +1,7 @@
 import { createGalleryStory } from '~/utils/storybook'
 
-import CollapsibleDemo from './Collapsible.demo.vue'
+import CollapsibleGallery from '../../../../apps/storybook/stories/gallery/CollapsibleGallery.vue'
+
 import Component from './Collapsible.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -31,5 +32,5 @@ export const Playground: Story = {
   }),
 }
 
-/** Multi-section showcase (former Compodium example). */
-export const Gallery = createGalleryStory(CollapsibleDemo)
+/** Multi-section showcase (Storybook gallery fixture). */
+export const Gallery = createGalleryStory(CollapsibleGallery)

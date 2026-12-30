@@ -1,6 +1,7 @@
 import { createGalleryStory } from '~/utils/storybook'
 
-import LinkDemo from './Link.demo.vue'
+import LinkGallery from '../../../../apps/storybook/stories/gallery/LinkGallery.vue'
+
 import Component from './Link.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -28,5 +29,5 @@ export const Playground: Story = {
   }),
 }
 
-/** Multi-section showcase (former Compodium example). */
-export const Gallery = createGalleryStory(LinkDemo)
+/** Multi-section showcase (Storybook gallery fixture). */
+export const Gallery = createGalleryStory(LinkGallery)

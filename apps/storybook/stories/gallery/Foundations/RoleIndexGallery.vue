@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ROLE_INDEX } from './token-index.generated'
-import { useDocumentTheme } from './useDocumentTheme'
+import { ROLE_INDEX } from '~ui/app/components/Foundations/token-index.generated'
+import { useDocumentTheme } from '~ui/app/components/Foundations/useDocumentTheme'
 
 /**
  * Which role tokens read each palette stop, taken from the generated index so this

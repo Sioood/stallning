@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useRuntimeConfig } from '#app'
 import { cva } from 'class-variance-authority'
+import { mergeProps, useAttrs } from 'vue'
 
 import type { NuxtLinkProps } from '#app'
 import type { ClassValue } from 'vue'
@@ -81,30 +82,53 @@ const href = computed(() => {
   if (typeof to === 'string') return to
   return to?.toString() ?? ''
 })
+
+const attrs = useAttrs()
+const internalProps = new Set(['custom', 'external', 'intent', 'styled', 'ui', 'variant'])
+
+const nuxtLinkProps = computed(() => {
+  const forwardable: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(props)) {
+    if (internalProps.has(key)) continue
+    forwardable[key] = value
+  }
+  return forwardable
+})
+
+const externalAttrs = computed(() =>
+  mergeProps(attrs, {
+    class: linkClass.value,
+    href: href.value,
+    rel: linkRel.value,
+    target: linkTarget.value,
+  }),
+)
+
+const linkAttrs = computed(() =>
+  mergeProps(nuxtLinkProps.value, attrs, {
+    class: linkClass.value,
+    rel: linkRel.value,
+    target: linkTarget.value,
+  }),
+)
+
+const customSlotAttrs = computed(() =>
+  mergeProps(props, attrs, {
+    class: linkClass.value,
+    rel: linkRel.value,
+    target: linkTarget.value,
+  }),
+)
 </script>
 
 <template>
-  <a
-    v-if="isExternal && !props.custom"
-    :href="href"
-    :target="linkTarget"
-    :rel="linkRel"
-    :class="linkClass"
-  >
+  <a v-if="isExternal && !props.custom" v-bind="externalAttrs">
     <slot>{{ to }}</slot>
   </a>
-  <nuxt-link
-    v-else-if="!props.custom"
-    v-bind="{
-      ...props,
-      target: linkTarget,
-      rel: linkRel,
-      class: linkClass,
-    }"
-  >
+  <nuxt-link v-else-if="!props.custom" v-bind="linkAttrs">
     <slot>{{ to }}</slot>
   </nuxt-link>
-  <slot v-else v-bind="{ ...props, target: linkTarget, rel: linkRel, class: linkClass }">
+  <slot v-else v-bind="customSlotAttrs">
     <span :class="linkClass">{{ to }}</span>
   </slot>
 </template>

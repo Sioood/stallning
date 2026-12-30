@@ -27,7 +27,7 @@
       leading-icon="tabler:wave-sine"
       subtitle="VOLUME 02 / SIGNAL 18"
       title="Long-form reading"
-      description="A more spacious size with a dashed frame and a quiet metadata rail."
+      description="A more spacious size with a hairline frame and a quiet metadata rail."
       tag="REVIEW"
       size="lg"
       variant="subtle"

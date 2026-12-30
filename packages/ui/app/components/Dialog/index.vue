@@ -165,6 +165,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
   lazyMount: true,
   modal: true,
   portalled: true,
+  restoreFocus: true,
   scrollBehavior: 'inside',
   showCloseTrigger: true,
   size: 'md',
@@ -180,6 +181,20 @@ const rootAttrs = computed(() => splitArkAttrs(attrs))
 const isProvider = computed(() => props.value !== undefined)
 
 const rootComponent = computed(() => (isProvider.value ? ArkDialog.RootProvider : ArkDialog.Root))
+
+let opener: HTMLElement | undefined
+let pendingFocusRestore = false
+
+function handleExitComplete() {
+  if (props.value !== undefined || !pendingFocusRestore) return
+  pendingFocusRestore = false
+  const raw = props.finalFocusEl?.()
+  const el = raw === null || raw === undefined ? opener : raw
+  if (!el?.isConnected) return
+  void nextTick(() => {
+    if (el.isConnected) el.focus({ preventScroll: true })
+  })
+}
 
 const rootProps = computed(() => {
   if (isProvider.value) {
@@ -206,6 +221,7 @@ const rootProps = computed(() => {
       'triggerValue',
       'unmountOnExit',
     ] as const),
+    onExitComplete: handleExitComplete,
     'onUpdate:open': (val: boolean) => {
       open.value = val
     },
@@ -214,29 +230,23 @@ const rootProps = computed(() => {
 })
 
 /**
- * Zag defers return focus with `setTimeout(0)`; in some layouts (e.g. teleported modal +
- * inert siblings) the trap can fall back to the trigger. Re-apply the intended target after
- * teardown and aria/inert cleanup.
+ * Focus restoration timing is owned by Ark/Zag. Re-applying focus before the
+ * presence exit finishes races the still-active focus trap (the close trigger
+ * steals focus back before unmount). Wait for the presence exit to complete,
+ * then restore the configured final target once the dialog content is gone.
  */
-let opener: HTMLElement | undefined
 watch(
   open,
   (isOpen, wasOpen) => {
     if (props.value !== undefined) return
     if (isOpen) {
+      pendingFocusRestore = false
       const active = document.activeElement
       opener = active instanceof HTMLElement && active !== document.body ? active : undefined
       return
     }
     if (wasOpen !== true) return
-    void nextTick(() => {
-      setTimeout(() => {
-        if (!import.meta.client) return
-        const raw = props.finalFocusEl?.()
-        const el = raw === null || raw === undefined ? opener : raw
-        setTimeout(() => el?.focus({ preventScroll: true }), 0)
-      }, 0)
-    })
+    pendingFocusRestore = props.restoreFocus !== false
   },
   { flush: 'post' },
 )

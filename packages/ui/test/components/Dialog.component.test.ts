@@ -1,5 +1,6 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
+import { defineComponent, h, ref } from 'vue'
 
 import UIDialog from '../../app/components/Dialog/index.vue'
 import { MODAL_LAYER_Z_INDEX } from '../../app/utils/layer-z-index'
@@ -61,6 +62,60 @@ describe('UIDialog', () => {
 
     await expect.poll(() => document.querySelector('[data-part="content"]')).toBeNull()
     await expect.poll(() => document.activeElement).toBe(trigger)
+
+    wrapper.unmount()
+  })
+
+  it('restores focus to finalFocusEl after the dialog content unmounts', async () => {
+    const Wrapper = defineComponent({
+      setup() {
+        const destination = ref<HTMLButtonElement | null>(null)
+        return () =>
+          h('div', [
+            h(
+              UIDialog,
+              {
+                description: 'Focus target lives outside the dialog.',
+                finalFocusEl: () => destination.value,
+                title: 'Confirm close',
+              },
+              { default: () => h('p', 'Body') },
+            ),
+            h(
+              'button',
+              {
+                ref: (el) => {
+                  destination.value = el instanceof HTMLButtonElement ? el : null
+                },
+                type: 'button',
+              },
+              'Focus destination',
+            ),
+          ])
+      },
+    })
+
+    const wrapper = await mountSuspended(Wrapper, { attachTo: document.body })
+    const trigger = document.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')
+    expect(trigger).not.toBeNull()
+    trigger?.focus()
+    await trigger?.click()
+
+    const content = document.querySelector<HTMLElement>('[data-part="content"]')
+    expect(content).not.toBeNull()
+    await expect.poll(() => content?.contains(document.activeElement)).toBe(true)
+
+    const closeButton = document.querySelector<HTMLButtonElement>(
+      'button[aria-label="Close dialog"]',
+    )
+    expect(closeButton).not.toBeNull()
+    await closeButton?.click()
+
+    const destination = [...document.querySelectorAll<HTMLButtonElement>('button')].find(
+      (button) => button.textContent === 'Focus destination',
+    )
+    await expect.poll(() => document.querySelector('[data-part="content"]')).toBeNull()
+    await expect.poll(() => document.activeElement).toBe(destination)
 
     wrapper.unmount()
   })

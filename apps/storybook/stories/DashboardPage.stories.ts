@@ -5,6 +5,7 @@ import DashboardPage from './DashboardPage.vue'
 import type { Meta, StoryObj } from '@storybook/vue3'
 
 const meta = {
+  args: { traceHref: '?path=/story/pages-trace-detail--default' },
   component: DashboardPage,
   parameters: {
     controls: { expanded: true },
@@ -23,10 +24,48 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = { args: { state: 'ready' } }
+const emptyHeading = 'Aucune trace pour cette recherche'
+
+export const Default: Story = {
+  args: { state: 'ready' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    await expect(canvas.getByText('tr_8f31c4a2', { exact: true })).toBeVisible()
+    await expect(canvas.queryByText(emptyHeading)).toBeNull()
+
+    await userEvent.click(canvas.getByRole('radio', { name: 'Vide' }))
+    await waitFor(() => expect(canvas.getByRole('heading', { name: emptyHeading })).toBeVisible())
+    await expect(canvas.queryByText('tr_8f31c4a2', { exact: true })).toBeNull()
+    await expect(canvas.getByRole('button', { name: 'Effacer les filtres' })).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('radio', { name: 'Données' }))
+    await waitFor(() => expect(canvas.getByText('tr_8f31c4a2', { exact: true })).toBeVisible())
+    await expect(canvas.queryByText(emptyHeading)).toBeNull()
+  },
+}
+
 export const Loading: Story = { args: { state: 'loading' } }
-export const Empty: Story = { args: { state: 'empty' } }
+
+export const Empty: Story = {
+  args: { state: 'empty' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    await expect(canvas.getByRole('heading', { name: emptyHeading })).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Effacer les filtres' }))
+    await waitFor(() => expect(canvas.getByText('tr_8f31c4a2', { exact: true })).toBeVisible())
+    await expect(canvas.queryByText(emptyHeading)).toBeNull()
+
+    await userEvent.click(canvas.getByRole('radio', { name: 'Vide' }))
+    await waitFor(() => expect(canvas.getByRole('heading', { name: emptyHeading })).toBeVisible())
+    await expect(canvas.queryByText('tr_8f31c4a2', { exact: true })).toBeNull()
+  },
+}
+
 export const Error: Story = { args: { state: 'error' } }
+
 export const SearchFiltersAndClearsTraces: Story = {
   args: { state: 'ready' },
   play: async ({ canvasElement }) => {
@@ -37,6 +76,14 @@ export const SearchFiltersAndClearsTraces: Story = {
     await waitFor(() => expect(canvas.queryByText('tr_7b20d19e', { exact: true })).toBeNull())
     await userEvent.click(canvas.getByRole('button', { name: 'Clear input' }))
     await waitFor(() => expect(canvas.getByText('tr_7b20d19e', { exact: true })).toBeVisible())
+
+    await userEvent.type(search, 'zzzz')
+    await waitFor(() => expect(canvas.getByRole('heading', { name: emptyHeading })).toBeVisible())
+    await expect(canvas.queryByText('tr_8f31c4a2', { exact: true })).toBeNull()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Effacer les filtres' }))
+    await waitFor(() => expect(canvas.getByText('tr_7b20d19e', { exact: true })).toBeVisible())
+    await expect(canvas.queryByText(emptyHeading)).toBeNull()
   },
 }
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Radius, elevation, motion and the paper decorations. */
+/** Radius, elevation, motion, the paper decorations and spacing. */
 
 const radius = [
   { className: 'rounded-xs', label: 'xs', note: '1px' },
@@ -24,6 +24,8 @@ const motion = [
   { label: 'base', token: '--duration-base', value: '180ms' },
   { label: 'slow', token: '--duration-slow', value: '280ms' },
 ] as const
+
+const spacing = [1, 2, 3, 4, 5, 6, 8, 10, 12] as const
 
 const animate = ref(false)
 </script>
@@ -123,6 +125,22 @@ const animate = ref(false)
           <div class="divider-dashed" />
           <span class="txt-mono-caption text-neutral-text-muted">divider-dashed</span>
           <div class="divider-dashed" />
+        </div>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <div>
+        <p class="txt-overline mb-1 text-neutral-text-muted">Spacing</p>
+        <h3 class="txt-h5 text-neutral-text">Base 4px</h3>
+        <p class="txt-caption mt-1 text-neutral-text-subtle">
+          Échelle <code class="txt-mono-caption">--spacing: 4px</code>.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-end gap-4">
+        <div v-for="n in spacing" :key="n" class="flex flex-col items-center gap-2">
+          <div class="bg-primary-fill" :style="{ height: `${n * 4}px`, width: `${n * 4}px` }" />
+          <span class="txt-numeric txt-small text-neutral-text-muted">{{ n }}</span>
         </div>
       </div>
     </section>

@@ -31,10 +31,9 @@ export const SearchAndFilterMedia: Story = {
     await expect(canvas.getByRole('heading', { name: 'Médiathèque' })).toBeVisible()
     await expect(canvas.getByText('6 éléments affichés')).toBeVisible()
 
-    const imageFilter = canvas.getByRole('button', { name: 'Image' })
-    imageFilter.focus()
-    await userEvent.keyboard('{Enter}')
-    await expect(imageFilter).toHaveAttribute('aria-pressed', 'true')
+    const imageFilter = canvas.getByRole('radio', { name: 'Image' })
+    await userEvent.click(imageFilter)
+    await expect(imageFilter).toBeChecked()
     await expect(canvas.getByText('3 éléments affichés')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Ouvrir Campagne été · hero' })).toBeVisible()
 

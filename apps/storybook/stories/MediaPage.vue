@@ -5,6 +5,9 @@ import UIBadge from '~ui/app/components/Badge.vue'
 import UIButton from '~ui/app/components/Button.vue'
 import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormSearchInput from '~ui/app/components/Form/SearchInput.vue'
+import UISegmentGroup from '~ui/app/components/SegmentGroup/index.vue'
+
+type MediaTone = 'blue' | 'peach' | 'lilac' | 'mint' | 'gold' | 'rose'
 
 interface MediaItem {
   category: 'Image' | 'Vidéo' | 'Document'
@@ -12,7 +15,7 @@ interface MediaItem {
   id: string
   name: string
   size: string
-  tone: 'blue' | 'peach' | 'lilac' | 'mint' | 'gold' | 'rose'
+  tone: MediaTone
 }
 
 type MediaFilter = 'Tout' | MediaItem['category']
@@ -68,6 +71,15 @@ const media: readonly MediaItem[] = [
   },
 ]
 const filters: MediaFilter[] = ['Tout', 'Image', 'Vidéo', 'Document']
+const filterOptions = filters.map((filter) => ({ label: filter, value: filter }))
+const toneGradients: Record<MediaTone, string> = {
+  blue: 'bg-linear-to-br from-blue-surface via-blue-surface-subtle to-orange-surface-subtle',
+  gold: 'bg-linear-to-br from-yellow-surface via-yellow-surface-subtle to-neutral-surface-subtle',
+  lilac: 'bg-linear-to-br from-purple-surface via-purple-surface-subtle to-pink-surface-subtle',
+  mint: 'bg-linear-to-br from-green-surface via-green-surface-subtle to-yellow-surface-subtle',
+  peach: 'bg-linear-to-br from-orange-surface via-orange-surface-subtle to-yellow-surface-subtle',
+  rose: 'bg-linear-to-br from-pink-surface via-pink-surface-subtle to-orange-surface-subtle',
+}
 const activeFilter = shallowRef<MediaFilter>('Tout')
 const query = shallowRef('')
 const announcement = shallowRef('')
@@ -80,6 +92,12 @@ const visibleMedia = computed(() => {
     return matchesFilter && matchesQuery
   })
 })
+
+function setFilter(next: string | null | undefined) {
+  if (next && filters.includes(next as MediaFilter)) {
+    activeFilter.value = next as MediaFilter
+  }
+}
 
 function uploadMedia() {
   announcement.value = 'Sélecteur de fichiers prêt pour l’import.'
@@ -96,15 +114,15 @@ function selectMedia(item: MediaItem) {
       <header class="flex flex-wrap items-start justify-between gap-5">
         <div class="min-w-0">
           <p class="txt-overline mb-2 text-neutral-text-muted">
-            ESPACE DE TRAVAIL · NORTHSTAR STUDIO
+            Espace de travail · Northstar Studio
           </p>
           <h1 class="txt-h4 mb-2 text-neutral-text">Médiathèque</h1>
-          <p class="txt-body max-w-2xl text-neutral-text-subtle">
+          <p class="txt-base max-w-2xl text-neutral-text-subtle">
             Retrouvez vos images, vidéos et documents de marque au même endroit.
           </p>
         </div>
-        <UIButton intent="primary" @click="uploadMedia"
-          >Importer des fichiers <span aria-hidden="true">＋</span></UIButton
+        <UIButton intent="primary" trailing-icon="tabler:plus" @click="uploadMedia"
+          >Importer des fichiers</UIButton
         >
       </header>
 
@@ -139,29 +157,26 @@ function selectMedia(item: MediaItem) {
               {{ visibleMedia.length === 1 ? 'élément affiché' : 'éléments affichés' }}
             </p>
           </div>
-          <div class="w-full max-w-xs sm:w-64">
+          <label class="w-full sm:w-64">
             <UIFormSearchInput
               v-model="query"
               label="Rechercher"
               placeholder="Nom ou type de fichier"
               size="sm"
-              :ui="{ input: 'txt-caption', root: 'w-full' }"
+              :ui="{ root: 'w-full', input: 'txt-caption' }"
             />
-          </div>
+          </label>
         </div>
 
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les fichiers">
-          <UIButton
-            v-for="filter in filters"
-            :key="filter"
-            :intent="activeFilter === filter ? 'primary' : 'neutral'"
-            :variant="activeFilter === filter ? 'solid' : 'subtle'"
-            size="sm"
-            :aria-pressed="activeFilter === filter"
-            @click="activeFilter = filter"
-            >{{ filter }}</UIButton
-          >
-        </div>
+        <UISegmentGroup
+          :model-value="activeFilter"
+          :options="filterOptions"
+          aria-label="Filtrer les fichiers"
+          intent="neutral"
+          size="sm"
+          variant="pill-subtle"
+          @value-change="setFilter($event.value)"
+        />
 
         <div
           v-if="visibleMedia.length"
@@ -172,134 +187,79 @@ function selectMedia(item: MediaItem) {
             :key="item.id"
             variant="default"
             intent="neutral"
-            size="none"
-            class="overflow-hidden"
+            size="md"
+            :ui="{ root: 'h-full overflow-hidden', body: 'flex h-full flex-col p-0' }"
           >
-            <UIButton
-              type="button"
-              intent="neutral"
-              variant="ghost"
-              class="media-card group block h-auto min-h-0 w-full min-w-0 rounded-none border-0 p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary-border"
-              :aria-label="`Ouvrir ${item.name}`"
-              @click="selectMedia(item)"
+            <div
+              class="grid aspect-[1.65] w-full place-items-center overflow-hidden"
+              :class="toneGradients[item.tone]"
             >
               <div
-                class="media-preview grid aspect-[1.65] place-items-center overflow-hidden"
-                :class="`media-preview--${item.tone}`"
+                v-if="item.category === 'Image'"
+                class="relative h-2/3 w-1/2 overflow-hidden rounded-xl border border-neutral-0/60 bg-neutral-0/20 shadow-lg"
+                aria-hidden="true"
               >
-                <div v-if="item.category === 'Image'" class="preview-art" aria-hidden="true">
-                  <span></span><i></i><b></b>
-                </div>
-                <div
-                  v-else-if="item.category === 'Vidéo'"
-                  class="grid size-12 place-items-center rounded-full border border-white/60 bg-white/25 text-2xl text-white shadow-sm"
-                  aria-hidden="true"
-                >
-                  ▶
-                </div>
-                <div
-                  v-else
-                  class="grid size-14 place-items-center rounded-xl bg-white/70 text-neutral-text shadow-sm"
-                  aria-hidden="true"
-                >
-                  <span class="txt-h6">Aa</span>
-                </div>
+                <span
+                  class="absolute inset-x-3 top-[14%] h-[38%] rounded-t-full bg-neutral-0/50"
+                ></span>
+                <span
+                  class="absolute -bottom-[22%] -left-[5%] h-[70%] w-3/4 rotate-[-24deg] rounded-full bg-primary-fill/30"
+                ></span>
+                <span
+                  class="absolute right-[9%] bottom-[11%] size-[21%] rounded-full bg-neutral-0/55"
+                ></span>
               </div>
-              <div class="flex min-w-0 flex-col gap-3 p-4">
-                <div class="flex min-w-0 items-start justify-between gap-3">
-                  <div class="min-w-0">
-                    <h3 class="txt-label truncate text-neutral-text">{{ item.name }}</h3>
-                    <p class="txt-caption mt-1 text-neutral-text-muted">{{ item.date }}</p>
-                  </div>
-                  <span class="txt-caption shrink-0 text-neutral-text-muted" aria-label="Taille">{{
-                    item.size
-                  }}</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <UIBadge
-                    :label="item.category"
-                    intent="neutral"
-                    size="sm"
-                    variant="subtle"
-                  /><span class="txt-caption text-neutral-text-subtle group-hover:text-primary-text"
-                    >Ouvrir <span aria-hidden="true">↗</span></span
-                  >
-                </div>
+              <div
+                v-else-if="item.category === 'Vidéo'"
+                class="grid size-12 place-items-center rounded-full border border-neutral-0/60 bg-neutral-0/25 text-2xl text-neutral-0 shadow-sm"
+                aria-hidden="true"
+              >
+                ▶
               </div>
-            </UIButton>
+              <div
+                v-else
+                class="grid size-14 place-items-center rounded-xl bg-neutral-surface/80 text-neutral-text shadow-sm"
+                aria-hidden="true"
+              >
+                <span class="txt-h6">Aa</span>
+              </div>
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col gap-3 p-4">
+              <div class="flex min-w-0 items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <h3 class="txt-label truncate text-neutral-text">{{ item.name }}</h3>
+                  <p class="txt-caption mt-1 text-neutral-text-muted">{{ item.date }}</p>
+                </div>
+                <span class="shrink-0 txt-caption text-neutral-text-muted">
+                  <span class="sr-only">Taille : </span>{{ item.size }}
+                </span>
+              </div>
+              <div class="mt-auto flex items-center justify-between gap-2">
+                <UIBadge :label="item.category" intent="neutral" size="sm" variant="subtle" />
+                <UIButton
+                  type="button"
+                  intent="neutral"
+                  variant="ghost"
+                  size="sm"
+                  :aria-label="`Ouvrir ${item.name}`"
+                  @click="selectMedia(item)"
+                >
+                  Ouvrir <span aria-hidden="true">↗</span>
+                </UIButton>
+              </div>
+            </div>
           </UICardBase>
         </div>
-        <UICardBase v-else variant="default" intent="neutral" size="md" class="p-8 text-center">
-          <p class="txt-label mb-1 text-neutral-text">Aucun fichier trouvé</p>
-          <p class="txt-caption text-neutral-text-muted">
-            Essayez un autre terme ou choisissez un autre type.
-          </p>
+        <UICardBase v-else variant="subtle" intent="neutral" size="md">
+          <div class="flex flex-col items-center gap-1 py-6 text-center">
+            <p class="txt-label text-neutral-text">Aucun fichier trouvé</p>
+            <p class="txt-caption text-neutral-text-muted">
+              Essayez un autre terme ou choisissez un autre type.
+            </p>
+          </div>
         </UICardBase>
       </section>
       <p class="sr-only" role="status" aria-live="polite">{{ announcement }}</p>
     </div>
   </main>
 </template>
-
-<style scoped>
-.media-preview {
-  width: 100%;
-  min-height: 10rem;
-  aspect-ratio: 1.65;
-}
-
-.media-preview--blue {
-  background: linear-gradient(135deg, #6ea2c8, #d6e5e9 54%, #f2c99a);
-}
-.media-preview--peach {
-  background: linear-gradient(135deg, #b95f4a, #efb78d 55%, #f5dfbd);
-}
-.media-preview--lilac {
-  background: linear-gradient(135deg, #8b83b9, #d7cde6 55%, #f0d7cf);
-}
-.media-preview--mint {
-  background: linear-gradient(135deg, #6f9d8b, #b9d1c2 55%, #e6debf);
-}
-.media-preview--gold {
-  background: linear-gradient(135deg, #bc8950, #e6c590 55%, #efe5d2);
-}
-.media-preview--rose {
-  background: linear-gradient(135deg, #9d5e75, #ddb4b4 55%, #edd8bd);
-}
-.preview-art {
-  position: relative;
-  width: 52%;
-  height: 66%;
-  overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 55%);
-  border-radius: 0.8rem;
-  background: rgb(255 255 255 / 18%);
-  box-shadow: 0 12px 30px rgb(34 45 52 / 12%);
-}
-.preview-art span {
-  position: absolute;
-  inset: 14% 12% auto;
-  height: 38%;
-  border-radius: 999px 999px 0 0;
-  background: rgb(255 255 255 / 52%);
-}
-.preview-art i {
-  position: absolute;
-  bottom: -22%;
-  left: -5%;
-  width: 75%;
-  height: 70%;
-  transform: rotate(-24deg);
-  border-radius: 50%;
-  background: rgb(46 91 103 / 32%);
-}
-.preview-art b {
-  position: absolute;
-  right: 9%;
-  bottom: 11%;
-  width: 21%;
-  height: 21%;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 55%);
-}
-</style>

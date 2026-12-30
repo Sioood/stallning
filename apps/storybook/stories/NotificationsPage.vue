@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
 
+import UIAvatar from '~ui/app/components/Avatar/index.vue'
 import UIBadge from '~ui/app/components/Badge.vue'
 import UIButton from '~ui/app/components/Button.vue'
 import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormSearchInput from '~ui/app/components/Form/SearchInput.vue'
+import UILink from '~ui/app/components/Link.vue'
+import UISegmentGroup from '~ui/app/components/SegmentGroup/index.vue'
 
 type NotificationKind = 'alert' | 'activity' | 'system'
 type Filter = 'all' | 'unread'
@@ -59,6 +62,11 @@ const items = shallowRef<NotificationItem[]>([
     title: 'Nouvelle clé API créée',
   },
 ])
+const kindMeta: Record<NotificationKind, { glyph: string; tone: string }> = {
+  activity: { glyph: '↗', tone: 'bg-primary-surface-subtle text-primary-text' },
+  alert: { glyph: '!', tone: 'bg-error-surface-subtle text-error-text' },
+  system: { glyph: 'i', tone: 'bg-neutral-surface-subtle text-neutral-text-subtle' },
+}
 const query = shallowRef('')
 const filter = shallowRef<Filter>('all')
 const category = shallowRef<NotificationKind | 'all'>('all')
@@ -82,6 +90,30 @@ const kinds = [
   { label: 'Activité', value: 'activity' },
   { label: 'Système', value: 'system' },
 ] as const
+const filterOptions = computed(() => [
+  { label: `Toutes ${items.value.length}`, value: 'all' },
+  { label: `Non lues ${unreadCount.value}`, value: 'unread' },
+])
+const categoryOptions = computed(() =>
+  kinds.map((kind) => ({
+    label: `${kind.label} ${
+      kind.value === 'all'
+        ? items.value.length
+        : items.value.filter((item) => item.kind === kind.value).length
+    }`,
+    value: kind.value,
+  })),
+)
+function setFilter(next: string | null | undefined) {
+  if (next === 'all' || next === 'unread') {
+    filter.value = next
+  }
+}
+function setCategory(next: string | null | undefined) {
+  if (next === 'all' || next === 'alert' || next === 'activity' || next === 'system') {
+    category.value = next
+  }
+}
 function markRead(id: string) {
   items.value = items.value.map((item) => (item.id === id ? { ...item, read: true } : item))
   announcement.value = 'Notification marquée comme lue.'
@@ -97,60 +129,74 @@ function markAllRead() {
     <div
       class="mx-auto grid w-full max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-8 lg:px-8 lg:py-8"
     >
-      <aside class="hidden lg:block">
-        <div class="sticky top-6 flex flex-col gap-8">
-          <a
-            href="#notifications-title"
-            class="flex items-center gap-3 text-neutral-text no-underline"
+      <aside class="min-w-0">
+        <div class="flex flex-col gap-4 lg:sticky lg:top-6 lg:gap-8">
+          <UILink
+            to="#notifications-title"
+            intent="neutral"
+            variant="ghost"
+            :ui="{
+              root: 'flex items-center gap-3 text-neutral-text no-underline hover:no-underline',
+            }"
           >
-            <span
-              class="grid size-10 place-items-center rounded-lg bg-primary-fill-subtle font-semibold text-primary-text"
-              aria-hidden="true"
-              >NS</span
+            <UIAvatar name="Northstar Studio" letters-only size="md" />
+            <span>
+              <span class="txt-label block">Northstar Studio</span>
+              <span class="txt-caption block text-neutral-text-muted">Espace de travail</span>
+            </span>
+          </UILink>
+          <nav aria-label="Navigation principale" class="flex flex-wrap gap-1 lg:flex-col">
+            <UILink
+              to="#notifications-title"
+              intent="neutral"
+              variant="ghost"
+              :ui="{
+                root: 'rounded-xs px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:no-underline lg:w-full',
+              }"
+              >Vue d’ensemble</UILink
             >
-            <span
-              ><span class="txt-label block">Northstar Studio</span
-              ><span class="txt-caption block text-neutral-text-muted"
-                >Espace de travail</span
-              ></span
+            <UILink
+              to="#notifications-title"
+              intent="primary"
+              variant="ghost"
+              :ui="{
+                root: 'flex items-center gap-2 rounded-xs bg-primary-surface-subtle px-3 py-2 txt-caption font-medium text-primary-text no-underline hover:no-underline lg:w-full',
+              }"
             >
-          </a>
-          <nav aria-label="Navigation principale" class="flex flex-col gap-1">
-            <a
-              href="#notifications-title"
-              class="rounded-sm px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle"
-              >Vue d’ensemble</a
-            >
-            <a
-              href="#notifications-title"
-              aria-current="page"
-              class="rounded-sm bg-primary-surface-subtle px-3 py-2 txt-caption font-medium text-primary-text no-underline"
-              >Notifications
-              <span
-                class="ml-1 rounded-full bg-primary-fill-subtle px-1.5 py-0.5 txt-mono-caption"
-                >{{ unreadCount }}</span
-              ></a
-            >
-            <a
-              href="#notifications-list"
-              class="rounded-sm px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle"
-              >Activité</a
+              Notifications
+              <UIBadge
+                :label="String(unreadCount)"
+                intent="primary"
+                size="sm"
+                variant="subtle"
+                :ui="{ root: 'min-h-0 gap-0 px-1.5 py-0.5' }"
+              />
+              <span class="sr-only">(page actuelle)</span>
+            </UILink>
+            <UILink
+              to="#notifications-list"
+              intent="neutral"
+              variant="ghost"
+              :ui="{
+                root: 'rounded-xs px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:no-underline lg:w-full',
+              }"
+              >Activité</UILink
             >
           </nav>
-          <UICardBase intent="neutral" variant="subtle" size="sm"
-            ><p class="txt-caption text-neutral-text-subtle">Vous êtes à jour</p>
+          <UICardBase intent="neutral" variant="subtle" size="sm" :ui="{ root: 'hidden lg:block' }">
+            <p class="txt-caption text-neutral-text-subtle">À traiter</p>
             <p class="mt-1 txt-label text-neutral-text">
               {{ unreadCount }} non lue{{ unreadCount === 1 ? '' : 's' }}
-            </p></UICardBase
-          >
+            </p>
+          </UICardBase>
         </div>
       </aside>
       <section class="min-w-0">
         <header class="flex flex-wrap items-end justify-between gap-4">
           <div class="min-w-0">
-            <p class="txt-overline mb-1 text-neutral-text-muted">ESPACE DE TRAVAIL · NORTHSTAR</p>
+            <p class="txt-overline mb-1 text-neutral-text-muted">Espace de travail · Northstar</p>
             <h1 id="notifications-title" class="txt-h4 text-neutral-text">Notifications</h1>
-            <p class="mt-1 txt-caption text-neutral-text-subtle">
+            <p class="txt-caption mt-1 text-neutral-text-subtle">
               Restez informé des événements importants de votre espace.
             </p>
           </div>
@@ -166,56 +212,35 @@ function markAllRead() {
         </header>
         <div class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_250px]">
           <div class="min-w-0">
-            <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div
-                class="flex gap-1 rounded-sm bg-neutral-surface-subtle p-1"
-                role="group"
+            <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
+              <UISegmentGroup
+                :model-value="filter"
+                :options="filterOptions"
                 aria-label="Filtrer les notifications par lecture"
-              >
-                <UIButton
-                  type="button"
-                  size="sm"
-                  intent="neutral"
-                  :variant="filter === 'all' ? 'solid' : 'subtle'"
-                  :aria-pressed="filter === 'all'"
-                  @click="filter = 'all'"
-                >
-                  Toutes <span class="ml-1">{{ items.length }}</span>
-                </UIButton>
-                <UIButton
-                  type="button"
-                  size="sm"
-                  intent="neutral"
-                  :variant="filter === 'unread' ? 'solid' : 'subtle'"
-                  :class="
-                    filter === 'unread'
-                      ? 'bg-neutral-surface text-neutral-text shadow-sm'
-                      : 'text-neutral-text-subtle'
-                  "
-                  :aria-pressed="filter === 'unread'"
-                  @click="filter = 'unread'"
-                >
-                  Non lues <span class="ml-1">{{ unreadCount }}</span>
-                </UIButton>
-              </div>
-              <UIFormSearchInput
-                id="notification-search"
-                v-model="query"
-                :debounce="0"
-                label="Rechercher une notification"
-                placeholder="Rechercher…"
-                class="w-full sm:w-56"
+                intent="neutral"
+                size="sm"
+                variant="pill-subtle"
+                @value-change="setFilter($event.value)"
               />
+              <label class="w-full sm:w-56">
+                <UIFormSearchInput
+                  v-model="query"
+                  :debounce="0"
+                  label="Rechercher une notification"
+                  placeholder="Rechercher…"
+                  size="sm"
+                  :ui="{ root: 'w-full' }"
+                />
+              </label>
             </div>
             <UICardBase
               id="notifications-list"
               intent="neutral"
               variant="default"
               size="sm"
-              class="overflow-hidden"
               :ui="{ body: 'p-0' }"
             >
-              <ul v-if="visibleItems.length" class="divide-y divide-neutral-border">
+              <ul v-if="visibleItems.length" class="divide-y divide-neutral-border-subtle">
                 <li
                   v-for="item in visibleItems"
                   :key="item.id"
@@ -224,15 +249,9 @@ function markAllRead() {
                 >
                   <span
                     class="mt-1 grid size-9 shrink-0 place-items-center rounded-full"
-                    :class="
-                      item.kind === 'alert'
-                        ? 'bg-error-surface-subtle text-error-text'
-                        : item.kind === 'activity'
-                          ? 'bg-primary-surface-subtle text-primary-text'
-                          : 'bg-neutral-surface-subtle text-neutral-text-subtle'
-                    "
+                    :class="kindMeta[item.kind].tone"
                     aria-hidden="true"
-                    >{{ item.kind === 'alert' ? '!' : item.kind === 'activity' ? '↗' : 'i' }}</span
+                    >{{ kindMeta[item.kind].glyph }}</span
                   >
                   <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-2">
@@ -260,57 +279,53 @@ function markAllRead() {
                   >
                     Marquer lue
                   </UIButton>
-                  <span
-                    v-else
-                    class="mt-2 size-2 shrink-0 rounded-full bg-neutral-border"
-                    aria-label="Lue"
-                  ></span>
+                  <template v-else>
+                    <span
+                      class="mt-2 size-2 shrink-0 rounded-full bg-neutral-border"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="sr-only">Lue</span>
+                  </template>
                 </li>
               </ul>
-              <div v-else class="px-5 py-12 text-center">
+              <div v-else class="flex flex-col items-center gap-1 px-5 py-12 text-center">
                 <p class="txt-label text-neutral-text">Aucun résultat</p>
-                <p class="mt-1 txt-caption text-neutral-text-subtle">
+                <p class="txt-caption text-neutral-text-subtle">
                   Essayez un autre filtre ou une autre recherche.
                 </p>
               </div>
             </UICardBase>
           </div>
           <aside class="flex flex-col gap-4">
-            <UICardBase intent="neutral" variant="default" size="sm"
-              ><h2 class="txt-label text-neutral-text">Catégories</h2>
-              <div class="mt-3 flex flex-wrap gap-2 xl:flex-col">
-                <UIButton
-                  v-for="kind in kinds"
-                  :key="kind.value"
-                  type="button"
-                  size="sm"
-                  class="flex w-full items-center justify-between"
-                  :intent="category === kind.value ? 'primary' : 'neutral'"
-                  :variant="category === kind.value ? 'outline' : 'subtle'"
-                  :class="
-                    category === kind.value
-                      ? 'border-primary-border bg-primary-surface-subtle text-primary-text'
-                      : 'border-neutral-border text-neutral-text-subtle hover:bg-neutral-surface-subtle'
-                  "
-                  :aria-pressed="category === kind.value"
-                  @click="category = kind.value"
-                >
-                  {{ kind.label
-                  }}<span v-if="kind.value === 'alert'" class="txt-mono-caption">2</span>
-                </UIButton>
-              </div></UICardBase
-            >
-            <UICardBase intent="neutral" variant="subtle" size="sm"
-              ><h2 class="txt-label text-neutral-text">Préférences</h2>
+            <UICardBase intent="neutral" variant="default" size="sm">
+              <h2 class="txt-label text-neutral-text">Catégories</h2>
+              <UISegmentGroup
+                class="mt-3"
+                :model-value="category"
+                :options="categoryOptions"
+                aria-label="Filtrer les notifications par catégorie"
+                intent="neutral"
+                orientation="vertical"
+                size="sm"
+                variant="pill-subtle"
+                full-width
+                @value-change="setCategory($event.value)"
+              />
+            </UICardBase>
+            <UICardBase intent="neutral" variant="subtle" size="sm">
+              <h2 class="txt-label text-neutral-text">Préférences</h2>
               <p class="mt-2 txt-caption text-neutral-text-subtle">
                 Recevez les alertes urgentes immédiatement et le résumé d’activité chaque semaine.
               </p>
-              <a
-                href="#notifications-title"
-                class="mt-3 inline-block txt-caption font-medium text-primary-text"
-                >Gérer les préférences <span aria-hidden="true">→</span></a
-              ></UICardBase
-            >
+              <UILink
+                to="#notifications-title"
+                intent="primary"
+                variant="ghost"
+                :ui="{ root: 'mt-3 inline-block txt-caption font-medium' }"
+              >
+                Gérer les préférences <span aria-hidden="true">→</span>
+              </UILink>
+            </UICardBase>
           </aside>
         </div>
         <p class="sr-only" role="status" aria-live="polite">{{ announcement }}</p>

@@ -3,6 +3,10 @@ import TraceDetailPage from './TraceDetailPage.vue'
 import type { Meta, StoryObj } from '@storybook/vue3'
 
 const meta = {
+  args: {
+    backHref: '?path=/story/pages-dashboard--default',
+    homeHref: '?path=/story/pages-dashboard--default',
+  },
   component: TraceDetailPage,
   parameters: {
     controls: { expanded: true },

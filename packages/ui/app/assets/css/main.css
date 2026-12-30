@@ -16,7 +16,7 @@
   --color-*: initial;
 }
 
-@theme {
+@theme static {
   /* COLORS */
   /* Using https://rybitten.space/ with Chromatic Circle (Paper-White) · hue variation range: 0.01 */
   /* ================================================================

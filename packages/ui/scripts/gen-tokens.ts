@@ -156,7 +156,7 @@ export type RoleIndexTheme = keyof typeof ROLE_INDEX
 `
 }
 
-const indexPath = resolve(here, '../.playground/app/utils/token-index.generated.ts')
+const indexPath = resolve(here, '../app/components/Foundations/token-index.generated.ts')
 
 const check = process.argv.includes('--check')
 const original = readFileSync(cssPath, 'utf8')
@@ -171,7 +171,7 @@ const indexCurrent = existsSync(indexPath) ? readFileSync(indexPath, 'utf8') : '
 if (check) {
   const stale = [
     next === original ? null : 'app/assets/css/main.css',
-    indexSource === indexCurrent ? null : '.playground/app/utils/token-index.generated.ts',
+    indexSource === indexCurrent ? null : 'app/components/Foundations/token-index.generated.ts',
   ].filter(Boolean)
 
   if (stale.length === 0) {

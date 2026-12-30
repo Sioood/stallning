@@ -171,12 +171,21 @@ function clearFilters() {
             { label: 'DERNIÈRE ACTIVITÉ', value: 'Aujourd’hui' },
           ]"
           :key="summary.label"
-          class="border border-[var(--line)] bg-[var(--paper)] px-4 py-3"
         >
-          <p class="m-0 text-[10px] font-bold tracking-[0.1em] text-[var(--muted)]">
-            {{ summary.label }}
-          </p>
-          <strong class="mt-2 block text-lg font-semibold">{{ summary.value }}</strong>
+          <UICardBase
+            intent="neutral"
+            variant="default"
+            size="sm"
+            :ui="{
+              root: 'rounded-none border border-[var(--line)] bg-[var(--paper)]',
+              body: 'px-4 py-3',
+            }"
+          >
+            <p class="m-0 text-[10px] font-bold tracking-[0.1em] text-[var(--muted)]">
+              {{ summary.label }}
+            </p>
+            <strong class="mt-2 block text-lg font-semibold">{{ summary.value }}</strong>
+          </UICardBase>
         </article>
       </section>
       <section

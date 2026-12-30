@@ -77,15 +77,17 @@ const invoiceColumns: UITableColumn<Invoice>[] = [
   {
     cell: ({ row }) =>
       h(
-        'button',
+        UIButton,
         {
           'aria-label': `Télécharger la facture ${row.original.id}`,
-          class:
-            'min-h-8 border border-[var(--line)] px-2 text-[var(--ink)] hover:bg-[var(--wash)] focus-visible:outline-2 focus-visible:outline-[var(--color-success-border)]',
+          class: 'min-h-8 px-2',
+          intent: 'neutral',
           onClick: () => downloadInvoice(row.original),
+          size: 'sm',
           type: 'button',
+          variant: 'outline',
         },
-        'PDF ↓',
+        { default: () => 'PDF ↓' },
       ),
     header: 'ACTION',
     id: 'action',

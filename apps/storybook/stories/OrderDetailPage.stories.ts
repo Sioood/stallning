@@ -26,7 +26,14 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = { args: { state: 'ready' } }
 export const Loading: Story = { args: { state: 'loading' } }
 export const Empty: Story = { args: { state: 'empty' } }
-export const Error: Story = { args: { state: 'error' } }
+export const Error: Story = {
+  args: { state: 'error' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Try again' }))
+    await expect(canvas.getByRole('heading', { name: 'Order #AU-10482' })).toBeVisible()
+  },
+}
 export const CopyOrderNumber: Story = {
   args: { state: 'ready' },
   play: async ({ canvasElement }) => {

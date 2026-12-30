@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import TeamPermissionsPage from './TeamPermissionsPage.vue'
 
@@ -32,8 +32,46 @@ export const RoleAndInvitationInteractions: Story = {
     await expect(
       canvas.getByRole('combobox', { name: 'Rôle de Nicolas Bernard' }),
     ).toHaveTextContent('Admin')
+    await waitFor(() =>
+      expect(canvas.getByRole('combobox', { name: 'Rôle de Nicolas Bernard' })).toHaveFocus(),
+    )
     await expect(canvas.getByRole('status')).toHaveTextContent(
       'Rôle de Nicolas Bernard modifié : Admin',
+    )
+
+    await userEvent.keyboard('{ArrowDown}')
+    await userEvent.keyboard('Vie')
+    await userEvent.keyboard('{Enter}')
+    await expect(
+      canvas.getByRole('combobox', { name: 'Rôle de Nicolas Bernard' }),
+    ).toHaveTextContent('Viewer')
+    await waitFor(() =>
+      expect(canvas.getByRole('combobox', { name: 'Rôle de Nicolas Bernard' })).toHaveFocus(),
+    )
+
+    await userEvent.keyboard('{ArrowDown}')
+    await userEvent.keyboard('{Home}')
+    await userEvent.keyboard('{Enter}')
+    await expect(
+      canvas.getByRole('combobox', { name: 'Rôle de Nicolas Bernard' }),
+    ).toHaveTextContent('Admin')
+    await waitFor(() =>
+      expect(canvas.getByRole('combobox', { name: 'Rôle de Nicolas Bernard' })).toHaveFocus(),
+    )
+    await expect(canvas.getByRole('status')).toHaveTextContent(
+      'Rôle de Nicolas Bernard modifié : Admin',
+    )
+
+    await userEvent.keyboard('{ArrowDown}')
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() =>
+      expect(canvas.getByRole('combobox', { name: 'Rôle de Nicolas Bernard' })).toHaveAttribute(
+        'aria-expanded',
+        'false',
+      ),
+    )
+    await waitFor(() =>
+      expect(canvas.getByRole('combobox', { name: 'Rôle de Nicolas Bernard' })).toHaveFocus(),
     )
 
     await userEvent.type(

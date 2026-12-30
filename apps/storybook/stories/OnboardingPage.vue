@@ -5,6 +5,8 @@ import UIBadge from '~ui/app/components/Badge.vue'
 import UIButton from '~ui/app/components/Button.vue'
 import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormCheckbox from '~ui/app/components/Form/Checkbox.vue'
+import UILink from '~ui/app/components/Link.vue'
+import UIProgress from '~ui/app/components/Progress/index.vue'
 
 interface SetupStep {
   description: string
@@ -39,6 +41,7 @@ const currentStep = computed(
   () => steps.find((step) => !completed.value.includes(step.id)) ?? steps.at(-1)!,
 )
 const progress = computed(() => Math.round((completed.value.length / steps.length) * 100))
+const progressTranslations = { value: () => 'Configuration terminée' }
 const announcement = shallowRef('')
 const allComplete = computed(() => completed.value.length === steps.length)
 
@@ -70,9 +73,13 @@ function completeStep(step: SetupStep, checked: boolean | 'indeterminate') {
         class="flex flex-col px-4 py-6 sm:px-8 lg:px-12 lg:py-10"
         aria-labelledby="welcome-title"
       >
-        <a
-          href="#welcome"
-          class="mb-12 flex w-fit items-center gap-3 text-neutral-text no-underline"
+        <UILink
+          to="#welcome"
+          intent="neutral"
+          variant="ghost"
+          :ui="{
+            root: 'mb-12 flex w-fit items-center gap-3 text-neutral-text no-underline hover:no-underline',
+          }"
         >
           <span
             class="grid size-10 place-items-center rounded-xl bg-primary-fill-subtle font-semibold text-primary-text"
@@ -83,7 +90,7 @@ function completeStep(step: SetupStep, checked: boolean | 'indeterminate') {
             ><span class="txt-label block">Northstar Studio</span
             ><span class="txt-caption block text-neutral-text-muted">Espace de travail</span></span
           >
-        </a>
+        </UILink>
         <div class="my-auto w-full max-w-2xl">
           <p class="txt-overline mb-3 text-primary-text">VOTRE ESPACE PREND FORME</p>
           <h1 id="welcome-title" class="txt-h3 mb-4 text-neutral-text">Bienvenue, Camille.</h1>
@@ -119,8 +126,8 @@ function completeStep(step: SetupStep, checked: boolean | 'indeterminate') {
           </UICardBase>
           <p class="txt-caption text-neutral-text-muted">
             Vous préférez explorer d’abord ?
-            <a href="#checklist" class="font-medium text-primary-text underline underline-offset-2"
-              >Passer la configuration</a
+            <UILink to="#checklist" intent="primary" :ui="{ root: 'font-medium' }"
+              >Passer la configuration</UILink
             >
           </p>
         </div>
@@ -128,8 +135,11 @@ function completeStep(step: SetupStep, checked: boolean | 'indeterminate') {
           class="txt-caption mt-12 flex flex-wrap items-center justify-between gap-3 text-neutral-text-muted"
         >
           <span>© 2024 Northstar Studio</span
-          ><a href="#help" class="text-neutral-text-subtle underline underline-offset-2"
-            >Besoin d’aide ?</a
+          ><UILink
+            to="#help"
+            intent="neutral"
+            :ui="{ root: 'text-neutral-text-subtle underline-offset-2' }"
+            >Besoin d’aide ?</UILink
           >
         </footer>
       </section>
@@ -148,19 +158,13 @@ function completeStep(step: SetupStep, checked: boolean | 'indeterminate') {
               >{{ completed.length }} sur {{ steps.length }}</span
             >
           </div>
-          <div
-            class="mb-8 h-2 overflow-hidden rounded-full bg-neutral-fill-subtle"
-            role="progressbar"
-            aria-label="Configuration terminée"
-            :aria-valuenow="completed.length"
-            :aria-valuemin="0"
-            :aria-valuemax="steps.length"
-          >
-            <div
-              class="h-full rounded-full bg-primary-fill transition-[width] duration-300"
-              :style="{ width: `${progress}%` }"
-            ></div>
-          </div>
+          <UIProgress
+            :model-value="progress"
+            :translations="progressTranslations"
+            intent="primary"
+            size="md"
+            :ui="{ root: 'mb-8 grid-cols-1', valueText: 'sr-only' }"
+          />
           <ol class="flex flex-col gap-3">
             <li v-for="(step, index) in steps" :key="step.id">
               <UICardBase
@@ -171,17 +175,18 @@ function completeStep(step: SetupStep, checked: boolean | 'indeterminate') {
               >
                 <div class="flex items-start gap-3">
                   <span
-                    class="step-marker mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border text-sm font-semibold"
+                    class="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border text-sm font-semibold"
                     :class="
                       completed.includes(step.id)
                         ? 'border-success-border bg-success-surface-subtle text-success-text'
                         : 'border-neutral-border text-neutral-text-muted'
                     "
-                    :aria-label="
-                      completed.includes(step.id) ? 'Étape terminée' : `Étape ${index + 1}`
-                    "
+                    aria-hidden="true"
                     >{{ completed.includes(step.id) ? '✓' : index + 1 }}</span
                   >
+                  <span class="sr-only">{{
+                    completed.includes(step.id) ? 'Étape terminée :' : `Étape ${index + 1} :`
+                  }}</span>
                   <div class="min-w-0 flex-1">
                     <h3 class="txt-label mb-1 text-neutral-text">{{ step.title }}</h3>
                     <p class="txt-caption text-neutral-text-muted">{{ step.description }}</p>
@@ -190,6 +195,7 @@ function completeStep(step: SetupStep, checked: boolean | 'indeterminate') {
                     :model-value="completed.includes(step.id)"
                     :label="`Marquer ${step.title} terminé`"
                     size="sm"
+                    :ui="{ label: 'sr-only' }"
                     @update:model-value="completeStep(step, $event)"
                   />
                 </div>

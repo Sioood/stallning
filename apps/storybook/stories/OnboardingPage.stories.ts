@@ -29,7 +29,8 @@ export const CompletesSetupChecklist: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('heading', { name: 'Bienvenue, Camille.' })).toBeVisible()
-    await expect(canvas.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
+    const progressbar = canvas.getByRole('progressbar', { name: 'Configuration terminée' })
+    await expect(progressbar).toHaveAttribute('aria-valuenow', '25')
     await expect(
       canvas.getByRole('heading', { level: 2, name: 'Invitez votre équipe' }),
     ).toBeVisible()
@@ -38,12 +39,12 @@ export const CompletesSetupChecklist: Story = {
     await expect(
       canvas.getByRole('heading', { level: 2, name: 'Importez vos ressources' }),
     ).toBeVisible()
-    await expect(canvas.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2')
+    await expect(progressbar).toHaveAttribute('aria-valuenow', '50')
 
     await userEvent.click(
       canvas.getByRole('checkbox', { name: 'Marquer Créez votre premier projet terminé' }),
     )
-    await expect(canvas.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '3')
+    await expect(progressbar).toHaveAttribute('aria-valuenow', '75')
     await userEvent.click(canvas.getByRole('button', { name: 'Continuer' }))
     await expect(canvas.getByRole('button', { name: 'Terminer la configuration' })).toBeVisible()
   },
@@ -55,16 +56,18 @@ export const CompletesSetupChecklistWithKeyboard: Story = {
       name: 'Marquer Créez votre premier projet terminé',
     })
 
+    const progressbar = canvas.getByRole('progressbar', { name: 'Configuration terminée' })
+
     checkbox.focus()
     await expect(checkbox).toHaveFocus()
     await userEvent.keyboard(' ')
     await expect(checkbox).toBeChecked()
-    await expect(canvas.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2')
+    await expect(progressbar).toHaveAttribute('aria-valuenow', '50')
 
     const continueButton = canvas.getByRole('button', { name: 'Continuer' })
     continueButton.focus()
     await expect(continueButton).toHaveFocus()
     await userEvent.keyboard('{Enter}')
-    await expect(canvas.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '3')
+    await expect(progressbar).toHaveAttribute('aria-valuenow', '75')
   },
 }

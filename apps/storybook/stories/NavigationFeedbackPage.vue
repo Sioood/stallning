@@ -1,16 +1,22 @@
 <script setup lang="ts">
+import { useTour } from '@ark-ui/vue/tour'
 import { computed, shallowRef } from 'vue'
 
-import UIBadge from '~ui/app/components/Badge.vue'
-import UIButton from '~ui/app/components/Button.vue'
-import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIAccordion from '~ui/app/components/Accordion/index.vue'
 import UIAccordionItem from '~ui/app/components/Accordion/Item.vue'
 import UIAccordionItemContent from '~ui/app/components/Accordion/ItemContent.vue'
 import UIAccordionItemTrigger from '~ui/app/components/Accordion/ItemTrigger.vue'
+import UIBadge from '~ui/app/components/Badge.vue'
+import UIButton from '~ui/app/components/Button.vue'
+import UICardBase from '~ui/app/components/Card/Base.vue'
+import UIChip from '~ui/app/components/Chip.vue'
 import UIDrawer from '~ui/app/components/Drawer/index.vue'
+import UIFormCheckbox from '~ui/app/components/Form/Checkbox.vue'
+import UIFormInput from '~ui/app/components/Form/Input.vue'
+import UILink from '~ui/app/components/Link.vue'
+import UIProgress from '~ui/app/components/Progress/index.vue'
+import UISwitch from '~ui/app/components/Switch.vue'
 import UITour from '~ui/app/components/Tour/index.vue'
-import { useTour } from '@ark-ui/vue/tour'
 
 interface Notice {
   id: string
@@ -58,6 +64,7 @@ const emailUpdates = shallowRef(true)
 const announcement = shallowRef('')
 const completedCount = computed(() => checklist.value.filter((item) => item.done).length)
 const progress = computed(() => Math.round((completedCount.value / checklist.value.length) * 100))
+const progressTranslations = { value: () => 'Onboarding progress' }
 const productTour = useTour({
   steps: [
     {
@@ -136,33 +143,52 @@ function startTour() {
             Small moments that help a team find its way, stay informed, and keep moving.
           </p>
         </div>
-        <UIButton type="button" intent="primary" variant="solid" size="md" @click="startTour">
+        <UIButton type="button" intent="primary" size="md" @click="startTour">
           Start product tour
         </UIButton>
       </header>
 
-      <nav
-        aria-label="Workspace navigation"
+      <div
         class="mb-6 flex gap-2 overflow-x-auto rounded-lg border border-neutral-border bg-neutral-surface p-2"
       >
-        <a
-          href="#faq"
-          class="shrink-0 rounded-md px-3 py-2 txt-caption text-neutral-text-subtle hover:bg-neutral-surface-subtle"
-          >Help</a
-        >
-        <a
-          href="#documents"
-          class="shrink-0 rounded-md px-3 py-2 txt-caption text-neutral-text-subtle hover:bg-neutral-surface-subtle"
-          >Documents</a
-        >
-        <a
-          href="#updates"
-          class="shrink-0 rounded-md px-3 py-2 txt-caption text-neutral-text-subtle hover:bg-neutral-surface-subtle"
-          >Updates
-          <span class="ml-1 rounded-full bg-primary-surface-subtle px-2 py-0.5">{{
-            unreadCount
-          }}</span></a
-        >
+        <nav aria-label="Workspace navigation" class="flex gap-2">
+          <UILink
+            to="#faq"
+            intent="neutral"
+            variant="ghost"
+            :ui="{
+              root: 'shrink-0 rounded-md px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:no-underline',
+            }"
+            >Help</UILink
+          >
+          <UILink
+            to="#documents"
+            intent="neutral"
+            variant="ghost"
+            :ui="{
+              root: 'shrink-0 rounded-md px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:no-underline',
+            }"
+            >Documents</UILink
+          >
+          <UILink
+            to="#updates"
+            intent="neutral"
+            variant="ghost"
+            :ui="{
+              root: 'flex shrink-0 items-center rounded-md px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:no-underline',
+            }"
+          >
+            Updates
+            <UIBadge
+              :label="String(unreadCount)"
+              intent="primary"
+              size="sm"
+              variant="subtle"
+              :ui="{ root: 'ml-1 min-h-0 gap-0 px-1.5 py-0.5' }"
+            />
+            <span class="sr-only"> unread</span>
+          </UILink>
+        </nav>
         <UIButton
           type="button"
           intent="neutral"
@@ -182,32 +208,30 @@ function startTour() {
           :show-close-trigger="false"
         >
           <div class="mt-6 divide-y divide-neutral-border">
-            <label class="flex min-h-16 items-center justify-between gap-4 py-3">
-              <span>
-                <span class="block txt-label">Compact layout</span>
-                <span class="txt-caption text-neutral-text-subtle"
-                  >Use tighter spacing in lists</span
-                >
-              </span>
-              <input
+            <div class="flex min-h-16 flex-col justify-center gap-1 py-3">
+              <UISwitch
                 v-model="compactMode"
-                type="checkbox"
-                aria-label="Compact layout"
-                class="size-5 accent-primary-fill"
+                label="Compact layout"
+                intent="primary"
+                :ui="{
+                  label: 'text-neutral-text',
+                  root: 'w-full flex-row-reverse justify-between',
+                }"
               />
-            </label>
-            <label class="flex min-h-16 items-center justify-between gap-4 py-3">
-              <span>
-                <span class="block txt-label">Email updates</span>
-                <span class="txt-caption text-neutral-text-subtle">A weekly workspace digest</span>
-              </span>
-              <input
+              <p class="m-0 txt-caption text-neutral-text-subtle">Use tighter spacing in lists</p>
+            </div>
+            <div class="flex min-h-16 flex-col justify-center gap-1 py-3">
+              <UISwitch
                 v-model="emailUpdates"
-                type="checkbox"
-                aria-label="Email updates"
-                class="size-5 accent-primary-fill"
+                label="Email updates"
+                intent="primary"
+                :ui="{
+                  label: 'text-neutral-text',
+                  root: 'w-full flex-row-reverse justify-between',
+                }"
               />
-            </label>
+              <p class="m-0 txt-caption text-neutral-text-subtle">A weekly workspace digest</p>
+            </div>
           </div>
           <template #footer>
             <div class="flex w-full items-center justify-between gap-3">
@@ -225,7 +249,7 @@ function startTour() {
             </div>
           </template>
         </UIDrawer>
-      </nav>
+      </div>
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         <UICardBase id="faq" intent="neutral" variant="default" size="md" class="min-w-0">
@@ -237,8 +261,9 @@ function startTour() {
             <span
               aria-hidden="true"
               class="grid size-9 place-items-center rounded-full bg-primary-surface-subtle text-primary-text"
-              >?</span
             >
+              <Icon name="tabler:help" class="size-4" />
+            </span>
           </div>
           <UIAccordion :multiple="true" :collapsible="true" :default-value="['sharing']">
             <UIAccordionItem value="sharing">
@@ -277,7 +302,6 @@ function startTour() {
             <UIButton
               type="button"
               intent="primary"
-              variant="solid"
               size="sm"
               @click="announcement = 'Launch brief opened.'"
               >Open file</UIButton
@@ -325,18 +349,22 @@ function startTour() {
                 aria-hidden="true"
               ></span>
               <div class="min-w-0 flex-1">
-                <p class="txt-label">{{ notice.title }}</p>
+                <p class="txt-label">
+                  <span v-if="notice.unread" class="sr-only">Unread: </span>{{ notice.title }}
+                </p>
                 <p class="mt-1 txt-caption text-neutral-text-subtle">{{ notice.detail }}</p>
               </div>
-              <button
+              <UIButton
                 v-if="notice.unread"
                 type="button"
-                class="shrink-0 rounded-sm px-2 py-1 txt-mono-caption text-primary-text hover:bg-primary-surface-subtle"
+                size="sm"
+                variant="ghost"
+                intent="primary"
+                class="shrink-0"
                 :aria-label="`Mark ${notice.title} as read`"
                 @click="markRead(notice.id)"
+                >Read</UIButton
               >
-                Read
-              </button>
             </li>
           </ul>
           <p class="mt-2 txt-mono-caption text-neutral-text-muted">{{ unreadCount }} unread</p>
@@ -352,34 +380,25 @@ function startTour() {
               >{{ completedCount }}/{{ checklist.length }}</span
             >
           </div>
-          <div
-            class="mb-4 h-2 overflow-hidden rounded-full bg-neutral-surface-subtle"
-            role="progressbar"
-            aria-label="Onboarding progress"
-            :aria-valuenow="progress"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          >
-            <div
-              class="h-full rounded-full bg-primary-fill transition-[width]"
-              :style="{ width: `${progress}%` }"
-            ></div>
-          </div>
+          <UIProgress
+            :model-value="progress"
+            :translations="progressTranslations"
+            intent="primary"
+            size="sm"
+            :ui="{ root: 'mb-4 grid-cols-1', valueText: 'sr-only' }"
+          />
           <ul class="space-y-2">
             <li v-for="item in checklist" :key="item.id">
-              <label
-                class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 hover:bg-neutral-surface-subtle"
-                ><input
-                  type="checkbox"
-                  :checked="item.done"
-                  class="size-4 accent-primary-fill"
-                  @change="toggleChecklist(item)"
-                /><span
-                  class="txt-caption"
-                  :class="item.done ? 'text-neutral-text-muted line-through' : 'text-neutral-text'"
-                  >{{ item.label }}</span
-                ></label
-              >
+              <UIFormCheckbox
+                :model-value="item.done"
+                :label="item.label"
+                size="sm"
+                :ui="{
+                  label: item.done ? 'line-through text-neutral-text-muted' : 'text-neutral-text',
+                  root: 'flex min-h-11 w-full gap-3 rounded-md px-2 hover:bg-neutral-surface-subtle',
+                }"
+                @update:model-value="toggleChecklist(item)"
+              />
             </li>
           </ul>
         </UICardBase>
@@ -390,30 +409,27 @@ function startTour() {
             <h2 class="mt-1 txt-h5">Edit tags</h2>
           </div>
           <ul aria-label="Current tags" class="mb-4 flex flex-wrap gap-2">
-            <li
-              v-for="tag in tags"
-              :key="tag"
-              class="flex items-center gap-1 rounded-full bg-neutral-surface-subtle py-1 pl-3 pr-1 txt-caption"
-            >
-              <span>{{ tag }}</span
-              ><button
-                type="button"
-                class="grid size-7 place-items-center rounded-full hover:bg-neutral-border"
-                :aria-label="`Remove ${tag} tag`"
-                @click="removeTag(tag)"
-              >
-                ×
-              </button>
+            <li v-for="tag in tags" :key="tag">
+              <UIChip
+                :label="tag"
+                intent="neutral"
+                size="sm"
+                action-icon="tabler:x"
+                :on-click="() => removeTag(tag)"
+                :ui="{ root: 'shrink-0' }"
+              />
             </li>
           </ul>
           <form class="flex gap-2" @submit.prevent="addTag">
-            <label for="new-tag" class="sr-only">New tag</label
-            ><input
+            <UIFormInput
               id="new-tag"
               v-model="tagDraft"
-              class="min-w-0 flex-1 rounded-md border border-neutral-border bg-neutral-bg px-3 py-2 txt-caption text-neutral-text placeholder:text-neutral-text-muted focus-visible:outline-2 focus-visible:outline-primary-border"
+              label="New tag"
+              aria-label="New tag"
               placeholder="Add a tag"
-            /><UIButton type="submit" intent="primary" variant="subtle" size="sm">Add</UIButton>
+              :ui="{ label: 'sr-only', root: 'min-w-0 flex-1' }"
+            />
+            <UIButton type="submit" intent="primary" variant="subtle" size="sm">Add</UIButton>
           </form>
         </UICardBase>
 
@@ -425,7 +441,7 @@ function startTour() {
           </p>
           <div class="mt-5 flex items-center justify-between gap-3">
             <span class="txt-mono-caption text-neutral-text-muted">3 short steps · about 1 min</span
-            ><UIButton type="button" intent="primary" variant="solid" size="sm" @click="startTour"
+            ><UIButton type="button" intent="primary" size="sm" @click="startTour"
               >Take the tour</UIButton
             >
           </div>

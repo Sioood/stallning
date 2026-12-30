@@ -31,9 +31,10 @@ export const QuickSettingsDrawer: Story = {
 
     await userEvent.click(canvas.getByRole('button', { name: 'Quick settings' }))
     await expect(body.getByRole('dialog', { name: 'Quick settings' })).toBeVisible()
-    await expect(body.getByLabelText('Compact layout')).not.toBeChecked()
-    await userEvent.click(body.getByLabelText('Compact layout'))
-    await expect(body.getByLabelText('Compact layout')).toBeChecked()
+    const compactSwitch = body.getByRole('checkbox', { name: 'Compact layout' })
+    await expect(compactSwitch).not.toBeChecked()
+    await userEvent.click(body.getByText('Compact layout'))
+    await expect(compactSwitch).toBeChecked()
   },
 }
 
@@ -45,6 +46,10 @@ export const NavigationAndFeedbackInteractions: Story = {
     await expect(canvas.getByRole('heading', { name: 'Navigation & feedback' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'How do I share a project?' })).toBeVisible()
     await expect(canvas.getByText('2 unread', { exact: true })).toBeVisible()
+    await expect(canvas.getByRole('progressbar', { name: 'Onboarding progress' })).toHaveAttribute(
+      'aria-valuenow',
+      '33',
+    )
 
     await userEvent.type(canvas.getByRole('textbox', { name: 'New tag' }), 'Roadmap')
     await userEvent.click(canvas.getByRole('button', { exact: true, name: 'Add' }))

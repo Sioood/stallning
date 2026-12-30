@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import ProductLandingPage from './ProductLandingPage.vue'
 
@@ -39,5 +39,17 @@ export const SelectGlazeAndAddToBag: Story = {
     await expect(addToBag).toHaveFocus()
     await userEvent.keyboard('{Enter}')
     await expect(canvas.getByRole('button', { name: 'Added to bag ✓' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: 'Bag (1)' })).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Clay' }))
+    await expect(canvas.getByRole('button', { name: 'Clay' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect(canvas.getByRole('button', { name: 'Add to bag — $68' })).toBeVisible()
+
+    const detailsTrigger = canvas.getByRole('button', { name: 'Details & dimensions' })
+    await userEvent.click(detailsTrigger)
+    await waitFor(() => expect(canvas.getByText(/Wheel-thrown stoneware/)).toBeVisible())
   },
 }

@@ -34,6 +34,19 @@ describe('UISegmentGroup', () => {
     expect(wrapper.text()).toContain('React')
     expect(wrapper.text()).toContain('Vue')
   })
+
+  it('applies a visible focus treatment to items', async () => {
+    const wrapper = await mountSuspended(UISegmentGroup, {
+      props: {
+        options: [{ label: 'A', value: 'a' }],
+      },
+    })
+
+    expect(wrapper.find('[data-part="item"]').classes()).toContain(
+      'data-[focus-visible]:focus-ring',
+    )
+  })
+
   it('hides the empty item control so it does not offset item text', async () => {
     const wrapper = await mountSuspended(UISegmentGroup, {
       props: {

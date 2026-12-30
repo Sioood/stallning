@@ -53,6 +53,7 @@ const itemAttrs = computed(() => splitArkAttrs(attrs))
     :class="
       cn(
         segmentedItemCVA({ variant, intent, size, orientation, disabled: isDisabled }),
+        'data-[focus-visible]:focus-ring',
         fullWidth && orientation === 'horizontal' && 'flex-1',
         orientation === 'vertical' && 'items-center text-center',
         ui?.root,

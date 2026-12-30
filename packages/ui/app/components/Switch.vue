@@ -160,7 +160,7 @@ const rootBindings = computed(() => {
   const base: Record<string, unknown> = {
     ...rootProps.value,
     ...rootAttrs.value,
-    class: cn('inline-flex items-center gap-2', props.ui?.root),
+    class: cn('group inline-flex items-center gap-2', props.ui?.root),
   }
   if (!isProvider.value) {
     base.checked = modelValue.value
@@ -182,6 +182,7 @@ const rootBindings = computed(() => {
               intent,
               size,
             }),
+            'group-data-[focus-visible]:focus-ring',
             ui?.control,
           )
         "

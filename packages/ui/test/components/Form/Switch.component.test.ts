@@ -22,4 +22,18 @@ describe('UISwitch', () => {
 
     expect(root.attributes('data-state')).toBe('unchecked')
   })
+
+  it('applies focus-visible styling to the visible control', async () => {
+    const wrapper = await mountSuspended(Switch, {
+      props: {
+        label: 'Focus switch',
+        name: 'focus',
+      },
+    })
+    const root = wrapper.find('[data-scope="switch"][data-part="root"]')
+    const control = wrapper.find('[data-scope="switch"][data-part="control"]')
+
+    expect(root.classes()).toContain('group')
+    expect(control.classes()).toContain('group-data-[focus-visible]:focus-ring')
+  })
 })

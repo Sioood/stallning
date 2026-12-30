@@ -134,7 +134,6 @@ function buildComponentMap(
         continue
       }
       if (!entry.endsWith('.vue')) continue
-      if (entry.endsWith('.demo.vue')) continue
 
       const rel = relative(componentsDir, full).replaceAll('\\', '/')
       const withoutExt = rel.replace(/\.vue$/u, '').replace(/\.client$/u, '')

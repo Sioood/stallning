@@ -35,7 +35,6 @@ export const uiCoverage = {
     '**/nuxt.config.ts',
     '**/vitest-nuxt-environment.ts',
     '**/*.stories.ts',
-    '**/*.demo.vue',
     '**/i18n/locales/**',
     'test/**',
   ],

@@ -15,7 +15,7 @@ export default defineNuxtConfig({
   alias: { '~ui': resolve('./') },
   components: [
     {
-      ignore: ['**/*.demo.vue', '**/*.stories.ts', '**/*-data.ts', '**/Foundations/*.ts'],
+      ignore: ['**/*.stories.ts', '**/*-data.ts', '**/Foundations/*.ts'],
       path: resolve('./app/components'),
       prefix: 'UI',
     },

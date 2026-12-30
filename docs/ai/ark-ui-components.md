@@ -520,4 +520,4 @@ Before shipping any new Ark UI component, verify:
 - [ ] `rootProps` pick is complete — compare against Ark MCP `get_component_props` output
 - [ ] SegmentGroup/RadioGroup items include `ItemHiddenInput`
 - [ ] Ark `Positioner` / modal backdrop uses `useLayerZIndexRef` (Tailwind `z-*` alone is not enough)
-- [ ] Co-located `*.stories.ts` with **Playground** (Controls) + optional **Gallery** (`*.demo.vue`); Storybook is the single showcase (page/bento previews under `apps/storybook/stories/**`, never a separate showcase app)
+- [ ] Co-located `*.stories.ts` with **Playground** (Controls) + named stories; optional **Gallery** story + `*Gallery.vue` fixture under `apps/storybook/stories/gallery/`; Storybook is the single showcase (page/bento previews under `apps/storybook/stories/**`, never a separate showcase app)

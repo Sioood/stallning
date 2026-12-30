@@ -7,7 +7,8 @@ import type { Component } from 'vue'
  * Convention:
  * - **Docs** (`autodocs`) aggregates all named stories + the documented `component`
  * - **Playground** — controllable canvas story (`args` / Controls)
- * - **Gallery** — multi-section `*.demo.vue` showcase (no Controls)
+ * - **Gallery** — multi-section `*Gallery.vue` fixture showcase under
+ *   `apps/storybook/stories/gallery/` (no Controls)
  *
  * Do **not** hand-write `intent` / `size` / `variant` option lists in a story: each component
  * narrows those unions differently, so a copied list ends up offering values the component's
@@ -19,7 +20,7 @@ export const galleryStoryParameters = {
   controls: { disable: true },
 } as const
 
-/** Mount a co-located `*.demo.vue` as a Gallery story (Controls off). */
+/** Mount a gallery fixture SFC as a Gallery story (Controls off). */
 export function createGalleryStory<TMeta extends Meta>(demo: Component): StoryObj<TMeta> {
   return {
     parameters: galleryStoryParameters,

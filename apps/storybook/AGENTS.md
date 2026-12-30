@@ -4,7 +4,7 @@ Application Package that hosts Storybook for `@stallning/ui` (design system) **a
 
 ## Story surface
 
-- UI component stories: `packages/ui/app/components/**/*.stories.ts` (+ optional `*.demo.vue` Galleries). Preserve the existing controllable `Playground` stories and `packages/ui/app/components/Foundations/Foundations.stories.ts` (`Foundations/Tokens`: `Palette`, `Typography`, `Surfaces`, `Contrast`, `RoleIndex`; its `meta.component` is the `Palette` demo).
+- UI component stories: `packages/ui/app/components/**/*.stories.ts` (`Playground` + named stories). Gallery stories live beside their fixtures under `apps/storybook/stories/gallery/**` (`*.stories.ts` + `*Gallery.vue`); `Foundations/Tokens` lives at `apps/storybook/stories/gallery/Foundations/Foundations.stories.ts` (`Palette`, `Typography`, `Surfaces`, `Contrast`, `RoleIndex`; its `meta.component` is the `PaletteGallery` fixture).
 - Web stories: `apps/web/app/**/*.stories.ts` (e.g. `Web/Placeholder`).
 - Page previews: `apps/storybook/stories/*Page.vue` + `*Page.stories.ts` (`Pages/...` titles, full-page scenarios; preserved legacy exception: `AccordionPage.stories.ts` keeps title `UI/Accordion/Accordion`).
 - Bento scenarios: `apps/storybook/stories/bento/*Scenario.vue` + `*.stories.ts` (`Bento/...` titles), with `bentoShell` from `stories/bento/decorator.ts` and Storybook-owned `stories/bento/PreviewModuleShell.vue`. The preserved `stories/LoginScenario.stories.ts` and `stories/ProfileScenario.stories.ts` use the same `Bento/...` convention.

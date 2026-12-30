@@ -24,7 +24,7 @@ Existing public design-system components and compositions are always the first p
 ## Workflow
 
 1. Check existing public components/Storybook first (above); create a component file in `packages/ui/app/components/` only when justified
-2. Create a co-located Storybook story in `packages/ui/app/components/` (`Name.stories.ts`, optional `Name.demo.vue`)
+2. Create a co-located Storybook story in `packages/ui/app/components/` (`Name.stories.ts`, `Playground` + named stories); Gallery stories and `*Gallery.vue` fixtures live under `apps/storybook/stories/gallery/`
 3. Create component test in `packages/ui/test/components/`
 4. Run mutation testing if adding utils/composables logic
 
@@ -53,7 +53,7 @@ Before writing custom logic for DOM events, refs, scroll, debounce, clipboard, s
 
 ### Reference in this repo
 
-`UITable` helpers demonstrate the pattern: debounced filters (`refDebounced`), column resize listeners (`useEventListener`), pagination footer bridging, and Storybook demos for infinite scroll / row reorder.
+`UITable` helpers demonstrate the pattern: debounced filters (`refDebounced`), column resize listeners (`useEventListener`), pagination footer bridging, and Storybook stories for infinite scroll / row reorder.
 
 For integrations, see [`@vueuse/integrations`](https://vueuse.org/integrations/README.html).
 
@@ -133,7 +133,7 @@ Use `satisfies Record<MyIntent, string>` on every CVA variant map to enforce exh
 - Use `defineModel` for two-way bindings (`open`, `pressed`, `checked`, `modelValue`)
 - Use `withDefaults` for all optional props — always include `ui: undefined` and object defaults
 - Use `@/` alias under `app/` directories (Nuxt auto-alias); use `~ui/app/...` from outside
-- Add a co-located `Name.stories.ts` (and optional `Name.demo.vue`) for Storybook
+- Add a co-located `Name.stories.ts` (`Playground` + named stories) for Storybook; Gallery stories and `*Gallery.vue` fixtures live under `apps/storybook/stories/gallery/`
 - Export interface types from `<script setup>` so consumers can import them
 
 ### Discriminated Unions
@@ -171,17 +171,17 @@ switch (entry.type) {
 
 ## File Naming
 
-| Type             | Location                                                        | Convention                          |
-| ---------------- | --------------------------------------------------------------- | ----------------------------------- |
-| Simple component | `app/components/Name.vue`                                       | PascalCase                          |
-| Feature folder   | `app/components/Name/index.vue`                                 | Folder + index                      |
-| Sub-component    | `app/components/Name/Part.vue`                                  | Internal only                       |
-| Storybook story  | `app/components/Name.stories.ts`                                | CSF3: Playground + optional Gallery |
-| Storybook demo   | `app/components/Name.demo.vue`                                  | Optional Gallery showcase           |
-| Page preview     | `apps/storybook/stories/NamePage.vue` + `.stories.ts`           | `Pages/...`, fullscreen             |
-| Bento scenario   | `apps/storybook/stories/bento/NameScenario.vue` + `.stories.ts` | `Bento/...`, padded                 |
-| Component test   | `test/components/Name.component.test.ts`                        | `.component.test.ts`                |
-| Unit test        | `test/utils/name.test.ts`                                       | `.test.ts`                          |
+| Type             | Location                                                             | Convention                                   |
+| ---------------- | -------------------------------------------------------------------- | -------------------------------------------- |
+| Simple component | `app/components/Name.vue`                                            | PascalCase                                   |
+| Feature folder   | `app/components/Name/index.vue`                                      | Folder + index                               |
+| Sub-component    | `app/components/Name/Part.vue`                                       | Internal only                                |
+| Storybook story  | `app/components/Name.stories.ts`                                     | CSF3: Playground + named stories             |
+| Gallery story    | `apps/storybook/stories/gallery/Name.stories.ts` + `NameGallery.vue` | Optional Gallery showcase, Controls disabled |
+| Page preview     | `apps/storybook/stories/NamePage.vue` + `.stories.ts`                | `Pages/...`, fullscreen                      |
+| Bento scenario   | `apps/storybook/stories/bento/NameScenario.vue` + `.stories.ts`      | `Bento/...`, padded                          |
+| Component test   | `test/components/Name.component.test.ts`                             | `.component.test.ts`                         |
+| Unit test        | `test/utils/name.test.ts`                                            | `.test.ts`                                   |
 
 ---
 
@@ -269,13 +269,13 @@ Storybook is the single design-system and web showcase/reference: component stor
 
 Storybook distinguishes **Docs** from individual **stories**:
 
-| Surface        | Role                                                                      |
-| -------------- | ------------------------------------------------------------------------- |
-| **Docs**       | Autodocs page: props/description + every named story rendered as examples |
-| **Playground** | Controllable story — tweak props in the Controls panel                    |
-| **Gallery**    | Optional rich multi-section `*.demo.vue` showcase — Controls disabled     |
+| Surface        | Role                                                                                                            |
+| -------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Docs**       | Autodocs page: props/description + every named story rendered as examples                                       |
+| **Playground** | Controllable story — tweak props in the Controls panel                                                          |
+| **Gallery**    | Optional rich multi-section `*Gallery.vue` showcase under `apps/storybook/stories/gallery/` — Controls disabled |
 
-For component stories, set `meta.component` to the **real UI SFC** (not the demo) and tag with `autodocs`. Page previews (`apps/storybook/stories/NamePage.vue` + `NamePage.stories.ts`) use `Pages/...` titles, `layout: 'fullscreen'`, and their preview SFC as `component` (preserved exception: `AccordionPage.stories.ts` keeps `UI/Accordion/Accordion`); bento scenarios (`apps/storybook/stories/bento/NameScenario.vue` + `*.stories.ts`) use `Bento/...`, `layout: 'padded'`, and the `bentoShell` decorator. Preview SFCs explicitly import DS components from `~ui/app/components/...`; do not put showcase-only SFCs in `packages/ui/app/components` (auto-imported as `UI*`). Interactive stories use `play` from `storybook/test`. Add new scenarios under `apps/storybook/stories/**`, never a separate showcase app.
+For component stories, set `meta.component` to the **real UI SFC** (not the gallery fixture) and tag with `autodocs`. Page previews (`apps/storybook/stories/NamePage.vue` + `NamePage.stories.ts`) use `Pages/...` titles, `layout: 'fullscreen'`, and their preview SFC as `component` (preserved exception: `AccordionPage.stories.ts` keeps `UI/Accordion/Accordion`); bento scenarios (`apps/storybook/stories/bento/NameScenario.vue` + `*.stories.ts`) use `Bento/...`, `layout: 'padded'`, and the `bentoShell` decorator. Preview SFCs explicitly import DS components from `~ui/app/components/...`; do not put showcase-only SFCs in `packages/ui/app/components` (auto-imported as `UI*`). Interactive stories use `play` from `storybook/test`. Add new scenarios under `apps/storybook/stories/**`, never a separate showcase app.
 
 Controls are generated automatically from SFC props by `@stallning/storybook`'s own
 `vue-component-meta` pipeline (`docgen.ts` + `argTypesEnhancer.ts`); the framework's built-in
@@ -284,36 +284,44 @@ also exports types. Still set `args` when you want sensible defaults — but do 
 `intent` / `size` / `variant` option lists, since each component narrows those unions differently.
 
 ```ts
-import MyComponentDemo from './MyComponent.demo.vue'
+// packages/ui/app/components/MyComponent.stories.ts
 import MyComponent from './MyComponent.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
 
-import { createGalleryStory, createUIMeta } from '~/utils/storybook'
-
-const meta = createUIMeta({
-  title: 'UI/MyComponent',
-  component: MyComponent,
+const meta = {
   args: {
     intent: 'primary',
     size: 'md',
   },
-  argTypes: {
-    intent: {
-      control: 'select',
-      options: ['neutral', 'primary', 'secondary', 'accent'],
-    },
-  },
-}) satisfies Meta<typeof MyComponent>
+  component: MyComponent,
+  tags: ['autodocs'],
+  title: 'UI/MyComponent',
+} satisfies Meta<typeof MyComponent>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
 /** Controllable — primary Canvas entry. */
 export const Playground: Story = {}
+```
+
+```ts
+// apps/storybook/stories/gallery/MyComponent/MyComponent.stories.ts
+import { createGalleryStory } from '../../../../../packages/ui/app/utils/storybook'
+
+import MyComponentGallery from './MyComponentGallery.vue'
+
+import type { Meta } from '@storybook/vue3'
+
+const meta = {
+  title: 'UI/MyComponent',
+} satisfies Meta
+
+export default meta
 
 /** Multi-section showcase. */
-export const Gallery = createGalleryStory(MyComponentDemo)
+export const Gallery = createGalleryStory(MyComponentGallery)
 ```
 
 ### Known DS prop and accessibility pitfalls
@@ -341,7 +349,7 @@ export const Playground: Story = {
 
 ### Gallery content checklist
 
-Every `*.demo.vue` should still cover:
+Every `*Gallery.vue` fixture should still cover:
 
 1. **Basic usage** — default props, minimal setup
 2. **Intents** — all applicable intent variants

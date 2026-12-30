@@ -4,7 +4,7 @@ Nuxt 4 design-system layer (`extends` `@stallning/nuxt-essentials`). Ark UI + Ta
 
 Guides: [component development](../../docs/ai/component-development.md) · [Ark UI](../../docs/ai/ark-ui-components.md) · [testing](../../docs/ai/testing.md)
 
-Storybook is the single design-system showcase/reference (`pnpm storybook` or `pnpm --filter @stallning/storybook-app dev`, port 6006); there is no separate showcase app. Component stories live beside sources as `*.stories.ts` (+ optional `*.demo.vue`); `Foundations/Tokens` covers palette, typography, surfaces, contrast audit, role index, and spacing.
+Storybook is the single design-system showcase/reference (`pnpm storybook` or `pnpm --filter @stallning/storybook-app dev`, port 6006); there is no separate showcase app. Component stories live beside sources as `*.stories.ts` (`Playground` + named stories); Gallery stories and fixtures live under `apps/storybook/stories/gallery/`; `Foundations/Tokens` covers palette, typography, surfaces, contrast audit, role index, and spacing.
 
 ## Public component discovery and API rules
 
@@ -26,7 +26,7 @@ Storybook is the single design-system showcase/reference (`pnpm storybook` or `p
 - Style with semantic tokens + CVA + `cn()`; Tailwind full class strings only; optional `ui` slot overrides
 - Forms: Zod → `useSchemaForm` / `<UIForm>`; icons `tabler:*`; images via `<NuxtImg>`
 - Discriminated unions + `assertNever`; export types from `<script setup>`; `defineModel` for two-way state
-- Prefer VueUse over custom DOM/reactivity helpers; Storybook stories co-located as `*.stories.ts` (+ optional `*.demo.vue`)
+- Prefer VueUse over custom DOM/reactivity helpers; Storybook stories co-located as `*.stories.ts` (`Playground` + named stories), Gallery fixtures/stories under `apps/storybook/stories/gallery/`
 - Tests in `test/` (unit/component/visual); mutation on utils/composables (`pnpm mutation`)
 
 ## Colour tokens are generated — never hand-edit them
@@ -49,7 +49,7 @@ pnpm --filter @stallning/ui tokens:check   # verify (also runs in CI via verify.
 - Floors are asserted in `test/tokens/contrast.test.ts` — a value change that drops any
   text/surface pair below AA fails the unit suite.
 - The generator also emits `app/components/Foundations/token-index.generated.ts` (which roles
-  read each stop), consumed by `Foundations/RoleIndex.demo.vue` and shown in the
+  read each stop), consumed by `apps/storybook/stories/gallery/Foundations/RoleIndexGallery.vue` and shown in the
   `Foundations/Tokens` → `RoleIndex` Storybook story.
 - Scalars (radius, type scale, elevation, motion, z-index, scrim) are hand-written in the same
   `@theme` block, outside the markers.

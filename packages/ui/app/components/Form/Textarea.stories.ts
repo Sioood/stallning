@@ -1,6 +1,7 @@
 import { createGalleryStory } from '~/utils/storybook'
 
-import TextareaDemo from './Textarea.demo.vue'
+import TextareaDemo from '../../../../../apps/storybook/stories/gallery/Form/TextareaGallery.vue'
+
 import Component from './Textarea.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -17,5 +18,5 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
-/** Multi-section showcase (former Compodium example). */
+/** Multi-section Gallery showcase. */
 export const Gallery = createGalleryStory(TextareaDemo)

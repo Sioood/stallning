@@ -3,7 +3,8 @@ import { h } from 'vue'
 
 import { createGalleryStory } from '~/utils/storybook'
 
-import CheckboxDemo from './Checkbox.demo.vue'
+import CheckboxDemo from '../../../../../apps/storybook/stories/gallery/Form/CheckboxGallery.vue'
+
 import Component from './Checkbox.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -20,7 +21,7 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
-/** Multi-section showcase (former Compodium example). */
+/** Multi-section Gallery showcase. */
 export const Gallery = createGalleryStory(CheckboxDemo)
 /**
  * Space toggles an enabled checkbox; a disabled checkbox ignores pointer activation.

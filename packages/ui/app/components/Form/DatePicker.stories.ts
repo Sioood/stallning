@@ -3,8 +3,9 @@ import { expect, userEvent, waitFor } from 'storybook/test'
 
 import { createGalleryStory } from '~/utils/storybook'
 
+import DatePickerDemo from '../../../../../apps/storybook/stories/gallery/Form/DatePickerGallery.vue'
+
 import Component from './DatePicker/index.vue'
-import DatePickerDemo from './DatePicker.demo.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
 
@@ -20,7 +21,7 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
-/** Multi-section showcase (former Compodium example). */
+/** Validates keyboard selection and clear behavior. */
 export const KeyboardSelectionAndClear: Story = {
   args: {
     defaultValue: [parseDate('2025-05-01')],
@@ -58,4 +59,5 @@ export const KeyboardSelectionAndClear: Story = {
   },
 }
 
+/** Multi-section Gallery showcase. */
 export const Gallery = createGalleryStory(DatePickerDemo)

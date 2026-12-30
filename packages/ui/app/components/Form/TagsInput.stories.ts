@@ -2,8 +2,9 @@ import { expect, within } from 'storybook/test'
 
 import { createGalleryStory } from '~/utils/storybook'
 
+import TagsInputDemo from '../../../../../apps/storybook/stories/gallery/Form/TagsInputGallery.vue'
+
 import Component from './TagsInput/index.vue'
-import TagsInputDemo from './TagsInput.demo.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
 
@@ -19,7 +20,7 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
-/** Multi-section showcase (former Compodium example). */
+/** Multi-section Gallery showcase. */
 export const Gallery: Story = {
   ...createGalleryStory(TagsInputDemo),
   play: async ({ canvasElement }) => {

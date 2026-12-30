@@ -1,7 +1,8 @@
 import { createGalleryStory } from '~/utils/storybook'
 
+import FormUseSchemaDemo from '../../../../../apps/storybook/stories/gallery/Form/FormUseSchemaGallery.vue'
+
 import Component from './Field.vue'
-import FormUseSchemaDemo from './FormUseSchema.demo.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
 
@@ -17,5 +18,5 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
-/** Multi-section showcase (former Compodium example). */
+/** Multi-section Gallery showcase. */
 export const Gallery = createGalleryStory(FormUseSchemaDemo)

@@ -48,9 +48,14 @@
       }
     },
     "apps/storybook": {
-      "entry": [".storybook/**/*.ts", "vitest.config.ts"],
-      "project": [".storybook/**/*.ts", "vitest.config.ts"],
-      "ignoreDependencies": ["@stallning/ui", "vue", "vue-i18n"],
+      "entry": [".storybook/**/*.ts", "vitest.config.ts", "stories/**/*.stories.ts"],
+      "project": [".storybook/**/*.ts", "vitest.config.ts", "stories/**/*.{ts,vue}"],
+      "paths": {
+        "~ui/*": ["../../packages/ui/*"],
+        "~/*": ["../../packages/ui/app/*"],
+        "@/*": ["../../packages/ui/app/*"]
+      },
+      "ignoreDependencies": ["@ark-ui/vue", "@tanstack/vue-table", "vue", "vue-i18n", "zod"],
       "ignoreBinaries": ["http-server"]
     },
     "packages/config/storybook": {

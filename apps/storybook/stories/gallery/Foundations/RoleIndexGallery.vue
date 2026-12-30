@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { ROLE_INDEX } from '~ui/app/components/Foundations/token-index.generated'
+import {
+  ROLE_INDEX,
+  type RoleIndexTheme,
+} from '~ui/app/components/Foundations/token-index.generated'
 import { useDocumentTheme } from '~ui/app/components/Foundations/useDocumentTheme'
 
 /**
@@ -24,7 +27,8 @@ const theme = useDocumentTheme()
 function rolesForStop(triggerValue: string | null): readonly string[] {
   if (!triggerValue) return []
   const stop = Number(triggerValue) as keyof (typeof ROLE_INDEX)['light']
-  return ROLE_INDEX[theme.value][stop] ?? []
+  const activeTheme: RoleIndexTheme = theme.value
+  return ROLE_INDEX[activeTheme][stop] ?? []
 }
 </script>
 

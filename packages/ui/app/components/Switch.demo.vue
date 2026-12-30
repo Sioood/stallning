@@ -36,8 +36,10 @@ const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
             <span class="text-xs text-neutral-text-subtle">Toggle {{ key }} setting</span>
           </div>
           <UISwitch
-            v-model:checked="settings[key]"
+            v-model="settings[key]"
             :intent="intents[i]"
+            :label="key"
+            :ui="{ label: 'sr-only' }"
             @checked-change="
               (d: SwitchCheckedChangeDetails) => console.log('checkedChange', key, d)
             "

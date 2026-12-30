@@ -82,7 +82,7 @@ const showActionToast = () => {
         <p class="text-sm text-neutral-text-subtle">
           Automatically handles loading, success, and error states.
         </p>
-        <UIButton intent="primary" variant="solid" class="w-full py-6" @click="showPromiseToast">
+        <UIButton intent="primary" variant="default" class="w-full py-6" @click="showPromiseToast">
           <Icon name="tabler:upload" class="mr-2" />
           Start Upload Simulation
         </UIButton>
@@ -91,7 +91,7 @@ const showActionToast = () => {
       <section class="flex flex-col gap-4">
         <h3 class="text-xl font-bold">Interactive Actions</h3>
         <p class="text-sm text-neutral-text-subtle">Toasts that require user interaction.</p>
-        <UIButton intent="secondary" variant="solid" class="w-full py-6" @click="showActionToast">
+        <UIButton intent="secondary" variant="default" class="w-full py-6" @click="showActionToast">
           <Icon name="tabler:rocket" class="mr-2" />
           Trigger Action Toast
         </UIButton>

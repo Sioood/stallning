@@ -47,8 +47,8 @@ const triggerLabels: Record<string, string> = {
         </template>
         <template #content>
           <div class="flex min-w-50 flex-col gap-4">
-            <UISwitch v-model:checked="notifications" label="Push Notifications" size="sm" />
-            <UISwitch v-model:checked="marketing" label="Marketing Emails" size="sm" />
+            <UISwitch v-model="notifications" label="Push Notifications" size="sm" />
+            <UISwitch v-model="marketing" label="Marketing Emails" size="sm" />
             <div class="mt-1 flex justify-end gap-2 border-t border-neutral-border-subtle pt-3">
               <UIButton size="sm" variant="ghost">Reset</UIButton>
               <UIButton size="sm" intent="primary">Save</UIButton>
@@ -69,6 +69,7 @@ const triggerLabels: Record<string, string> = {
               v-for="i in [1, 2, 3]"
               :key="i"
               :value="i.toString()"
+              as-child
               class="join-item"
             >
               <UIButton variant="subtle" class="join-item">Trigger {{ i }}</UIButton>

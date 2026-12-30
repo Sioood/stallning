@@ -30,6 +30,19 @@ describe('Table row-models', () => {
 
     expect(options.getPaginationRowModel).toBeUndefined()
   })
+
+  it('preserves option getters instead of evaluating them once', () => {
+    let current = [{ label: 'initial' }]
+    const options = applyDefaultRowModels<{ label: string }>({
+      get data() {
+        return current
+      },
+    })
+
+    expect(options.data).toEqual([{ label: 'initial' }])
+    current = [{ label: 'updated' }]
+    expect(options.data).toEqual([{ label: 'updated' }])
+  })
 })
 
 describe('createColumnsFromData', () => {

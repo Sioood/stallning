@@ -1,5 +1,9 @@
 <script setup lang="ts" generic="TData extends Record<string, unknown>">
-import { tableSlotRenderersKey, type TableSlotRenderers } from '~/utils/Components/Table/context'
+import {
+  tableSlotRenderersKey,
+  trackTableState,
+  type TableSlotRenderers,
+} from '~/utils/Components/Table/context'
 import {
   createColumnsFromData,
   type ColumnFiltersState,
@@ -142,6 +146,10 @@ const internalTable = useUITable<TData>({
 })
 
 const table = computed(() => props.value ?? internalTable)
+const rows = computed(() => {
+  trackTableState(table.value)
+  return table.value.getRowModel().rows
+})
 
 function handleSelect(event: Event, row: Row<TData>) {
   props.onSelect?.(event, row)
@@ -209,7 +217,7 @@ defineExpose({
         <slot name="body-top" />
       </template>
 
-      <template v-for="row in table.getRowModel().rows" :key="row.id">
+      <template v-for="row in rows" :key="row.id">
         <UITableRow
           :row="row"
           :selectable

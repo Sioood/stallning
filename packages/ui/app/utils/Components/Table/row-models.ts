@@ -57,7 +57,11 @@ export function applyDefaultRowModels<TData>(
   options: Partial<TableOptions<TData>>,
 ): Partial<TableOptions<TData>> {
   const features = resolveRowModelFeatures(options)
-  const next: Partial<TableOptions<TData>> = { ...options }
+  // Preserve accessors: callers pass getters for reactive `data`/`columns`
+  // options, and spreading would evaluate them once into static values.
+  const next = Object.defineProperties({}, Object.getOwnPropertyDescriptors(options)) as Partial<
+    TableOptions<TData>
+  >
 
   next.getCoreRowModel = next.getCoreRowModel ?? getCoreRowModel()
 

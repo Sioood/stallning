@@ -1,4 +1,5 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { getCoreRowModel, useVueTable } from '@tanstack/vue-table'
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, ref } from 'vue'
@@ -460,6 +461,84 @@ describe('UITable (assembled)', () => {
     expect(document.body.textContent).toContain('Log row data')
     expect(document.body.textContent).toContain('Copy email')
     expect(document.querySelectorAll('[data-part="item"]').length).toBeGreaterThanOrEqual(2)
+  })
+
+  it('updates rows and empty state when internal data changes reactively', async () => {
+    const data = ref<Payment[]>(sampleData)
+    const columns: UITableColumn<Payment>[] = [{ accessorKey: 'email', header: 'Email' }]
+
+    const wrapper = await mountSuspended(
+      defineComponent({
+        setup() {
+          return () => h(UITable, { columns, data: data.value, empty: 'No payments yet' })
+        },
+      }),
+    )
+
+    expect(wrapper.findAll('tbody tr')).toHaveLength(2)
+    expect(wrapper.text()).not.toContain('No payments yet')
+
+    data.value = []
+    await flushPromises()
+
+    expect(wrapper.findAll('tbody tr')).toHaveLength(0)
+    expect(wrapper.text()).toContain('No payments yet')
+
+    data.value = sampleData
+    await flushPromises()
+
+    expect(wrapper.findAll('tbody tr')).toHaveLength(2)
+    expect(wrapper.text()).not.toContain('No payments yet')
+  })
+
+  it('updates rows and empty slot when an external reactive table changes', async () => {
+    const data = ref<Payment[]>(sampleData)
+    const table = useVueTable<Payment>({
+      columns: [{ accessorKey: 'email', header: 'Email' }],
+      data,
+      getCoreRowModel: getCoreRowModel(),
+    })
+    const restore = () => {
+      data.value = sampleData
+    }
+
+    const wrapper = await mountSuspended(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              UITable,
+              { value: table },
+              {
+                empty: () =>
+                  h('div', [
+                    h('span', 'No payments yet'),
+                    h(
+                      'button',
+                      { 'data-testid': 'restore-data', onClick: restore },
+                      'Restore data',
+                    ),
+                  ]),
+              },
+            )
+        },
+      }),
+    )
+
+    expect(wrapper.findAll('tbody tr')).toHaveLength(2)
+    expect(wrapper.text()).not.toContain('No payments yet')
+
+    data.value = []
+    await flushPromises()
+
+    expect(wrapper.findAll('tbody tr')).toHaveLength(0)
+    expect(wrapper.find('[data-testid="restore-data"]').exists()).toBe(true)
+
+    await wrapper.find('[data-testid="restore-data"]').trigger('click')
+    await flushPromises()
+
+    expect(wrapper.findAll('tbody tr')).toHaveLength(2)
+    expect(wrapper.text()).not.toContain('No payments yet')
   })
 
   it('keeps stable table options handlers across repeated sorts', async () => {

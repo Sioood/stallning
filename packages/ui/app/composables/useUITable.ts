@@ -3,6 +3,7 @@ import {
   useVueTable,
   type Table,
   type TableOptions,
+  type TableOptionsWithReactiveData,
   type Updater,
 } from '@tanstack/vue-table'
 
@@ -209,12 +210,12 @@ export function useUITable<TData>(options: UseUITableOptions<TData>): Table<TDat
   const tableOptions = applyDefaultRowModels({
     ...rest,
     ...controlledHandlers,
+    // Keep `columns` as a getter so column changes stay live without remounting.
     get columns() {
       return columns.value
     },
-    get data() {
-      return data.value
-    },
+    // `useVueTable` only enables its reactive data bridge when `data` is a ref.
+    data: data as unknown as TData[],
     enableExpanding,
     enableRowSelection: resolveEnableRowSelection(
       enableRowSelectionOption,
@@ -223,7 +224,7 @@ export function useUITable<TData>(options: UseUITableOptions<TData>): Table<TDat
     ),
     getRowCanExpand: resolveGetRowCanExpand(rest.getRowCanExpand, stateModels, columns.value),
     state: controlledState,
-  }) as TableOptions<TData>
+  }) as TableOptionsWithReactiveData<TData>
 
   return useVueTable(tableOptions)
 }

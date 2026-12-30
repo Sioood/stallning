@@ -1,4 +1,4 @@
-import type { RowData, Table } from '@tanstack/vue-table'
+import type { RowData, Table, TableState } from '@tanstack/vue-table'
 import type { InjectionKey, Ref, ClassValue } from 'vue'
 
 export type TableIntent = 'neutral' | 'primary' | 'secondary' | 'accent'
@@ -39,3 +39,16 @@ export type TableSlotRenderers = Record<string, (...args: unknown[]) => unknown>
 export const tableSlotRenderersKey: InjectionKey<Ref<TableSlotRenderers>> = Symbol.for(
   'stallning.ui.table.slots',
 )
+
+/**
+ * Registers a reactive dependency on a TanStack Vue Table instance.
+ *
+ * Row models are memoized plain functions outside Vue's reactivity. The Vue
+ * adapter mirrors table data into its reactive state, so reading it lets a
+ * computed/render effect refresh when data or table state changes.
+ */
+export function trackTableState<TData extends RowData>(table: Table<TData>): void {
+  // Vue Table mirrors its reactive data ref into table state under `data`.
+  const state = table.getState() as TableState & { data?: unknown }
+  void state.data
+}

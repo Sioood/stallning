@@ -1,9 +1,5 @@
 import { expect, userEvent, within } from 'storybook/test'
 
-import { createGalleryStory } from '~/utils/storybook'
-
-import RatingDemo from '../../../../../apps/storybook/stories/gallery/Form/RatingGallery.vue'
-
 import Component from './Rating/index.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -39,6 +35,3 @@ export const KeyboardArrowRightChangesRating: Story = {
     await expect(threeStars).not.toBeChecked()
   },
 }
-
-/** Multi-section Gallery showcase. */
-export const Gallery = createGalleryStory(RatingDemo)

@@ -11,6 +11,7 @@ export default createMainConfig({
   stories: [
     '../app/**/*.stories.@(js|jsx|mjs|ts|tsx)',
     '../../../packages/ui/app/components/**/*.stories.@(js|jsx|mjs|ts|tsx)',
+    '../../storybook/stories/gallery/**/*.stories.@(js|jsx|mjs|ts|tsx)',
   ],
   uiPackageRoot,
 })

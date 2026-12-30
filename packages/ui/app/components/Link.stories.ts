@@ -1,7 +1,3 @@
-import { createGalleryStory } from '~/utils/storybook'
-
-import LinkGallery from '../../../../apps/storybook/stories/gallery/LinkGallery.vue'
-
 import Component from './Link.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -28,6 +24,3 @@ export const Playground: Story = {
     template: `<UIComponent v-bind="args">Link</UIComponent>`,
   }),
 }
-
-/** Multi-section showcase (Storybook gallery fixture). */
-export const Gallery = createGalleryStory(LinkGallery)

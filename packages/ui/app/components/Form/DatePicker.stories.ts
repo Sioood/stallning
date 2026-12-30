@@ -1,10 +1,6 @@
 import { parseDate } from '@internationalized/date'
 import { expect, userEvent, waitFor } from 'storybook/test'
 
-import { createGalleryStory } from '~/utils/storybook'
-
-import DatePickerDemo from '../../../../../apps/storybook/stories/gallery/Form/DatePickerGallery.vue'
-
 import Component from './DatePicker/index.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -58,6 +54,3 @@ export const KeyboardSelectionAndClear: Story = {
     await expect(input).toHaveValue('')
   },
 }
-
-/** Multi-section Gallery showcase. */
-export const Gallery = createGalleryStory(DatePickerDemo)

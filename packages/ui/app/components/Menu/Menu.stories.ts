@@ -1,7 +1,3 @@
-import { createGalleryStory } from '~/utils/storybook'
-
-import MenuDemo from '../../../../../apps/storybook/stories/gallery/Menu/MenuGallery.vue'
-
 import Component from './index.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -40,6 +36,3 @@ type Story = StoryObj<typeof meta>
 
 /** Controllable canvas story — built-in trigger via `triggerText`. */
 export const Playground: Story = {}
-
-/** Multi-section showcase (Storybook gallery fixture). */
-export const Gallery = createGalleryStory(MenuDemo)

@@ -1,6 +1,3 @@
-import { createGalleryStory } from '~/utils/storybook'
-
-import DrawerDemo from '../../../../../apps/storybook/stories/gallery/Drawer/DrawerGallery.vue'
 import Button from '../Button.vue'
 
 import Component from './index.vue'
@@ -40,6 +37,3 @@ export const Playground: Story = {
     `,
   }),
 }
-
-/** Multi-section showcase (Storybook gallery fixture). */
-export const Gallery = createGalleryStory(DrawerDemo)

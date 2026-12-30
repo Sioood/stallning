@@ -1,7 +1,3 @@
-import { createGalleryStory } from '~/utils/storybook'
-
-import PopoverGallery from '../../../../apps/storybook/stories/gallery/PopoverGallery.vue'
-
 import Button from './Button.vue'
 import Component from './Popover.vue'
 
@@ -40,6 +36,3 @@ export const Playground: Story = {
     `,
   }),
 }
-
-/** Multi-section showcase (Storybook gallery fixture). */
-export const Gallery = createGalleryStory(PopoverGallery)

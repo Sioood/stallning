@@ -1,9 +1,5 @@
 import { expect, waitFor } from 'storybook/test'
 
-import { createGalleryStory } from '~/utils/storybook'
-
-import DonutDemo from '../../../../../apps/storybook/stories/gallery/Chart/DonutGallery.vue'
-
 import { formatTrafficPercent, trafficSourceData, trafficSourceSeries, value } from './donut-data'
 import Component from './Donut.vue'
 
@@ -36,6 +32,3 @@ export const Playground: Story = {
     })
   },
 }
-
-/** Multi-section showcase (Storybook gallery fixture). */
-export const Gallery = createGalleryStory(DonutDemo)

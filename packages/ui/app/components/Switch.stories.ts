@@ -1,10 +1,6 @@
 import { expect, userEvent, within } from 'storybook/test'
 import { h } from 'vue'
 
-import { createGalleryStory } from '~/utils/storybook'
-
-import SwitchGallery from '../../../../apps/storybook/stories/gallery/SwitchGallery.vue'
-
 import Component from './Switch.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -25,9 +21,6 @@ type Story = StoryObj<typeof meta>
 
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
-
-/** Multi-section showcase (Storybook gallery fixture). */
-export const Gallery = createGalleryStory(SwitchGallery)
 
 /** Ark renders the visible track as `Switch.Control`, which carries `data-state`. */
 function control(canvasElement: HTMLElement): HTMLElement {

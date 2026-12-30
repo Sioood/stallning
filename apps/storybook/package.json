@@ -19,7 +19,10 @@
     "check-types": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@internationalized/date": "catalog:",
     "@stallning/ui": "workspace:*",
+    "@unovis/ts": "catalog:",
+    "@unovis/vue": "catalog:",
     "vue": "catalog:",
     "vue-i18n": "catalog:"
   },

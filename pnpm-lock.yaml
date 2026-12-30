@@ -309,9 +309,18 @@ importers:
 
   apps/storybook:
     dependencies:
+      '@internationalized/date':
+        specifier: 3.12.0
+        version: 3.12.0
       '@stallning/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@unovis/ts':
+        specifier: 'catalog:'
+        version: 1.6.7(@types/react@19.2.18)(react@19.2.8)(supports-color@10.2.2)(use-sync-external-store@1.6.0(react@19.2.8))
+      '@unovis/vue':
+        specifier: 'catalog:'
+        version: 1.6.7(@unovis/ts@1.6.7(@types/react@19.2.18)(react@19.2.8)(supports-color@10.2.2)(use-sync-external-store@1.6.0(react@19.2.8)))(vue@3.5.48(typescript@6.0.3))
       vue:
         specifier: 'catalog:'
         version: 3.5.48(typescript@6.0.3)

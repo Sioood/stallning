@@ -1,7 +1,3 @@
-import { createGalleryStory } from '~/utils/storybook'
-
-import TooltipGallery from '../../../../apps/storybook/stories/gallery/TooltipGallery.vue'
-
 import Button from './Button.vue'
 import Component from './Tooltip.vue'
 
@@ -41,6 +37,3 @@ export const Playground: Story = {
     `,
   }),
 }
-
-/** Multi-section showcase (Storybook gallery fixture). */
-export const Gallery = createGalleryStory(TooltipGallery)

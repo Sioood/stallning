@@ -1,12 +1,12 @@
 import { expect, userEvent, waitFor } from 'storybook/test'
 
-import { createGalleryStory } from '~/utils/storybook'
+import { createGalleryStory } from '../../../../../packages/ui/app/utils/storybook'
 
-import ContrastAuditGallery from '../../../../../apps/storybook/stories/gallery/Foundations/ContrastAuditGallery.vue'
-import PaletteGallery from '../../../../../apps/storybook/stories/gallery/Foundations/PaletteGallery.vue'
-import RoleIndexGallery from '../../../../../apps/storybook/stories/gallery/Foundations/RoleIndexGallery.vue'
-import SurfaceGallery from '../../../../../apps/storybook/stories/gallery/Foundations/SurfaceGallery.vue'
-import TypographyGallery from '../../../../../apps/storybook/stories/gallery/Foundations/TypographyGallery.vue'
+import ContrastAuditGallery from './ContrastAuditGallery.vue'
+import PaletteGallery from './PaletteGallery.vue'
+import RoleIndexGallery from './RoleIndexGallery.vue'
+import SurfaceGallery from './SurfaceGallery.vue'
+import TypographyGallery from './TypographyGallery.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
 

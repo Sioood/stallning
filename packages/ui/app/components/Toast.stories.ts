@@ -1,7 +1,4 @@
 import { useToast } from '~/composables/useToast'
-import { createGalleryStory } from '~/utils/storybook'
-
-import ToastGallery from '../../../../apps/storybook/stories/gallery/ToastGallery.vue'
 
 import Button from './Button.vue'
 import Component from './Toast.vue'
@@ -49,6 +46,3 @@ export const Playground: Story = {
     `,
   }),
 }
-
-/** Multi-section showcase (Storybook gallery fixture). */
-export const Gallery = createGalleryStory(ToastGallery)

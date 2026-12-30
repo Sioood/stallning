@@ -1,7 +1,3 @@
-import { createGalleryStory } from '~/utils/storybook'
-
-import SelectDemo from '../../../../../apps/storybook/stories/gallery/Form/SelectGallery.vue'
-
 import Component from './Select/index.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -17,6 +13,3 @@ type Story = StoryObj<typeof meta>
 
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
-
-/** Multi-section Gallery showcase. */
-export const Gallery = createGalleryStory(SelectDemo)

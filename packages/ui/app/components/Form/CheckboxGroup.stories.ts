@@ -1,7 +1,3 @@
-import { createGalleryStory } from '~/utils/storybook'
-
-import CheckboxGroupDemo from '../../../../../apps/storybook/stories/gallery/Form/CheckboxGroupGallery.vue'
-
 import Component from './CheckboxGroup.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -32,6 +28,3 @@ type Story = StoryObj<typeof meta>
 
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
-
-/** Multi-section Gallery showcase. */
-export const Gallery = createGalleryStory(CheckboxGroupDemo)

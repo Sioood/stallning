@@ -1,9 +1,3 @@
-import { expect } from 'storybook/test'
-
-import { createGalleryStory } from '~/utils/storybook'
-
-import ToggleGroupGallery from '../../../../../apps/storybook/stories/gallery/Toggle/ToggleGroupGallery.vue'
-
 import Component from './Group.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -31,13 +25,3 @@ type Story = StoryObj<typeof meta>
 
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
-
-/** Multi-section showcase (Storybook gallery fixture). */
-export const Gallery: Story = {
-  ...createGalleryStory(ToggleGroupGallery),
-  play: async ({ canvasElement }) => {
-    const gallery = canvasElement.firstElementChild as HTMLElement
-
-    await expect(gallery.scrollWidth).toBeLessThanOrEqual(gallery.clientWidth)
-  },
-}

@@ -12,6 +12,45 @@ describe('Button', () => {
 
     expect(wrapper.text()).toContain('Submit')
   })
+  it.each([
+    {
+      expected: [
+        'active:border-primary-border-subtle-active!',
+        'border-neutral-border',
+        'hover:border-primary-border!',
+      ],
+      intent: 'primary',
+      unexpected: ['border-primary-border'],
+    },
+    {
+      expected: [
+        'border-secondary-border',
+        'hover:border-secondary-border!',
+        'hover:dark:border-primary-border!',
+        'active:border-secondary-border-subtle-active!',
+        'hover:active:dark:border-secondary-border-subtle-active!',
+      ],
+      intent: 'secondary',
+      unexpected: ['border-secondary-border-subtle'],
+    },
+  ] as const)(
+    'uses the subtle boundary mapping for $intent while retaining focus and disabled classes',
+    async ({ expected, intent, unexpected }) => {
+      const wrapper = await mountSuspended(Button, {
+        props: { intent, text: 'Action', variant: 'subtle' },
+      })
+      const classes = wrapper.get('button').classes()
+
+      for (const className of expected) expect(classes).toContain(className)
+      for (const className of unexpected) expect(classes).not.toContain(className)
+      expect(classes).toContain('focus-visible:focus-ring')
+      expect(classes).toContain('focus-visible:max-sm:outline-2!')
+      expect(classes).toContain('focus-visible:max-sm:outline-solid!')
+      expect(classes).toContain('focus-visible:max-sm:outline-primary-border-strong!')
+      expect(classes).toContain('focus-visible:max-sm:outline-offset-2!')
+      expect(classes).toContain('disabled:opacity-40')
+    },
+  )
 
   it('calls onClick when used as a button', async () => {
     const onClick = vi.fn()

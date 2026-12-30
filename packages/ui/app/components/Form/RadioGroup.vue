@@ -33,7 +33,7 @@ const radioGroupCVA = cva('', {
 })
 
 const radioItemCVA = cva(
-  'inline-flex items-center not-data-[disabled]:cursor-pointer focus-visible:focus-ring data-[disabled]:cursor-not-allowed',
+  'inline-flex items-center not-data-[disabled]:cursor-pointer data-[disabled]:cursor-not-allowed data-[focus-visible]:focus-ring',
   {
     variants: {
       size: {

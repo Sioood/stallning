@@ -40,6 +40,9 @@ describe('UIFormRadioGroup', () => {
 
     const controls = wrapper.findAll('[data-part="item-control"]')
     expect(controls.length).toBe(2)
+    expect(wrapper.find('[data-part="item"]').classes()).toContain(
+      'data-[focus-visible]:focus-ring',
+    )
 
     const checkedControl = controls.find((c) => c.attributes('data-state') === 'checked')
     expect(checkedControl).toBeDefined()

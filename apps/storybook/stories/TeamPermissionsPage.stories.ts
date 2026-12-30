@@ -29,7 +29,9 @@ export const RoleAndInvitationInteractions: Story = {
     const role = canvas.getByRole('combobox', { name: 'Rôle de Nicolas Bernard' })
     await userEvent.click(role)
     await userEvent.click(within(document.body).getByRole('option', { name: 'Admin' }))
-    await expect(role).toHaveTextContent('Admin')
+    await expect(
+      canvas.getByRole('combobox', { name: 'Rôle de Nicolas Bernard' }),
+    ).toHaveTextContent('Admin')
     await expect(canvas.getByRole('status')).toHaveTextContent(
       'Rôle de Nicolas Bernard modifié : Admin',
     )

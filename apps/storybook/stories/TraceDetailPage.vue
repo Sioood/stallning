@@ -658,9 +658,7 @@ TRACE tr_8f31c4a2
                     <b>inventory.timeout</b>
                     <small>Échec après 3 tentatives vers inventory-eu-03</small>
                   </span>
-                  <UIBadge intent="error" variant="subtle" size="sm" :ui="{ root: 'event-tag' }">
-                    ERROR
-                  </UIBadge>
+                  <UIBadge intent="error" variant="subtle" size="sm"> ERROR </UIBadge>
                 </li>
               </ol>
             </UITabsContent>

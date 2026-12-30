@@ -309,14 +309,14 @@ export const ROLE_MAP = {
     bg: 100,
     'bg-inverse': 900,
     'bg-subtle': 50,
-    border: 700,
+    border: 600,
     'border-active': 600,
     'border-hover': 500,
     'border-inverse': 300,
     'border-strong': 800,
     'border-strong-active': 950,
     'border-strong-hover': 900,
-    'border-subtle': 400,
+    'border-subtle': 300,
     'border-subtle-active': 500,
     'border-subtle-hover': 400,
     fill: 600,
@@ -352,7 +352,7 @@ export const ROLE_MAP = {
  */
 export const PRIMARY_OVERRIDES = {
   dark: {
-    border: 50,
+    border: 200,
     'border-active': 200,
     'border-hover': 100,
     fill: 50,

@@ -17,7 +17,7 @@ describe('Button', () => {
       expected: [
         'border-primary-border',
         'hover:border-primary-border-hover',
-        'active:border-primary-border-strong-active',
+        'active:border-primary-border-hover',
       ],
       intent: 'primary',
       unexpected: [
@@ -30,7 +30,7 @@ describe('Button', () => {
       expected: [
         'border-secondary-border',
         'hover:border-secondary-border-hover',
-        'active:border-secondary-border-strong-active',
+        'active:border-secondary-border-hover',
       ],
       intent: 'secondary',
       unexpected: [

@@ -172,15 +172,15 @@ const fileUploadItemDeleteTriggerCVA = cva(
     variants: {
       intent: {
         accent:
-          'data-[disabled]:text-accent-text-subtle-disabled bg-transparent text-accent-text-subtle hover:bg-accent-fill-subtle-hover active:bg-accent-fill-subtle-active data-[disabled]:bg-accent-fill-subtle',
+          'data-[disabled]:text-accent-text-subtle-disabled bg-transparent text-accent-text-subtle hover:bg-accent-fill-subtle-hover active:bg-accent-fill-subtle-hover data-[disabled]:bg-accent-fill-subtle',
         error:
-          'data-[disabled]:text-error-text-subtle-disabled bg-transparent text-error-text-subtle hover:bg-error-fill-subtle-hover active:bg-error-fill-subtle-active data-[disabled]:bg-error-fill-subtle',
+          'data-[disabled]:text-error-text-subtle-disabled bg-transparent text-error-text-subtle hover:bg-error-fill-subtle-hover active:bg-error-fill-subtle-hover data-[disabled]:bg-error-fill-subtle',
         neutral:
-          'data-[disabled]:text-neutral-text-subtle-disabled bg-transparent text-neutral-text-subtle hover:bg-neutral-fill-subtle-hover active:bg-neutral-fill-subtle-active data-[disabled]:bg-neutral-fill-subtle',
+          'data-[disabled]:text-neutral-text-subtle-disabled bg-transparent text-neutral-text-subtle hover:bg-neutral-fill-subtle-hover active:bg-neutral-fill-subtle-hover data-[disabled]:bg-neutral-fill-subtle',
         primary:
-          'data-[disabled]:text-primary-text-subtle-disabled bg-transparent text-primary-text-subtle hover:bg-primary-fill-subtle-hover active:bg-primary-fill-subtle-active data-[disabled]:bg-primary-fill-subtle',
+          'data-[disabled]:text-primary-text-subtle-disabled bg-transparent text-primary-text-subtle hover:bg-primary-fill-subtle-hover active:bg-primary-fill-subtle-hover data-[disabled]:bg-primary-fill-subtle',
         secondary:
-          'data-[disabled]:text-secondary-text-subtle-disabled bg-transparent text-secondary-text-subtle hover:bg-secondary-fill-subtle-hover active:bg-secondary-fill-subtle-active data-[disabled]:bg-secondary-fill-subtle',
+          'data-[disabled]:text-secondary-text-subtle-disabled bg-transparent text-secondary-text-subtle hover:bg-secondary-fill-subtle-hover active:bg-secondary-fill-subtle-hover data-[disabled]:bg-secondary-fill-subtle',
       } satisfies Record<FileUploadIntent | 'error', string>,
       size: {
         lg: 'size-8',

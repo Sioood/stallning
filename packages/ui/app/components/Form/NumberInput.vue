@@ -251,7 +251,7 @@ defineExpose({
           :class="
             cn(
               'flex w-5 shrink-0 cursor-ew-resize items-center justify-center text-primary-icon-subtle transition-colors select-none',
-              'hover:bg-primary-fill-subtle-hover active:cursor-ew-resize active:bg-primary-fill-subtle-active',
+              'hover:bg-primary-fill-subtle-hover active:cursor-ew-resize active:bg-primary-fill-subtle-hover',
               ui?.scrubber,
             )
           "

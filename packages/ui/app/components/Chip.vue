@@ -32,7 +32,7 @@ const chipCVA = cva(
     compoundVariants: [
       {
         class:
-          'cursor-pointer hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-text active:scale-[0.98]',
+          'cursor-pointer hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-text',
         disabled: false,
         onIconAction: false,
       },
@@ -49,32 +49,32 @@ const chipCVA = cva(
       },
       intent: {
         accent:
-          'border-accent-border bg-accent-fill hover:border-accent-border-hover hover:bg-accent-fill-hover active:border-accent-border-active active:bg-accent-fill-active disabled:pointer-events-none disabled:opacity-40',
-        blue: 'border-blue-border bg-blue-fill hover:border-blue-border-hover hover:bg-blue-fill-hover active:border-blue-border-active active:bg-blue-fill-active disabled:pointer-events-none disabled:opacity-40',
+          'border-accent-border bg-accent-fill hover:border-accent-border-hover hover:bg-accent-fill-hover active:border-accent-border-hover active:bg-accent-fill-hover disabled:pointer-events-none disabled:opacity-40',
+        blue: 'border-blue-border bg-blue-fill hover:border-blue-border-hover hover:bg-blue-fill-hover active:border-blue-border-hover active:bg-blue-fill-hover disabled:pointer-events-none disabled:opacity-40',
         error:
-          'border-error-border bg-error-fill hover:border-error-border-hover hover:bg-error-fill-hover active:border-error-border-active active:bg-error-fill-active disabled:pointer-events-none disabled:opacity-40',
-        gray: 'border-neutral-border bg-neutral-fill hover:border-neutral-border-hover hover:bg-neutral-fill-hover active:border-neutral-border-active active:bg-neutral-fill-active disabled:pointer-events-none disabled:opacity-40',
+          'border-error-border bg-error-fill hover:border-error-border-hover hover:bg-error-fill-hover active:border-error-border-hover active:bg-error-fill-hover disabled:pointer-events-none disabled:opacity-40',
+        gray: 'border-neutral-border bg-neutral-fill hover:border-neutral-border-hover hover:bg-neutral-fill-hover active:border-neutral-border-hover active:bg-neutral-fill-hover disabled:pointer-events-none disabled:opacity-40',
         green:
-          'border-green-border bg-green-fill hover:border-green-border-hover hover:bg-green-fill-hover active:border-green-border-active active:bg-green-fill-active disabled:pointer-events-none disabled:opacity-40',
-        info: 'border-info-border bg-info-fill hover:border-info-border-hover hover:bg-info-fill-hover active:border-info-border-active active:bg-info-fill-active disabled:pointer-events-none disabled:opacity-40',
+          'border-green-border bg-green-fill hover:border-green-border-hover hover:bg-green-fill-hover active:border-green-border-hover active:bg-green-fill-hover disabled:pointer-events-none disabled:opacity-40',
+        info: 'border-info-border bg-info-fill hover:border-info-border-hover hover:bg-info-fill-hover active:border-info-border-hover active:bg-info-fill-hover disabled:pointer-events-none disabled:opacity-40',
         neutral:
           'border-neutral-border bg-neutral-fill disabled:pointer-events-none disabled:opacity-40',
         orange:
-          'border-orange-border bg-orange-fill hover:border-orange-border-hover hover:bg-orange-fill-hover active:border-orange-border-active active:bg-orange-fill-active disabled:pointer-events-none disabled:opacity-40',
-        pink: 'border-pink-border bg-pink-fill hover:border-pink-border-hover hover:bg-pink-fill-hover active:border-pink-border-active active:bg-pink-fill-active disabled:pointer-events-none disabled:opacity-40',
+          'border-orange-border bg-orange-fill hover:border-orange-border-hover hover:bg-orange-fill-hover active:border-orange-border-hover active:bg-orange-fill-hover disabled:pointer-events-none disabled:opacity-40',
+        pink: 'border-pink-border bg-pink-fill hover:border-pink-border-hover hover:bg-pink-fill-hover active:border-pink-border-hover active:bg-pink-fill-hover disabled:pointer-events-none disabled:opacity-40',
         primary:
-          'border-primary-border bg-primary-fill hover:border-primary-border-hover hover:bg-primary-fill-hover active:border-primary-border-active active:bg-primary-fill-active disabled:pointer-events-none disabled:opacity-40',
+          'border-primary-border bg-primary-fill hover:border-primary-border-hover hover:bg-primary-fill-hover active:border-primary-border-hover active:bg-primary-fill-hover disabled:pointer-events-none disabled:opacity-40',
         purple:
-          'border-purple-border bg-purple-fill hover:border-purple-border-hover hover:bg-purple-fill-hover active:border-purple-border-active active:bg-purple-fill-active disabled:pointer-events-none disabled:opacity-40',
-        red: 'border-red-border bg-red-fill hover:border-red-border-hover hover:bg-red-fill-hover active:border-red-border-active active:bg-red-fill-active disabled:pointer-events-none disabled:opacity-40',
+          'border-purple-border bg-purple-fill hover:border-purple-border-hover hover:bg-purple-fill-hover active:border-purple-border-hover active:bg-purple-fill-hover disabled:pointer-events-none disabled:opacity-40',
+        red: 'border-red-border bg-red-fill hover:border-red-border-hover hover:bg-red-fill-hover active:border-red-border-hover active:bg-red-fill-hover disabled:pointer-events-none disabled:opacity-40',
         secondary:
-          'border-secondary-border bg-secondary-fill hover:border-secondary-border-hover hover:bg-secondary-fill-hover active:border-secondary-border-active active:bg-secondary-fill-active disabled:pointer-events-none disabled:opacity-40',
+          'border-secondary-border bg-secondary-fill hover:border-secondary-border-hover hover:bg-secondary-fill-hover active:border-secondary-border-hover active:bg-secondary-fill-hover disabled:pointer-events-none disabled:opacity-40',
         success:
-          'border-success-border bg-success-fill hover:border-success-border-hover hover:bg-success-fill-hover active:border-success-border-active active:bg-success-fill-active disabled:pointer-events-none disabled:opacity-40',
+          'border-success-border bg-success-fill hover:border-success-border-hover hover:bg-success-fill-hover active:border-success-border-hover active:bg-success-fill-hover disabled:pointer-events-none disabled:opacity-40',
         warning:
-          'border-warning-border bg-warning-fill hover:border-warning-border-hover hover:bg-warning-fill-hover active:border-warning-border-active active:bg-warning-fill-active disabled:pointer-events-none disabled:opacity-40',
+          'border-warning-border bg-warning-fill hover:border-warning-border-hover hover:bg-warning-fill-hover active:border-warning-border-hover active:bg-warning-fill-hover disabled:pointer-events-none disabled:opacity-40',
         yellow:
-          'border-yellow-border bg-yellow-fill hover:border-yellow-border-hover hover:bg-yellow-fill-hover active:border-yellow-border-active active:bg-yellow-fill-active disabled:pointer-events-none disabled:opacity-40',
+          'border-yellow-border bg-yellow-fill hover:border-yellow-border-hover hover:bg-yellow-fill-hover active:border-yellow-border-hover active:bg-yellow-fill-hover disabled:pointer-events-none disabled:opacity-40',
       } satisfies Record<ChipIntent, string>,
       onIconAction: {
         false: '',

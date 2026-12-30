@@ -3,8 +3,9 @@ import { onMounted } from 'vue'
 
 import { createGalleryStory } from '~/utils/storybook'
 
+import TourGallery from '../../../../../apps/storybook/stories/gallery/Tour/TourGallery.vue'
+
 import Component from './index.vue'
-import TourDemo from './Tour.demo.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
 
@@ -42,5 +43,5 @@ export const Playground: Story = {
   }),
 }
 
-/** Multi-section showcase (former Compodium example). */
-export const Gallery = createGalleryStory(TourDemo)
+/** Multi-section showcase (Storybook gallery fixture). */
+export const Gallery = createGalleryStory(TourGallery)

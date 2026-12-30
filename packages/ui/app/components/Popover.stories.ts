@@ -1,7 +1,8 @@
 import { createGalleryStory } from '~/utils/storybook'
 
+import PopoverGallery from '../../../../apps/storybook/stories/gallery/PopoverGallery.vue'
+
 import Button from './Button.vue'
-import PopoverDemo from './Popover.demo.vue'
 import Component from './Popover.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -40,5 +41,5 @@ export const Playground: Story = {
   }),
 }
 
-/** Multi-section showcase (former Compodium example). */
-export const Gallery = createGalleryStory(PopoverDemo)
+/** Multi-section showcase (Storybook gallery fixture). */
+export const Gallery = createGalleryStory(PopoverGallery)

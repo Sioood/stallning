@@ -1,7 +1,8 @@
 import { createGalleryStory } from '~/utils/storybook'
 
+import TableGallery from '../../../../../apps/storybook/stories/gallery/Table/TableGallery.vue'
+
 import Component from './index.vue'
-import TableDemo from './Table.demo.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
 
@@ -56,5 +57,5 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
-/** Multi-section showcase (former Compodium example). */
-export const Gallery = createGalleryStory(TableDemo)
+/** Multi-section showcase (Storybook gallery fixture). */
+export const Gallery = createGalleryStory(TableGallery)

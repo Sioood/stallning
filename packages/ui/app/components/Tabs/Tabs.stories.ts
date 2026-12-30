@@ -2,8 +2,9 @@ import { expect, userEvent, within } from 'storybook/test'
 
 import { createGalleryStory } from '~/utils/storybook'
 
+import TabsGallery from '../../../../../apps/storybook/stories/gallery/Tabs/TabsGallery.vue'
+
 import Component from './index.vue'
-import TabsDemo from './Tabs.demo.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
 
@@ -30,9 +31,9 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
-/** Multi-section showcase (former Compodium example). */
+/** Multi-section showcase (Storybook gallery fixture). */
 export const Gallery: Story = {
-  ...createGalleryStory(TabsDemo),
+  ...createGalleryStory(TabsGallery),
   play: async ({ canvasElement }) => {
     const gallery = canvasElement.querySelector<HTMLElement>('.tabs-gallery')
     if (!gallery) throw new Error('Tabs Gallery container not found')

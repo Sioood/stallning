@@ -1,8 +1,9 @@
 import { useToast } from '~/composables/useToast'
 import { createGalleryStory } from '~/utils/storybook'
 
+import ToastGallery from '../../../../apps/storybook/stories/gallery/ToastGallery.vue'
+
 import Button from './Button.vue'
-import ToastDemo from './Toast.demo.vue'
 import Component from './Toast.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -49,5 +50,5 @@ export const Playground: Story = {
   }),
 }
 
-/** Multi-section showcase (former Compodium example). */
-export const Gallery = createGalleryStory(ToastDemo)
+/** Multi-section showcase (Storybook gallery fixture). */
+export const Gallery = createGalleryStory(ToastGallery)

@@ -2,8 +2,9 @@ import { expect, within } from 'storybook/test'
 
 import { createGalleryStory } from '~/utils/storybook'
 
+import ToggleGallery from '../../../../../apps/storybook/stories/gallery/Toggle/ToggleGallery.vue'
+
 import Component from './index.vue'
-import ToggleDemo from './Toggle.demo.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
 
@@ -40,9 +41,9 @@ export const Playground: Story = {
   }),
 }
 
-/** Multi-section showcase (former Compodium example). */
+/** Multi-section showcase (Storybook gallery fixture). */
 export const Gallery: Story = {
-  ...createGalleryStory(ToggleDemo),
+  ...createGalleryStory(ToggleGallery),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const names = [

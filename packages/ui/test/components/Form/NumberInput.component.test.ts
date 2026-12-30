@@ -1,6 +1,7 @@
+import { useNumberInput } from '@ark-ui/vue/number-input'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
-import { defineComponent, ref } from 'vue'
+import { defineComponent, nextTick, ref } from 'vue'
 
 import NumberInput from '~ui/app/components/Form/NumberInput.vue'
 
@@ -16,6 +17,32 @@ describe('UIFormNumberInput', () => {
 
     expect(wrapper.text()).toContain('Quantity')
     expect(wrapper.find('input').exists()).toBe(true)
+  })
+
+  it('supports provider keyboard interaction and custom data attributes', async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'NumberInputProviderHarness',
+        components: { NumberInput },
+        setup() {
+          const api = useNumberInput({ defaultValue: '10', step: 5 })
+          return { api }
+        },
+        template: '<NumberInput :value="api" data-testid="number-input" />',
+      }),
+      { attachTo: document.body },
+    )
+
+    const input = wrapper.find('[data-testid="number-input"] input')
+
+    expect(wrapper.find('[data-testid="number-input"]').exists()).toBe(true)
+    expect(input.element.value).toBe('10')
+
+    input.element.focus()
+    await input.trigger('keydown', { code: 'ArrowUp', key: 'ArrowUp' })
+    await nextTick()
+
+    expect(input.element.value).toBe('15')
   })
 
   it('renders with default value', async () => {

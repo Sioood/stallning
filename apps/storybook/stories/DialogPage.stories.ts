@@ -17,7 +17,7 @@ const meta = {
     layout: 'fullscreen',
   },
   tags: ['autodocs'],
-  title: 'UI/Dialog/Dialog',
+  title: 'Pages/Dialog',
 } satisfies Meta<typeof DialogPage>
 
 export default meta
@@ -30,10 +30,18 @@ export const Default: Story = {
     const editTrigger = canvas.getByRole('button', { name: 'Edit project' })
 
     await userEvent.click(editTrigger)
+    await waitFor(() =>
+      expect(
+        document.body.querySelector('[data-part="content"][data-state="open"]'),
+      ).not.toBeNull(),
+    )
 
-    const content = document.body.querySelector<HTMLElement>('[data-part="content"]')
+    const content = document.body.querySelector<HTMLElement>(
+      '[data-part="content"][data-state="open"]',
+    )
     const backdrop = document.body.querySelector<HTMLElement>('[data-part="backdrop"]')
     if (!content || !backdrop) throw new Error('Dialog portal and modal backdrop should render')
+    await waitFor(() => expect(content.contains(document.activeElement)).toBe(true))
 
     await expect(content.getAttribute('role')).toBe('dialog')
     await expect(content.getAttribute('aria-modal')).toBe('true')
@@ -53,7 +61,9 @@ export const Default: Story = {
       'Update the details',
     )
 
-    body.getByRole('button', { name: 'Cancel' }).focus()
+    const cancelButton = body.getByRole('button', { name: 'Cancel' })
+    cancelButton.focus()
+    await waitFor(() => expect(cancelButton).toHaveFocus())
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(document.body.querySelector('[data-part="content"]')).toBeNull())
     await waitFor(() => expect(document.activeElement).toBe(editTrigger))
@@ -65,14 +75,26 @@ export const FocusManagement: Story = {
     const canvas = within(canvasElement)
     const body = within(document.body)
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Search projects' }))
+    const searchTrigger = canvas.getByRole('button', { name: 'Search projects' })
+    await userEvent.click(searchTrigger)
+    await waitFor(() =>
+      expect(
+        document.body.querySelector('[data-part="content"][data-state="open"]'),
+      ).not.toBeNull(),
+    )
     const searchInput = body.getByRole('textbox', { name: 'Project name' })
     await waitFor(() => expect(document.activeElement).toBe(searchInput))
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(document.body.querySelector('[data-part="content"]')).toBeNull())
+    await waitFor(() => expect(document.activeElement).toBe(searchTrigger))
 
     await userEvent.click(canvas.getByRole('button', { name: 'Open focus example' }))
-    await userEvent.click(body.getByRole('button', { name: 'Close dialog' }))
+    await waitFor(() =>
+      expect(
+        document.body.querySelector('[data-part="content"][data-state="open"]'),
+      ).not.toBeNull(),
+    )
+    await userEvent.click(await body.findByRole('button', { name: 'Close dialog' }))
     const focusDestination = canvas.getByRole('button', { name: 'Focus destination' })
     await waitFor(() => expect(document.body.querySelector('[data-part="content"]')).toBeNull())
     await waitFor(() => expect(document.activeElement).toBe(focusDestination))

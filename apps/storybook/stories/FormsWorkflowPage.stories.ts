@@ -47,16 +47,21 @@ export const WorkflowsRespondToInput: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Enregistrer les préférences' }))
     await expect(canvas.getByText('Préférences enregistrées sur cet appareil.')).toBeVisible()
 
+    await expect(canvas.getByRole('radio', { name: '1 sur 5' })).not.toBeChecked()
     await userEvent.click(canvas.getByRole('radio', { name: '4 sur 5' }))
-    await expect(canvas.getByRole('radio', { name: '4 sur 5' })).toHaveAttribute(
-      'aria-checked',
-      'true',
-    )
+    await expect(canvas.getByRole('radio', { name: '4 sur 5' })).toBeChecked()
     await expect(
       canvas.getByText('Merci, votre note de 4 sur 5 est enregistrée localement.'),
     ).toBeVisible()
+    await expect(canvas.getByRole('textbox', { name: 'Un détail à partager ?' })).toBeVisible()
+    await expect(canvas.getByLabelText('Date')).toBeVisible()
 
-    await userEvent.selectOptions(canvas.getByRole('combobox', { name: 'Heure' }), '14:00')
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Heure' }))
+    const timeOption = canvasElement.querySelector<HTMLElement>(
+      '[data-part="item"][data-value="14:00"]',
+    )
+    if (!timeOption) throw new Error('14:00 time option was not rendered.')
+    await userEvent.click(timeOption)
     await userEvent.click(canvas.getByRole('button', { name: 'Choisir ce créneau' }))
     await expect(canvas.getByText(/Demande de rendez-vous prête pour le/)).toHaveTextContent(
       '14:00',

@@ -2,21 +2,28 @@
 import { useDialog } from '@ark-ui/vue/dialog'
 import { shallowRef, useTemplateRef } from 'vue'
 
-import UIButton from '@stallning/ui/app/components/Button.vue'
-import UIDialog from '@stallning/ui/app/components/Dialog/index.vue'
+import UIBadge from '~ui/app/components/Badge.vue'
+import UIButton from '~ui/app/components/Button.vue'
+import UICardBase from '~ui/app/components/Card/Base.vue'
+import UIDialog from '~ui/app/components/Dialog/index.vue'
+import UIFormInput from '~ui/app/components/Form/Input.vue'
+import UIFormTextarea from '~ui/app/components/Form/Textarea.vue'
 
 const controlledOpen = shallowRef(false)
 const activeProduct = shallowRef<string | null>(null)
-const finalFocusButton = useTemplateRef<HTMLButtonElement>('finalFocusButton')
-const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
+const finalFocusButton = useTemplateRef<InstanceType<typeof UIButton>>('finalFocusButton')
+const searchInput = useTemplateRef<InstanceType<typeof UIFormInput>>('searchInput')
 const providerDialog = useDialog({ defaultOpen: false })
+const workspaceName = shallowRef('Northstar workspace')
+const workspaceSummary = shallowRef('Product operations')
+const projectSearch = shallowRef('')
 
 function getFinalFocusButton() {
-  return finalFocusButton.value
+  return finalFocusButton.value?.getControlElement() ?? null
 }
 
 function getSearchInput() {
-  return searchInput.value
+  return searchInput.value?.getControlElement() ?? null
 }
 
 const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
@@ -48,19 +55,18 @@ const products = {
     </header>
 
     <section class="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.8fr)]">
-      <article
-        class="flex flex-col gap-6 rounded-xs border border-neutral-border bg-neutral-surface p-5"
+      <UICardBase
+        intent="neutral"
+        variant="default"
+        size="md"
+        :ui="{ body: 'flex flex-col gap-6 p-5' }"
       >
         <div class="flex items-start justify-between gap-4">
           <div class="flex flex-col gap-1">
             <h2 class="txt-h4 text-neutral-text">Northstar workspace</h2>
             <p class="txt-base text-neutral-text-subtle">Product operations · Updated just now</p>
           </div>
-          <span
-            class="rounded-[1px] border border-neutral-border px-2 py-1 txt-caption text-neutral-text-subtle"
-          >
-            Private
-          </span>
+          <UIBadge intent="neutral" label="Private" size="sm" variant="subtle" />
         </div>
         <div class="grid gap-4 border-y border-neutral-border py-4 sm:grid-cols-3">
           <div>
@@ -83,30 +89,23 @@ const products = {
             size="md"
           >
             <template #trigger>
-              <UIButton type="button" class="rounded-[1px]" intent="primary">Edit project</UIButton>
+              <UIButton type="button" intent="primary">Edit project</UIButton>
             </template>
             <template #default>
               <div class="flex flex-col gap-4">
-                <label class="flex flex-col gap-1 txt-label text-neutral-text" for="workspace-name">
-                  Workspace name
-                  <input
-                    id="workspace-name"
-                    class="rounded-[1px] border border-neutral-border bg-neutral-surface px-3 py-2 txt-base text-neutral-text outline-none focus:border-primary-border"
-                    value="Northstar workspace"
-                  />
-                </label>
-                <label
-                  class="flex flex-col gap-1 txt-label text-neutral-text"
-                  for="workspace-summary"
-                >
-                  Short description
-                  <textarea
-                    id="workspace-summary"
-                    class="min-h-20 rounded-[1px] border border-neutral-border bg-neutral-surface px-3 py-2 txt-base text-neutral-text outline-none focus:border-primary-border"
-                    rows="3"
-                  >
-Product operations</textarea>
-                </label>
+                <UIFormInput
+                  id="workspace-name"
+                  v-model="workspaceName"
+                  label="Workspace name"
+                  aria-label="Workspace name"
+                />
+                <UIFormTextarea
+                  id="workspace-summary"
+                  v-model="workspaceSummary"
+                  label="Short description"
+                  aria-label="Short description"
+                  :rows="3"
+                />
                 <p class="txt-caption text-neutral-text-subtle">
                   Changes are visible to everyone with workspace access.
                 </p>
@@ -116,17 +115,12 @@ Product operations</textarea>
               <div class="flex flex-wrap justify-end gap-2">
                 <UIButton
                   type="button"
-                  class="rounded-[1px]"
                   variant="subtle"
                   intent="neutral"
                   @click="dialog.setOpen(false)"
                   >Cancel</UIButton
                 >
-                <UIButton
-                  type="button"
-                  class="rounded-[1px]"
-                  intent="primary"
-                  @click="dialog.setOpen(false)"
+                <UIButton type="button" intent="primary" @click="dialog.setOpen(false)"
                   >Save changes</UIButton
                 >
               </div>
@@ -141,9 +135,7 @@ Product operations</textarea>
             :close-on-interact-outside="false"
           >
             <template #trigger>
-              <UIButton type="button" class="rounded-[1px]" variant="subtle" intent="neutral"
-                >Archive workspace</UIButton
-              >
+              <UIButton type="button" variant="subtle" intent="neutral">Archive workspace</UIButton>
             </template>
             <template #default>
               <p class="txt-base text-neutral-text">
@@ -154,27 +146,25 @@ Product operations</textarea>
               <div class="flex flex-wrap justify-end gap-2">
                 <UIButton
                   type="button"
-                  class="rounded-[1px]"
                   variant="subtle"
                   intent="neutral"
                   @click="dialog.setOpen(false)"
                   >Keep workspace</UIButton
                 >
-                <UIButton
-                  type="button"
-                  class="rounded-[1px]"
-                  intent="accent"
-                  @click="dialog.setOpen(false)"
+                <UIButton type="button" intent="accent" @click="dialog.setOpen(false)"
                   >Archive</UIButton
                 >
               </div>
             </template>
           </UIDialog>
         </div>
-      </article>
+      </UICardBase>
 
-      <aside
-        class="flex flex-col gap-4 rounded-xs border border-neutral-border bg-neutral-surface p-5"
+      <UICardBase
+        intent="neutral"
+        variant="default"
+        size="md"
+        :ui="{ body: 'flex flex-col gap-4 p-5' }"
       >
         <h2 class="txt-h5 text-neutral-text">Component behavior</h2>
         <ul class="flex flex-col gap-3 txt-base text-neutral-text-subtle">
@@ -189,20 +179,17 @@ Product operations</textarea>
           size="sm"
         >
           <template #trigger>
-            <UIButton type="button" class="rounded-[1px]" variant="subtle" intent="neutral"
-              >Search projects</UIButton
-            >
+            <UIButton type="button" variant="subtle" intent="neutral">Search projects</UIButton>
           </template>
           <template #default>
-            <label class="flex flex-col gap-1 txt-label text-neutral-text" for="project-search">
-              Project name
-              <input
-                id="project-search"
-                ref="searchInput"
-                class="rounded-[1px] border border-neutral-border bg-neutral-surface px-3 py-2 txt-base text-neutral-text outline-none focus:border-primary-border"
-                placeholder="Try Atlas"
-              />
-            </label>
+            <UIFormInput
+              id="project-search"
+              ref="searchInput"
+              v-model="projectSearch"
+              label="Project name"
+              aria-label="Project name"
+              placeholder="Try Atlas"
+            />
           </template>
         </UIDialog>
         <div class="flex flex-wrap items-center gap-2">
@@ -212,7 +199,7 @@ Product operations</textarea>
             :final-focus-el="getFinalFocusButton"
           >
             <template #trigger
-              ><UIButton type="button" class="rounded-[1px]" variant="subtle" intent="neutral"
+              ><UIButton type="button" variant="subtle" intent="neutral"
                 >Open focus example</UIButton
               ></template
             >
@@ -222,15 +209,15 @@ Product operations</textarea>
               </p></template
             >
           </UIDialog>
-          <button
+          <UIButton
             ref="finalFocusButton"
             type="button"
-            class="rounded-[1px] border border-neutral-border px-3 py-2 txt-label text-neutral-text hover:bg-neutral-fill-subtle focus-visible:outline-2 focus-visible:outline-primary-border"
-          >
-            Focus destination
-          </button>
+            variant="subtle"
+            intent="neutral"
+            text="Focus destination"
+          />
         </div>
-      </aside>
+      </UICardBase>
     </section>
 
     <section class="flex flex-col gap-4 border-t border-neutral-border pt-6">
@@ -250,9 +237,7 @@ Product operations</textarea>
             description="Intent changes the semantic surface and title colors."
           >
             <template #trigger
-              ><UIButton type="button" class="rounded-[1px]" variant="subtle" :intent>{{
-                intent
-              }}</UIButton></template
+              ><UIButton type="button" variant="subtle" :intent>{{ intent }}</UIButton></template
             >
             <template #default
               ><p class="txt-base text-neutral-text">
@@ -270,7 +255,7 @@ Product operations</textarea>
             description="Content width follows the selected size."
           >
             <template #trigger
-              ><UIButton type="button" class="rounded-[1px]" variant="subtle" intent="neutral">{{
+              ><UIButton type="button" variant="subtle" intent="neutral">{{
                 size
               }}</UIButton></template
             >
@@ -298,7 +283,7 @@ Product operations</textarea>
             size="sm"
           >
             <template #trigger
-              ><UIButton type="button" class="rounded-[1px]" variant="subtle" intent="neutral"
+              ><UIButton type="button" variant="subtle" intent="neutral"
                 >Scroll inside</UIButton
               ></template
             >
@@ -321,22 +306,19 @@ Product operations</textarea>
             size="sm"
           >
             <template #trigger
-              ><UIButton type="button" class="rounded-[1px]" variant="subtle" intent="neutral"
+              ><UIButton type="button" variant="subtle" intent="neutral"
                 >Scroll outside</UIButton
               ></template
             >
             <template #default
               ><div class="flex flex-col gap-3">
-                <label
+                <UIFormInput
                   v-for="item in 8"
                   :key="item"
-                  class="flex flex-col gap-1 txt-label text-neutral-text"
-                  :for="`review-field-${item}`"
-                  >Review field {{ item
-                  }}<input
-                    :id="`review-field-${item}`"
-                    class="rounded-[1px] border border-neutral-border bg-neutral-surface px-3 py-2 txt-base text-neutral-text"
-                /></label></div
+                  :id="`review-field-${item}`"
+                  :label="`Review field ${item}`"
+                  :aria-label="`Review field ${item}`"
+                /></div
             ></template>
           </UIDialog>
         </div>
@@ -348,17 +330,11 @@ Product operations</textarea>
           Ark's RootProvider.
         </p>
         <div class="flex flex-wrap gap-2">
-          <UIButton
-            type="button"
-            class="rounded-[1px]"
-            variant="subtle"
-            intent="neutral"
-            @click="controlledOpen = true"
+          <UIButton type="button" variant="subtle" intent="neutral" @click="controlledOpen = true"
             >Open controlled dialog</UIButton
           >
           <UIButton
             type="button"
-            class="rounded-[1px]"
             variant="subtle"
             intent="neutral"
             @click="providerDialog.setOpen(true)"
@@ -381,11 +357,7 @@ Product operations</textarea>
           >
           <template #footer="{ dialog }"
             ><div class="flex justify-end">
-              <UIButton
-                type="button"
-                class="rounded-[1px]"
-                intent="primary"
-                @click="dialog.setOpen(false)"
+              <UIButton type="button" intent="primary" @click="dialog.setOpen(false)"
                 >Close</UIButton
               >
             </div></template
@@ -404,11 +376,7 @@ Product operations</textarea>
           >
           <template #footer="{ dialog }"
             ><div class="flex justify-end">
-              <UIButton
-                type="button"
-                class="rounded-[1px]"
-                intent="primary"
-                @click="dialog.setOpen(false)"
+              <UIButton type="button" intent="primary" @click="dialog.setOpen(false)"
                 >Close</UIButton
               >
             </div></template
@@ -428,13 +396,9 @@ Product operations</textarea>
                 :key="product"
                 :value="product"
                 as-child
-                ><UIButton
-                  type="button"
-                  class="rounded-[1px] capitalize"
-                  variant="subtle"
-                  intent="neutral"
-                  >{{ product }}</UIButton
-                ></component
+                ><UIButton type="button" class="capitalize" variant="subtle" intent="neutral">{{
+                  product
+                }}</UIButton></component
               >
             </div>
           </template>
@@ -467,9 +431,7 @@ Product operations</textarea>
           size="sm"
         >
           <template #trigger>
-            <UIButton type="button" class="rounded-[1px]" variant="subtle" intent="neutral"
-              >Open quick note</UIButton
-            >
+            <UIButton type="button" variant="subtle" intent="neutral">Open quick note</UIButton>
           </template>
           <template #default
             ><p class="txt-base text-neutral-text">
@@ -489,7 +451,7 @@ Product operations</textarea>
           size="sm"
         >
           <template #trigger>
-            <UIButton type="button" class="rounded-[1px]" variant="subtle" intent="neutral"
+            <UIButton type="button" variant="subtle" intent="neutral"
               >Open project actions</UIButton
             >
           </template>
@@ -506,9 +468,7 @@ Product operations</textarea>
               :close-on-interact-outside="false"
             >
               <template #trigger>
-                <UIButton type="button" class="rounded-[1px]" variant="subtle" intent="accent"
-                  >Archive project</UIButton
-                >
+                <UIButton type="button" variant="subtle" intent="accent">Archive project</UIButton>
               </template>
               <template #default
                 ><p class="txt-base text-neutral-text">
@@ -519,17 +479,12 @@ Product operations</textarea>
                 <div class="flex justify-end gap-2">
                   <UIButton
                     type="button"
-                    class="rounded-[1px]"
                     variant="subtle"
                     intent="neutral"
                     @click="dialog.setOpen(false)"
                     >Cancel</UIButton
                   >
-                  <UIButton
-                    type="button"
-                    class="rounded-[1px]"
-                    intent="accent"
-                    @click="dialog.setOpen(false)"
+                  <UIButton type="button" intent="accent" @click="dialog.setOpen(false)"
                     >Archive</UIButton
                   >
                 </div>

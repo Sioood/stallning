@@ -6,6 +6,7 @@ import UIButton from '~ui/app/components/Button.vue'
 import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormSearchInput from '~ui/app/components/Form/SearchInput.vue'
 import UIFormSelect from '~ui/app/components/Form/Select/index.vue'
+import UISegmentGroup from '~ui/app/components/SegmentGroup/index.vue'
 
 import type { SelectItem } from '~ui/app/components/Form/Select/index.vue'
 
@@ -79,6 +80,12 @@ const products: readonly Product[] = [
   },
 ]
 const categories: Category[] = ['Tous', 'Observabilité', 'Données', 'Sécurité', 'Productivité']
+const categoryOptions = categories.map((item) => ({ label: item, value: item }))
+const navItems = [
+  { current: false, href: '#catalog-title', label: 'Vue d’ensemble' },
+  { current: true, href: '#catalog-title', label: 'Catalogue' },
+  { current: false, href: '#installed', label: 'Mes outils', showCount: true },
+]
 const category = shallowRef<Category>('Tous')
 const query = shallowRef('')
 const sortOrder = shallowRef<string[]>(['recommended'])
@@ -102,10 +109,16 @@ const visibleProducts = computed(() => {
     ? [...results].sort((a, b) => a.name.localeCompare(b.name, 'fr'))
     : results
 })
+function setCategory(next: string | null | undefined) {
+  if (next && categories.includes(next as Category)) {
+    category.value = next as Category
+  }
+}
+
 function resetFilters() {
   category.value = 'Tous'
   query.value = ''
-  sortOrder.value = 'recommended'
+  sortOrder.value = ['recommended']
 }
 
 function toggleInstall(product: Product) {
@@ -124,40 +137,46 @@ function toggleInstall(product: Product) {
     <div
       class="mx-auto grid w-full max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-8 lg:px-8 lg:py-8"
     >
-      <aside class="hidden lg:block">
-        <div class="sticky top-6 flex flex-col gap-8">
-          <a href="#catalog-title" class="flex items-center gap-3 text-neutral-text no-underline"
-            ><span
-              class="grid size-10 place-items-center rounded-lg bg-primary-fill-subtle font-semibold text-primary-text"
-              aria-hidden="true"
-              >NS</span
-            ><span
-              ><span class="txt-label block">Northstar Studio</span
-              ><span class="txt-caption block text-neutral-text-muted"
-                >Espace de travail</span
-              ></span
-            ></a
+      <aside class="min-w-0">
+        <div class="flex flex-col gap-4 lg:sticky lg:top-6 lg:gap-8">
+          <div
+            class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 lg:flex-col lg:items-stretch lg:justify-start lg:gap-8"
           >
-          <nav aria-label="Navigation principale" class="flex flex-col gap-1">
-            <a
-              href="#catalog-title"
-              class="rounded-sm px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle"
-              >Vue d’ensemble</a
-            ><a
-              href="#catalog-title"
-              aria-current="page"
-              class="rounded-sm bg-primary-surface-subtle px-3 py-2 txt-caption font-medium text-primary-text no-underline"
-              >Catalogue</a
-            ><a
-              href="#installed"
-              class="rounded-sm px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle"
-              >Mes outils
-              <span
-                class="ml-1 rounded-full bg-neutral-surface-subtle px-1.5 py-0.5 txt-mono-caption"
-                >{{ installed.length }}</span
+            <a href="#catalog-title" class="flex items-center gap-3 text-neutral-text no-underline"
+              ><span
+                class="grid size-10 place-items-center rounded-lg bg-primary-fill-subtle font-semibold text-primary-text"
+                aria-hidden="true"
+                >NS</span
+              ><span
+                ><span class="txt-label block">Northstar Studio</span
+                ><span class="txt-caption block text-neutral-text-muted"
+                  >Espace de travail</span
+                ></span
               ></a
             >
-          </nav>
+            <nav
+              aria-label="Navigation principale"
+              class="flex flex-wrap items-center gap-1 lg:flex-col lg:items-stretch"
+            >
+              <a
+                v-for="item in navItems"
+                :key="item.label"
+                :href="item.href"
+                :aria-current="item.current ? 'page' : undefined"
+                :class="
+                  item.current
+                    ? 'rounded-sm bg-primary-surface-subtle px-3 py-2 txt-caption font-medium text-primary-text no-underline'
+                    : 'rounded-sm px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle'
+                "
+                >{{ item.label
+                }}<span
+                  v-if="item.showCount"
+                  class="ml-1 rounded-full bg-neutral-surface-subtle px-1.5 py-0.5 txt-mono-caption"
+                  >{{ installed.length }}</span
+                ></a
+              >
+            </nav>
+          </div>
           <UICardBase intent="neutral" variant="subtle" size="sm"
             ><p class="txt-caption text-neutral-text-subtle">Espace actuel</p>
             <p class="mt-1 txt-label text-neutral-text">Northstar Studio</p>
@@ -180,7 +199,7 @@ function toggleInstall(product: Product) {
             >Réinitialiser</UIButton
           >
         </header>
-        <UICardBase intent="neutral" variant="subtle" size="sm" class="mt-6"
+        <UICardBase intent="neutral" variant="subtle" size="sm" :ui="{ root: 'mt-6' }"
           ><div class="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
             <UIFormSearchInput
               id="catalog-search"
@@ -188,31 +207,35 @@ function toggleInstall(product: Product) {
               :debounce="0"
               label="Rechercher dans le catalogue"
               placeholder="Rechercher un outil…"
-            /><UIFormSelect
-              v-model="sortOrder"
-              :items="sortOptions"
-              label="Trier par"
-              size="sm"
-              :portalled="false"
-              class="min-w-44"
             />
+            <div class="flex min-w-0 flex-col gap-2 md:min-w-44">
+              <label
+                id="catalog-sort-label"
+                class="txt-caption text-primary-text"
+                for="catalog-sort-trigger"
+                >Trier par</label
+              >
+              <UIFormSelect
+                v-model="sortOrder"
+                :items="sortOptions"
+                id="catalog-sort"
+                :ids="{ label: 'catalog-sort-label', trigger: 'catalog-sort-trigger' }"
+                size="sm"
+                :portalled="false"
+              />
+            </div>
           </div>
-          <div class="mt-4 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Catégories">
-            <UIButton
-              v-for="item in categories"
-              :key="item"
-              type="button"
+          <div class="mt-4 overflow-x-auto pb-1">
+            <UISegmentGroup
+              :model-value="category"
+              :options="categoryOptions"
+              aria-label="Catégories"
               intent="neutral"
               size="sm"
-              :variant="category === item ? 'solid' : 'outline'"
-              class="shrink-0 rounded-full"
-              :aria-pressed="category === item"
-              @click="category = item"
-            >
-              {{ item }}
-            </UIButton>
-          </div></UICardBase
-        >
+              variant="pill-subtle"
+              @value-change="setCategory($event.value)"
+            /></div
+        ></UICardBase>
         <div class="mb-3 mt-6 flex items-center justify-between">
           <h2 class="txt-label text-neutral-text">Outils disponibles</h2>
           <span class="txt-caption text-neutral-text-muted"
@@ -228,8 +251,10 @@ function toggleInstall(product: Product) {
             intent="neutral"
             variant="default"
             size="sm"
-            class="flex h-full flex-col"
-            :ui="{ body: 'flex h-full flex-col p-4 sm:p-5' }"
+            :ui="{
+              root: 'flex h-full flex-col',
+              body: 'flex flex-1 flex-col p-4 sm:p-5',
+            }"
             ><div class="flex items-start justify-between gap-3">
               <span
                 class="grid size-11 place-items-center rounded-lg bg-primary-surface-subtle txt-h5 text-primary-text"
@@ -252,18 +277,16 @@ function toggleInstall(product: Product) {
             </div>
             <div class="mt-4 flex items-center justify-between border-t border-neutral-border pt-3">
               <span class="txt-label text-neutral-text">{{ product.price }}</span
-              ><span
-                class="txt-caption text-neutral-text-subtle"
-                :aria-label="`Note ${product.rating} sur 5`"
+              ><span class="txt-caption text-neutral-text-subtle" aria-hidden="true"
                 >★ {{ product.rating }}</span
-              >
+              ><span class="sr-only">Note {{ product.rating }} sur 5</span>
             </div>
             <UIButton
               class="mt-4 w-full"
               type="button"
               size="sm"
               :intent="installed.includes(product.id) ? 'neutral' : 'primary'"
-              :variant="installed.includes(product.id) ? 'subtle' : 'solid'"
+              :variant="installed.includes(product.id) ? 'subtle' : 'default'"
               :aria-pressed="installed.includes(product.id)"
               @click="toggleInstall(product)"
               >{{
@@ -272,34 +295,41 @@ function toggleInstall(product: Product) {
             ></UICardBase
           >
         </div>
-        <UICardBase v-else intent="neutral" variant="subtle" size="sm" class="py-10 text-center"
+        <UICardBase
+          v-else
+          intent="neutral"
+          variant="subtle"
+          size="sm"
+          :ui="{ body: 'py-10 text-center' }"
           ><p class="txt-label text-neutral-text">Aucun outil trouvé</p>
           <p class="mt-1 txt-caption text-neutral-text-subtle">
             Modifiez votre recherche ou choisissez une autre catégorie.
           </p></UICardBase
         >
-        <UICardBase id="installed" intent="neutral" variant="subtle" size="sm" class="mt-6"
-          ><div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="txt-label text-neutral-text">Mes outils</h2>
-              <p class="mt-1 txt-caption text-neutral-text-subtle">
-                {{ installed.length }} outil{{ installed.length === 1 ? '' : 's' }} ajouté{{
-                  installed.length === 1 ? '' : 's'
-                }}
-                à votre espace.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <UIBadge
-                v-for="id in installed"
-                :key="id"
-                intent="primary"
-                :label="products.find((product) => product.id === id)?.name ?? ''"
-                size="sm"
-                variant="subtle"
-              />
-            </div></div
-        ></UICardBase>
+        <section id="installed" class="mt-6" aria-labelledby="installed-title">
+          <UICardBase intent="neutral" variant="subtle" size="sm"
+            ><div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 id="installed-title" class="txt-label text-neutral-text">Mes outils</h2>
+                <p class="mt-1 txt-caption text-neutral-text-subtle">
+                  {{ installed.length }} outil{{ installed.length === 1 ? '' : 's' }} ajouté{{
+                    installed.length === 1 ? '' : 's'
+                  }}
+                  à votre espace.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <UIBadge
+                  v-for="id in installed"
+                  :key="id"
+                  intent="primary"
+                  :label="products.find((product) => product.id === id)?.name ?? ''"
+                  size="sm"
+                  variant="subtle"
+                />
+              </div></div
+          ></UICardBase>
+        </section>
         <p class="sr-only" role="status" aria-live="polite">{{ announcement }}</p>
       </section>
     </div>

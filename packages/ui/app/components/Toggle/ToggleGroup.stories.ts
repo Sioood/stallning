@@ -1,3 +1,5 @@
+import { expect } from 'storybook/test'
+
 import { createGalleryStory } from '~/utils/storybook'
 
 import Component from './Group.vue'
@@ -30,4 +32,11 @@ type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
 
 /** Multi-section showcase (former Compodium example). */
-export const Gallery = createGalleryStory(ToggleGroupDemo)
+export const Gallery: Story = {
+  ...createGalleryStory(ToggleGroupDemo),
+  play: async ({ canvasElement }) => {
+    const gallery = canvasElement.firstElementChild as HTMLElement
+
+    await expect(gallery.scrollWidth).toBeLessThanOrEqual(gallery.clientWidth)
+  },
+}

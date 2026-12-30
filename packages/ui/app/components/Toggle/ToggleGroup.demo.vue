@@ -36,18 +36,19 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-2xl flex-col gap-12 p-8">
+  <div class="mx-auto flex max-w-2xl flex-col gap-8 p-4 sm:gap-12 sm:p-8">
     <!-- Single selection -->
     <section class="flex flex-col gap-4">
       <h3 class="text-xl font-bold">Text Alignment (Single)</h3>
       <div
-        class="flex flex-col items-center gap-2 rounded-xs border border-neutral-border-subtle bg-neutral-fill-subtle/10 p-6 disabled:pointer-events-none disabled:opacity-40"
+        class="flex w-full max-w-full flex-col items-center gap-2 rounded-xs border border-neutral-border-subtle bg-neutral-fill-subtle/10 p-3 disabled:pointer-events-none disabled:opacity-40 sm:p-6"
       >
         <UIToggleGroup
           v-model="align"
           :options="alignOptions"
           active-background
           intent="primary"
+          :ui="{ root: 'max-w-full flex-wrap' }"
           @value-change="(d: ToggleGroupValueChangeDetails) => console.log('valueChange', d)"
         />
         <p class="mt-2 font-mono text-xs text-neutral-text-subtle">Value: {{ align }}</p>
@@ -58,7 +59,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
     <section class="flex flex-col gap-4">
       <h3 class="text-xl font-bold">Rich Text Formatting (Multiple)</h3>
       <div
-        class="flex flex-col items-center gap-2 rounded-xs border border-neutral-border-subtle bg-neutral-fill-subtle/10 p-6 disabled:pointer-events-none disabled:opacity-40"
+        class="flex w-full max-w-full flex-col items-center gap-2 rounded-xs border border-neutral-border-subtle bg-neutral-fill-subtle/10 p-3 disabled:pointer-events-none disabled:opacity-40 sm:p-6"
       >
         <UIToggleGroup
           v-model="formatting"
@@ -66,6 +67,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
           multiple
           active-background
           intent="accent"
+          :ui="{ root: 'max-w-full flex-wrap' }"
           @value-change="(d: ToggleGroupValueChangeDetails) => console.log('valueChange', d)"
         />
         <p class="mt-2 font-mono text-xs text-neutral-text-subtle">Value: {{ formatting }}</p>
@@ -76,7 +78,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
     <section class="flex flex-col gap-4">
       <h3 class="text-xl font-bold">Vertical Orientation</h3>
       <div
-        class="flex flex-col items-start gap-2 rounded-xs border border-neutral-border-subtle bg-neutral-fill-subtle/10 p-6 disabled:pointer-events-none disabled:opacity-40"
+        class="flex w-full max-w-full flex-col items-start gap-2 rounded-xs border border-neutral-border-subtle bg-neutral-fill-subtle/10 p-3 disabled:pointer-events-none disabled:opacity-40 sm:p-6"
       >
         <UIToggleGroup
           v-model="align"
@@ -93,7 +95,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
     <section class="flex flex-col gap-4">
       <h3 class="text-xl font-bold">Disabled Options</h3>
       <div
-        class="flex flex-col items-center gap-2 rounded-xs border border-neutral-border-subtle bg-neutral-fill-subtle/10 p-6 disabled:pointer-events-none disabled:opacity-40"
+        class="flex w-full max-w-full flex-col items-center gap-2 rounded-xs border border-neutral-border-subtle bg-neutral-fill-subtle/10 p-3 disabled:pointer-events-none disabled:opacity-40 sm:p-6"
       >
         <UIToggleGroup
           v-model="align"
@@ -105,6 +107,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
           ]"
           active-background
           intent="neutral"
+          :ui="{ root: 'max-w-full flex-wrap' }"
         />
       </div>
     </section>
@@ -113,7 +116,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
     <section class="flex flex-col gap-4">
       <h3 class="text-xl font-bold">Custom Slot</h3>
       <div
-        class="flex flex-col items-center gap-2 rounded-xs border border-neutral-border-subtle bg-neutral-fill-subtle/10 p-6 disabled:pointer-events-none disabled:opacity-40"
+        class="flex w-full max-w-full flex-col items-center gap-2 rounded-xs border border-neutral-border-subtle bg-neutral-fill-subtle/10 p-3 disabled:pointer-events-none disabled:opacity-40 sm:p-6"
       >
         <UIToggleGroup
           v-model="devices"
@@ -121,6 +124,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
           active-background
           intent="secondary"
           size="lg"
+          :ui="{ root: 'max-w-full flex-wrap' }"
         >
           <template #item="{ option, pressed }">
             <div class="flex items-center gap-2 px-1">
@@ -140,7 +144,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
         Created via <code>useToggleGroup()</code> — call
         <code>externalGroup.setValue()</code> imperatively.
       </p>
-      <div class="flex gap-2">
+      <div class="flex max-w-full flex-wrap gap-2">
         <UIButton size="sm" variant="subtle" @click="externalGroup.setValue(['bold'])">
           Bold only
         </UIButton>
@@ -154,6 +158,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
         :options="formattingOptions"
         active-background
         intent="primary"
+        :ui="{ root: 'max-w-full flex-wrap' }"
         @value-change="(d: ToggleGroupValueChangeDetails) => console.log('valueChange', d)"
       />
       <p class="font-mono text-xs text-neutral-text-subtle">Value: {{ externalGroup.value }}</p>

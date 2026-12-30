@@ -95,7 +95,9 @@ const disabled = computed(() => props.disabled ?? false)
 
 <template>
   <UIFormField v-bind="fieldProps">
-    <div class="flex w-full items-stretch gap-0">
+    <div
+      :class="cn('flex w-full items-stretch gap-0', ($slots.leading || $slots.trailing) && 'join')"
+    >
       <slot name="leading" />
 
       <div
@@ -108,6 +110,7 @@ const disabled = computed(() => props.disabled ?? false)
               disabled,
             }),
             'min-w-0 flex-1',
+            ($slots.leading || $slots.trailing) && 'join-item',
             ui?.shell,
           )
         "

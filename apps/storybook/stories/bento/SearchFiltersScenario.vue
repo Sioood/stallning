@@ -70,13 +70,13 @@ const filtersPopoverPositioning = computed(() => ({
       size="sm"
     >
       <template #trailing>
-        <span ref="filtersAnchorRef" class="inline-flex shrink-0 items-stretch">
+        <span ref="filtersAnchorRef" class="join-item inline-flex shrink-0 items-stretch">
           <UIButton
             variant="subtle"
             intent="neutral"
             size="sm"
             text="Filtres"
-            class="rounded-l-none border-l-0"
+            class="join-item"
             :aria-expanded="filtersOpen"
             @click="filtersOpen = !filtersOpen"
           />

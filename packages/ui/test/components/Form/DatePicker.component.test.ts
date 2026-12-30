@@ -190,12 +190,39 @@ describe('UIFormDatePicker (assembled)', () => {
     expect(trigger.exists()).toBe(true)
     expect(control.element.parentElement).not.toBe(trigger.element.parentElement)
     expect(trigger.element.tagName).toBe('BUTTON')
+    expect(trigger.classes()).toContain('join-item')
+    expect(trigger.classes()).not.toContain('border-l-0')
+    expect(trigger.element.closest('.join')).not.toBeNull()
 
     await trigger.trigger('click')
     await nextTick()
 
     expect(trigger.attributes('data-state')).toBe('open')
     expect(wrapper.find('[data-part="content"]').attributes('data-state')).toBe('open')
+  })
+
+  it('joins the shell and disables the trailing trigger when read-only', async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'ReadOnlyTrailingHarness',
+        setup() {
+          return () =>
+            h(UIFormDatePicker, {
+              label: 'Event date',
+              portalled: false,
+              readOnly: true,
+              triggerPlacement: 'trailing',
+            })
+        },
+      }),
+    )
+
+    const trigger = wrapper.find('[data-part="trigger"]')
+    const shell = trigger.element.previousElementSibling
+
+    expect(shell?.classList.contains('join-item')).toBe(true)
+    expect(trigger.element.closest('.join')).not.toBeNull()
+    expect(trigger.attributes('disabled')).toBeDefined()
   })
 
   it('opens the calendar when the trigger is clicked', async () => {

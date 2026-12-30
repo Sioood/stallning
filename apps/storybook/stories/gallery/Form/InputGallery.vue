@@ -60,10 +60,10 @@ const invalidValue = ref('')
 // ── Addon helper classes ───────────────────────────────────────────────────
 const addonBase = cn(
   controlShellCVA({ disabled: false, intent: 'primary', invalid: false, size: 'md' }),
-  'txt-label flex w-auto shrink-0 items-center border-0 text-neutral-text-subtle',
+  'txt-label flex w-auto shrink-0 items-center text-neutral-text-subtle',
 )
-const addonLeading = cn(addonBase, 'rounded-r-none')
-const addonTrailing = cn(addonBase, 'rounded-l-none')
+const addonLeading = cn(addonBase, 'join-item px-3')
+const addonTrailing = cn(addonBase, 'join-item px-3')
 </script>
 
 <template>
@@ -82,7 +82,7 @@ const addonTrailing = cn(addonBase, 'rounded-l-none')
       <p class="txt-label text-neutral-text">With suffix addon</p>
       <UIFormInput v-model="domainValue" label="Domain">
         <template #trailing>
-          <span :class="cn(addonTrailing, 'border border-l-0 px-3')">.com</span>
+          <span :class="addonTrailing">.com</span>
         </template>
       </UIFormInput>
       <p class="txt-caption text-neutral-text-subtle">Value: {{ domainValue }}.com</p>
@@ -93,7 +93,7 @@ const addonTrailing = cn(addonBase, 'rounded-l-none')
       <p class="txt-label text-neutral-text">With prefix addon</p>
       <UIFormInput v-model="urlValue" label="Website">
         <template #leading>
-          <span :class="cn(addonLeading, 'border border-r-0 px-3')">https://</span>
+          <span :class="addonLeading">https://</span>
         </template>
       </UIFormInput>
       <p class="txt-caption text-neutral-text-subtle">Value: https://{{ urlValue }}</p>
@@ -104,10 +104,10 @@ const addonTrailing = cn(addonBase, 'rounded-l-none')
       <p class="txt-label text-neutral-text">With prefix and suffix</p>
       <UIFormInput v-model="fullUrlValue" label="URL">
         <template #leading>
-          <span :class="cn(addonLeading, 'border border-r-0 px-3')">https://</span>
+          <span :class="addonLeading">https://</span>
         </template>
         <template #trailing>
-          <span :class="cn(addonTrailing, 'border border-l-0 px-3')">.com</span>
+          <span :class="addonTrailing">.com</span>
         </template>
       </UIFormInput>
       <p class="txt-caption text-neutral-text-subtle">Value: https://{{ fullUrlValue }}.com</p>
@@ -118,9 +118,12 @@ const addonTrailing = cn(addonBase, 'rounded-l-none')
       <p class="txt-label text-neutral-text">With button addon</p>
       <UIFormInput v-model="emailValue" label="Email" type="email">
         <template #trailing>
-          <span :class="addonTrailing">
-            <UIButton variant="subtle" intent="primary" text="Subscribe" />
-          </span>
+          <UIButton
+            variant="subtle"
+            intent="primary"
+            text="Subscribe"
+            :ui="{ root: 'join-item' }"
+          />
         </template>
       </UIFormInput>
     </section>

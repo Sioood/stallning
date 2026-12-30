@@ -190,7 +190,7 @@ const rootPassthrough = computed(() => {
             icon="tabler:calendar"
             leading
             :disabled="disabled || readOnly"
-            :ui="{ root: 'border-l-0' }"
+            :ui="{ root: 'join-item' }"
           />
         </UIFormDatePickerTrigger>
 

@@ -100,7 +100,7 @@ function domainTrailing() {
     'span',
     {
       class:
-        'flex w-auto shrink-0 items-center border border-l-0 border-neutral-border bg-neutral-fill-subtle px-3 txt-label text-neutral-text-subtle disabled:opacity-40 disabled:pointer-events-none',
+        'join-item flex w-auto shrink-0 items-center border border-neutral-border bg-neutral-fill-subtle px-3 txt-label text-neutral-text-subtle disabled:opacity-40 disabled:pointer-events-none',
     },
     '.com',
   )
@@ -110,7 +110,7 @@ function websiteLeading() {
     'span',
     {
       class:
-        'flex w-auto shrink-0 items-center border border-r-0 border-neutral-border bg-neutral-fill-subtle px-3 txt-label text-neutral-text-subtle disabled:opacity-40 disabled:pointer-events-none',
+        'join-item flex w-auto shrink-0 items-center border border-neutral-border bg-neutral-fill-subtle px-3 txt-label text-neutral-text-subtle disabled:opacity-40 disabled:pointer-events-none',
     },
     'https://',
   )
@@ -119,7 +119,12 @@ function priceInnerLeading() {
   return h('span', { class: 'txt-label text-neutral-text-subtle' }, '$')
 }
 function newsletterTrailing() {
-  return h(UIButton, { intent: 'primary', text: 'Subscribe', variant: 'subtle' })
+  return h(UIButton, {
+    class: 'join-item',
+    intent: 'primary',
+    text: 'Subscribe',
+    variant: 'subtle',
+  })
 }
 
 const permissionTreeItems: TreeViewItem[] = [

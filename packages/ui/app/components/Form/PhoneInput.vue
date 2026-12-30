@@ -123,10 +123,14 @@ defineExpose({
         :items
         :intent
         :size
+        :invalid="rootProps.invalid"
+        :disabled="_props.disabled"
+        :read-only="_props.readOnly"
         :show-clear="false"
         :ui="{
           root: 'w-auto',
-          trigger: 'flex w-30 shrink-0 items-center border-r-0',
+          control: 'join-item',
+          trigger: 'flex w-30 shrink-0 items-center rounded-none',
         }"
       />
     </template>

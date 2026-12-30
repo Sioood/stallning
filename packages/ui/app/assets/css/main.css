@@ -2742,13 +2742,9 @@ select:focus-visible {
 }
 
 .join-item {
-  &:where(*:not(:first-child, :disabled, [disabled], .btn-disabled)) {
+  &:where(*:not(:first-child)) {
     margin-inline-start: calc(var(--join-border-width) * -1);
     margin-block-start: 0;
-  }
-
-  &:where(*:is(:disabled, [disabled], .btn-disabled)) {
-    border-width: var(--join-border-width) 0 var(--join-border-width) var(--join-border-width);
   }
 }
 

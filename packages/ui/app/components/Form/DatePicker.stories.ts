@@ -17,6 +17,26 @@ type Story = StoryObj<typeof meta>
 /** Controllable canvas story — use Controls to tweak props. */
 export const Playground: Story = {}
 
+/** Disabled trailing trigger stays joined and keeps its outer border. */
+export const DisabledTrailing: Story = {
+  args: {
+    disabled: true,
+    label: 'Disabled date',
+    triggerPlacement: 'trailing',
+  },
+  play: async ({ canvasElement }) => {
+    const trigger = canvasElement.querySelector<HTMLButtonElement>('[data-part="trigger"]')
+    if (!trigger) throw new Error('Date picker trigger not found')
+
+    await expect(trigger).toBeDisabled()
+    await expect(trigger.classList.contains('join-item')).toBe(true)
+    const style = getComputedStyle(trigger)
+    expect(style.borderRightWidth).toBe('1px')
+    expect(style.borderLeftWidth).toBe('1px')
+    expect(style.marginLeft).toBe('-1px')
+  },
+}
+
 /** Validates keyboard selection and clear behavior. */
 export const KeyboardSelectionAndClear: Story = {
   args: {

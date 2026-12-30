@@ -7,21 +7,42 @@ import UIButton from '~ui/app/components/Button.vue'
 import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormCheckbox from '~ui/app/components/Form/Checkbox.vue'
 import UIFormInput from '~ui/app/components/Form/Input.vue'
+import UIFormPinInput from '~ui/app/components/Form/PinInput.vue'
 import UISegmentGroup from '~ui/app/components/SegmentGroup/index.vue'
 
 type AuthMode = 'sign-in' | 'create-account'
+type AuthStep = 'form' | 'otp' | 'success'
 
+const props = withDefaults(defineProps<{ requireOtp?: boolean }>(), { requireOtp: false })
+
+const step = shallowRef<AuthStep>('form')
 const mode = shallowRef<AuthMode>('sign-in')
 const email = shallowRef('camille@northstar.studio')
 const password = shallowRef('northstar-demo')
 const remember = shallowRef(true)
+const otp = shallowRef('')
 const notice = shallowRef('')
 const error = shallowRef('')
 const busy = shallowRef(false)
-const heading = computed(() =>
-  mode.value === 'sign-in' ? 'Ravi de vous revoir' : 'Créer un compte',
-)
+const otpComplete = computed(() => /^\d{4}$/.test(otp.value))
+const heading = computed(() => {
+  if (step.value === 'otp') return 'Vérification'
+  if (step.value === 'success') return 'Connexion réussie'
+  return mode.value === 'sign-in' ? 'Ravi de vous revoir' : 'Créer un compte'
+})
+const description = computed(() => {
+  if (step.value === 'otp') {
+    return `Un code à 4 chiffres a été envoyé à ${email.value.trim()}.`
+  }
+  if (step.value === 'success') return 'Vous êtes prêt à continuer.'
+  return 'Accédez à votre espace de travail sécurisé.'
+})
+const successNotice = computed(() => `Bienvenue, ${email.value.trim()}.`)
 const submitLabel = computed(() => (mode.value === 'sign-in' ? 'Se connecter' : 'Créer mon compte'))
+const pinTranslations = {
+  inputLabel: (index: number, length: number) =>
+    `Chiffre ${index + 1} sur ${length} du code de vérification`,
+}
 
 function setMode(nextMode: AuthMode) {
   mode.value = nextMode
@@ -37,11 +58,37 @@ function submitAuth() {
     return
   }
   busy.value = true
+  if (props.requireOtp && mode.value === 'sign-in') {
+    otp.value = ''
+    step.value = 'otp'
+    busy.value = false
+    return
+  }
   notice.value =
     mode.value === 'sign-in'
       ? `Connexion de démonstration prête pour ${email.value.trim()}.`
       : `Votre espace de démonstration est prêt pour ${email.value.trim()}.`
   busy.value = false
+}
+
+function validateOtp() {
+  if (!otpComplete.value) return
+  error.value = ''
+  step.value = 'success'
+}
+
+function backToSignIn() {
+  step.value = 'form'
+  otp.value = ''
+  error.value = ''
+  notice.value = ''
+}
+
+function resetFlow() {
+  step.value = 'form'
+  otp.value = ''
+  error.value = ''
+  notice.value = ''
 }
 
 function sendResetLink() {
@@ -110,107 +157,141 @@ function sendResetLink() {
             </p>
             <h2 class="mt-2 txt-h3 text-neutral-text">{{ heading }}</h2>
             <p class="mt-2 txt-caption text-neutral-text-subtle">
-              Accédez à votre espace de travail sécurisé.
+              {{ description }}
             </p>
           </div>
-          <UISegmentGroup
-            :model-value="mode"
-            class="mb-6"
-            full-width
-            variant="pill"
-            aria-label="Type d’authentification"
-            :options="[
-              { label: 'Connexion', value: 'sign-in' },
-              { label: 'Créer un compte', value: 'create-account' },
-            ]"
-            @value-change="setMode($event.value as AuthMode)"
-          />
-          <form class="flex flex-col gap-4" @submit.prevent="submitAuth">
-            <UIFormInput
-              id="auth-email"
-              v-model="email"
-              label="Adresse e-mail"
-              aria-label="Adresse e-mail"
-              name="email"
-              type="email"
-              autocomplete="email"
-              placeholder="vous@exemple.fr"
-              required
+          <template v-if="step === 'form'">
+            <UISegmentGroup
+              :model-value="mode"
+              class="mb-6"
+              full-width
+              variant="pill"
+              aria-label="Type d’authentification"
+              :options="[
+                { label: 'Connexion', value: 'sign-in' },
+                { label: 'Créer un compte', value: 'create-account' },
+              ]"
+              @value-change="setMode($event.value as AuthMode)"
             />
-            <div>
+            <form class="flex flex-col gap-4" @submit.prevent="submitAuth">
               <UIFormInput
-                id="auth-password"
-                v-model="password"
-                label="Mot de passe"
-                aria-label="Mot de passe"
-                name="password"
-                type="password"
-                autocomplete="current-password"
-                placeholder="Au moins 8 caractères"
+                id="auth-email"
+                v-model="email"
+                label="Adresse e-mail"
+                aria-label="Adresse e-mail"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="vous@exemple.fr"
                 required
-                minlength="8"
               />
-              <UIButton
+              <div>
+                <UIFormInput
+                  id="auth-password"
+                  v-model="password"
+                  label="Mot de passe"
+                  aria-label="Mot de passe"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Au moins 8 caractères"
+                  required
+                  minlength="8"
+                />
+                <UIButton
+                  v-if="mode === 'sign-in'"
+                  type="button"
+                  size="sm"
+                  class="mt-2"
+                  variant="ghost"
+                  intent="primary"
+                  @click="sendResetLink"
+                >
+                  Mot de passe oublié ?
+                </UIButton>
+              </div>
+              <UIFormCheckbox
                 v-if="mode === 'sign-in'"
-                type="button"
+                id="auth-remember"
+                v-model="remember"
+                name="remember"
+                label="Rester connecté sur cet appareil"
                 size="sm"
-                class="mt-2"
-                variant="ghost"
-                intent="primary"
-                @click="sendResetLink"
-              >
-                Mot de passe oublié ?
-              </UIButton>
+              />
+              <UIAlert
+                v-if="error"
+                intent="error"
+                title="Vérifiez vos informations"
+                :description="error"
+              />
+              <UIAlert
+                v-if="notice"
+                intent="success"
+                title="Étape enregistrée"
+                :description="notice"
+                closable
+              />
+              <UIButton class="mt-1 w-full" type="submit" intent="primary" :disabled="busy">{{
+                busy ? 'Veuillez patienter…' : submitLabel
+              }}</UIButton>
+            </form>
+            <div class="my-6 flex items-center gap-3" aria-hidden="true">
+              <span class="h-px flex-1 bg-neutral-border"></span
+              ><span class="txt-caption text-neutral-text-subtle">ou</span
+              ><span class="h-px flex-1 bg-neutral-border"></span>
             </div>
-            <UIFormCheckbox
-              v-if="mode === 'sign-in'"
-              v-model="remember"
-              id="auth-remember"
-              name="remember"
-              label="Rester connecté sur cet appareil"
-              size="sm"
-            />
-            <UIAlert
-              v-if="error"
-              intent="error"
-              title="Vérifiez vos informations"
-              :description="error"
-            />
-            <UIAlert
-              v-if="notice"
-              intent="success"
-              title="Étape enregistrée"
-              :description="notice"
-              closable
-            />
-            <UIButton class="mt-1 w-full" type="submit" intent="primary" :disabled="busy">{{
-              busy ? 'Veuillez patienter…' : submitLabel
-            }}</UIButton>
-          </form>
-          <div class="my-6 flex items-center gap-3" aria-hidden="true">
-            <span class="h-px flex-1 bg-neutral-border"></span
-            ><span class="txt-caption text-neutral-text-subtle">ou</span
-            ><span class="h-px flex-1 bg-neutral-border"></span>
-          </div>
-          <UIButton
-            type="button"
-            class="w-full"
-            intent="neutral"
-            variant="subtle"
-            @click="notice = 'La connexion avec Google est disponible dans cette démonstration.'"
-            >Continuer avec Google</UIButton
+            <UIButton
+              type="button"
+              class="w-full"
+              intent="neutral"
+              variant="subtle"
+              @click="notice = 'La connexion avec Google est disponible dans cette démonstration.'"
+              >Continuer avec Google</UIButton
+            >
+            <p class="mt-5 text-center txt-caption text-neutral-text-subtle">
+              En continuant, vous acceptez nos
+              <a class="text-primary-text underline underline-offset-2" href="#conditions"
+                >conditions d’utilisation</a
+              >.
+            </p>
+          </template>
+          <form
+            v-else-if="step === 'otp'"
+            class="flex flex-col gap-4"
+            @submit.prevent="validateOtp"
           >
-          <p class="mt-5 text-center txt-caption text-neutral-text-subtle">
-            En continuant, vous acceptez nos
-            <a class="text-primary-text underline-offset-2 hover:underline" href="#conditions"
-              >conditions d’utilisation</a
-            >.
-          </p>
+            <UIFormPinInput
+              id="auth-otp"
+              v-model="otp"
+              label="Code de vérification"
+              :count="4"
+              :translations="pinTranslations"
+              :otp="true"
+            />
+            <UIButton class="mt-1 w-full" type="submit" intent="primary" :disabled="!otpComplete">
+              Valider
+            </UIButton>
+            <UIButton
+              type="button"
+              class="w-full"
+              variant="subtle"
+              intent="neutral"
+              @click="backToSignIn"
+            >
+              Retour
+            </UIButton>
+          </form>
+          <div v-else class="flex flex-col gap-4">
+            <UIAlert intent="success" title="Session ouverte" :description="successNotice" />
+            <UIButton type="button" class="mt-1 w-full" intent="primary" @click="resetFlow">
+              Recommencer
+            </UIButton>
+          </div>
         </UICardBase>
         <p class="mt-5 text-center txt-caption text-neutral-text-subtle">
           Besoin d’aide ?
           <a
-            class="text-primary-text underline-offset-2 hover:underline"
+            class="text-primary-text underline underline-offset-2"
             href="mailto:aide@northstar.studio"
             >Contactez notre équipe</a
           >

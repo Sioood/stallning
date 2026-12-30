@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import AuthPage from './AuthPage.vue'
 
@@ -65,5 +65,50 @@ export const AuthenticationFlows: Story = {
     await expect(canvas.getByRole('radio', { name: 'Créer un compte' })).toBeChecked()
     await userEvent.keyboard('{ArrowLeft}')
     await expect(signIn).toBeChecked()
+  },
+}
+
+export const OtpVerification: Story = {
+  args: { requireOtp: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('heading', { name: 'Ravi de vous revoir' })).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Se connecter' }))
+    await waitFor(() => expect(canvas.getByRole('heading', { name: 'Vérification' })).toBeVisible())
+    await expect(
+      canvas.getByText('Un code à 4 chiffres a été envoyé à camille@northstar.studio.'),
+    ).toBeVisible()
+    await expect(canvas.getByRole('group', { name: 'Code de vérification' })).toBeVisible()
+
+    const validate = canvas.getByRole('button', { name: 'Valider' })
+    await expect(validate).toBeDisabled()
+
+    const firstPin = canvas.getByRole('textbox', {
+      name: 'Chiffre 1 sur 4 du code de vérification',
+    })
+    firstPin.focus()
+    await userEvent.keyboard('1234')
+    await expect(validate).toBeEnabled()
+
+    validate.focus()
+    await userEvent.keyboard('{Enter}')
+    await waitFor(() =>
+      expect(canvas.getByRole('heading', { name: 'Connexion réussie' })).toBeVisible(),
+    )
+    await expect(canvas.getByText('Session ouverte')).toBeVisible()
+    await expect(canvas.getByText('Bienvenue, camille@northstar.studio.')).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Recommencer' }))
+    await waitFor(() =>
+      expect(canvas.getByRole('heading', { name: 'Ravi de vous revoir' })).toBeVisible(),
+    )
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Se connecter' }))
+    await waitFor(() => expect(canvas.getByRole('heading', { name: 'Vérification' })).toBeVisible())
+    await userEvent.click(canvas.getByRole('button', { name: 'Retour' }))
+    await waitFor(() =>
+      expect(canvas.getByRole('heading', { name: 'Ravi de vous revoir' })).toBeVisible(),
+    )
   },
 }

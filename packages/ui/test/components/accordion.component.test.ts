@@ -253,6 +253,22 @@ describe('UIAccordion', () => {
     expect(wrapper.find('[data-testid="accordion-root"]').classes()).toContain(rootClass)
   })
 
+  it.each([
+    { intent: 'neutral', borderClass: 'border-neutral-border-subtle' },
+    { intent: 'primary', borderClass: 'border-primary-border-subtle' },
+    { intent: 'secondary', borderClass: 'border-secondary-border-subtle' },
+    { intent: 'accent', borderClass: 'border-accent-border-subtle' },
+  ] as const)(
+    'keeps the $intent subtle item border without the invalid border-border class',
+    async ({ intent, borderClass }) => {
+      const wrapper = await mountSuspended(accordionHarness({ defaultValue: ['a'], intent }))
+      const item = wrapper.find('[data-part="item"]')
+
+      expect(item.classes()).toContain(borderClass)
+      expect(item.classes()).not.toContain('border-border')
+    },
+  )
+
   it('includes reduced-motion overrides on the panel, indicator, and trigger', async () => {
     const wrapper = await mountSuspended(accordionHarness({ defaultValue: ['a'] }))
     const trigger = wrapper.find('button')

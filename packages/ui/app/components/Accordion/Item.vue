@@ -50,11 +50,7 @@ const itemAttrs = computed(() => {
   <ArkAccordion.Item
     v-bind="{ ...itemProps, ...itemAttrs }"
     :class="
-      cn(
-        accordionItemCVA({ intent, size }),
-        'border-border w-full flex-col items-stretch border-b',
-        ui?.root,
-      )
+      cn(accordionItemCVA({ intent, size }), 'w-full flex-col items-stretch border-b', ui?.root)
     "
   >
     <slot />

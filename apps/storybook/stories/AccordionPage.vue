@@ -51,7 +51,7 @@ const baseItems = [
 <template>
   <main class="min-h-screen bg-background text-foreground">
     <div class="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
-      <header class="max-w-2xl border-b border-border pb-8">
+      <header class="max-w-2xl border-b border-neutral-border-subtle pb-8">
         <p class="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
           UI / Disclosure
         </p>
@@ -76,7 +76,7 @@ const baseItems = [
                 v-for="(item, index) in baseItems"
                 :key="item.value"
                 :value="item.value"
-                class="flex-col items-stretch border-b border-border first:border-t"
+                class="flex-col items-stretch border-b border-neutral-border-subtle first:border-t"
               >
                 <AccordionItemTrigger
                   class="min-h-14 gap-4 py-4 text-sm font-medium text-neutral-text hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
@@ -151,7 +151,7 @@ const baseItems = [
             <Accordion v-model="controlledValue" multiple collapsible class="flex-col">
               <AccordionItem
                 value="retention"
-                class="flex-col items-stretch border-y border-border"
+                class="flex-col items-stretch border-y border-neutral-border-subtle"
               >
                 <AccordionItemTrigger
                   class="min-h-14 gap-4 py-4 text-sm font-medium text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -166,7 +166,10 @@ const baseItems = [
                   reporting.
                 </AccordionItemContent>
               </AccordionItem>
-              <AccordionItem value="privacy" class="flex-col items-stretch border-b border-border">
+              <AccordionItem
+                value="privacy"
+                class="flex-col items-stretch border-b border-neutral-border-subtle"
+              >
                 <AccordionItemTrigger
                   class="min-h-14 gap-4 py-4 text-sm font-medium text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
@@ -194,7 +197,7 @@ const baseItems = [
                 v-for="item in baseItems.slice(0, 2)"
                 :key="item.value"
                 :value="item.value"
-                class="min-w-0 flex-1 flex-col items-stretch border border-border p-3"
+                class="min-w-0 flex-1 flex-col items-stretch border border-neutral-border-subtle p-3"
               >
                 <AccordionItemTrigger
                   class="min-h-12 gap-3 py-2 text-left text-sm font-medium text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -212,7 +215,7 @@ const baseItems = [
           </section>
         </div>
 
-        <aside class="min-w-0 space-y-10 lg:border-l lg:border-border lg:pl-8">
+        <aside class="min-w-0 space-y-10 lg:border-l lg:border-neutral-border-subtle lg:pl-8">
           <section aria-labelledby="disabled-heading">
             <div class="mb-4">
               <h2 id="disabled-heading" class="text-sm font-semibold">Disabled item</h2>
@@ -223,7 +226,7 @@ const baseItems = [
             <Accordion collapsible class="flex-col">
               <AccordionItem
                 value="available"
-                class="flex-col items-stretch border-y border-border"
+                class="flex-col items-stretch border-y border-neutral-border-subtle"
               >
                 <AccordionItemTrigger
                   class="min-h-12 gap-3 py-3 text-sm font-medium text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -238,7 +241,7 @@ const baseItems = [
               <AccordionItem
                 value="unavailable"
                 disabled
-                class="flex-col items-stretch border-b border-border"
+                class="flex-col items-stretch border-b border-neutral-border-subtle"
               >
                 <AccordionItemTrigger
                   class="min-h-12 gap-3 py-3 text-left text-sm font-medium text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -259,7 +262,10 @@ const baseItems = [
               </p>
             </div>
             <Accordion :value="externallyManaged" class="flex-col">
-              <AccordionItem value="provider" class="flex-col items-stretch border-y border-border">
+              <AccordionItem
+                value="provider"
+                class="flex-col items-stretch border-y border-neutral-border-subtle"
+              >
                 <AccordionItemTrigger
                   class="min-h-12 gap-3 py-3 text-sm font-medium text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
@@ -281,7 +287,10 @@ const baseItems = [
             </Accordion>
           </section>
 
-          <section aria-labelledby="guidance-heading" class="border-t border-border pt-5">
+          <section
+            aria-labelledby="guidance-heading"
+            class="border-t border-neutral-border-subtle pt-5"
+          >
             <h2
               id="guidance-heading"
               class="text-xs font-medium uppercase tracking-wide text-muted-foreground"

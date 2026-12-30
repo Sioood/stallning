@@ -57,6 +57,15 @@ describe('UIFormPinInput', () => {
 
     expect(wrapper.text()).toContain('Verification')
   })
+  it('names the pin input group with its fieldset legend', async () => {
+    const wrapper = await mountSuspended(UIFormPinInput, {
+      props: { count: 4, label: 'Verification code' },
+    })
+
+    const group = wrapper.get('fieldset')
+    expect(group.element.tagName).toBe('FIELDSET')
+    expect(group.get('legend').text()).toBe('Verification code')
+  })
 
   it('renders helper text when provided', async () => {
     const wrapper = await mountSuspended(UIFormPinInput, {

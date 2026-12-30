@@ -133,6 +133,7 @@ const rootBindings = computed(() => {
 })
 
 const fieldProps = computed(() => ({
+  asFieldset: true,
   ...pick(props, [
     'disabled',
     'error',

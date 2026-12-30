@@ -20,6 +20,23 @@ describe('Tooltip', () => {
     expect(content.text()).toContain("I'm a tooltip")
   })
 
+  it('forwards consumer class and data attributes to the positioner', async () => {
+    const wrapper = await mountSuspended(Tooltip, {
+      attrs: {
+        class: 'cursor-crosshair',
+        'data-testid': 'tooltip-positioner',
+      },
+      props: {
+        open: true,
+      },
+    })
+
+    const positioner = wrapper.find('[data-part="positioner"]')
+    expect(positioner.exists()).toBe(true)
+    expect(positioner.classes()).toContain('cursor-crosshair')
+    expect(positioner.attributes('data-testid')).toBe('tooltip-positioner')
+  })
+
   it('renders two triggers in shared tooltip slot', async () => {
     const wrapper = await mountSuspended(Tooltip, {
       props: {

@@ -112,7 +112,12 @@ const props = withDefaults(defineProps<TooltipProps>(), {
 const anchorRect = ref<DOMRect | null>(null)
 
 const attrs = useAttrs()
-const arkAttrs = computed(() => splitArkAttrs(attrs))
+const positionerAttrs = computed(() =>
+  Object.fromEntries(
+    Object.entries(attrs).filter(([key]) => key === 'class' || key.startsWith('data-')),
+  ),
+)
+const arkAttrs = computed(() => splitArkAttrs(attrs, ['ui', ...Object.keys(positionerAttrs.value)]))
 
 const isProvider = computed(() => props.value !== undefined)
 
@@ -191,7 +196,11 @@ function handleTriggerPointerMove(
           </slot>
         </ArkTooltip.Trigger>
       </slot>
-      <ArkTooltip.Positioner :ref="positionerRef" class="origin-(--transform-origin)">
+      <ArkTooltip.Positioner
+        v-bind="positionerAttrs"
+        :ref="positionerRef"
+        class="origin-(--transform-origin)"
+      >
         <ArkTooltip.Content :class="cn(tooltipContentCVA({ intent, size }), ui?.content)">
           <slot name="content" :tooltip="tooltip" :trigger-value="tooltipTriggerValue(tooltip)">
             {{ content }}

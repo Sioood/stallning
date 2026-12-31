@@ -208,12 +208,16 @@ function updatePaymentMethod() {
             </p>
           </div>
           <div class="flex w-full min-w-0 flex-col gap-2 sm:w-40">
-            <label class="txt-caption text-primary-text" for="select:billing-status-filter:trigger"
+            <label
+              id="billing-status-filter-label"
+              class="txt-caption text-primary-text"
+              for="select:billing-status-filter:trigger"
               >Afficher</label
             >
             <UIFormSelect
               id="billing-status-filter"
               v-model="invoiceFilter"
+              :ids="{ label: 'billing-status-filter-label' }"
               :items="invoiceFilterOptions"
               size="sm"
               :portalled="false"

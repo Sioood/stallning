@@ -333,12 +333,14 @@ function inviteMember() {
               <template #role-cell="{ row }">
                 <div class="flex flex-col gap-2">
                   <label
+                    :id="`role-${row.original.email}-label`"
                     class="txt-caption text-neutral-text-subtle"
                     :for="`select:role-${row.original.email}:trigger`"
                     >Rôle de {{ row.original.name }}</label
                   >
                   <UIFormSelect
                     :id="`role-${row.original.email}`"
+                    :ids="{ label: `role-${row.original.email}-label` }"
                     :model-value="[currentRole(row.original.email) ?? row.original.role]"
                     :items="[
                       { label: 'Admin', value: 'Admin' },

@@ -387,12 +387,14 @@ function confirmDelete() {
                 </div>
                 <div class="flex shrink-0 flex-col gap-2">
                   <label
+                    :id="`role-${member.initials}-label`"
                     class="txt-caption text-neutral-text-subtle"
                     :for="`select:role-${member.initials}:trigger`"
                     >Rôle de {{ member.name }}</label
                   >
                   <UIFormSelect
                     :id="`role-${member.initials}`"
+                    :ids="{ label: `role-${member.initials}-label` }"
                     :model-value="[member.role]"
                     :items="roleOptions"
                     :disabled="member.role === 'Propriétaire'"

@@ -30,6 +30,7 @@ export interface UISelectSlots {
   clearTrigger?: ClassValue
   positioner?: ClassValue
   content?: ClassValue
+  list?: ClassValue
   itemGroup?: ClassValue
   itemGroupLabel?: ClassValue
   item?: ClassValue

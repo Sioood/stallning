@@ -64,6 +64,7 @@ const open = defineModel<boolean>('open')
 const props = withDefaults(defineProps<SelectProps>(), {
   allowSelectAll: false,
   closeOnSelect: true,
+  composite: false,
   emptyText: 'select.noOptions',
   error: undefined,
   helperText: undefined,
@@ -87,12 +88,65 @@ const props = withDefaults(defineProps<SelectProps>(), {
 })
 
 const attrs = useAttrs()
+const { t, te } = useI18n()
+const uid = useId()
 
 const rawItems = computed(() => props.items ?? [])
 
 const coalescedValue = computed(() => coerceStringArrayValue(modelValue.value))
 
 const hasValue = computed(() => coalescedValue.value.length > 0)
+
+const ariaLabel = computed(() =>
+  typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : undefined,
+)
+
+const ariaLabelledBy = computed(() =>
+  typeof attrs['aria-labelledby'] === 'string' ? attrs['aria-labelledby'] : undefined,
+)
+
+const rootAttrs = computed(() => {
+  const {
+    'aria-label': _ariaLabel,
+    'aria-labelledby': _ariaLabelledBy,
+    ...rest
+  } = attrs as Record<string, unknown>
+  return rest
+})
+
+const labelId = computed(() => props.ids?.label ?? `select:${uid}:label`)
+
+const triggerId = computed(
+  () => props.ids?.trigger ?? (props.id ? `select:${props.id}:trigger` : `select:${uid}:trigger`),
+)
+
+const selectIds = computed(() => ({
+  ...props.ids,
+  label: labelId.value,
+  trigger: triggerId.value,
+}))
+
+const hasVisibleLabel = computed(() => Boolean(props.label) || Boolean(props.ids?.label))
+
+const triggerLabelledBy = computed(
+  () => ariaLabelledBy.value ?? (hasVisibleLabel.value ? labelId.value : undefined),
+)
+
+const triggerAriaLabel = computed(() => ariaLabel.value)
+
+const resolvedPlaceholder = computed(() => {
+  const { placeholder } = props
+  return te(placeholder) ? t(placeholder) : placeholder
+})
+
+const contentAriaLabel = computed(() => {
+  if (triggerLabelledBy.value) return undefined
+  return ariaLabel.value ?? resolvedPlaceholder.value
+})
+
+const contentBusy = computed(() =>
+  props.loading || collection.value.size === 0 ? 'true' : undefined,
+)
 
 const hasMaxReached = computed(
   () =>
@@ -124,9 +178,12 @@ const shellProps = computed<FormControlShellProps>(() => ({
   disabled: props.disabled,
   error: props.error,
   helperText: props.helperText,
+  id: triggerId.value,
+  ids: { label: labelId.value },
   intent: props.intent,
   invalid: props.invalid || String(props.error ?? '').length > 0,
   label: props.label,
+  labelAssociatesControl: true,
   readOnly: props.readOnly,
   required: props.required,
   size: props.size,
@@ -164,10 +221,11 @@ const rootPassthrough = computed(() => {
 
 <template>
   <UIFormSelectRoot
-    v-bind="{ ...rootPassthrough, ...attrs }"
+    v-bind="{ ...rootPassthrough, ...rootAttrs }"
     v-model="modelValue"
     v-model:open="open"
     :collection
+    :ids="selectIds"
     :intent
     :size
     :ui="{ root: ui?.root }"
@@ -178,13 +236,12 @@ const rootPassthrough = computed(() => {
         :ui="cn('min-w-0 flex-1 border-0 bg-transparent p-0 shadow-none', ui?.control)"
       >
         <UIFormSelectTrigger
+          :aria-label="triggerAriaLabel"
+          :aria-labelledby="triggerLabelledBy"
           :disabled
           :ui="cn('w-full border-0 bg-transparent shadow-none active:scale-100', ui?.trigger)"
         >
-          <UIFormSelectValueText
-            :placeholder="$te(placeholder) ? $t(placeholder) : placeholder"
-            :ui="ui?.valueText"
-          />
+          <UIFormSelectValueText :placeholder="resolvedPlaceholder" :ui="ui?.valueText" />
           <ClientOnly>
             <UIFormSelectClearTrigger v-if="showClear && hasValue" :ui="ui?.clearTrigger" />
           </ClientOnly>
@@ -195,7 +252,12 @@ const rootPassthrough = computed(() => {
 
     <Teleport :to="teleportTo" :disabled="!portalled">
       <UIFormSelectPositioner :ui="ui?.positioner">
-        <UIFormSelectContent :ui="ui?.content">
+        <UIFormSelectContent
+          :aria-busy="contentBusy"
+          :aria-label="contentAriaLabel"
+          :aria-labelledby="triggerLabelledBy"
+          :ui="ui?.content"
+        >
           <slot name="content" :collection :loading :is-grouped>
             <UIFormSelectListContent
               :collection
@@ -206,6 +268,8 @@ const rootPassthrough = computed(() => {
               :empty-text="$te(emptyText) ? $t(emptyText) : emptyText"
               :allow-select-all="allowSelectAll && multiple"
               :is-grouped
+              :list-aria-label="contentAriaLabel"
+              :list-labelled-by="triggerLabelledBy"
               :ui
             />
           </slot>

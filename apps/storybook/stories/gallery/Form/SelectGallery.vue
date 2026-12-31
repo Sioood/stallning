@@ -227,6 +227,7 @@ const providerApi = useSelect({
         v-model="controlledValue"
         v-model:open="controlledOpen"
         :items="frameworks"
+        label="Framework (controlled)"
         placeholder="Select a framework"
       />
     </section>
@@ -255,6 +256,7 @@ const providerApi = useSelect({
           :key="intent"
           v-model="intentValue"
           :items="frameworks"
+          :label="`Intent: ${intent}`"
           :placeholder="intent"
           :intent
           size="sm"
@@ -270,6 +272,7 @@ const providerApi = useSelect({
         :key="size"
         v-model="sizeValue"
         :items="frameworks"
+        :label="`Size: ${size}`"
         :placeholder="`Size: ${size}`"
         :size
       />
@@ -278,10 +281,23 @@ const providerApi = useSelect({
     <!-- Disabled / invalid / read-only -->
     <section class="flex flex-col gap-2">
       <p class="txt-label text-neutral-text">States</p>
-      <UIFormSelect v-model="basicValue" :items="frameworks" placeholder="Disabled" disabled />
-      <UIFormSelect v-model="basicValue" :items="frameworks" placeholder="Invalid" invalid />
+      <UIFormSelect
+        v-model="basicValue"
+        :items="frameworks"
+        label="Disabled"
+        placeholder="Disabled"
+        disabled
+      />
+      <UIFormSelect
+        v-model="basicValue"
+        :items="frameworks"
+        label="Invalid"
+        placeholder="Invalid"
+        invalid
+      />
       <UIFormSelect
         :items="frameworks"
+        label="Read-only"
         placeholder="Read-only"
         read-only
         :model-value="['react']"

@@ -36,6 +36,86 @@ describe('UIFormSelect', () => {
     expect(wrapper.text()).toContain('Pick one')
   })
 
+  it('names the trigger from the visible label element', async () => {
+    const wrapper = await mountSuspended(UIFormSelect, {
+      props: {
+        items,
+        label: 'Framework',
+        portalled: false,
+      },
+    })
+
+    const trigger = wrapper.find('button[data-part="trigger"]')
+    const labelledBy = trigger.attributes('aria-labelledby')
+    expect(labelledBy).toBeTruthy()
+
+    const label = wrapper
+      .findAll('label')
+      .find((candidate) => candidate.attributes('id') === labelledBy)
+    expect(label?.text()).toContain('Framework')
+    expect(label?.attributes('for')).toBe(trigger.attributes('id'))
+    expect(trigger.attributes('aria-label')).toBeUndefined()
+  })
+
+  it('forwards aria-label to the trigger when no visible label is passed', async () => {
+    const wrapper = await mountSuspended(UIFormSelect, {
+      attrs: { 'aria-label': 'Country' },
+      props: {
+        items,
+        portalled: false,
+      },
+    })
+
+    const trigger = wrapper.find('button[data-part="trigger"]')
+    expect(trigger.attributes('aria-label')).toBe('Country')
+    expect(trigger.attributes('aria-labelledby')).toBeUndefined()
+  })
+
+  it('wraps options in a listbox inside the select content', async () => {
+    const wrapper = await mountSuspended(UIFormSelect, {
+      props: {
+        items,
+        label: 'Framework',
+        portalled: false,
+      },
+    })
+
+    await wrapper.find('button[data-part="trigger"]').trigger('click')
+    await flushPromises()
+
+    const content = wrapper.find('[data-part="content"]')
+    expect(content.attributes('role')).toBe('dialog')
+    expect(content.attributes('aria-labelledby')).toBe(
+      wrapper.find('button[data-part="trigger"]').attributes('aria-labelledby'),
+    )
+
+    const listbox = wrapper.find('[data-part="list"]')
+    expect(listbox.attributes('role')).toBe('listbox')
+
+    const options = listbox.findAll('[data-part="item"]')
+    expect(options).toHaveLength(items.length)
+    for (const option of options) {
+      expect(option.attributes('role')).toBe('option')
+    }
+  })
+
+  it('sizes the clear trigger to a 24px target', async () => {
+    const wrapper = await mountSuspended(UIFormSelect, {
+      props: {
+        items,
+        modelValue: ['1'],
+        portalled: false,
+        showClear: true,
+      },
+    })
+
+    const clearTrigger = wrapper.find('[data-part="clear-trigger"]')
+    expect(clearTrigger.exists()).toBe(true)
+    expect(clearTrigger.classes()).toContain('size-6')
+    expect(clearTrigger.classes()).toContain('items-center')
+    expect(clearTrigger.classes()).toContain('justify-center')
+  })
+
   it('renders items when open', async () => {
     const wrapper = await mountSuspended(UIFormSelect, {
       props: {
@@ -94,6 +174,34 @@ describe('UIFormSelect', () => {
     await flushPromises()
 
     expect(onUpdateModelValue).toHaveBeenCalledWith(['1'])
+  })
+
+  it('selects a highlighted option with typeahead and Enter', async () => {
+    const onUpdateModelValue = vi.fn()
+    const typeaheadItems = [
+      { label: 'Alpha', value: 'a' },
+      { label: 'Beta', value: 'b' },
+      { label: 'Gamma', value: 'g' },
+    ]
+    const wrapper = await mountSuspended(UIFormSelect, {
+      props: {
+        items: typeaheadItems,
+        'onUpdate:modelValue': onUpdateModelValue,
+        portalled: false,
+      },
+      attachTo: document.body,
+    })
+
+    await wrapper.find('button[data-part="trigger"]').trigger('click')
+    await flushPromises()
+
+    const content = wrapper.find('[data-part="content"]')
+    await content.trigger('keydown', { code: 'KeyG', key: 'g' })
+    await flushPromises()
+    await content.trigger('keydown', { code: 'Enter', key: 'Enter' })
+    await flushPromises()
+
+    expect(onUpdateModelValue).toHaveBeenCalledWith(['g'])
   })
 
   it('handles multiple selection', async () => {

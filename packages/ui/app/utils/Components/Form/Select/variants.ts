@@ -23,7 +23,7 @@ export const selectTriggerCVA = cva('w-full justify-between self-stretch active:
 })
 
 export const selectClearTriggerCVA = cva(
-  'cursor-pointer data-[disabled=true]:cursor-not-allowed [hidden]:hidden',
+  '-mx-1.5 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center data-[disabled=true]:cursor-not-allowed [hidden]:hidden',
 )
 
 export const selectPositionerCVA = cva('origin-(--transform-origin)')

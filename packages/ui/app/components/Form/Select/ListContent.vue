@@ -7,6 +7,8 @@ import {
   selectIconSizeCVA,
 } from '~/utils/Components/Form/Select/variants'
 
+import UIFormSelectList from './List.vue'
+
 import type {
   SelectIntent,
   SelectSize,
@@ -23,10 +25,14 @@ interface ListContentProps {
   emptyText: string
   allowSelectAll: boolean
   isGrouped: boolean
+  listAriaLabel?: string
+  listLabelledBy?: string
   ui?: Partial<UISelectSlots>
 }
 
 const props = withDefaults(defineProps<ListContentProps>(), {
+  listAriaLabel: undefined,
+  listLabelledBy: undefined,
   ui: undefined,
 })
 
@@ -76,17 +82,35 @@ const groups = computed(() => {
       </button>
     </UIFormSelectContext>
 
-    <template v-if="isGrouped && groups">
-      <UIFormSelectItemGroup
-        v-for="[groupKey, groupItems] in groups"
-        :key="groupKey"
-        :ui="ui?.itemGroup"
-      >
-        <UIFormSelectItemGroupLabel :class="itemGroupLabelClass">
-          {{ groupKey }}
-        </UIFormSelectItemGroupLabel>
+    <UIFormSelectList :aria-label="listAriaLabel" :aria-labelledby="listLabelledBy" :ui="ui?.list">
+      <template v-if="isGrouped && groups">
+        <UIFormSelectItemGroup
+          v-for="[groupKey, groupItems] in groups"
+          :key="groupKey"
+          :ui="ui?.itemGroup"
+        >
+          <UIFormSelectItemGroupLabel :class="itemGroupLabelClass">
+            {{ groupKey }}
+          </UIFormSelectItemGroupLabel>
+          <UIFormSelectItem
+            v-for="item in groupItems"
+            :key="item.value"
+            :item="item"
+            :intent
+            :size
+            :ui="ui?.item"
+          >
+            <UIFormSelectItemText :ui="ui?.itemText">
+              {{ item.label }}
+            </UIFormSelectItemText>
+            <UIFormSelectItemIndicator :ui="ui?.itemIndicator" />
+          </UIFormSelectItem>
+        </UIFormSelectItemGroup>
+      </template>
+
+      <template v-else>
         <UIFormSelectItem
-          v-for="item in groupItems"
+          v-for="item in collection.items"
           :key="item.value"
           :item="item"
           :intent
@@ -98,23 +122,7 @@ const groups = computed(() => {
           </UIFormSelectItemText>
           <UIFormSelectItemIndicator :ui="ui?.itemIndicator" />
         </UIFormSelectItem>
-      </UIFormSelectItemGroup>
-    </template>
-
-    <template v-else>
-      <UIFormSelectItem
-        v-for="item in collection.items"
-        :key="item.value"
-        :item="item"
-        :intent
-        :size
-        :ui="ui?.item"
-      >
-        <UIFormSelectItemText :ui="ui?.itemText">
-          {{ item.label }}
-        </UIFormSelectItemText>
-        <UIFormSelectItemIndicator :ui="ui?.itemIndicator" />
-      </UIFormSelectItem>
-    </template>
+      </template>
+    </UIFormSelectList>
   </template>
 </template>

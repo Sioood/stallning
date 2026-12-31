@@ -5,6 +5,8 @@ select:
   loading: 'Chargement'
   noOptions: 'Aucune option'
   selectAll: 'Tout sélectionner'
+phoneInput:
+  country: 'Pays et indicatif'
 combobox:
   placeholder: 'Rechercher…'
   loading: 'Chargement'

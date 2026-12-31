@@ -121,7 +121,11 @@ function onFilterChange(values: FilterValues) {
       <p class="txt-caption text-neutral-text-subtle">
         {{ filteredProjects.length }} résultat{{ filteredProjects.length > 1 ? 's' : '' }}
       </p>
-      <ul class="flex max-h-48 flex-col gap-1 overflow-y-auto">
+      <ul
+        class="flex max-h-48 flex-col gap-1 overflow-y-auto"
+        aria-label="Filter results"
+        tabindex="0"
+      >
         <li
           v-for="project in filteredProjects"
           :key="project.id"

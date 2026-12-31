@@ -217,12 +217,16 @@ function clearFilters() {
             />
           </label>
           <div class="flex min-w-0 flex-col gap-2">
-            <label class="txt-caption text-primary-text" for="select:audit-kind-filter:trigger"
+            <label
+              id="audit-kind-filter-label"
+              class="txt-caption text-primary-text"
+              for="select:audit-kind-filter:trigger"
               >Type d’événement</label
             >
             <UIFormSelect
               id="audit-kind-filter"
               v-model="kindFilter"
+              :ids="{ label: 'audit-kind-filter-label' }"
               :items="kindOptions"
               size="sm"
               :portalled="false"

@@ -12,4 +12,14 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /** Controllable canvas story — use Controls to tweak props. */
-export const Playground: Story = {}
+export const Playground: Story = {
+  args: {
+    items: [
+      { label: 'React', value: 'react' },
+      { label: 'Vue', value: 'vue' },
+      { label: 'Solid', value: 'solid' },
+    ],
+    label: 'Framework',
+    placeholder: 'Select a framework',
+  },
+}

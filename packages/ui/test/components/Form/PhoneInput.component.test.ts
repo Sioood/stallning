@@ -19,6 +19,16 @@ describe('UIFormPhoneInput', () => {
     expect(wrapper.findComponent(UIFormSelect).props('size')).toBe(size)
   })
 
+  it('names the country select trigger', async () => {
+    const wrapper = await mountSuspended(UIFormPhoneInput, {
+      props: { items, modelValue: '+1 5551234' },
+    })
+
+    const trigger = wrapper.find('button[data-part="trigger"]')
+    expect(trigger.attributes('aria-label')).toBe('Pays et indicatif')
+    expect(trigger.attributes('aria-labelledby')).toBeUndefined()
+  })
+
   it('joins the country select shell to the number input shell', async () => {
     const wrapper = await mountSuspended(UIFormPhoneInput, {
       props: { items, modelValue: '+1 5551234' },

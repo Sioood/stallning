@@ -135,7 +135,12 @@ const filtersPopoverPositioning = computed(() => ({
       <span v-if="selectedStatus !== 'all'"> · {{ selectedStatusLabel }}</span>
     </p>
 
-    <ul v-if="filteredProjects.length > 0" class="flex max-h-48 flex-col gap-0 overflow-y-auto">
+    <ul
+      v-if="filteredProjects.length > 0"
+      class="flex max-h-48 flex-col gap-0 overflow-y-auto"
+      aria-label="Projets filtrés"
+      tabindex="0"
+    >
       <li
         v-for="project in filteredProjects"
         :key="project.id"

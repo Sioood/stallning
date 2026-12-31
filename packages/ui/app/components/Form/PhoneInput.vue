@@ -120,6 +120,7 @@ defineExpose({
     <template #leading>
       <UIFormSelect
         v-model="internalCountryCode"
+        :aria-label="$t('phoneInput.country')"
         :items
         :intent
         :size

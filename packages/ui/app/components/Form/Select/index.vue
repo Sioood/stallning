@@ -174,6 +174,8 @@ const collection = computed(() => {
 
 const isGrouped = computed(() => rawItems.value.some((item) => item.group))
 
+const isProvider = computed(() => props.value !== undefined)
+
 const shellProps = computed<FormControlShellProps>(() => ({
   disabled: props.disabled,
   error: props.error,
@@ -183,7 +185,8 @@ const shellProps = computed<FormControlShellProps>(() => ({
   intent: props.intent,
   invalid: props.invalid || String(props.error ?? '').length > 0,
   label: props.label,
-  labelAssociatesControl: true,
+  // Provider mode uses an externally-owned select machine whose trigger id is unknown here.
+  labelAssociatesControl: !isProvider.value,
   readOnly: props.readOnly,
   required: props.required,
   size: props.size,

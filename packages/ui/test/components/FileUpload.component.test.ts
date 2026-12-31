@@ -108,6 +108,18 @@ describe('FileUpload', () => {
     expect(wrapper.text()).toContain('Custom dropzone message')
   })
 
+  it('honors translations.dropzone for the dropzone accessible name', async () => {
+    const wrapper = await mountSuspended(FileUpload, {
+      props: {
+        label: 'Upload files',
+        translations: { dropzone: 'Custom dropzone name' },
+      },
+    })
+
+    const dropzone = wrapper.get('[data-part="dropzone"]')
+    expect(dropzone.attributes('aria-label')).toBe('Custom dropzone name')
+  })
+
   it('uses RootProvider mode when value prop is provided', async () => {
     const wrapper = await mountSuspended(
       defineComponent({

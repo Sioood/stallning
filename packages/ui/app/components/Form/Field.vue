@@ -146,6 +146,12 @@ const labelComponent = computed((): Component | string => {
   return 'div'
 })
 
+const nonLabellingLabelAttrs = computed(() =>
+  !props.labelAssociatesControl && !props.asFieldset && props.ids?.label
+    ? { id: props.ids.label }
+    : undefined,
+)
+
 const errorTextComponent = computed(() =>
   props.asFieldset ? ArkFieldset.ErrorText : ArkField.ErrorText,
 )
@@ -167,6 +173,7 @@ const mergedRootBind = computed(() => ({
     <component
       :is="labelComponent"
       v-if="!hideLabel && (label || required)"
+      v-bind="nonLabellingLabelAttrs"
       :class="cn(fieldLabelCVA({ intent, size }), ui?.label)"
     >
       <template v-if="label">{{ label }}</template>

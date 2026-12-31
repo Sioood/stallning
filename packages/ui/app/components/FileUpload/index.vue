@@ -357,6 +357,7 @@ const { t, te } = useI18n()
  * the labeled file input.
  */
 const resolvedDropzoneLabel = computed(() => {
+  if (props.translations?.dropzone) return props.translations.dropzone
   const key = 'fileUpload.dropzoneLabel'
   if (te(key)) return t(key)
   return te(props.dropzoneText) ? t(props.dropzoneText) : props.dropzoneText
@@ -364,7 +365,7 @@ const resolvedDropzoneLabel = computed(() => {
 
 const resolvedTranslations = computed(() => ({
   ...props.translations,
-  dropzone: props.translations?.dropzone ?? resolvedDropzoneLabel.value,
+  dropzone: resolvedDropzoneLabel.value,
 }))
 
 const isProvider = computed(() => props.value !== undefined)

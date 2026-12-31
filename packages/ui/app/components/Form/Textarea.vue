@@ -85,7 +85,14 @@ const textareaFallthroughAttrs = computed(() => {
 })
 
 const textareaProps = computed(() => ({
-  ...pick(props, ['name', 'placeholder', 'disabled', 'readOnly', 'required'] as const),
+  ...pick(props, [
+    'autoresize',
+    'name',
+    'placeholder',
+    'disabled',
+    'readOnly',
+    'required',
+  ] as const),
   invalid: props.invalid || String(props.error ?? '').length > 0,
   rows: props.rows,
 }))

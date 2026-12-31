@@ -96,17 +96,18 @@ describe('UIFormTextarea', () => {
     expect(textarea.attributes('id')).toBe('bio-field')
   })
 
-  it('forwards rows and drops the removed autoresize prop', async () => {
+  it('forwards rows and enables autoresize on the textarea', async () => {
     const wrapper = await mountSuspended(
       defineComponent({
         components: { Textarea },
-        template: '<Textarea label="Bio" :rows="6" />',
+        template: '<Textarea label="Bio" :rows="6" :autoresize="true" />',
       }),
     )
 
     const textarea = wrapper.find('textarea')
     expect(textarea.attributes('rows')).toBe('6')
-    expect(textarea.attributes('autoresize')).toBeUndefined()
+    expect(textarea.element.style.resize).toBe('none')
+    expect(textarea.element.style.overflow).toBe('hidden')
   })
 
   it('renders with leading icon span', async () => {

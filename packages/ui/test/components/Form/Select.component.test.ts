@@ -1,6 +1,8 @@
+import { createListCollection, useSelect } from '@ark-ui/vue/select'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
+import { defineComponent, h } from 'vue'
 
 import UIFormSelect from '~ui/app/components/Form/Select/index.vue'
 
@@ -55,6 +57,34 @@ describe('UIFormSelect', () => {
     expect(label?.text()).toContain('Framework')
     expect(label?.attributes('for')).toBe(trigger.attributes('id'))
     expect(trigger.attributes('aria-label')).toBeUndefined()
+  })
+
+  it('renders a non-labelling label with an accessible name in provider mode', async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'ProviderSelectHarness',
+        setup() {
+          const collection = createListCollection({ items })
+          const api = useSelect({ collection })
+          return () =>
+            h(UIFormSelect, {
+              items,
+              label: 'Framework',
+              portalled: false,
+              value: api.value,
+            })
+        },
+      }),
+    )
+
+    expect(wrapper.find('label').exists()).toBe(false)
+    expect(wrapper.find('label[for]').exists()).toBe(false)
+
+    const trigger = wrapper.get('button[data-part="trigger"]')
+    const labelledBy = trigger.attributes('aria-labelledby')
+    expect(labelledBy).toBeTruthy()
+    const label = wrapper.findAll('[id]').find((node) => node.attributes('id') === labelledBy)
+    expect(label?.text()).toContain('Framework')
   })
 
   it('forwards aria-label to the trigger when no visible label is passed', async () => {

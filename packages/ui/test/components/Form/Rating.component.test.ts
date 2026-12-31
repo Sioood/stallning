@@ -140,8 +140,8 @@ describe('UIFormRating', () => {
     })
 
     const items = wrapper.findAll('[data-part="item"]')
-    expect(items[0]!.attributes('aria-label')).toBe('1 star')
-    expect(items[1]!.attributes('aria-label')).toBe('2 stars')
+    expect(items[0]!.attributes('aria-label')).toBe('1 étoile')
+    expect(items[1]!.attributes('aria-label')).toBe('2 étoiles')
   })
 
   it('forwards custom rating translations', async () => {

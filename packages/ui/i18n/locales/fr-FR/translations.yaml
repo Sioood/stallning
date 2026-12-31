@@ -76,3 +76,8 @@ pinInput:
 password:
   show: 'Afficher le mot de passe'
   hide: 'Masquer le mot de passe'
+rating:
+  valueText: '{count} étoile | {count} étoiles'
+signaturePad:
+  control: 'Zone de signature'
+  clearTrigger: 'Effacer la signature'

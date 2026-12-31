@@ -23,8 +23,8 @@ export const KeyboardArrowRightChangesRating: Story = {
   args: { defaultValue: 3, label: 'Keyboard rating' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const threeStars = canvas.getByRole('radio', { name: '3 stars' })
-    const fourStars = canvas.getByRole('radio', { name: '4 stars' })
+    const threeStars = canvas.getByRole('radio', { name: '3 étoiles' })
+    const fourStars = canvas.getByRole('radio', { name: '4 étoiles' })
 
     await expect(threeStars).toBeChecked()
     threeStars.focus()

@@ -124,7 +124,7 @@ describe('UIFormSignaturePad', () => {
       props: { clearable: true, label: 'Signature' },
     })
 
-    const clear = wrapper.find('button[aria-label="Clear signature"]')
+    const clear = wrapper.find('button[aria-label="Effacer la signature"]')
     expect(clear.exists()).toBe(true)
     expect(clear.classes().join(' ')).toMatch(/absolute/)
     expect(clear.classes().join(' ')).toMatch(/top-2/)
@@ -136,7 +136,7 @@ describe('UIFormSignaturePad', () => {
       props: { clearable: false, label: 'Signature' },
     })
 
-    expect(wrapper.find('button[aria-label="Clear signature"]').exists()).toBe(false)
+    expect(wrapper.find('button[aria-label="Effacer la signature"]').exists()).toBe(false)
   })
 
   it('disables clear trigger when disabled', async () => {
@@ -144,7 +144,7 @@ describe('UIFormSignaturePad', () => {
       props: { disabled: true, label: 'Signature' },
     })
 
-    const clear = wrapper.find('button[aria-label="Clear signature"]')
+    const clear = wrapper.find('button[aria-label="Effacer la signature"]')
     expect(clear.exists()).toBe(true)
     expect(clear.attributes('disabled')).toBeDefined()
   })
@@ -154,7 +154,7 @@ describe('UIFormSignaturePad', () => {
       props: { label: 'Signature', readOnly: true },
     })
 
-    const clear = wrapper.find('button[aria-label="Clear signature"]')
+    const clear = wrapper.find('button[aria-label="Effacer la signature"]')
     expect(clear.exists()).toBe(true)
     expect(clear.attributes('disabled')).toBeDefined()
   })
@@ -241,7 +241,7 @@ describe('UIFormSignaturePad', () => {
     expect(label.text()).toContain('Sign here')
     expect(label.attributes('id')).toBe('field::sig::label')
     expect(control.attributes('aria-labelledby')).toBe(label.attributes('id'))
-    expect(control.attributes('aria-label')).toBe('Signature pad')
+    expect(control.attributes('aria-label')).toBe('Zone de signature')
   })
 
   it('accepts localized translations for control and clear trigger', async () => {

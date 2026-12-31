@@ -38,8 +38,8 @@ export const Default: Story = {
     await expect(canvas.getByText('Très bien')).toBeVisible()
     await expect(submit).toBeDisabled()
 
-    await userEvent.click(canvas.getByRole('radio', { name: '5 stars' }))
-    await expect(canvas.getByRole('radio', { name: '5 stars' })).toBeChecked()
+    await userEvent.click(canvas.getByRole('radio', { name: '5 étoiles' }))
+    await expect(canvas.getByRole('radio', { name: '5 étoiles' })).toBeChecked()
     await expect(canvas.getByText('Excellent')).toBeVisible()
 
     const segment = canvasElement.querySelector<HTMLElement>('[data-part="segment"]')

@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Editorial product landing page with an original CSS vessel illustration, selectable glaze, expandable product details, and local-only bag feedback.',
+          'Page produit éditoriale avec une illustration de vase en CSS originale, un émail sélectionnable, des détails produit dépliables et un retour de panier local uniquement.',
       },
     },
     layout: 'fullscreen',
@@ -27,29 +27,29 @@ export const Default: Story = {}
 export const SelectGlazeAndAddToBag: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole('button', { name: 'Moss' }))
-    await expect(canvas.getByRole('button', { name: 'Moss' })).toHaveAttribute(
+    await userEvent.click(canvas.getByRole('button', { name: 'Mousse' }))
+    await expect(canvas.getByRole('button', { name: 'Mousse' })).toHaveAttribute(
       'aria-pressed',
       'true',
     )
     await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Clay' })).toHaveFocus()
+    await expect(canvas.getByRole('button', { name: 'Argile' })).toHaveFocus()
     await userEvent.tab()
-    const addToBag = canvas.getByRole('button', { name: 'Add to bag — $68' })
+    const addToBag = canvas.getByRole('button', { name: 'Ajouter au panier — 68 $' })
     await expect(addToBag).toHaveFocus()
     await userEvent.keyboard('{Enter}')
-    await expect(canvas.getByRole('button', { name: 'Added to bag ✓' })).toBeVisible()
-    await expect(canvas.getByRole('link', { name: 'Bag (1)' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Ajouté au panier ✓' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: 'Panier (1)' })).toBeVisible()
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Clay' }))
-    await expect(canvas.getByRole('button', { name: 'Clay' })).toHaveAttribute(
+    await userEvent.click(canvas.getByRole('button', { name: 'Argile' }))
+    await expect(canvas.getByRole('button', { name: 'Argile' })).toHaveAttribute(
       'aria-pressed',
       'true',
     )
-    await expect(canvas.getByRole('button', { name: 'Add to bag — $68' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Ajouter au panier — 68 $' })).toBeVisible()
 
-    const detailsTrigger = canvas.getByRole('button', { name: 'Details & dimensions' })
+    const detailsTrigger = canvas.getByRole('button', { name: 'Détails et dimensions' })
     await userEvent.click(detailsTrigger)
-    await waitFor(() => expect(canvas.getByText(/Wheel-thrown stoneware/)).toBeVisible())
+    await waitFor(() => expect(canvas.getByText(/Grès tourné à la main/)).toBeVisible())
   },
 }

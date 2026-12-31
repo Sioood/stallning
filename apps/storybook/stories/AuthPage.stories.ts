@@ -56,7 +56,7 @@ export const AuthenticationFlows: Story = {
     await expect(resetNotice).toHaveTextContent(
       'Un lien de réinitialisation sera envoyé à camille@northstar.studio.',
     )
-    await userEvent.click(within(resetNotice).getByRole('button', { name: 'Dismiss alert' }))
+    await userEvent.click(within(resetNotice).getByRole('button', { name: 'Fermer' }))
     await expect(canvas.queryByRole('status')).not.toBeInTheDocument()
 
     const signIn = canvas.getByRole('radio', { name: 'Connexion' })

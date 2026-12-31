@@ -45,7 +45,7 @@ export const Default: Story = {
 
     await expect(content.getAttribute('role')).toBe('dialog')
     await expect(content.getAttribute('aria-modal')).toBe('true')
-    await expect(body.getByRole('button', { name: 'Close dialog' })).toBeTruthy()
+    await expect(body.getByRole('button', { name: 'Fermer' })).toBeTruthy()
     await expect(backdrop.className).toContain('motion-reduce:animate-none!')
     await expect(content.className).toContain('motion-reduce:animate-none!')
     await expect(content.className).toContain('motion-reduce:transition-none!')
@@ -94,7 +94,7 @@ export const FocusManagement: Story = {
         document.body.querySelector('[data-part="content"][data-state="open"]'),
       ).not.toBeNull(),
     )
-    await userEvent.click(await body.findByRole('button', { name: 'Close dialog' }))
+    await userEvent.click(await body.findByRole('button', { name: 'Fermer' }))
     const focusDestination = canvas.getByRole('button', { name: 'Focus destination' })
     await waitFor(() => expect(document.body.querySelector('[data-part="content"]')).toBeNull())
     await waitFor(() => expect(document.activeElement).toBe(focusDestination))

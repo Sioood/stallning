@@ -1,6 +1,7 @@
+import { useDialog } from '@ark-ui/vue/dialog'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
-import { defineComponent, h, ref } from 'vue'
+import { defineComponent, h, nextTick, ref } from 'vue'
 
 import UIDialog from '../../app/components/Dialog/index.vue'
 import { MODAL_LAYER_Z_INDEX } from '../../app/utils/layer-z-index'
@@ -105,9 +106,7 @@ describe('UIDialog', () => {
     expect(content).not.toBeNull()
     await expect.poll(() => content?.contains(document.activeElement)).toBe(true)
 
-    const closeButton = document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Close dialog"]',
-    )
+    const closeButton = document.querySelector<HTMLButtonElement>('button[aria-label="Fermer"]')
     expect(closeButton).not.toBeNull()
     await closeButton?.click()
 
@@ -140,6 +139,7 @@ describe('UIDialog', () => {
     expect(content?.getAttribute('role')).toBe('dialog')
     expect(content?.getAttribute('aria-modal')).toBe('true')
     expect(content?.getAttribute('aria-labelledby')).not.toBeNull()
+    expect(content?.getAttribute('aria-label')).toBeNull()
     expect(backdrop?.className).toContain('motion-reduce:animate-none!')
     expect(content?.className).toContain('motion-reduce:animate-none!')
     expect(content?.className).toContain('motion-reduce:transition-none!')
@@ -154,14 +154,165 @@ describe('UIDialog', () => {
       'Changes apply to the whole workspace.',
     )
 
-    const closeButton = document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Close dialog"]',
-    )
-    expect(closeButton?.getAttribute('aria-label')).toBe('Close dialog')
+    const closeButton = document.querySelector<HTMLButtonElement>('button[aria-label="Fermer"]')
+    expect(closeButton?.getAttribute('aria-label')).toBe('Fermer')
     expect(closeButton?.className).toContain('size-7')
     expect(closeButton?.className).toContain('!min-h-7')
     expect(closeButton?.className).toContain('p-0')
 
+    wrapper.unmount()
+  })
+
+  it('falls back to a localized accessible name when no title is rendered', async () => {
+    const wrapper = await mountSuspended(UIDialog, {
+      props: {
+        description: 'No title dialog.',
+        hideTrigger: true,
+        open: true,
+      },
+    })
+
+    const content = document.querySelector<HTMLElement>('[data-part="content"]')
+    expect(content?.getAttribute('aria-label')).toBe('Boîte de dialogue')
+    await expect.poll(() => content?.getAttribute('aria-labelledby')).toBeNull()
+
+    wrapper.unmount()
+  })
+
+  it('prefers a consumer aria-label for untitled dialogs', async () => {
+    const wrapper = await mountSuspended(UIDialog, {
+      props: {
+        'aria-label': 'Quick note',
+        hideTrigger: true,
+        open: true,
+      },
+    })
+
+    const content = document.querySelector<HTMLElement>('[data-part="content"]')
+    expect(content?.getAttribute('aria-label')).toBe('Quick note')
+    await expect.poll(() => content?.getAttribute('aria-labelledby')).toBeNull()
+
+    wrapper.unmount()
+  })
+
+  it('falls back to a localized accessible name for untitled provider dialogs', async () => {
+    const Wrapper = defineComponent({
+      setup() {
+        const dialog = useDialog({ defaultOpen: true })
+        return () =>
+          h(UIDialog, { hideTrigger: true, value: dialog.value }, { default: () => h('p', 'Body') })
+      },
+    })
+
+    const wrapper = await mountSuspended(Wrapper, { attachTo: document.body })
+    const content = document.querySelector<HTMLElement>('[data-part="content"]')
+    expect(content).not.toBeNull()
+    await expect.poll(() => content?.getAttribute('aria-labelledby')).toBeNull()
+    expect(content?.getAttribute('aria-label')).toBe('Boîte de dialogue')
+
+    wrapper.unmount()
+  })
+
+  it('traps Tab and Shift+Tab inside the dialog by default', async () => {
+    const wrapper = await mountSuspended(UIDialog, {
+      attachTo: document.body,
+      props: {
+        description: 'Irreversible',
+        title: 'Confirm',
+      },
+    })
+
+    const trigger = document.querySelector<HTMLButtonElement>('button')
+    expect(trigger).not.toBeNull()
+    trigger?.focus()
+    await trigger?.click()
+
+    const content = document.querySelector<HTMLElement>('[data-part="content"]')
+    expect(content).not.toBeNull()
+    await expect.poll(() => content?.contains(document.activeElement)).toBe(true)
+
+    for (const shiftKey of [false, true]) {
+      const event = new KeyboardEvent('keydown', {
+        bubbles: true,
+        cancelable: true,
+        key: 'Tab',
+        shiftKey,
+      })
+      document.activeElement?.dispatchEvent(event)
+      await nextTick()
+      expect(event.defaultPrevented).toBe(true)
+      expect(content?.contains(document.activeElement)).toBe(true)
+    }
+
+    wrapper.unmount()
+  })
+
+  it('does not trap focus inside a non-modal dialog', async () => {
+    const wrapper = await mountSuspended(UIDialog, {
+      attachTo: document.body,
+      props: {
+        description: 'Non-modal',
+        modal: false,
+        title: 'Quick note',
+      },
+    })
+    const outside = document.createElement('button')
+    outside.type = 'button'
+    document.body.append(outside)
+
+    const trigger = document.querySelector<HTMLButtonElement>('button')
+    trigger?.focus()
+    await trigger?.click()
+
+    const content = document.querySelector<HTMLElement>('[data-part="content"]')
+    expect(content).not.toBeNull()
+    expect(content?.getAttribute('aria-modal')).toBe('false')
+    await expect.poll(() => content?.contains(document.activeElement)).toBe(true)
+
+    const event = new KeyboardEvent('keydown', {
+      bubbles: true,
+      cancelable: true,
+      key: 'Tab',
+    })
+    document.activeElement?.dispatchEvent(event)
+    await nextTick()
+    expect(event.defaultPrevented).toBe(false)
+    expect(content?.contains(document.activeElement)).toBe(true)
+
+    outside.focus()
+    await nextTick()
+    expect(document.activeElement).toBe(outside)
+
+    outside.remove()
+    wrapper.unmount()
+  })
+
+  it('respects trapFocus: false so focus can leave the dialog', async () => {
+    const wrapper = await mountSuspended(UIDialog, {
+      attachTo: document.body,
+      props: {
+        description: 'Irreversible',
+        title: 'Confirm',
+        trapFocus: false,
+      },
+    })
+    const outside = document.createElement('button')
+    outside.type = 'button'
+    document.body.append(outside)
+
+    const trigger = document.querySelector<HTMLButtonElement>('button')
+    trigger?.focus()
+    await trigger?.click()
+
+    const content = document.querySelector<HTMLElement>('[data-part="content"]')
+    expect(content).not.toBeNull()
+    await expect.poll(() => content?.contains(document.activeElement)).toBe(true)
+
+    outside.focus()
+    await nextTick()
+    expect(document.activeElement).toBe(outside)
+
+    outside.remove()
     wrapper.unmount()
   })
 })

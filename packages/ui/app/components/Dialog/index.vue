@@ -6,7 +6,8 @@ import {
   type UseDialogReturn,
 } from '@ark-ui/vue/dialog'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { nextTick, watch, type ClassValue } from 'vue'
+import { nextTick, useSlots, watch, type ClassValue } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useLayerZIndexRef } from '../../composables/useLayerZIndexRef'
 import { splitArkAttrs } from '../../utils/ark'
@@ -170,15 +171,40 @@ const props = withDefaults(defineProps<DialogProps>(), {
   showCloseTrigger: true,
   size: 'md',
   title: '',
+  trapFocus: undefined,
   ui: undefined,
   unmountOnExit: true,
   value: undefined,
 })
 
+const { t } = useI18n()
+const slots = useSlots()
+const hasTitle = computed(() => Boolean(props.title || slots.title))
+
 const attrs = useAttrs()
 const rootAttrs = computed(() => splitArkAttrs(attrs))
 
 const isProvider = computed(() => props.value !== undefined)
+
+/** Vue camelizes the `aria-label` prop declared by Ark's root props. */
+const providedAriaLabel = computed(() => {
+  const raw = (props as unknown as { ariaLabel?: unknown }).ariaLabel
+  return typeof raw === 'string' && raw.length > 0 ? raw : undefined
+})
+const providerAriaLabel = computed(() => {
+  if (!isProvider.value) return undefined
+  const raw = props.value?.getContentProps()['aria-label']
+  return typeof raw === 'string' && raw.length > 0 ? raw : undefined
+})
+/**
+ * Dialog titles are optional in the public API. A modal dialog must still have
+ * an accessible name: prefer a consumer-provided `aria-label`, then the provider
+ * configuration, then a localized generic label when no title is rendered.
+ */
+const resolvedAriaLabel = computed(() => {
+  if (hasTitle.value) return undefined
+  return providedAriaLabel.value ?? providerAriaLabel.value ?? t('dialog.label')
+})
 
 const rootComponent = computed(() => (isProvider.value ? ArkDialog.RootProvider : ArkDialog.Root))
 
@@ -202,7 +228,6 @@ const rootProps = computed(() => {
   }
   return {
     ...pick(props, [
-      'aria-label',
       'closeOnEscape',
       'closeOnInteractOutside',
       'defaultOpen',
@@ -217,7 +242,6 @@ const rootProps = computed(() => {
       'preventScroll',
       'restoreFocus',
       'role',
-      'trapFocus',
       'triggerValue',
       'unmountOnExit',
     ] as const),
@@ -226,6 +250,7 @@ const rootProps = computed(() => {
       open.value = val
     },
     open: open.value,
+    trapFocus: props.trapFocus ?? props.modal,
   }
 })
 
@@ -279,6 +304,7 @@ const positionerLayerRef = useLayerZIndexRef('modal')
           :class="cn(dialogPositionerCVA({ scrollBehavior }), ui?.positioner)"
         >
           <ArkDialog.Content
+            :aria-label="resolvedAriaLabel"
             :class="cn(dialogContentCVA({ size, intent, scrollBehavior }), ui?.content)"
           >
             <slot name="header" :dialog="dialog">
@@ -300,7 +326,7 @@ const positionerLayerRef = useLayerZIndexRef('modal')
                 <ArkDialog.CloseTrigger
                   v-if="showCloseTrigger"
                   as-child
-                  aria-label="Close dialog"
+                  :aria-label="t('close')"
                   :class="cn('-mt-1 shrink-0', ui?.closeTrigger)"
                 >
                   <slot name="close-trigger">

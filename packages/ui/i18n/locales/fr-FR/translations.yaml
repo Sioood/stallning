@@ -17,6 +17,8 @@ tagsInput:
   noOptions: 'Aucun résultat'
 open: 'Ouvrir'
 close: 'Fermer'
+dialog:
+  label: 'Boîte de dialogue'
 filter:
   open: 'Filtres'
   reset: 'Réinitialiser les filtres'

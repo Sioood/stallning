@@ -113,7 +113,7 @@ describe('UIFormTagsInput', () => {
       },
     })
 
-    const reactRemoveButton = wrapper.get('button[aria-label="react action"]')
+    const reactRemoveButton = wrapper.get('button[aria-label="Action pour react"]')
 
     await reactRemoveButton.trigger('click')
     await flushPromises()

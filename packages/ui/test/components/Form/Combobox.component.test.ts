@@ -1,7 +1,7 @@
 import { type UseComboboxReturn, useCombobox, useListCollection } from '@ark-ui/vue/combobox'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
 
 import UIFormComboboxContent from '~ui/app/components/Form/Combobox/Content.vue'
@@ -336,6 +336,43 @@ describe('UIFormCombobox', () => {
     })
 
     expect(wrapper.find('input[data-part="input"]').exists()).toBe(true)
+  })
+
+  it('selects the ArrowDown-highlighted option on Enter when input matches another item', async () => {
+    const gitItems = [
+      { label: 'Git', value: 'git' },
+      { label: 'GitHub', value: 'github' },
+    ]
+    const onValueChange = vi.fn()
+
+    const wrapper = await mountSuspended(UIFormCombobox, {
+      attrs: { onValueChange },
+      props: {
+        inputValue: 'git',
+        items: gitItems,
+        open: true,
+        portalled: false,
+      },
+    })
+    await flushPromises()
+
+    const input = wrapper.find('input[data-part="input"]')
+    await input.trigger('keydown', { key: 'ArrowDown' })
+    await flushPromises()
+    await input.trigger('keydown', { key: 'ArrowDown' })
+    await flushPromises()
+
+    const options = wrapper.findAll('[role="option"]')
+    const activeOption = options.find(
+      (option) => option.attributes('id') === input.attributes('aria-activedescendant'),
+    )
+    expect(activeOption?.text()).toContain('GitHub')
+
+    await input.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['github']]])
+    expect(onValueChange).toHaveBeenCalledTimes(1)
   })
 
   it('opens closed content on ArrowDown and selects the highlighted option on Enter', async () => {

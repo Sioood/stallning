@@ -198,10 +198,19 @@ const rootPassthrough = computed(() => {
   return rest
 })
 
-function handleValueChange(details: { value: string[] }) {
-  if (props.maxSelection !== undefined && details.value.length > props.maxSelection) return
+function handleValueChange(details: { value: string[] }): boolean {
+  if (props.maxSelection !== undefined && details.value.length > props.maxSelection) return false
   modelValue.value = details.value
+  return true
 }
+
+const trackedHighlightedValue = ref<string | null>(props.defaultHighlightedValue ?? null)
+
+function handleHighlightChange(details: { highlightedValue: string | null }) {
+  trackedHighlightedValue.value = details.highlightedValue
+}
+
+const highlightedValue = computed(() => props.highlightedValue ?? trackedHighlightedValue.value)
 
 const resolvedPositioning = computed(() => props.positioning ?? formTagsInputComboboxPositioning)
 
@@ -213,6 +222,10 @@ function handleInputValueChange(details: ComboboxInputValueChangeDetails) {
 
 function handleInputKeydown(event: KeyboardEvent) {
   if (event.key !== 'Enter') return
+
+  // Let Ark handle Enter when an option is highlighted so its selection flows
+  // through the root's value-change event (single write path).
+  if (highlightedValue.value !== null && highlightedValue.value !== undefined) return
 
   const currentInput = inputValue.value.trim()
   if (!currentInput) return
@@ -228,21 +241,16 @@ function handleInputKeydown(event: KeyboardEvent) {
   event.preventDefault()
   event.stopImmediatePropagation()
 
-  if (props.multiple) {
-    if (coalescedValue.value.includes(match.value)) {
-      inputValue.value = ''
-      open.value = false
-      return
-    }
-    if (props.maxSelection !== undefined && coalescedValue.value.length >= props.maxSelection) {
-      return
-    }
-    modelValue.value = [...coalescedValue.value, match.value]
+  if (props.multiple && coalescedValue.value.includes(match.value)) {
     inputValue.value = ''
-  } else {
-    modelValue.value = [match.value]
+    open.value = false
+    return
   }
 
+  const nextValue = props.multiple ? [...coalescedValue.value, match.value] : [match.value]
+  if (!handleValueChange({ value: nextValue })) return
+
+  if (props.multiple) inputValue.value = ''
   open.value = false
 }
 </script>
@@ -259,6 +267,7 @@ function handleInputKeydown(event: KeyboardEvent) {
     :selection-behavior="resolvedSelectionBehavior"
     :ui="{ root: ui?.root }"
     @value-change="handleValueChange"
+    @highlight-change="handleHighlightChange"
     @input-value-change="handleInputValueChange"
   >
     <UIFormControlShell v-bind="shellProps">

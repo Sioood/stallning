@@ -96,7 +96,7 @@ const chartPaletteIntentClasses = {
     '[--vis-color0:var(--color-secondary-500)] [--vis-color1:var(--color-secondary-600)] [--vis-color2:var(--color-secondary-700)] [--vis-color3:var(--color-secondary-800)] [--vis-color4:var(--color-secondary-900)] [--vis-color5:var(--color-secondary-950)] [--vis-color6:var(--color-secondary-500)] [--vis-color7:var(--color-secondary-600)] dark:[--vis-color0:var(--color-secondary-50)] dark:[--vis-color1:var(--color-secondary-100)] dark:[--vis-color2:var(--color-secondary-200)] dark:[--vis-color3:var(--color-secondary-300)] dark:[--vis-color4:var(--color-secondary-400)] dark:[--vis-color5:var(--color-secondary-50)] dark:[--vis-color6:var(--color-secondary-100)] dark:[--vis-color7:var(--color-secondary-200)]',
 } satisfies Record<ChartIntent, string>
 
-export const chartPaletteCVA = cva('', {
+const chartPaletteCVA = cva('', {
   variants: {
     intent: chartPaletteIntentClasses,
   },

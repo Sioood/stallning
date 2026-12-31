@@ -3,6 +3,7 @@
 
 import { computed, ref } from 'vue'
 
+import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormDatePicker from '~ui/app/components/Form/DatePicker/index.vue'
 import UIFormNumberInput from '~ui/app/components/Form/NumberInput.vue'
 
@@ -57,11 +58,14 @@ const summary = computed(() => {
       />
     </div>
 
-    <div
-      class="flex items-center justify-between border border-neutral-border-subtle bg-neutral-surface px-3 py-2"
+    <UICardBase
+      intent="neutral"
+      variant="subtle"
+      size="sm"
+      :ui="{ body: 'flex items-center justify-between gap-3' }"
     >
       <span class="txt-overline text-neutral-text-muted">Récapitulatif</span>
       <span class="txt-mono-caption text-neutral-text">{{ summary ?? 'Choisir une date' }}</span>
-    </div>
+    </UICardBase>
   </div>
 </template>

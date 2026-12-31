@@ -32,8 +32,8 @@ const members = shallowRef<Member[]>([
   { email: 'ines@northstar.studio', initials: 'IB', name: 'Inès Bernard', role: 'Member' },
 ])
 
-const cardUi = { body: 'flex flex-col gap-5 p-5 sm:p-6' }
-const asideCardUi = { body: 'flex flex-col gap-4 p-5' }
+const cardUi = { body: 'flex flex-col gap-5' }
+const asideCardUi = { body: 'flex flex-col gap-4' }
 
 const sections = [
   { current: true, href: '#general', label: 'Général' },
@@ -193,7 +193,7 @@ function inviteMember() {
         <UILink
           to="#billing"
           intent="primary"
-          :ui="{ root: 'mt-3 inline-block txt-caption font-medium' }"
+          :ui="{ root: 'mt-3 inline-flex min-h-6 items-center txt-caption font-medium' }"
         >
           Gérer la facturation
         </UILink>
@@ -227,19 +227,19 @@ function inviteMember() {
                 Ces informations sont visibles par les membres de l’espace.
               </p>
             </div>
-            <label class="flex flex-col gap-2 txt-label text-primary-text">
-              Nom de l’espace
-              <UIFormInput v-model="workspaceName" name="workspace-name" aria-required="true" />
-            </label>
+            <UIFormInput
+              v-model="workspaceName"
+              label="Nom de l’espace"
+              name="workspace-name"
+              aria-required="true"
+            />
             <div class="flex flex-col gap-2">
-              <label class="flex flex-col gap-2 txt-label text-primary-text">
-                Adresse de l’espace
-                <UIFormInput
-                  v-model="workspaceSlug"
-                  name="workspace-slug"
-                  aria-describedby="workspace-slug-help"
-                />
-              </label>
+              <UIFormInput
+                v-model="workspaceSlug"
+                label="Adresse de l’espace"
+                name="workspace-slug"
+                aria-describedby="workspace-slug-help"
+              />
               <p id="workspace-slug-help" class="txt-caption text-neutral-text-subtle">
                 Utilisez une adresse courte, facile à partager.
               </p>
@@ -283,15 +283,15 @@ function inviteMember() {
               class="flex flex-col gap-2 sm:flex-row sm:items-end"
               @submit.prevent="inviteMember"
             >
-              <label class="flex min-w-0 flex-1 flex-col gap-2 txt-label text-primary-text">
-                Inviter par e-mail
+              <div class="min-w-0 flex-1">
                 <UIFormInput
                   v-model="inviteEmail"
+                  label="Inviter par e-mail"
                   name="invite-email"
                   type="email"
                   placeholder="nom@exemple.fr"
                 />
-              </label>
+              </div>
               <UIButton
                 type="submit"
                 intent="neutral"
@@ -300,15 +300,15 @@ function inviteMember() {
                 >Inviter</UIButton
               >
             </form>
-            <div class="overflow-x-auto border-y border-neutral-border">
-              <UITable
-                :key="memberTableKey"
-                :data="members"
-                :columns="memberColumns"
-                caption="Membres de l’espace"
-                class="min-w-[30rem]"
-              />
-            </div>
+            <UITable
+              :key="memberTableKey"
+              :data="members"
+              :columns="memberColumns"
+              caption="Membres de l’espace"
+              class="border-y border-neutral-border"
+              aria-label="Membres de l’espace"
+              :ui="{ base: 'min-w-[30rem]' }"
+            />
           </UICardBase>
 
           <UICardBase id="preferences" intent="neutral" :ui="cardUi">

@@ -484,15 +484,15 @@ function viewProfile() {
                 Suivi et accès rapide aux projets de votre espace.
               </p>
             </div>
-            <label class="flex w-full flex-col gap-2 txt-caption text-primary-text sm:w-64">
-              Rechercher un projet
+            <div class="w-full sm:w-64">
               <UIFormSearchInput
                 v-model="query"
+                label="Rechercher un projet"
                 :debounce="0"
                 placeholder="Rechercher un projet…"
                 :ui="{ root: 'w-full' }"
               />
-            </label>
+            </div>
           </div>
           <UISegmentGroup
             v-model="projectFilter"
@@ -503,17 +503,17 @@ function viewProfile() {
             size="sm"
             variant="pill-subtle"
           />
-          <div class="min-w-0 overflow-x-auto rounded-sm border border-neutral-border-subtle">
+          <UICardBase intent="neutral" class="min-w-0" :ui="{ body: 'p-0' }">
             <UITable
               :data="visibleProjects"
               :columns="columns"
               :empty="'Aucun projet ne correspond à cette recherche.'"
-              :ui="{ caption: 'sr-only' }"
+              :ui="{ base: 'min-w-[42rem]', caption: 'sr-only' }"
               caption="Liste des projets récents"
               sticky="header"
-              class="min-w-[42rem]"
+              aria-label="Liste des projets récents"
             />
-          </div>
+          </UICardBase>
           <p v-if="announcement" role="status" class="txt-caption text-neutral-text-subtle">
             {{ announcement }}
           </p>

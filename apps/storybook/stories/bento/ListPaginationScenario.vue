@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 
 import UIBadge from '~ui/app/components/Badge.vue'
+import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIChip from '~ui/app/components/Chip.vue'
 import UIPagination from '~ui/app/components/Pagination/index.vue'
 import UISegmentGroup from '~ui/app/components/SegmentGroup/index.vue'
@@ -92,13 +93,17 @@ function removeFilter(filter: string) {
       v-else
       class="grid auto-rows-auto grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] justify-start gap-2"
     >
-      <div
+      <UICardBase
         v-for="item in pagedItems"
         :key="item.id"
-        class="txt-caption truncate rounded-xs border border-neutral-border-subtle bg-neutral-surface-subtle p-3 text-neutral-text"
+        intent="neutral"
+        variant="subtle"
+        size="sm"
+        class="min-w-0"
+        :ui="{ body: 'truncate txt-caption text-neutral-text' }"
       >
         {{ item.name }}
-      </div>
+      </UICardBase>
     </div>
 
     <UIPagination

@@ -9,6 +9,7 @@ import UIFormRadioGroup from '~ui/app/components/Form/RadioGroup.vue'
 import UIFormSelect from '~ui/app/components/Form/Select/index.vue'
 import UISlider from '~ui/app/components/Form/Slider/index.vue'
 import UIFormTextarea from '~ui/app/components/Form/Textarea.vue'
+import UILink from '~ui/app/components/Link.vue'
 import UIProgress from '~ui/app/components/Progress/index.vue'
 import UISwitch from '~ui/app/components/Switch.vue'
 
@@ -56,7 +57,15 @@ function confirmBooking() {
   <main class="min-h-screen bg-neutral-bg text-neutral-text" aria-labelledby="forms-workflow-title">
     <header class="border-b border-neutral-border bg-neutral-surface">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-        <a href="#main-content" class="txt-label text-neutral-text no-underline">Northstar</a>
+        <UILink
+          to="#main-content"
+          intent="neutral"
+          variant="ghost"
+          :ui="{
+            root: 'inline-flex min-h-6 items-center txt-label text-neutral-text no-underline hover:no-underline',
+          }"
+          >Northstar</UILink
+        >
         <p class="txt-caption m-0 text-neutral-text-subtle">
           Espace personnel · Démonstration locale
         </p>

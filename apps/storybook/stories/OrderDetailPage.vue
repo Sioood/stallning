@@ -325,9 +325,14 @@ function retry() {
           </aside>
         </div>
       </template>
-      <section
+      <UICardBase
         v-else
-        class="grid min-h-105 place-content-center justify-items-center border border-neutral-border-subtle bg-neutral-surface px-4 py-10 text-center sm:px-6"
+        intent="neutral"
+        variant="subtle"
+        class="min-h-105"
+        :ui="{
+          body: 'grid min-h-105 place-content-center justify-items-center px-4 py-10 text-center sm:px-6',
+        }"
         aria-live="polite"
       >
         <template v-if="pageState === 'loading'">
@@ -368,7 +373,7 @@ function retry() {
             </template>
           </UIAlert>
         </template>
-      </section>
+      </UICardBase>
       <footer
         class="mt-10 border-t border-neutral-border-subtle pt-5 txt-caption text-neutral-text-subtle"
       >

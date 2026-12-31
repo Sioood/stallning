@@ -7,6 +7,7 @@ import UIBadge from '~ui/app/components/Badge.vue'
 import UIButton from '~ui/app/components/Button.vue'
 import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormSearchInput from '~ui/app/components/Form/SearchInput.vue'
+import UILink from '~ui/app/components/Link.vue'
 import UISegmentGroup from '~ui/app/components/SegmentGroup/index.vue'
 import UITable from '~ui/app/components/Table/index.vue'
 import type { UITableColumn } from '~ui/app/utils/Components/Table/types'
@@ -434,17 +435,22 @@ const traceColumns = computed<UITableColumn<TraceRow>[]>(() => {
       accessorKey: 'operation',
       cell: ({ row }) =>
         h('div', { class: 'flex min-w-0 flex-col' }, [
-          h(
-            href ? 'a' : 'span',
-            {
-              class: href
-                ? 'block max-w-md truncate text-neutral-text underline-offset-2 hover:underline'
-                : 'block max-w-md truncate text-neutral-text',
-              href: href || undefined,
-              title: row.original.operation,
-            },
-            row.original.operation,
-          ),
+          href
+            ? h(
+                UILink,
+                {
+                  intent: 'neutral',
+                  title: row.original.operation,
+                  to: href,
+                  ui: { root: 'block max-w-md truncate text-neutral-text underline-offset-2' },
+                },
+                () => row.original.operation,
+              )
+            : h(
+                'span',
+                { class: 'block max-w-md truncate text-neutral-text' },
+                row.original.operation,
+              ),
           h('small', { class: 'txt-mono-caption text-neutral-text-muted' }, row.original.id),
         ]),
       header: 'Opération',
@@ -491,10 +497,14 @@ const traceColumns = computed<UITableColumn<TraceRow>[]>(() => {
       class="rail flex flex-col border-b border-neutral-border bg-primary-bg-subtle px-3.5 py-3 md:border-r md:border-b-0 md:px-4 md:pt-6 md:pb-4"
       aria-label="Navigation principale"
     >
-      <a
-        class="brand flex w-max items-center gap-2.5 text-neutral-text no-underline"
-        href="#overview"
+      <UILink
+        to="#overview"
+        intent="neutral"
+        variant="ghost"
         aria-label="Atelier de signaux, accueil"
+        :ui="{
+          root: 'brand flex min-h-6 w-max items-center gap-2.5 text-neutral-text no-underline hover:no-underline',
+        }"
       >
         <span
           class="grid size-9 place-items-center border border-neutral-text font-mono text-caption font-bold"
@@ -504,42 +514,58 @@ const traceColumns = computed<UITableColumn<TraceRow>[]>(() => {
         <span class="text-caption leading-tight tracking-wide">
           signal<br /><b class="font-bold tracking-widest uppercase">atelier</b>
         </span>
-      </a>
+      </UILink>
       <p class="txt-overline mt-8 mb-2 ml-2 hidden text-neutral-text-muted md:block">
         ESPACE DE TRAVAIL
       </p>
       <nav class="grid grid-cols-2 gap-1 md:mt-3 md:grid-cols-1" aria-label="Sections">
-        <a
-          class="nav-link--active flex min-h-10 items-center gap-2.5 rounded-xs border border-neutral-border bg-neutral-surface px-2.5 text-caption font-medium text-neutral-text no-underline"
-          href="#overview"
+        <UILink
+          to="#overview"
+          intent="neutral"
+          variant="ghost"
           aria-current="page"
+          :ui="{
+            root: 'nav-link--active flex min-h-10 items-center gap-2.5 rounded-xs border border-neutral-border bg-neutral-surface px-2.5 text-caption font-medium text-neutral-text no-underline hover:no-underline',
+          }"
           ><span class="w-5 font-mono text-neutral-text-muted" aria-hidden="true">[=]</span> Vue
-          d’ensemble</a
+          d’ensemble</UILink
         >
-        <a
-          class="flex min-h-10 items-center gap-2.5 rounded-xs border border-transparent px-2.5 text-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:text-neutral-text"
-          href="#traces"
+        <UILink
+          to="#traces"
+          intent="neutral"
+          variant="ghost"
+          :ui="{
+            root: 'flex min-h-10 items-center gap-2.5 rounded-xs border border-transparent px-2.5 text-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:text-neutral-text hover:no-underline',
+          }"
           ><span class="w-5 font-mono text-neutral-text-muted" aria-hidden="true">[~]</span> Traces
           <span class="ml-auto hidden font-mono text-caption text-neutral-text-muted md:inline"
             >06</span
-          ></a
+          ></UILink
         >
-        <a
-          class="flex min-h-10 items-center gap-2.5 rounded-xs border border-transparent px-2.5 text-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:text-neutral-text"
-          href="#services"
+        <UILink
+          to="#services"
+          intent="neutral"
+          variant="ghost"
+          :ui="{
+            root: 'flex min-h-10 items-center gap-2.5 rounded-xs border border-transparent px-2.5 text-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:text-neutral-text hover:no-underline',
+          }"
           ><span class="w-5 font-mono text-neutral-text-muted" aria-hidden="true">[+]</span>
-          Services</a
+          Services</UILink
         >
-        <a
-          class="flex min-h-10 items-center gap-2.5 rounded-xs border border-transparent px-2.5 text-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:text-neutral-text"
-          href="#alerts"
+        <UILink
+          to="#alerts"
+          intent="neutral"
+          variant="ghost"
+          :ui="{
+            root: 'flex min-h-10 items-center gap-2.5 rounded-xs border border-transparent px-2.5 text-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:text-neutral-text hover:no-underline',
+          }"
           ><span class="w-5 font-mono text-neutral-text-muted" aria-hidden="true">[!]</span> Alertes
           <span
             class="nav-dot ml-auto hidden size-1.5 rounded-full bg-error-text md:inline-block"
             role="img"
             aria-label="2 alertes actives"
           ></span
-        ></a>
+        ></UILink>
       </nav>
       <div
         class="mt-auto hidden items-start gap-2 border-t border-neutral-border px-1.5 pt-4 text-caption text-neutral-text-muted md:flex"
@@ -710,46 +736,52 @@ const traceColumns = computed<UITableColumn<TraceRow>[]>(() => {
               <p class="txt-overline m-0 text-neutral-text-muted">VOTRE INFRASTRUCTURE</p>
               <h2 class="txt-h6 mt-1 mb-0 text-neutral-text">Services suivis</h2>
             </div>
-            <a
-              href="#traces"
-              class="txt-caption inline-flex items-center gap-1 text-neutral-text underline decoration-neutral-border underline-offset-2 hover:decoration-neutral-text"
-              >Explorer les traces <span aria-hidden="true">→</span></a
-            >
-          </div>
-          <div class="grid grid-cols-1 border border-neutral-border lg:grid-cols-3">
-            <UIButton
-              v-for="service in services"
-              :key="service.name"
-              type="button"
-              variant="ghost"
+            <UILink
+              to="#traces"
               intent="neutral"
-              size="sm"
-              class="service-item h-auto min-h-15 w-full justify-start gap-2.5 rounded-none border-0 border-b border-neutral-border bg-neutral-surface px-3 py-2 text-left last:border-b-0 aria-pressed:bg-success-surface-subtle aria-pressed:ring-1 aria-pressed:ring-success-border-subtle aria-pressed:ring-inset lg:border-r lg:border-b-0 lg:last:border-r-0"
-              :aria-pressed="activeService === service.name"
-              @click="toggleService(service.name)"
+              :ui="{
+                root: 'inline-flex min-h-6 items-center gap-1 txt-caption text-neutral-text decoration-neutral-border underline-offset-2 hover:decoration-neutral-text',
+              }"
+              >Explorer les traces <span aria-hidden="true">→</span></UILink
             >
-              <span
-                class="grid size-7 shrink-0 place-items-center border border-neutral-border font-mono text-caption text-success-text"
-                aria-hidden="true"
-                >{{ service.glyph }}</span
-              ><span class="grid min-w-0"
-                ><b
-                  class="block truncate font-mono text-caption leading-normal text-neutral-text"
-                  >{{ service.name }}</b
-                ><small class="txt-caption text-neutral-text-muted">{{
-                  service.label
-                }}</small></span
-              ><span
-                class="ml-auto whitespace-nowrap font-mono text-caption leading-normal text-neutral-text-subtle"
-                >{{ service.percent }}</span
-              ><span
-                class="service-indicator inline-block size-1.5 shrink-0 rounded-full"
-                :class="service.status === 'operational' ? 'bg-success-fill' : 'bg-warning-fill'"
-                role="img"
-                :aria-label="service.status === 'operational' ? 'Opérationnel' : 'Dégradé'"
-              ></span>
-            </UIButton>
           </div>
+          <UICardBase intent="neutral" :ui="{ body: 'p-0' }">
+            <div class="grid grid-cols-1 lg:grid-cols-3">
+              <UIButton
+                v-for="service in services"
+                :key="service.name"
+                type="button"
+                variant="ghost"
+                intent="neutral"
+                size="sm"
+                class="service-item h-auto min-h-15 w-full justify-start gap-2.5 rounded-none border-0 border-b border-neutral-border bg-neutral-surface px-3 py-2 text-left last:border-b-0 aria-pressed:bg-success-surface-subtle aria-pressed:ring-1 aria-pressed:ring-success-border-subtle aria-pressed:ring-inset lg:border-r lg:border-b-0 lg:last:border-r-0"
+                :aria-pressed="activeService === service.name"
+                @click="toggleService(service.name)"
+              >
+                <span
+                  class="grid size-7 shrink-0 place-items-center border border-neutral-border font-mono text-caption text-success-text"
+                  aria-hidden="true"
+                  >{{ service.glyph }}</span
+                ><span class="grid min-w-0"
+                  ><b
+                    class="block truncate font-mono text-caption leading-normal text-neutral-text"
+                    >{{ service.name }}</b
+                  ><small class="txt-caption text-neutral-text-muted">{{
+                    service.label
+                  }}</small></span
+                ><span
+                  class="ml-auto whitespace-nowrap font-mono text-caption leading-normal text-neutral-text-subtle"
+                  >{{ service.percent }}</span
+                >
+                <span
+                  class="service-indicator inline-block size-1.5 shrink-0 rounded-full"
+                  :class="service.status === 'operational' ? 'bg-success-fill' : 'bg-warning-fill'"
+                  role="img"
+                  :aria-label="service.status === 'operational' ? 'Opérationnel' : 'Dégradé'"
+                ></span>
+              </UIButton>
+            </div>
+          </UICardBase>
         </section>
 
         <section id="traces" class="mt-8" aria-labelledby="traces-title">
@@ -810,7 +842,7 @@ const traceColumns = computed<UITableColumn<TraceRow>[]>(() => {
               </UIButton>
             </template>
           </UIAlert>
-          <div v-else class="border border-neutral-border bg-neutral-surface">
+          <UICardBase v-else intent="neutral" :ui="{ body: 'p-0' }">
             <UITable
               :data="visibleTraces"
               :columns="traceColumns"
@@ -818,6 +850,9 @@ const traceColumns = computed<UITableColumn<TraceRow>[]>(() => {
               empty="Aucune trace pour cette recherche"
               :loading="pageState === 'loading'"
               sticky="header"
+              role="region"
+              tabindex="0"
+              aria-label="Traces récentes"
               :ui="{ base: 'min-w-[40rem]' }"
             >
               <template #loading>
@@ -837,22 +872,25 @@ const traceColumns = computed<UITableColumn<TraceRow>[]>(() => {
                 </div>
               </template>
               <template #empty>
-                <div class="mx-auto flex max-w-md flex-col items-center gap-3 px-4 py-2">
-                  <span class="txt-mono-label text-success-text" aria-hidden="true">[ ]</span>
-                  <h3 class="txt-h6 m-0 text-neutral-text">Aucune trace pour cette recherche</h3>
-                  <p class="txt-caption m-0 text-neutral-text-muted">
-                    Essayez un autre terme, ou affichez toutes les opérations de démonstration.
-                  </p>
-                  <UIButton
-                    type="button"
-                    variant="subtle"
-                    intent="neutral"
-                    size="sm"
-                    @click="clearFilters"
-                  >
-                    Effacer les filtres
-                  </UIButton>
-                </div>
+                <h3 class="sr-only">Aucune trace pour cette recherche</h3>
+                <UIAlert
+                  type="info"
+                  title="Aucune trace pour cette recherche"
+                  description="Essayez un autre terme, ou affichez toutes les opérations de démonstration."
+                  class="mx-auto my-2 max-w-md text-left"
+                >
+                  <template #content>
+                    <UIButton
+                      type="button"
+                      variant="subtle"
+                      intent="neutral"
+                      size="sm"
+                      @click="clearFilters"
+                    >
+                      Effacer les filtres
+                    </UIButton>
+                  </template>
+                </UIAlert>
               </template>
             </UITable>
             <div
@@ -870,7 +908,7 @@ const traceColumns = computed<UITableColumn<TraceRow>[]>(() => {
                 ></span
               ></span>
             </div>
-          </div>
+          </UICardBase>
         </section>
 
         <footer

@@ -49,14 +49,14 @@ const baseItems = [
 </script>
 
 <template>
-  <main class="min-h-screen bg-background text-foreground">
+  <main class="min-h-screen bg-neutral-bg text-neutral-text">
     <div class="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
       <header class="max-w-2xl border-b border-neutral-border-subtle pb-8">
-        <p class="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+        <p class="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-neutral-text-subtle">
           UI / Disclosure
         </p>
         <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Accordion</h1>
-        <p class="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">
+        <p class="mt-3 text-sm leading-6 text-neutral-text-subtle sm:text-base">
           Expandable sections for progressive disclosure. Built on the existing Ark UI primitive and
           designed to stay legible in narrow layouts.
         </p>
@@ -67,7 +67,7 @@ const baseItems = [
           <section aria-labelledby="basic-heading">
             <div class="mb-4">
               <h2 id="basic-heading" class="text-sm font-semibold">Default behavior</h2>
-              <p class="mt-1 text-sm text-muted-foreground">
+              <p class="mt-1 text-sm text-neutral-text-subtle">
                 Single panel open · initially expanded
               </p>
             </div>
@@ -79,7 +79,7 @@ const baseItems = [
                 class="flex-col items-stretch border-b border-neutral-border-subtle first:border-t"
               >
                 <AccordionItemTrigger
-                  class="min-h-14 gap-4 py-4 text-sm font-medium text-neutral-text hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
+                  class="min-h-14 gap-4 py-4 text-sm font-medium text-neutral-text hover:text-neutral-text focus-visible:focus-ring motion-reduce:transition-none"
                 >
                   <span class="flex min-w-0 items-center gap-3 text-left">
                     <span class="w-5 shrink-0 font-mono text-xs text-neutral-text"
@@ -88,11 +88,11 @@ const baseItems = [
                     <span>{{ item.title }}</span>
                   </span>
                   <AccordionItemIndicator
-                    class="size-4 shrink-0 text-muted-foreground transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
+                    class="size-4 shrink-0 text-neutral-text-subtle transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
                   />
                 </AccordionItemTrigger>
                 <AccordionItemContent
-                  class="pb-5 pl-8 pr-8 text-sm leading-6 text-muted-foreground"
+                  class="pb-5 pl-8 pr-8 text-sm leading-6 text-neutral-text-subtle"
                 >
                   {{ item.body }}
                 </AccordionItemContent>
@@ -103,7 +103,7 @@ const baseItems = [
           <section aria-labelledby="intent-heading">
             <div class="mb-4">
               <h2 id="intent-heading" class="text-sm font-semibold">Intent variants</h2>
-              <p class="mt-1 text-sm text-muted-foreground">
+              <p class="mt-1 text-sm text-neutral-text-subtle">
                 The four existing semantic intents, using the same Accordion API.
               </p>
             </div>
@@ -118,16 +118,16 @@ const baseItems = [
                   <AccordionItem :value="intent" class="flex-col items-stretch">
                     <AccordionItemTrigger
                       :class="[
-                        'min-h-12 gap-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                        'min-h-12 gap-3 py-2 text-sm font-medium focus-visible:focus-ring',
                         intentTextClasses[intent],
                       ]"
                     >
                       <span class="capitalize">{{ intent }} intent</span>
                       <AccordionItemIndicator
-                        class="size-4 text-muted-foreground transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
+                        class="size-4 text-neutral-text-subtle transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
                       />
                     </AccordionItemTrigger>
-                    <AccordionItemContent class="pb-2 text-sm leading-6 text-muted-foreground">
+                    <AccordionItemContent class="pb-2 text-sm leading-6 text-neutral-text-subtle">
                       Existing {{ intent }} intent styling.
                     </AccordionItemContent>
                   </AccordionItem>
@@ -140,11 +140,11 @@ const baseItems = [
             <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 id="controlled-heading" class="text-sm font-semibold">Controlled state</h2>
-                <p class="mt-1 text-sm text-muted-foreground">
+                <p class="mt-1 text-sm text-neutral-text-subtle">
                   Parent owns and updates the open value
                 </p>
               </div>
-              <p class="font-mono text-xs text-muted-foreground" aria-live="polite">
+              <p class="font-mono text-xs text-neutral-text-subtle" aria-live="polite">
                 {{ controlledSummary }}
               </p>
             </div>
@@ -154,14 +154,14 @@ const baseItems = [
                 class="flex-col items-stretch border-y border-neutral-border-subtle"
               >
                 <AccordionItemTrigger
-                  class="min-h-14 gap-4 py-4 text-sm font-medium text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  class="min-h-14 gap-4 py-4 text-sm font-medium text-neutral-text focus-visible:focus-ring"
                 >
                   <span>Retention policy</span>
                   <AccordionItemIndicator
-                    class="size-4 text-muted-foreground transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
+                    class="size-4 text-neutral-text-subtle transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
                   />
                 </AccordionItemTrigger>
-                <AccordionItemContent class="pb-5 text-sm leading-6 text-muted-foreground">
+                <AccordionItemContent class="pb-5 text-sm leading-6 text-neutral-text-subtle">
                   Keep operational data only as long as it remains useful for investigation and
                   reporting.
                 </AccordionItemContent>
@@ -171,14 +171,14 @@ const baseItems = [
                 class="flex-col items-stretch border-b border-neutral-border-subtle"
               >
                 <AccordionItemTrigger
-                  class="min-h-14 gap-4 py-4 text-sm font-medium text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  class="min-h-14 gap-4 py-4 text-sm font-medium text-neutral-text focus-visible:focus-ring"
                 >
                   <span>Privacy controls</span>
                   <AccordionItemIndicator
-                    class="size-4 text-muted-foreground transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
+                    class="size-4 text-neutral-text-subtle transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
                   />
                 </AccordionItemTrigger>
-                <AccordionItemContent class="pb-5 text-sm leading-6 text-muted-foreground">
+                <AccordionItemContent class="pb-5 text-sm leading-6 text-neutral-text-subtle">
                   Review access and data handling rules from a single, predictable settings surface.
                 </AccordionItemContent>
               </AccordionItem>
@@ -188,7 +188,7 @@ const baseItems = [
           <section aria-labelledby="orientation-heading">
             <div class="mb-4">
               <h2 id="orientation-heading" class="text-sm font-semibold">Horizontal orientation</h2>
-              <p class="mt-1 text-sm text-muted-foreground">
+              <p class="mt-1 text-sm text-neutral-text-subtle">
                 Items lay out side by side and remain keyboard operable
               </p>
             </div>
@@ -200,14 +200,14 @@ const baseItems = [
                 class="min-w-0 flex-1 flex-col items-stretch border border-neutral-border-subtle p-3"
               >
                 <AccordionItemTrigger
-                  class="min-h-12 gap-3 py-2 text-left text-sm font-medium text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  class="min-h-12 gap-3 py-2 text-left text-sm font-medium text-neutral-text focus-visible:focus-ring"
                 >
                   <span class="min-w-0">{{ item.title }}</span>
                   <AccordionItemIndicator
-                    class="size-4 shrink-0 text-muted-foreground transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
+                    class="size-4 shrink-0 text-neutral-text-subtle transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
                   />
                 </AccordionItemTrigger>
-                <AccordionItemContent class="pt-3 text-sm leading-6 text-muted-foreground">
+                <AccordionItemContent class="pt-3 text-sm leading-6 text-neutral-text-subtle">
                   {{ item.body }}
                 </AccordionItemContent>
               </AccordionItem>
@@ -219,7 +219,7 @@ const baseItems = [
           <section aria-labelledby="disabled-heading">
             <div class="mb-4">
               <h2 id="disabled-heading" class="text-sm font-semibold">Disabled item</h2>
-              <p class="mt-1 text-sm text-muted-foreground">
+              <p class="mt-1 text-sm text-neutral-text-subtle">
                 Unavailable items communicate their state and cannot activate
               </p>
             </div>
@@ -229,12 +229,12 @@ const baseItems = [
                 class="flex-col items-stretch border-y border-neutral-border-subtle"
               >
                 <AccordionItemTrigger
-                  class="min-h-12 gap-3 py-3 text-sm font-medium text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  class="min-h-12 gap-3 py-3 text-sm font-medium text-neutral-text focus-visible:focus-ring"
                 >
                   <span>Available section</span>
-                  <AccordionItemIndicator class="size-4 text-muted-foreground" />
+                  <AccordionItemIndicator class="size-4 text-neutral-text-subtle" />
                 </AccordionItemTrigger>
-                <AccordionItemContent class="pb-4 text-sm leading-6 text-muted-foreground"
+                <AccordionItemContent class="pb-4 text-sm leading-6 text-neutral-text-subtle"
                   >This section can be opened.</AccordionItemContent
                 >
               </AccordionItem>
@@ -244,7 +244,7 @@ const baseItems = [
                 class="flex-col items-stretch border-b border-neutral-border-subtle"
               >
                 <AccordionItemTrigger
-                  class="min-h-12 gap-3 py-3 text-left text-sm font-medium text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  class="min-h-12 gap-3 py-3 text-left text-sm font-medium text-neutral-text-subtle focus-visible:focus-ring"
                 >
                   <span>Unavailable section</span>
                   <span class="text-xs font-normal">Disabled</span>
@@ -257,7 +257,7 @@ const baseItems = [
           <section aria-labelledby="provider-heading">
             <div class="mb-4">
               <h2 id="provider-heading" class="text-sm font-semibold">RootProvider</h2>
-              <p class="mt-1 text-sm text-muted-foreground">
+              <p class="mt-1 text-sm text-neutral-text-subtle">
                 External Ark controller passed through the existing value prop
               </p>
             </div>
@@ -267,19 +267,19 @@ const baseItems = [
                 class="flex-col items-stretch border-y border-neutral-border-subtle"
               >
                 <AccordionItemTrigger
-                  class="min-h-12 gap-3 py-3 text-sm font-medium text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  class="min-h-12 gap-3 py-3 text-sm font-medium text-neutral-text focus-visible:focus-ring"
                 >
                   <span>Provider-managed panel</span>
                   <AccordionItemIndicator
-                    class="size-4 text-muted-foreground transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
+                    class="size-4 text-neutral-text-subtle transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
                   />
                 </AccordionItemTrigger>
-                <AccordionItemContent class="pb-4 text-sm leading-6 text-muted-foreground"
+                <AccordionItemContent class="pb-4 text-sm leading-6 text-neutral-text-subtle"
                   >State is owned by Ark’s useAccordion controller outside the root
                   component.</AccordionItemContent
                 >
                 <AccordionItemContext v-slot="state">
-                  <p class="mt-3 font-mono text-xs text-muted-foreground" aria-live="polite">
+                  <p class="mt-3 font-mono text-xs text-neutral-text-subtle" aria-live="polite">
                     Context: {{ state.expanded ? 'expanded' : 'collapsed' }}
                   </p>
                 </AccordionItemContext>
@@ -293,11 +293,11 @@ const baseItems = [
           >
             <h2
               id="guidance-heading"
-              class="text-xs font-medium uppercase tracking-wide text-muted-foreground"
+              class="text-xs font-medium uppercase tracking-wide text-neutral-text-subtle"
             >
               Interaction notes
             </h2>
-            <ul class="mt-3 list-disc space-y-2 pl-4 text-sm leading-5 text-muted-foreground">
+            <ul class="mt-3 list-disc space-y-2 pl-4 text-sm leading-5 text-neutral-text-subtle">
               <li>Tab moves focus to the next trigger.</li>
               <li>Arrow keys move between triggers; Home and End reach the boundaries.</li>
               <li>Reduced-motion preferences remove indicator transitions.</li>

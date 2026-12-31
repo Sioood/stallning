@@ -6,6 +6,7 @@ import UIButton from '~ui/app/components/Button.vue'
 import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormSearchInput from '~ui/app/components/Form/SearchInput.vue'
 import UIFormSelect from '~ui/app/components/Form/Select/index.vue'
+import UILink from '~ui/app/components/Link.vue'
 import UISegmentGroup from '~ui/app/components/SegmentGroup/index.vue'
 
 import type { SelectItem } from '~ui/app/components/Form/Select/index.vue'
@@ -142,7 +143,13 @@ function toggleInstall(product: Product) {
           <div
             class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 lg:flex-col lg:items-stretch lg:justify-start lg:gap-8"
           >
-            <a href="#catalog-title" class="flex items-center gap-3 text-neutral-text no-underline"
+            <UILink
+              to="#catalog-title"
+              intent="neutral"
+              variant="ghost"
+              :ui="{
+                root: 'flex min-h-6 items-center gap-3 text-neutral-text no-underline hover:no-underline',
+              }"
               ><span
                 class="grid size-10 place-items-center rounded-lg bg-primary-fill-subtle font-semibold text-primary-text"
                 aria-hidden="true"
@@ -152,29 +159,34 @@ function toggleInstall(product: Product) {
                 ><span class="txt-caption block text-neutral-text-muted"
                   >Espace de travail</span
                 ></span
-              ></a
+              ></UILink
             >
             <nav
               aria-label="Navigation principale"
               class="flex flex-wrap items-center gap-1 lg:flex-col lg:items-stretch"
             >
-              <a
+              <UILink
                 v-for="item in navItems"
                 :key="item.label"
-                :href="item.href"
+                :to="item.href"
                 :aria-current="item.current ? 'page' : undefined"
-                :class="
-                  item.current
-                    ? 'rounded-sm bg-primary-surface-subtle px-3 py-2 txt-caption font-medium text-primary-text no-underline'
-                    : 'rounded-sm px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle'
-                "
+                intent="neutral"
+                variant="ghost"
+                :ui="{
+                  root: item.current
+                    ? 'inline-flex min-h-8 items-center rounded-sm bg-primary-surface-subtle px-3 py-2 txt-caption font-medium text-primary-text no-underline hover:no-underline'
+                    : 'inline-flex min-h-8 items-center rounded-sm px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:no-underline',
+                }"
                 >{{ item.label
-                }}<span
+                }}<UIBadge
                   v-if="item.showCount"
-                  class="ml-1 rounded-full bg-neutral-surface-subtle px-1.5 py-0.5 txt-mono-caption"
-                  >{{ installed.length }}</span
-                ></a
-              >
+                  class="ml-1"
+                  intent="neutral"
+                  :label="String(installed.length)"
+                  size="sm"
+                  variant="subtle"
+                  :ui="{ root: 'min-h-0 gap-0 px-1.5 py-0.5' }"
+              /></UILink>
             </nav>
           </div>
           <UICardBase intent="neutral" variant="subtle" size="sm"

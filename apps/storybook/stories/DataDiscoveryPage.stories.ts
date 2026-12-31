@@ -22,7 +22,36 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('heading', { name: 'Data discovery' })).toBeVisible()
+    const search = canvas.getByRole('searchbox', { name: 'Search orders' })
+    search.focus()
+    await expect(document.activeElement).toBe(search)
+  },
+}
+
+export const KeyboardAndTargetSize: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    const viewActivity = canvas.getByRole('button', { name: 'View activity' })
+    const activityRect = viewActivity.getBoundingClientRect()
+    await expect(activityRect.height).toBeGreaterThanOrEqual(24)
+    await expect(activityRect.width).toBeGreaterThanOrEqual(24)
+    viewActivity.focus()
+    await expect(document.activeElement).toBe(viewActivity)
+    await userEvent.keyboard('{Enter}')
+    await expect(canvas.getByRole('status').textContent).toContain('Repository activity opened')
+
+    const orderId = canvas.getByRole('button', { name: 'OD-2048' })
+    await expect(orderId.getBoundingClientRect().height).toBeGreaterThanOrEqual(24)
+
+    const navLink = canvas.getByRole('link', { name: 'Overview' })
+    await expect(navLink.getBoundingClientRect().height).toBeGreaterThanOrEqual(24)
+  },
+}
 
 export const SearchFilterAndBrowse: Story = {
   play: async ({ canvasElement }) => {

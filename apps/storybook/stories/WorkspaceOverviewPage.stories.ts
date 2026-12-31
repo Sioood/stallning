@@ -23,7 +23,36 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('heading', { name: 'Vue d’ensemble' })).toBeVisible()
+    const search = canvas.getByRole('searchbox', { name: 'Rechercher un projet' })
+    search.focus()
+    await expect(document.activeElement).toBe(search)
+  },
+}
+
+export const KeyboardNavigation: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    const search = canvas.getByRole('searchbox', { name: 'Rechercher un projet' })
+    search.focus()
+    await expect(document.activeElement).toBe(search)
+    await userEvent.keyboard('Plateforme')
+    await waitFor(() => expect(canvas.getByText('Plateforme', { exact: true })).toBeVisible())
+    await userEvent.clear(search)
+    await waitFor(() => expect(canvas.getByText('Portail client', { exact: true })).toBeVisible())
+
+    const openProject = canvas.getByRole('button', { name: 'Ouvrir Portail client' })
+    await expect(openProject.getBoundingClientRect().height).toBeGreaterThanOrEqual(24)
+    openProject.focus()
+    await expect(document.activeElement).toBe(openProject)
+    await userEvent.keyboard('{Enter}')
+    await expect(canvas.getByRole('status').textContent).toContain('Portail client')
+  },
+}
 
 export const ProjectSearchUsesLocalFixtures: Story = {
   play: async ({ canvasElement }) => {

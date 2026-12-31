@@ -3,8 +3,7 @@
  * Schema-driven filter bar: a search input, a select and a toggle group, with the select and
  * toggle-group filtering delegated to the bar's exposed `filter()`.
  *
- * The search lives outside the bar and carries an explicit `aria-label` because
- * `UIFormSearchInput`'s visible label is not associated with its input (FormControlShell gap).
+ * The search lives outside the bar and uses the form label association from `UIFormInput`.
  * The select is named through the bar's schema `props.ids.label` pointing at a real element.
  */
 
@@ -89,7 +88,6 @@ const intentFor = (status: Trace['status']) =>
     <UIFormInput
       v-model="searchQuery"
       label="Rechercher"
-      aria-label="Rechercher"
       placeholder="Nom ou identifiant…"
       type="text"
       role="searchbox"
@@ -115,7 +113,7 @@ const intentFor = (status: Trace['status']) =>
       </span>
     </div>
 
-    <ul class="flex max-h-56 flex-col overflow-y-auto">
+    <ul class="flex max-h-56 flex-col overflow-y-auto" tabindex="0" aria-label="Traces filtrées">
       <li
         v-for="trace in filtered"
         :key="trace.id"

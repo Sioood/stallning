@@ -299,8 +299,13 @@ function togglePinned() {
         </div>
       </div>
 
-      <figure
-        class="mt-5 mb-4 flex flex-col gap-3 rounded-md border border-neutral-border bg-primary-bg-subtle p-3 sm:flex-row sm:items-center sm:justify-between"
+      <UICardBase
+        intent="primary"
+        variant="subtle"
+        class="mt-5 mb-4"
+        :ui="{
+          body: 'flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between',
+        }"
       >
         <pre
           class="m-0 overflow-x-auto whitespace-pre txt-mono-caption text-success-text-subtle"
@@ -310,10 +315,10 @@ TRACE tr_8f31c4a2
 [checkout-api]---+----[identity-edge]--+
                  `----[inventory-api]--X
                        `-[inventory-db]-'</pre>
-        <figcaption class="txt-caption text-left text-neutral-text-muted sm:max-w-xs sm:text-right">
+        <p class="txt-caption text-left text-neutral-text-muted sm:max-w-xs sm:text-right">
           Parcours de confirmation : l’appel d’inventaire échoue avant l’autorisation du paiement.
-        </figcaption>
-      </figure>
+        </p>
+      </UICardBase>
 
       <div class="mb-3 flex flex-wrap items-center gap-2">
         <span class="txt-overline text-neutral-text-muted">APERÇU :</span>
@@ -329,16 +334,18 @@ TRACE tr_8f31c4a2
       </div>
       <p class="sr-only" role="status" aria-live="polite">{{ announcement }}</p>
 
-      <div
+      <UICardBase
         v-if="pageState === 'loading'"
-        class="grid gap-3 rounded-md border border-neutral-border bg-neutral-surface-subtle p-4 txt-caption text-neutral-text-muted"
+        intent="neutral"
+        variant="subtle"
+        :ui="{ body: 'grid gap-3 p-4 txt-caption text-neutral-text-muted' }"
         role="status"
         aria-live="polite"
       >
         <span class="h-3 w-2/3 rounded-xs bg-neutral-fill-subtle" aria-hidden="true"></span>
         <span class="h-3 w-2/5 rounded-xs bg-neutral-fill-subtle" aria-hidden="true"></span>
         <span>Lecture de la trace…</span>
-      </div>
+      </UICardBase>
       <UIAlert
         v-else-if="pageState === 'error'"
         type="error"
@@ -413,8 +420,10 @@ TRACE tr_8f31c4a2
           </ul>
         </section>
 
-        <section
-          class="rounded-md border border-neutral-border"
+        <UICardBase
+          intent="neutral"
+          :ui="{ root: 'overflow-hidden', body: 'p-0' }"
+          role="region"
           aria-label="Données détaillées de la trace"
         >
           <UITabs
@@ -624,7 +633,7 @@ TRACE tr_8f31c4a2
               </ul>
             </UITabsContent>
           </UITabs>
-        </section>
+        </UICardBase>
 
         <aside
           v-if="selectedSpan && activeTab === 'timeline'"

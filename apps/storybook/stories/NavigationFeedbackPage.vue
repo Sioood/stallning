@@ -148,8 +148,12 @@ function startTour() {
         </UIButton>
       </header>
 
-      <div
-        class="mb-6 flex gap-2 overflow-x-auto rounded-lg border border-neutral-border bg-neutral-surface p-2"
+      <UICardBase
+        intent="neutral"
+        variant="subtle"
+        size="sm"
+        class="mb-6"
+        :ui="{ body: 'flex gap-2 overflow-x-auto p-2' }"
       >
         <nav aria-label="Workspace navigation" class="flex gap-2">
           <UILink
@@ -249,7 +253,7 @@ function startTour() {
             </div>
           </template>
         </UIDrawer>
-      </div>
+      </UICardBase>
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         <UICardBase id="faq" intent="neutral" variant="default" size="md" class="min-w-0">

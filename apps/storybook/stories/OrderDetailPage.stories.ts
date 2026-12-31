@@ -23,9 +23,27 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = { args: { state: 'ready' } }
-export const Loading: Story = { args: { state: 'loading' } }
-export const Empty: Story = { args: { state: 'empty' } }
+export const Default: Story = {
+  args: { state: 'ready' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('heading', { name: 'Order #AU-10482' })).toBeVisible()
+  },
+}
+export const Loading: Story = {
+  args: { state: 'loading' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('heading', { name: 'Loading your order' })).toBeVisible()
+  },
+}
+export const Empty: Story = {
+  args: { state: 'empty' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('heading', { name: 'Order not found' })).toBeVisible()
+  },
+}
 export const Error: Story = {
   args: { state: 'error' },
   play: async ({ canvasElement }) => {

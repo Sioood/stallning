@@ -8,6 +8,7 @@ import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormSearchInput from '~ui/app/components/Form/SearchInput.vue'
 import UIFormSelect from '~ui/app/components/Form/Select/index.vue'
 import type { SelectItem } from '~ui/app/components/Form/Select/index.vue'
+import UILink from '~ui/app/components/Link.vue'
 import UIMenu from '~ui/app/components/Menu/index.vue'
 import type { MenuListEntry } from '~ui/app/components/Menu/index.vue'
 import UIPaginationNextTrigger from '~ui/app/components/Pagination/NextTrigger.vue'
@@ -204,7 +205,7 @@ const orderColumns: UITableColumn<Order>[] = [
           UIButton,
           {
             class:
-              'h-auto min-h-0 justify-start px-0 py-0 txt-mono-caption font-semibold text-primary-text underline-offset-2 hover:bg-transparent hover:underline',
+              'h-auto min-h-6 justify-start px-1 py-0 txt-mono-caption font-semibold text-primary-text underline-offset-2 hover:bg-transparent hover:underline',
             intent: 'primary',
             onClick: () => {
               notice.value = `${row.original.id} details selected`
@@ -283,9 +284,13 @@ function openRepository(name: string) {
     <header
       class="flex min-h-16 items-center justify-between gap-4 border-b border-neutral-border px-4 py-3 sm:px-8"
     >
-      <a
-        href="#overview"
-        class="flex items-center gap-3 font-semibold text-neutral-text no-underline"
+      <UILink
+        to="#overview"
+        intent="neutral"
+        variant="ghost"
+        :ui="{
+          root: 'flex min-h-6 items-center gap-3 font-semibold text-neutral-text no-underline hover:no-underline',
+        }"
       >
         <span
           class="grid size-8 place-items-center rounded-lg bg-primary-fill txt-caption font-bold text-primary-on-fill"
@@ -296,20 +301,35 @@ function openRepository(name: string) {
         <span class="hidden txt-caption font-normal text-neutral-text-subtle sm:inline"
           >/ Data studio</span
         >
-      </a>
+      </UILink>
       <nav aria-label="Main navigation" class="hidden gap-5 txt-label md:flex">
-        <a
-          href="#overview"
-          class="text-neutral-text-subtle no-underline transition-colors hover:text-neutral-text"
-          >Overview</a
+        <UILink
+          to="#overview"
+          intent="neutral"
+          variant="ghost"
+          :ui="{
+            root: 'inline-flex min-h-6 items-center text-neutral-text-subtle no-underline hover:text-neutral-text hover:no-underline',
+          }"
+          >Overview</UILink
         >
-        <a href="#orders" aria-current="page" class="font-medium text-neutral-text no-underline"
-          >Data explorer</a
+        <UILink
+          to="#orders"
+          intent="neutral"
+          variant="ghost"
+          aria-current="page"
+          :ui="{
+            root: 'inline-flex min-h-6 items-center font-medium text-neutral-text no-underline hover:no-underline',
+          }"
+          >Data explorer</UILink
         >
-        <a
-          href="#repository"
-          class="text-neutral-text-subtle no-underline transition-colors hover:text-neutral-text"
-          >Repositories</a
+        <UILink
+          to="#repository"
+          intent="neutral"
+          variant="ghost"
+          :ui="{
+            root: 'inline-flex min-h-6 items-center text-neutral-text-subtle no-underline hover:text-neutral-text hover:no-underline',
+          }"
+          >Repositories</UILink
         >
       </nav>
       <UIMenu
@@ -399,16 +419,16 @@ function openRepository(name: string) {
             </div>
             <div class="space-y-4 p-4 sm:p-5">
               <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <label class="flex min-w-0 flex-1 flex-col gap-2 txt-caption text-primary-text">
-                  Search orders
+                <div class="min-w-0 flex-1">
                   <UIFormSearchInput
                     :model-value="orderQuery"
+                    label="Search orders"
                     :debounce="0"
                     placeholder="Order, customer, or item"
                     size="sm"
                     @update:model-value="setOrderQuery"
                   />
-                </label>
+                </div>
                 <div class="min-w-0 max-w-full overflow-x-auto pt-0.5 sm:shrink-0">
                   <UISegmentGroup
                     :model-value="orderFilter"
@@ -594,7 +614,7 @@ function openRepository(name: string) {
                   variant="ghost"
                   intent="primary"
                   size="sm"
-                  class="h-auto min-h-0 px-0 py-0 txt-caption font-medium text-primary-text underline-offset-2 hover:bg-transparent hover:underline"
+                  class="h-auto min-h-6 px-1 py-0 txt-caption font-medium text-primary-text underline-offset-2 hover:bg-transparent hover:underline"
                   @click="notice = 'Repository activity opened'"
                 >
                   View activity

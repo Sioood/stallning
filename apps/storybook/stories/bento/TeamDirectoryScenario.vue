@@ -25,15 +25,13 @@ const filtered = computed(() => {
 
 <template>
   <div class="flex flex-col gap-4">
-    <label class="flex flex-col gap-2 txt-caption text-neutral-text">
-      Filtrer l'équipe
-      <UIFormSearchInput
-        v-model="query"
-        placeholder="Nom ou rôle…"
-        :debounce="200"
-        :ui="{ root: 'w-full' }"
-      />
-    </label>
+    <UIFormSearchInput
+      v-model="query"
+      label="Filtrer l'équipe"
+      placeholder="Nom ou rôle…"
+      :debounce="200"
+      :ui="{ root: 'w-full' }"
+    />
 
     <div class="flex items-center gap-1">
       <UIAvatar

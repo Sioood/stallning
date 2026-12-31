@@ -201,22 +201,23 @@ const cardHeaderFooterCVA = cva('', {
     },
     /** subtle */
     {
-      class: 'border-accent-border-subtle bg-accent-surface text-accent-text',
+      class: 'border-accent-border-subtle bg-accent-surface-subtle text-accent-text-subtle',
       intent: 'accent',
       variant: 'subtle',
     },
     {
-      class: 'border-neutral-border-subtle bg-neutral-surface text-neutral-text',
+      class: 'border-neutral-border-subtle bg-neutral-surface-subtle text-neutral-text-subtle',
       intent: 'neutral',
       variant: 'subtle',
     },
     {
-      class: 'border-primary-border-subtle bg-primary-surface text-primary-text',
+      class: 'border-primary-border-subtle bg-primary-surface-subtle text-primary-text-subtle',
       intent: 'primary',
       variant: 'subtle',
     },
     {
-      class: 'border-secondary-border-subtle bg-secondary-surface text-secondary-text',
+      class:
+        'border-secondary-border-subtle bg-secondary-surface-subtle text-secondary-text-subtle',
       intent: 'secondary',
       variant: 'subtle',
     },

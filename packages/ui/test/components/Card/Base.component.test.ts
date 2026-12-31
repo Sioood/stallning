@@ -58,6 +58,33 @@ describe('Card/Base', () => {
     expect(wrapper.find('.card-body').classes()).not.toContain('border-l')
   })
 
+  it.each(['neutral', 'primary', 'secondary', 'accent'] as const)(
+    'aligns subtle header and footer surfaces with the body for %s',
+    async (intent) => {
+      const wrapper = await mountSuspended(CardBase, {
+        props: { intent, variant: 'subtle' },
+        slots: {
+          header: 'Panel metadata',
+          default: 'Card body',
+          footer: 'Card actions',
+        },
+      })
+      const surface = `bg-${intent}-surface-subtle`
+      const text = `text-${intent}-text-subtle`
+
+      for (const region of [
+        wrapper.find('.card-header'),
+        wrapper.find('.card-body'),
+        wrapper.find('.card-footer'),
+      ]) {
+        expect(region.classes()).toContain(surface)
+        expect(region.classes()).toContain(text)
+        expect(region.classes()).not.toContain(`bg-${intent}-surface`)
+        expect(region.classes()).not.toContain(`text-${intent}-text`)
+      }
+    },
+  )
+
   it.each(['default', 'subtle', 'strong', 'inverse'] as const)(
     'keeps rounded corners and a uniform frame for %s',
     async (variant) => {

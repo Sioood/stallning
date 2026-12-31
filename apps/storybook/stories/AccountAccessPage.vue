@@ -10,6 +10,7 @@ import UIDialog from '~ui/app/components/Dialog/index.vue'
 import UIFormCheckbox from '~ui/app/components/Form/Checkbox.vue'
 import UIFormInput from '~ui/app/components/Form/Input.vue'
 import UIFormSelect from '~ui/app/components/Form/Select/index.vue'
+import UILink from '~ui/app/components/Link.vue'
 
 type NoticeTone = 'error' | 'success'
 interface Notice {
@@ -87,10 +88,14 @@ function confirmDelete() {
       <div
         class="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-7 lg:px-10"
       >
-        <a
-          href="#page-title"
-          class="flex items-center gap-3 text-neutral-text no-underline"
+        <UILink
+          to="#page-title"
+          intent="neutral"
+          variant="ghost"
           aria-label="Atelier, accueil"
+          :ui="{
+            root: 'flex items-center gap-3 text-neutral-text no-underline hover:no-underline',
+          }"
         >
           <span
             class="grid size-9 place-items-center rounded-sm bg-primary-fill txt-label text-primary-on-fill"
@@ -98,7 +103,7 @@ function confirmDelete() {
             >A/</span
           >
           <span class="txt-label">Atelier</span>
-        </a>
+        </UILink>
         <nav aria-label="Fil d’Ariane" class="hidden text-xs text-neutral-text-subtle sm:block">
           Espace / <span class="text-neutral-text">Compte & accès</span>
         </nav>
@@ -199,14 +204,12 @@ function confirmDelete() {
               </div>
               <UIBadge intent="success" variant="subtle">Activée</UIBadge>
             </div>
-            <div
-              class="rounded-sm border border-neutral-border-subtle bg-neutral-surface-subtle p-4"
-            >
-              <p class="txt-label">Un code a été envoyé</p>
+            <UICardBase intent="neutral" variant="subtle" size="sm" :ui="{ body: 'p-4' }">
+              <p class="txt-label text-neutral-text">Un code a été envoyé</p>
               <p class="mt-1 txt-caption text-neutral-text-subtle">
                 cam•••@atelier.fr · valable 10 minutes
               </p>
-            </div>
+            </UICardBase>
             <form class="mt-4" @submit.prevent="verifyCode">
               <UIFormInput
                 id="verification-code"
@@ -326,8 +329,14 @@ function confirmDelete() {
             >
               {{ inviteNotice.message }}
             </p>
-            <div
-              class="mt-5 flex flex-col gap-3 rounded-sm border border-neutral-border-subtle bg-neutral-surface-subtle p-4 sm:flex-row sm:items-center sm:justify-between"
+            <UICardBase
+              class="mt-5"
+              intent="neutral"
+              variant="subtle"
+              size="sm"
+              :ui="{
+                body: 'flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between',
+              }"
             >
               <div class="min-w-0">
                 <p class="txt-caption font-medium">atelier.fr/invite/atelier-7f2a</p>
@@ -343,7 +352,7 @@ function confirmDelete() {
                 @click="linkCopied = !linkCopied"
                 >{{ linkCopied ? 'Lien copié' : 'Copier le lien' }}</UIButton
               >
-            </div>
+            </UICardBase>
           </section>
         </UICardBase>
 

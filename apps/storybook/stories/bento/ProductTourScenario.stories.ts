@@ -48,7 +48,7 @@ export const Default: Story = {
     ).toBeVisible()
 
     // End the play on a closed tour so story/docs canvases don't keep a backdrop open.
-    await userEvent.click(body.getByRole('button', { name: 'close tour' }))
+    await userEvent.click(body.getByRole('button', { name: 'Fermer' }))
     await waitFor(() => {
       expect(body.queryByText('Le filtre restreint la liste sans recharger la page.')).toBeNull()
       expect(body.queryByRole('alertdialog')).toBeNull()

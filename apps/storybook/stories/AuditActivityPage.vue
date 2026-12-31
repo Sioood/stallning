@@ -186,9 +186,11 @@ function clearFilters() {
           </UICardBase>
         </article>
       </section>
-      <section
-        class="overflow-hidden rounded-xs border border-neutral-border bg-neutral-surface"
+      <UICardBase
+        intent="neutral"
+        role="region"
         aria-labelledby="activity-list-title"
+        :ui="{ root: 'overflow-hidden', body: 'p-0' }"
       >
         <div
           class="flex flex-col items-start gap-3 border-b border-neutral-border bg-primary-bg-subtle px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
@@ -252,7 +254,7 @@ function clearFilters() {
           tabindex="0"
           :ui="{ base: 'min-w-[48rem]' }"
         />
-      </section>
+      </UICardBase>
       <UIAlert v-if="notice" class="mt-4" intent="success" :title="notice" />
       <p class="mt-4 mb-0 txt-caption text-neutral-text-subtle">
         Les événements sont conservés pendant 12 mois. Les heures sont affichées selon les

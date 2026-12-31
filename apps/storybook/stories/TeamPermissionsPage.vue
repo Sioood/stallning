@@ -365,18 +365,16 @@ function inviteMember() {
               class="flex flex-col gap-3 border-t border-neutral-border-subtle bg-neutral-surface-subtle px-4 py-4 sm:flex-row sm:items-end sm:px-5"
               @submit.prevent="inviteMember"
             >
-              <label class="flex min-w-0 flex-1 flex-col gap-2 txt-label text-primary-text">
-                Inviter par e-mail
-                <UIFormInput
-                  ref="inviteInput"
-                  v-model="inviteEmail"
-                  name="invite-email"
-                  type="email"
-                  placeholder="nom@entreprise.fr"
-                  aria-required="true"
-                  :ui="{ root: 'min-w-0' }"
-                />
-              </label>
+              <UIFormInput
+                ref="inviteInput"
+                v-model="inviteEmail"
+                label="Inviter par e-mail"
+                name="invite-email"
+                type="email"
+                placeholder="nom@entreprise.fr"
+                aria-required="true"
+                :ui="{ root: 'min-w-0 flex-1' }"
+              />
               <UIButton class="w-full shrink-0 sm:w-auto" type="submit"
                 >Envoyer l’invitation</UIButton
               >

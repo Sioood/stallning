@@ -172,11 +172,13 @@ function updatePaymentMethod() {
         >
           <p class="m-0 txt-overline text-neutral-text-subtle">MOYEN DE PAIEMENT</p>
           <div class="mt-4 flex items-center gap-3">
-            <span
-              class="grid h-10 w-12 shrink-0 place-items-center rounded-xs border border-neutral-border bg-primary-bg txt-caption font-bold text-neutral-text"
+            <UIBadge
+              class="h-10 w-12 shrink-0 justify-center rounded-xs txt-caption font-bold"
+              label="VISA"
+              intent="neutral"
+              variant="subtle"
               aria-hidden="true"
-              >VISA</span
-            >
+            />
             <div class="min-w-0">
               <strong class="block txt-label text-neutral-text">Visa se terminant par 4242</strong
               ><span class="txt-caption text-neutral-text-subtle"
@@ -224,7 +226,7 @@ function updatePaymentMethod() {
             />
           </div>
         </div>
-        <div class="overflow-hidden rounded-xs border border-neutral-border bg-neutral-surface">
+        <UICardBase intent="neutral" :ui="{ root: 'overflow-hidden', body: 'p-0' }">
           <UITable
             :value="invoiceTable"
             caption="Factures récentes"
@@ -234,7 +236,7 @@ function updatePaymentMethod() {
             tabindex="0"
             :ui="{ base: 'min-w-[35rem]' }"
           />
-        </div>
+        </UICardBase>
         <p class="mt-3 mb-0 txt-caption text-neutral-text-subtle">
           Les montants incluent les taxes applicables. Devise : EUR.
         </p>

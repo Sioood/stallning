@@ -6,6 +6,7 @@ import UIBadge from '~ui/app/components/Badge.vue'
 import UIButton from '~ui/app/components/Button.vue'
 import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormInput from '~ui/app/components/Form/Input.vue'
+import UILink from '~ui/app/components/Link.vue'
 
 const quantity = shallowRef(1)
 const email = shallowRef('lea.martin@exemple.fr')
@@ -63,10 +64,14 @@ function placeOrder() {
       <div
         class="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-7 lg:px-12"
       >
-        <a
-          class="inline-flex min-w-0 items-center gap-3 text-neutral-text no-underline"
-          href="#checkout-title"
+        <UILink
+          to="#checkout-title"
+          intent="neutral"
+          variant="ghost"
           aria-label="Northstar, accueil"
+          :ui="{
+            root: 'inline-flex min-w-0 items-center gap-3 text-neutral-text no-underline hover:no-underline',
+          }"
         >
           <span
             class="grid size-9 shrink-0 place-items-center rounded-sm bg-primary-fill txt-label text-primary-on-fill"
@@ -74,7 +79,7 @@ function placeOrder() {
             >N</span
           >
           <span class="truncate txt-label">Northstar</span>
-        </a>
+        </UILink>
         <span class="shrink-0 txt-caption text-neutral-text-subtle"
           >Paiement sécurisé · <span aria-label="étape 2 sur 2">Étape 2/2</span></span
         >
@@ -226,11 +231,12 @@ function placeOrder() {
                 required
               />
             </div>
-            <p
-              class="rounded-sm bg-neutral-surface-subtle px-3 py-2 txt-caption text-neutral-text-subtle"
-            >
-              Paiement de démonstration · aucune transaction réelle ne sera effectuée.
-            </p>
+            <UIAlert
+              intent="info"
+              size="sm"
+              title="Paiement de démonstration"
+              description="Aucune transaction réelle ne sera effectuée."
+            />
           </UICardBase>
 
           <UIAlert
@@ -309,7 +315,7 @@ function placeOrder() {
             <UIFormInput
               id="checkout-promo"
               v-model="promo"
-              class="min-w-0 flex-1"
+              :ui="{ root: 'min-w-0 flex-1' }"
               label="Code promo"
               aria-label="Code promo"
               name="promo"

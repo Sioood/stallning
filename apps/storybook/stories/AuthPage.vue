@@ -8,6 +8,7 @@ import UICardBase from '~ui/app/components/Card/Base.vue'
 import UIFormCheckbox from '~ui/app/components/Form/Checkbox.vue'
 import UIFormInput from '~ui/app/components/Form/Input.vue'
 import UIFormPinInput from '~ui/app/components/Form/PinInput.vue'
+import UILink from '~ui/app/components/Link.vue'
 import UISegmentGroup from '~ui/app/components/SegmentGroup/index.vue'
 
 type AuthMode = 'sign-in' | 'create-account'
@@ -107,14 +108,21 @@ function sendResetLink() {
       class="mx-auto grid min-h-screen w-full max-w-6xl items-center gap-8 px-4 py-8 sm:px-7 lg:grid-cols-[minmax(0,1fr)_minmax(380px,0.9fr)] lg:gap-16 lg:px-12"
     >
       <section class="mx-auto w-full max-w-lg lg:mx-0" aria-label="Présentation de Northstar">
-        <a class="inline-flex items-center gap-3 text-neutral-text no-underline" href="#auth-title">
+        <UILink
+          to="#auth-title"
+          intent="neutral"
+          variant="ghost"
+          :ui="{
+            root: 'inline-flex items-center gap-3 text-neutral-text no-underline hover:no-underline',
+          }"
+        >
           <span
             class="grid size-10 place-items-center rounded-sm bg-primary-fill txt-label text-primary-on-fill"
             aria-hidden="true"
             >N</span
           >
           <span class="txt-label">Northstar</span>
-        </a>
+        </UILink>
         <div class="mt-12 sm:mt-16">
           <UIBadge intent="success" variant="subtle">Espace sécurisé</UIBadge>
           <h1 id="auth-title" class="mt-5 txt-h1 text-neutral-text">
@@ -244,8 +252,8 @@ function sendResetLink() {
             >
             <p class="mt-5 text-center txt-caption text-neutral-text-subtle">
               En continuant, vous acceptez nos
-              <a class="text-primary-text underline underline-offset-2" href="#conditions"
-                >conditions d’utilisation</a
+              <UILink to="#conditions" intent="primary" class="inline-block py-1"
+                >conditions d’utilisation</UILink
               >.
             </p>
           </template>
@@ -284,10 +292,8 @@ function sendResetLink() {
         </UICardBase>
         <p class="mt-5 text-center txt-caption text-neutral-text-subtle">
           Besoin d’aide ?
-          <a
-            class="text-primary-text underline underline-offset-2"
-            href="mailto:aide@northstar.studio"
-            >Contactez notre équipe</a
+          <UILink to="mailto:aide@northstar.studio" intent="primary" class="inline-block py-1"
+            >Contactez notre équipe</UILink
           >
         </p>
       </section>

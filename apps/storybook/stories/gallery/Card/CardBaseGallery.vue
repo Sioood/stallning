@@ -2,8 +2,8 @@
   <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
     <UICardBase intent="neutral">
       <template #header>
-        <UIButton class="-mt-4 -mb-3 -ml-5" size="sm" variant="subtle">Open summary</UIButton>
         <span>01 / DEFAULT PANEL</span>
+        <UIButton class="ml-auto" size="sm" variant="subtle">Open summary</UIButton>
       </template>
 
       <h2 class="txt-h4 mb-2 font-semibold tracking-tight">Card structure</h2>
@@ -26,7 +26,7 @@
         weight.
       </p>
       <div class="flex justify-end">
-        <UIButton class="-mr-4" size="sm" variant="subtle">Review trace</UIButton>
+        <UIButton size="sm" variant="subtle">Review trace</UIButton>
       </div>
     </UICardBase>
 
@@ -40,8 +40,8 @@
       </p>
 
       <template #footer>
-        <UIButton class="-mt-3 -mb-4 -ml-7" size="sm" variant="subtle">Open queue</UIButton>
         <span>READ ONLY / 12:48 UTC</span>
+        <UIButton class="ml-auto" size="sm" variant="subtle">Open queue</UIButton>
       </template>
     </UICardBase>
 
@@ -56,7 +56,7 @@
 
       <template #footer>
         <span>ARCHIVE / RESTORE AVAILABLE</span>
-        <UIButton class="-mt-3 -mr-5 -mb-4 ml-auto" size="sm" variant="subtle">Restore</UIButton>
+        <UIButton class="ml-auto" size="sm" variant="subtle">Restore</UIButton>
       </template>
     </UICardBase>
   </div>

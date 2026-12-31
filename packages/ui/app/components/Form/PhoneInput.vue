@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
 import UIFormInput from '~ui/app/components/Form/Input.vue'
 
 import type { FormControlShellProps } from '~/components/Form/FormControlShell.vue'
@@ -84,6 +86,12 @@ function updateCombined() {
 
 watch([internalCountryCode, internalPhone], updateCombined, { deep: true })
 
+const { t, te } = useI18n()
+const countryLabel = computed(() => {
+  const key = 'phoneInput.country'
+  return te(key) ? t(key) : 'Country'
+})
+
 const arkInputRef = ref<InstanceType<typeof UIFormInput> | null>(null)
 
 const rootProps = computed(() => ({
@@ -120,7 +128,7 @@ defineExpose({
     <template #leading>
       <UIFormSelect
         v-model="internalCountryCode"
-        :aria-label="$t('phoneInput.country')"
+        :aria-label="countryLabel"
         :items
         :intent
         :size

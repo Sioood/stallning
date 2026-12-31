@@ -24,14 +24,15 @@ export const CANVAS = { hue: PAPER_HUE, lightness: 95, sat: 0 } as const satisfi
  *
  * Floors that drive these numbers (see `test/tokens/contrast.test.ts`):
  *   500 → light `text-muted` / placeholders   ≥ 4.5  (WCAG 1.4.3 AA)
- *   600 → light `text-subtle`                 ≥ 4.5, aiming AAA
- *   700 → light `border` / `icon`              ≥ 3.0  (WCAG 1.4.11)
+ *   600 → light `text-subtle` / `border`      ≥ 4.5 / 3.0, aiming AAA
+ *   700 → light `icon`                        ≥ 3.0  (WCAG 1.4.11)
  *   900 → light `text`                        ≥ 7.0  (AAA)
  *   400 → dark `text-muted` / `border`         ≥ 4.5 / 3.0
  *
  * Stops are pitched above their floor so they also clear it against the *raised*
  * surface, not just the canvas. Stop 800 is pitched dark enough to keep the dark
- * theme's three surface tiers (950 page → 900 raised → 800 elevated) distinct.
+ * surface roles distinct (`bg` 900, `bg-subtle` 950, `surface-subtle` 900,
+ * `surface` 800).
  */
 export const LADDER = {
   200: 1.1,

@@ -362,6 +362,29 @@ describe('UIFormSelect', () => {
     expect(wrapper.find('button[data-part="trigger"]').exists()).toBe(true)
   })
 
+  it('marks content aria-busy only while loading or items are null', async () => {
+    const empty = await mountSuspended(UIFormSelect, {
+      props: { items: [], portalled: false },
+    })
+    await empty.find('button[data-part="trigger"]').trigger('click')
+    await flushPromises()
+    expect(empty.get('[data-part="content"]').attributes('aria-busy')).toBeUndefined()
+
+    const loading = await mountSuspended(UIFormSelect, {
+      props: { items: [], loading: true, portalled: false },
+    })
+    await loading.find('button[data-part="trigger"]').trigger('click')
+    await flushPromises()
+    expect(loading.get('[data-part="content"]').attributes('aria-busy')).toBe('true')
+
+    const pending = await mountSuspended(UIFormSelect, {
+      props: { items: null, portalled: false },
+    })
+    await pending.find('button[data-part="trigger"]').trigger('click')
+    await flushPromises()
+    expect(pending.get('[data-part="content"]').attributes('aria-busy')).toBe('true')
+  })
+
   it('renders Select All button when allowSelectAll and multiple are true', async () => {
     const wrapper = await mountSuspended(UIFormSelect, {
       props: {

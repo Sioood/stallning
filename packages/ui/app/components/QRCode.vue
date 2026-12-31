@@ -97,6 +97,11 @@ const resolvedLabel = computed(() => {
   return te('qrCode.label') ? t('qrCode.label') : 'QR code'
 })
 
+const resolvedDownloadLabel = computed(() => {
+  const key = props.downloadLabel
+  return te(key) ? t(key) : key
+})
+
 const isProvider = computed(() => props.value !== undefined)
 
 const rootComponent = computed(() => (isProvider.value ? ArkQrCode.RootProvider : ArkQrCode.Root))
@@ -159,7 +164,7 @@ const downloadTriggerProps = computed(() => ({
     >
       <slot name="downloadTrigger">
         <UIButton :intent="intent === 'blackAndWhite' ? 'primary' : intent" :size>
-          {{ $t(downloadLabel || 'downloadQRCode') }}
+          {{ resolvedDownloadLabel }}
         </UIButton>
       </slot>
     </ArkQrCode.DownloadTrigger>

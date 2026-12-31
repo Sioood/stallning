@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { navigateTo } from '#app'
 import {
   TabsRoot,
   TabsRootProvider,
@@ -88,21 +89,32 @@ const rootProps = computed(() => {
   if (isProvider.value) {
     return pick(props, ['asChild', 'lazyMount', 'unmountOnExit', 'value'] as const)
   }
-  return pick(props, [
-    'asChild',
-    'activationMode',
-    'composite',
-    'defaultValue',
-    'deselectable',
-    'id',
-    'ids',
-    'lazyMount',
-    'loopFocus',
-    'navigate',
-    'orientation',
-    'translations',
-    'unmountOnExit',
-  ] as const)
+  const navigate =
+    props.navigate !== undefined
+      ? props.navigate
+      : props.navigation
+        ? (details: { href: string }) => {
+            if (details.href.startsWith('http')) return
+            void navigateTo(details.href)
+          }
+        : undefined
+  return {
+    ...pick(props, [
+      'asChild',
+      'activationMode',
+      'composite',
+      'defaultValue',
+      'deselectable',
+      'id',
+      'ids',
+      'lazyMount',
+      'loopFocus',
+      'orientation',
+      'translations',
+      'unmountOnExit',
+    ] as const),
+    navigate,
+  }
 })
 
 const arkAttrs = computed(() => splitArkAttrs(attrs))

@@ -144,9 +144,7 @@ const contentAriaLabel = computed(() => {
   return ariaLabel.value ?? resolvedPlaceholder.value
 })
 
-const contentBusy = computed(() =>
-  props.loading || collection.value.size === 0 ? 'true' : undefined,
-)
+const contentBusy = computed(() => (props.loading || props.items === null ? 'true' : undefined))
 
 const hasMaxReached = computed(
   () =>

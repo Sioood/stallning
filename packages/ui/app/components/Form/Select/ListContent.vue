@@ -78,7 +78,7 @@ const groups = computed(() => {
         "
       >
         <Icon name="tabler:checks" :class="iconClass" />
-        {{ $t('select.selectAll') }}
+        {{ $te('select.selectAll') ? $t('select.selectAll') : 'Select all' }}
       </button>
     </UIFormSelectContext>
 

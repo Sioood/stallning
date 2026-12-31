@@ -37,7 +37,10 @@ export interface UITabsSlots extends UITabsRootSlots {
  * Automates rendering of list, triggers (with optional icons), indicator, and content panels
  * from the `options` prop.
  *
- * Set `render-content` to `false` for router-driven navigation (triggers only).
+ * Navigation mode (plain links/buttons with current state, no tab semantics) is
+ * derived: enabled when `renderContent` is `false` and no default slot is rendered.
+ * `UITabs` sets `navigation` itself, so any `navigation` attr passed through falls
+ * through to the root but is overridden by the derived value.
  * Use `trigger-layout="stacked"` for mobile-style icon-above-label triggers.
  *
  * For full control, use `<UITabsRoot>` with `<UITabsList>`, `<UITabsTrigger>`, etc.

@@ -72,7 +72,7 @@ describe('Button', () => {
     expect(classes).toContain('active:motion-safe:scale-97')
   })
 
-  it('drops the pressed scale utility when disabled or non-default', async () => {
+  it('drops the pressed scale utility when disabled or in a non-default state', async () => {
     const wrapper = await mountSuspended(Button, { props: { text: 'Action' } })
     expect(wrapper.get('button').classes()).toContain('active:motion-safe:scale-97')
 

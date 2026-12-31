@@ -56,7 +56,7 @@ describe('Chip', () => {
       for (const [size, { leftPadding, spacing }] of Object.entries(sizes)) {
         const wrapper = await mountSuspended(Chip, {
           props: {
-            actionIcon: action === 'none' ? (null as unknown as 'tabler:x') : undefined,
+            actionIcon: action === 'none' ? null : undefined,
             label: 'X',
             onIconAction: action === 'button',
             size: size as keyof typeof sizes,

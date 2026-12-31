@@ -76,6 +76,8 @@ const tabsApi = useTabsContext() as UseTabsContext | undefined
 const isNavigation = computed(() => chrome?.navigation.value === true)
 const isSelected = computed(() => tabsApi?.value?.value === props.value)
 const triggerId = computed(() => tabsApi?.value?.getTriggerProps({ value: props.value }).id)
+const hasCustomId = computed(() => triggerAttrs.value.id !== undefined)
+const resolvedTriggerId = computed(() => triggerAttrs.value.id ?? triggerId.value)
 
 const isExternalLink = computed(() => {
   if (props.external) return true
@@ -129,10 +131,20 @@ function onNavigationLinkClick(event: MouseEvent) {
     event.preventDefault()
     return
   }
-  tabsApi?.value?.setValue(props.value)
-  if (isExternalLink.value) return
+  if (isExternalLink.value) {
+    tabsApi?.value?.setValue(props.value)
+    return
+  }
   event.preventDefault()
-  void navigateTo(props.to!)
+  if (!tabsApi) {
+    void navigateTo(props.to!)
+    return
+  }
+  const alreadySelected = tabsApi.value.value === props.value
+  tabsApi.value.setValue(props.value)
+  // A value change triggers Ark's `navigateIfNeeded` (single navigation) unless the
+  // trigger id was overridden or the value did not change, in which case navigate here.
+  if (alreadySelected || hasCustomId.value) void navigateTo(props.to!)
 }
 
 function onNavigationButtonClick() {
@@ -144,7 +156,8 @@ function onNavigationButtonClick() {
 <template>
   <a
     v-if="isNavigation && usesLink && isExternalLink"
-    :id="triggerId"
+    v-bind="triggerAttrs"
+    :id="resolvedTriggerId"
     :href="linkHref"
     :target="linkTarget"
     :rel="linkRel"
@@ -162,7 +175,8 @@ function onNavigationButtonClick() {
 
   <a
     v-else-if="isNavigation && usesLink"
-    :id="triggerId"
+    v-bind="triggerAttrs"
+    :id="resolvedTriggerId"
     :href="anchorHref"
     :class="triggerClass"
     data-part="trigger"
@@ -178,7 +192,8 @@ function onNavigationButtonClick() {
 
   <button
     v-else-if="isNavigation"
-    :id="triggerId"
+    v-bind="triggerAttrs"
+    :id="resolvedTriggerId"
     type="button"
     :disabled="isDisabled"
     :class="triggerClass"

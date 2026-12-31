@@ -1,6 +1,6 @@
 import { useTabs } from '@ark-ui/vue/tabs'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, nextTick, ref } from 'vue'
 
 import UITabsContent from '~ui/app/components/Tabs/Content.vue'
@@ -453,6 +453,72 @@ describe('UITabs', () => {
     await expect.poll(() => document.activeElement).toBe(last.element)
     await expect.poll(() => last.attributes('aria-selected')).toBe('true')
     wrapper.unmount()
+  })
+
+  it('forwards fallthrough attrs and consumer click in navigation mode', async () => {
+    const onClick = vi.fn()
+
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'TabsNavigationAttrsTest',
+        components: { UITabsRoot, UITabsTrigger },
+        setup() {
+          return { onClick }
+        },
+        template: `
+          <UITabsRoot :model-value="'a'" :navigation="true">
+            <UITabsTrigger
+              id="custom-alpha"
+              value="a"
+              aria-label="Alpha"
+              data-testid="alpha"
+              title="Alpha tab"
+              @click="onClick"
+            >
+              A
+            </UITabsTrigger>
+          </UITabsRoot>
+        `,
+      }),
+    )
+
+    const trigger = wrapper.get('[data-testid="alpha"]')
+    expect(trigger.element.tagName).toBe('BUTTON')
+    expect(trigger.attributes('id')).toBe('custom-alpha')
+    expect(trigger.attributes('aria-label')).toBe('Alpha')
+    expect(trigger.attributes('title')).toBe('Alpha tab')
+
+    await trigger.trigger('click')
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('forwards fallthrough attrs to navigation anchors', async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'TabsNavigationAnchorAttrsTest',
+        components: { UITabsRoot, UITabsTrigger },
+        template: `
+          <UITabsRoot :model-value="'/'" :navigation="true">
+            <UITabsTrigger
+              value="/"
+              to="/"
+              aria-label="Home"
+              data-testid="home-link"
+              title="Home page"
+            >
+              Home
+            </UITabsTrigger>
+          </UITabsRoot>
+        `,
+      }),
+    )
+
+    const link = wrapper.get('[data-testid="home-link"]')
+    expect(link.element.tagName).toBe('A')
+    expect(link.attributes('href')).toBe('/')
+    expect(link.attributes('aria-label')).toBe('Home')
+    expect(link.attributes('title')).toBe('Home page')
+    expect(link.attributes('id')).toBeTruthy()
   })
 
   it('moves focus on vertical arrows without selecting in manual activation mode', async () => {

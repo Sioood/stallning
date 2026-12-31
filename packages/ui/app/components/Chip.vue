@@ -209,7 +209,8 @@ interface UIChipSlots {
 }
 
 interface ChipProps extends UseComponentIconsProps {
-  actionIcon?: 'tabler:x' | 'tabler:plus'
+  /** Action icon; `null` renders a chip without an action icon. */
+  actionIcon?: 'tabler:x' | 'tabler:plus' | null
   disabled?: boolean
   intent?: ChipCVAProps['intent']
   label?: string

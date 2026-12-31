@@ -1,7 +1,7 @@
 import { useDrawer } from '@ark-ui/vue/drawer'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
-import { defineComponent, nextTick, ref } from 'vue'
+import { defineComponent, ref } from 'vue'
 
 import UIDrawer from '~ui/app/components/Drawer/index.vue'
 
@@ -177,32 +177,40 @@ describe('UIDrawer', () => {
     wrapper.unmount()
   })
 
-  it('updates v-model:open when drawer open state changes', async () => {
+  it('updates v-model:open when opened from the trigger and closed via Escape', async () => {
     const open = ref(false)
+    const updates: boolean[] = []
 
     const Controlled = defineComponent({
       name: 'DrawerVModelOpenTest',
       components: { UIDrawer },
       setup() {
-        return { open }
+        return { open, onUpdate: (value: boolean) => updates.push(value) }
       },
       template: `
-        <UIDrawer v-model:open="open" title="VModel Drawer">
+        <UIDrawer v-model:open="open" title="VModel Drawer" @update:open="onUpdate">
           VModel content
         </UIDrawer>
       `,
     })
 
-    const wrapper = await mountSuspended(Controlled)
-
-    expect(wrapper.exists()).toBe(true)
-
-    open.value = true
-    await nextTick()
-    expect(open.value).toBe(true)
-
-    open.value = false
-    await nextTick()
+    const wrapper = await mountSuspended(Controlled, { attachTo: document.body })
     expect(open.value).toBe(false)
+
+    const trigger = document.querySelector<HTMLButtonElement>('[data-part="trigger"]')
+    expect(trigger).not.toBeNull()
+    trigger!.click()
+    await expect.poll(() => open.value).toBe(true)
+
+    const content = document.querySelector<HTMLElement>('[data-part="content"]')
+    expect(content).not.toBeNull()
+    await expect.poll(() => content?.contains(document.activeElement)).toBe(true)
+
+    content!.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'Escape' }))
+    await expect.poll(() => open.value).toBe(false)
+
+    expect(updates).toContain(true)
+    expect(updates).toContain(false)
+    wrapper.unmount()
   })
 })

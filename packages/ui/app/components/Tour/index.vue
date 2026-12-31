@@ -250,11 +250,14 @@ const props = withDefaults(defineProps<TourProps>(), {
 })
 
 const attrs = useAttrs()
-const { t } = useI18n()
+const { t, te } = useI18n()
 
 const rootProps = computed(() => pick(props, ['lazyMount', 'unmountOnExit']))
 
-const closeLabel = computed(() => props.translations?.close ?? t('close'))
+const closeLabel = computed(() => {
+  if (props.translations?.close !== undefined) return props.translations.close
+  return te('close') ? t('close') : 'Close'
+})
 
 const arkAttrs = computed(() => splitArkAttrs(attrs, ['class', 'asChild']))
 
@@ -320,10 +323,12 @@ const positionerLayerRef = useLayerZIndexRef('modal')
                   :class="cn(tourProgressTextCVA({ intent }), ui?.progressText)"
                 >
                   {{
-                    $t('tour.progressText', {
-                      currentStep: ctx.stepIndex + 1,
-                      totalSteps: ctx.totalSteps,
-                    })
+                    $te('tour.progressText')
+                      ? $t('tour.progressText', {
+                          currentStep: ctx.stepIndex + 1,
+                          totalSteps: ctx.totalSteps,
+                        })
+                      : `${ctx.stepIndex + 1} / ${ctx.totalSteps}`
                   }}
                 </ArkTour.ProgressText>
               </slot>

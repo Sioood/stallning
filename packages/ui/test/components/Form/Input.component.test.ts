@@ -19,6 +19,60 @@ describe('UIFormInput', () => {
     expect(wrapper.text()).toContain('Name')
   })
 
+  it('associates the label with the input via for/id', async () => {
+    const wrapper = await mountSuspended(Input, {
+      props: {
+        id: 'contact-email',
+        label: 'Email',
+        name: 'email',
+      },
+    })
+
+    const label = wrapper.find('label')
+    const input = wrapper.find('input')
+    expect(label.exists()).toBe(true)
+    expect(label.attributes('for')).toBe('contact-email')
+    expect(input.attributes('id')).toBe('contact-email')
+  })
+
+  it('associates the label without an explicit id', async () => {
+    const wrapper = await mountSuspended(Input, {
+      props: {
+        label: 'Name',
+        name: 'name',
+      },
+    })
+
+    const label = wrapper.find('label')
+    const input = wrapper.find('input')
+    const inputId = input.attributes('id')
+    expect(inputId).toBeTruthy()
+    expect(label.attributes('for')).toBe(inputId)
+  })
+
+  it('forwards ids and wires helper text and error through aria-describedby', async () => {
+    const wrapper = await mountSuspended(Input, {
+      attachTo: document.body,
+      props: {
+        error: 'Required',
+        helperText: 'Use your work email',
+        id: 'contact-email',
+        ids: { helperText: 'email-help', label: 'email-label' },
+        invalid: true,
+        label: 'Email',
+      },
+    })
+    await wrapper.vm.$nextTick()
+    await wrapper.vm.$nextTick()
+
+    const input = wrapper.find('input')
+    expect(wrapper.find('label').attributes('id')).toBe('email-label')
+    expect(wrapper.find('#email-help').exists()).toBe(true)
+    const describedBy = input.attributes('aria-describedby') ?? ''
+    expect(describedBy).toContain('email-help')
+    expect(describedBy).toContain('field::contact-email::error-text')
+  })
+
   it('toggles password field visibility', async () => {
     const wrapper = await mountSuspended(Input, {
       props: {

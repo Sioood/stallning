@@ -80,15 +80,33 @@ describe('UIFormTextarea', () => {
     expect(wrapper.text()).toContain('This field is required')
   })
 
-  it('renders with autoresize', async () => {
+  it('associates the label with the textarea via for/id', async () => {
     const wrapper = await mountSuspended(Textarea, {
       props: {
-        autoresize: true,
-        label: 'Autoresize',
+        id: 'bio-field',
+        label: 'Bio',
+        name: 'bio',
       },
     })
 
-    expect(wrapper.find('textarea').exists()).toBe(true)
+    const label = wrapper.find('label')
+    const textarea = wrapper.find('textarea')
+    expect(label.exists()).toBe(true)
+    expect(label.attributes('for')).toBe('bio-field')
+    expect(textarea.attributes('id')).toBe('bio-field')
+  })
+
+  it('forwards rows and drops the removed autoresize prop', async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        components: { Textarea },
+        template: '<Textarea label="Bio" :rows="6" />',
+      }),
+    )
+
+    const textarea = wrapper.find('textarea')
+    expect(textarea.attributes('rows')).toBe('6')
+    expect(textarea.attributes('autoresize')).toBeUndefined()
   })
 
   it('renders with leading icon span', async () => {

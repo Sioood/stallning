@@ -17,8 +17,9 @@ Storybook is the single design-system showcase/reference (`pnpm storybook` or `p
 - `UIAlert`: `type` and `intent` accept `neutral | info | success | warning | error`; `type` drives the semantic icon and intent; `title` is required.
 - `UISwitch`: use `v-model` (`modelValue`), not `v-model:checked`.
 - Form labels and accessible names:
-  - `UIFormInput`: `label` alone works via Ark Field; `id`/`ids` are accepted props but not forwarded to the Ark field/input (silently ignored — do not rely on them for association); use `label`, `aria-label`, or a wrapping `<label>` to name the control.
-  - `UIFormSearchInput`: `label` works (forwarded to `UIFormInput`); `aria-label`/`id` attrs are dropped (`inheritAttrs: false` without `$attrs` bind) — use `label` or a wrapping `<label>`.
+  - `UIFormInput`: `label` renders a real `<label for>` via Ark Field; `id`/`ids` are forwarded (explicit `id` sets both the input id and label `for`, otherwise Ark generates a matching id). Fallthrough attrs (`aria-*`, `data-*`) bind to the input.
+  - `UIFormTextarea`: same label and `id`/`ids` association as `UIFormInput`; `rows` forwards to the `<textarea>` (there is no `autoresize` prop).
+  - `UIFormSearchInput`: `label` works (forwarded to `UIFormInput`); fallthrough attrs (`aria-label`, `id`, `class`, `data-*`, listeners) bind to the `role="searchbox"` input.
   - `UIFormSelect`: visible `label` renders a `<label>` that names the Ark trigger (label `for` targets the trigger id); `aria-label`/`aria-labelledby` on the component forward to the trigger. When rendering an external label, pass `ids.label` (plus an element with that id) or rely on `<label for>` matching the trigger id; without a label the placeholder/value text names the trigger. Options render in a listbox inside the content dialog; clear trigger target is 24px.
   - Grouped `UIFormControlShell` fields: one visible label cannot name multiple grouped controls; name each control explicitly.
 - `UIProgress` / `UIProgressCircular`: `label` is visible text only (i18n keys resolve) and no `aria-labelledby` links it to the progressbar; the progressbar accessible name/value string comes from `translations.value` (Ark defaults format the value) — pass `:translations="{ value: () => '…' }"` to name it.

@@ -20,6 +20,7 @@ const frameworks: TagsInputComboboxItem[] = [
 
 const providerApi = useTagsInput({
   defaultValue: ['react', 'vue'],
+  ids: { input: 'provider-tags-input' },
   max: 5,
 })
 
@@ -96,7 +97,12 @@ const providerTagsInputApi = providerCombobox.tagsInput.value
       <h3 class="text-lg font-bold">RootProvider mode</h3>
       <UIButton size="sm" @click="providerApi.addValue('solid')">Add Solid externally</UIButton>
       <UIFormTagsInputRoot :value="providerApi" intent="primary" size="md">
-        <UIFormControlShell label="Provider tags" intent="primary" size="md">
+        <UIFormControlShell
+          id="provider-tags-input"
+          label="Provider tags"
+          intent="primary"
+          size="md"
+        >
           <UIFormTagsInputControl class="min-w-0 flex-1 border-0 bg-transparent p-0 shadow-none">
             <UIFormTagsInputItems intent="primary" size="md" />
             <UIFormTagsInputFieldInput placeholder="Provider mode…" />
@@ -110,7 +116,12 @@ const providerTagsInputApi = providerCombobox.tagsInput.value
       <h3 class="text-lg font-bold">Compound combobox (useFormTagsInputCombobox)</h3>
       <UIFormComboboxRoot :value="providerComboboxApi" intent="primary">
         <UIFormTagsInputRoot :value="providerTagsInputApi" intent="primary" size="md">
-          <UIFormControlShell label="Compound" intent="primary" size="md">
+          <UIFormControlShell
+            :id="providerCombobox.sharedIds.input"
+            label="Compound"
+            intent="primary"
+            size="md"
+          >
             <UIFormTagsInputControl class="min-w-0 flex-1 border-0 bg-transparent p-0 shadow-none">
               <UIFormTagsInputItems intent="primary" size="md" />
               <UIFormTagsInputComboboxInput placeholder="Compound mode…" />

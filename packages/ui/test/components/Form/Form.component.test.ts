@@ -41,6 +41,15 @@ describe('UIForm', () => {
     expect(wrapper.text().toLowerCase()).toMatch(/string|min|caract|character/)
   })
 
+  it('associates schema field labels with their controls', async () => {
+    const wrapper = await mountSuspended(Form, { props: baseProps })
+
+    const label = wrapper.get('label')
+    const input = wrapper.get('input')
+    expect(label.text()).toContain('Name')
+    expect(label.attributes('for')).toBe(input.attributes('id'))
+  })
+
   it('renders multiple fields in a row layout', async () => {
     const schema = z.object({ first: z.string(), last: z.string() })
     const wrapper = await mountSuspended(Form, {

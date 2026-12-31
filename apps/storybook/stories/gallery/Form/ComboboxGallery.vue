@@ -33,6 +33,7 @@ const providerCollection = useListCollection({
 
 const providerApi = useCombobox({
   collection: providerCollection.collection.value,
+  ids: { input: 'provider-combobox-input' },
   onInputValueChange(details) {
     providerCollection.filter(details.inputValue)
   },
@@ -130,7 +131,12 @@ async function loadAsyncItems() {
         Select React externally
       </UIButton>
       <UIFormComboboxRoot :value="providerApi" intent="primary">
-        <UIFormControlShell label="Provider mode" intent="primary" size="md">
+        <UIFormControlShell
+          id="provider-combobox-input"
+          label="Provider mode"
+          intent="primary"
+          size="md"
+        >
           <UIFormComboboxControl class="min-w-0 flex-1 border-0 bg-transparent p-0 shadow-none">
             <UIFormComboboxInput placeholder="Provider combobox…" />
           </UIFormComboboxControl>

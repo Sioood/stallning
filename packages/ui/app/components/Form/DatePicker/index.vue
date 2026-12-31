@@ -86,15 +86,30 @@ const props = withDefaults(defineProps<DatePickerProps>(), {
 
 const inputCount = computed(() => (props.selectionMode === 'range' ? 2 : 1))
 
+const isProvider = computed(() => props.value !== undefined)
+const rendersInput = computed(() => !(props.selectionMode === 'multiple' && props.showSelectedTags))
+
+const generatedId = useId()
+const fieldId = computed(() => props.ids?.input?.(0) ?? generatedId)
+const resolvedIds = computed(() => ({
+  ...props.ids,
+  input: (index: number) =>
+    props.ids?.input?.(index) ??
+    (index === 0 ? fieldId.value : `datepicker:${generatedId}:input:${index}`),
+}))
+
 const hasValue = computed(() => (modelValue.value?.length ?? 0) > 0)
 
 const shellProps = computed<FormControlShellProps>(() => ({
   disabled: props.disabled,
   error: props.error,
   helperText: props.helperText,
+  id: fieldId.value,
   intent: props.intent,
   invalid: props.invalid || String(props.error ?? '').length > 0,
   label: props.label,
+  // Provider mode owns the machine ids; the selected-tags layout renders no input to label.
+  labelAssociatesControl: !isProvider.value && rendersInput.value,
   readOnly: props.readOnly,
   required: props.required,
   size: props.size,
@@ -127,7 +142,7 @@ const rootPassthrough = computed(() => {
 
 <template>
   <UIFormDatePickerRoot
-    v-bind="{ ...rootPassthrough, ...attrs }"
+    v-bind="{ ...rootPassthrough, ...attrs, ids: resolvedIds }"
     v-model="modelValue"
     v-model:open="open"
     v-model:focused-value="focusedValue"

@@ -172,7 +172,6 @@ const fields: SchemaFieldsMap<FormValues> = {
   bio: {
     as: UIFormTextarea,
     props: {
-      autoresize: true,
       label: 'Bio',
       placeholder: 'Tell us about yourself…',
     },

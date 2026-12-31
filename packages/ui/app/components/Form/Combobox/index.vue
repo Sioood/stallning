@@ -135,6 +135,15 @@ const collection = computed(() => {
 
 const isProvider = computed(() => props.value !== undefined)
 
+const generatedId = useId()
+const fieldId = computed(() => props.ids?.input ?? generatedId)
+const fieldLabelId = computed(() => props.ids?.label ?? `field::${fieldId.value}::label`)
+const resolvedIds = computed(() => ({
+  ...props.ids,
+  input: fieldId.value,
+  label: fieldLabelId.value,
+}))
+
 const hasValue = computed(() => coalescedValue.value.length > 0)
 
 const resolvedCloseOnSelect = computed(() => {
@@ -151,9 +160,13 @@ const shellProps = computed<FormControlShellProps>(() => ({
   disabled: props.disabled,
   error: props.error,
   helperText: props.helperText,
+  id: fieldId.value,
+  ids: { label: fieldLabelId.value },
   intent: props.intent,
   invalid: props.invalid || String(props.error ?? '').length > 0,
   label: props.label,
+  // Provider mode uses an externally-owned combobox machine whose input id is unknown here.
+  labelAssociatesControl: !isProvider.value,
   readOnly: props.readOnly,
   required: props.required,
   size: props.size,
@@ -236,7 +249,7 @@ function handleInputKeydown(event: KeyboardEvent) {
 
 <template>
   <UIFormComboboxRoot
-    v-bind="{ ...rootPassthrough, ...attrs }"
+    v-bind="{ ...rootPassthrough, ...attrs, ids: resolvedIds }"
     v-model="modelValue"
     v-model:open="open"
     v-model:input-value="inputValue"

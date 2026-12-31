@@ -23,9 +23,7 @@ defineOptions({ inheritAttrs: false })
 interface TextareaProps extends Omit<FormControlShellProps, 'ui'>, ArkFieldTextareaBaseProps {
   name?: string
   placeholder?: string
-  /** When true, the textarea auto-grows to fit content. @default false */
-  autoresize?: boolean
-  /** Minimum number of rows when autoresize is enabled. */
+  /** Number of visible text rows. */
   rows?: number
   ui?: Partial<UIInputSlots>
 }
@@ -38,6 +36,8 @@ const modelValue = defineModel<string>({ default: '' })
 
 const props = withDefaults(defineProps<TextareaProps>(), {
   intent: 'primary',
+  label: undefined,
+  labelAssociatesControl: true,
   mode: 'leadingAndTrailing',
   name: undefined,
   placeholder: '',
@@ -53,9 +53,12 @@ const shellProps = computed<FormControlShellProps>(() => ({
     'error',
     'helperText',
     'icon',
+    'id',
+    'ids',
     'infoIcon',
     'intent',
     'label',
+    'labelAssociatesControl',
     'leading',
     'leadingIcon',
     'loadingIcon',
@@ -82,14 +85,7 @@ const textareaFallthroughAttrs = computed(() => {
 })
 
 const textareaProps = computed(() => ({
-  ...pick(props, [
-    'name',
-    'placeholder',
-    'disabled',
-    'readOnly',
-    'required',
-    'autoresize',
-  ] as const),
+  ...pick(props, ['name', 'placeholder', 'disabled', 'readOnly', 'required'] as const),
   invalid: props.invalid || String(props.error ?? '').length > 0,
   rows: props.rows,
 }))

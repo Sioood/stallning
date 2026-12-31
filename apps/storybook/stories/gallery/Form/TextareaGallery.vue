@@ -5,10 +5,8 @@ const basicValue = ref<string>('')
 // ── Controlled (v-model) ───────────────────────────────────────────────────
 const controlledValue = ref<string>('This is a controlled textarea.\nIt supports multiple lines.')
 
-// ── Autoresize ─────────────────────────────────────────────────────────────
-const autoresizeValue = ref<string>(
-  'This textarea will automatically grow as you type more content.\nTry adding more lines…',
-)
+// ── Rows ───────────────────────────────────────────────────────────────────
+const rowsValue = ref<string>('')
 
 // ── Max length ─────────────────────────────────────────────────────────────
 const maxLengthValue = ref<string>('')
@@ -51,21 +49,11 @@ function logEvent(name: string, details?: unknown): void {
       </div>
     </section>
 
-    <!-- Autoresize -->
+    <!-- Rows -->
     <section class="flex flex-col gap-3">
-      <h2 class="text-lg font-semibold">Autoresize</h2>
-      <UIFormTextarea
-        v-model="autoresizeValue"
-        label="Autoresize"
-        autoresize
-        placeholder="This textarea grows as you type…"
-      />
-      <UIFormTextarea
-        label="Autoresize with rows=2"
-        autoresize
-        :rows="2"
-        placeholder="Starts at 2 rows, then grows…"
-      />
+      <h2 class="text-lg font-semibold">Rows</h2>
+      <UIFormTextarea v-model="rowsValue" label="Two rows" :rows="2" placeholder="rows=2" />
+      <UIFormTextarea label="Six rows" :rows="6" placeholder="rows=6" />
     </section>
 
     <!-- Max length -->
@@ -81,7 +69,6 @@ function logEvent(name: string, details?: unknown): void {
         placeholder="Write a short bio (max 140 chars)…"
         maxlength="140"
         helper-text="Max 140 characters"
-        autoresize
         :rows="2"
       />
       <p class="txt-caption text-neutral-text-subtle">

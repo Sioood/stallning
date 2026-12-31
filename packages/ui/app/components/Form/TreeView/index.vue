@@ -73,6 +73,8 @@ const shellProps = computed<FormControlShellProps>(() => ({
   intent: props.intent,
   invalid: props.invalid || String(props.error ?? '').length > 0,
   label: props.label,
+  // The tree is a group of checkbox nodes; the tree label names the group, not one control.
+  labelAssociatesControl: false,
   readOnly: props.readOnly,
   required: props.required,
   size: props.size,

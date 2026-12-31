@@ -320,6 +320,61 @@ describe('UIFormDatePicker (assembled)', () => {
     )
   })
 
+  it('associates the label with the first date input', async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'LabelHarness',
+        setup() {
+          return () => h(UIFormDatePicker, { label: 'Date', selectionMode: 'range' })
+        },
+      }),
+    )
+
+    const inputs = wrapper.findAll('input[data-part="input"]')
+    const label = wrapper.get('label')
+    expect(label.attributes('for')).toBe(inputs[0]?.attributes('id'))
+
+    for (const candidate of wrapper.findAll('label[for]')) {
+      const target = candidate.attributes('for')
+      expect(target && wrapper.find(`#${target}`).exists()).toBe(true)
+    }
+  })
+
+  it('renders a non-labelling label in provider mode', async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'ProviderLabelHarness',
+        setup() {
+          const api = useDatePicker({ defaultValue: [parseDate('2025-05-01')] })
+          return () => h(UIFormDatePicker, { label: 'External API', value: api.value })
+        },
+      }),
+    )
+
+    expect(wrapper.find('label').exists()).toBe(false)
+    expect(wrapper.text()).toContain('External API')
+  })
+
+  it('does not emit a dangling label when selected dates replace the input', async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'SelectedTagsLabelHarness',
+        setup() {
+          return () =>
+            h(UIFormDatePicker, {
+              label: 'Dates',
+              selectionMode: 'multiple',
+              showSelectedTags: true,
+            })
+        },
+      }),
+    )
+
+    expect(wrapper.find('label[for]').exists()).toBe(false)
+    expect(wrapper.find('label').exists()).toBe(false)
+    expect(wrapper.text()).toContain('Dates')
+  })
+
   it('clears the value when the clear trigger is clicked', async () => {
     const model = ref<DateValue[]>([parseDate('2025-05-01')])
 

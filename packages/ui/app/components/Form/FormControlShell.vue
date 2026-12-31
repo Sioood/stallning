@@ -37,6 +37,7 @@ const props = withDefaults(defineProps<FormControlShellProps>(), {
   infoIcon: undefined,
   intent: 'primary',
   label: undefined,
+  labelAssociatesControl: true,
   leading: false,
   leadingIcon: undefined,
   loadingIcon: undefined,

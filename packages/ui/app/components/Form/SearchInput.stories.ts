@@ -7,6 +7,7 @@ import type { Meta, StoryObj } from '@storybook/vue3'
 const meta = {
   args: {
     debounce: 200,
+    label: 'Search',
     placeholder: 'Rechercher…',
   },
   component: SearchInput,
@@ -67,7 +68,7 @@ export const Sizes: Story = {
       <div class="flex w-full max-w-sm min-w-0 flex-col gap-4 p-4">
         <div v-for="size in sizes" :key="size" class="flex flex-col gap-1.5">
           <span class="txt-mono-caption text-neutral-text-muted">{{ size }}</span>
-          <SearchInput :size="size" placeholder="Rechercher…" />
+          <SearchInput :size="size" :aria-label="'Search (' + size + ')'" placeholder="Rechercher…" />
         </div>
       </div>
     `,

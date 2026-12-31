@@ -32,6 +32,59 @@ describe('UIFormCombobox', () => {
     expect(wrapper.find('input[data-part="input"]').attributes('placeholder')).toBe('Search…')
   })
 
+  it('associates the label with the combobox input', async () => {
+    const wrapper = await mountSuspended(UIFormCombobox, {
+      props: {
+        items,
+        label: 'Framework',
+        portalled: false,
+      },
+    })
+
+    const label = wrapper.get('label')
+    const input = wrapper.get('input[data-part="input"]')
+    expect(label.attributes('for')).toBe(input.attributes('id'))
+
+    for (const candidate of wrapper.findAll('label[for]')) {
+      const target = candidate.attributes('for')
+      expect(target && wrapper.find(`#${target}`).exists()).toBe(true)
+    }
+  })
+
+  it('honors custom ids for label association', async () => {
+    const wrapper = await mountSuspended(UIFormCombobox, {
+      props: {
+        ids: { input: 'custom-combobox-input', label: 'custom-combobox-label' },
+        items,
+        label: 'Framework',
+        portalled: false,
+      },
+    })
+
+    const label = wrapper.get('label')
+    const input = wrapper.get('input[data-part="input"]')
+    expect(label.attributes('id')).toBe('custom-combobox-label')
+    expect(label.attributes('for')).toBe('custom-combobox-input')
+    expect(input.attributes('id')).toBe('custom-combobox-input')
+  })
+
+  it('renders a non-labelling label in provider mode', async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'ProviderHarness',
+        setup() {
+          const collection = useListCollection({ initialItems: items })
+          const api = useCombobox({ collection: collection.collection.value })
+          return () =>
+            h(UIFormCombobox, { items, label: 'Framework', portalled: false, value: api.value })
+        },
+      }),
+    )
+
+    expect(wrapper.find('label').exists()).toBe(false)
+    expect(wrapper.text()).toContain('Framework')
+  })
+
   it('renders options inside a listbox by default', async () => {
     const wrapper = await mountSuspended(UIFormCombobox, {
       props: {

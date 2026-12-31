@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import type { TagsInputRootBaseProps, TagsInputRootProviderBaseProps } from '@ark-ui/vue/tags-input'
+import type {
+  TagsInputRootBaseProps,
+  TagsInputRootProviderBaseProps,
+  UseTagsInputReturn,
+} from '@ark-ui/vue/tags-input'
 import type { ComboboxItem } from '~/utils/Components/Form/Combobox/context'
 import type {
   TagsInputIntent,
@@ -17,6 +21,8 @@ export interface TagsInputProps
     Omit<TagsInputRootProviderBaseProps, 'value'> {
   /** When set (including `null` for async), enables combobox autocomplete mode. */
   items?: ComboboxItem[] | null
+  /** Pass the return value of `useTagsInput()` to enable RootProvider mode. */
+  value?: UseTagsInputReturn
   label?: string
   helperText?: string
   error?: string
@@ -59,6 +65,16 @@ const props = withDefaults(defineProps<TagsInputProps>(), {
 
 const comboboxMode = computed(() => props.items !== undefined)
 
+const isProvider = computed(() => props.value !== undefined)
+const generatedId = useId()
+const fieldId = computed(() => props.ids?.input ?? generatedId)
+const fieldLabelId = computed(() => props.ids?.label ?? `field::${fieldId.value}::label`)
+const resolvedIds = computed(() => ({
+  ...props.ids,
+  input: fieldId.value,
+  label: fieldLabelId.value,
+}))
+
 const attrs = useAttrs()
 
 const hasTags = computed(() => modelValue.value.length > 0)
@@ -67,9 +83,13 @@ const shellProps = computed(() => ({
   disabled: props.disabled,
   error: props.error,
   helperText: props.helperText,
+  id: fieldId.value,
+  ids: { label: fieldLabelId.value },
   intent: props.intent,
   invalid: props.invalid || String(props.error ?? '').length > 0,
   label: props.label,
+  // Provider mode uses an externally-owned tags-input machine whose input id is unknown here.
+  labelAssociatesControl: !isProvider.value,
   readOnly: props.readOnly,
   required: props.required,
   size: props.size,
@@ -108,7 +128,7 @@ const rootPassthrough = computed(() => {
 
   <UIFormTagsInputRoot
     v-else
-    v-bind="{ ...rootPassthrough, ...attrs }"
+    v-bind="{ ...rootPassthrough, ...attrs, ids: resolvedIds }"
     v-model="modelValue"
     v-model:input-value="inputValue"
     :intent

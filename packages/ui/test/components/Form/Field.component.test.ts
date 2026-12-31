@@ -63,4 +63,36 @@ describe('UIFormField', () => {
     expect(helperIdx).toBeLessThan(groupIdx)
     expect(groupIdx).toBeLessThan(errIdx)
   })
+
+  it('renders a real label associated with an explicit control id', async () => {
+    const wrapper = await mountSuspended(Field, {
+      props: {
+        id: 'contact-email',
+        label: 'Email',
+      },
+      slots: {
+        default: '<input id="contact-email" />',
+      },
+    })
+
+    const label = wrapper.find('label')
+    expect(label.exists()).toBe(true)
+    expect(label.attributes('for')).toBe('contact-email')
+  })
+
+  it('renders a non-labelling div when labelAssociatesControl is false', async () => {
+    const wrapper = await mountSuspended(Field, {
+      props: {
+        label: 'Group label',
+        labelAssociatesControl: false,
+      },
+      slots: {
+        default: '<input />',
+      },
+    })
+
+    expect(wrapper.find('label').exists()).toBe(false)
+    expect(wrapper.find('[for]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('Group label')
+  })
 })

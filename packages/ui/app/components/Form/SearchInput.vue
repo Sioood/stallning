@@ -104,6 +104,7 @@ defineExpose<UIFormSearchInputExpose>({
 <template>
   <div :class="cn('min-w-0 flex-1', props.ui?.root)">
     <UIFormInput
+      v-bind="$attrs"
       v-model="inputValue"
       type="text"
       role="searchbox"

@@ -6,7 +6,7 @@ const externalCollapsible = useCollapsible({ defaultOpen: false })
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-2xl flex-col gap-12 p-6">
+  <div class="mx-auto flex w-full max-w-2xl min-w-0 flex-col gap-12 p-4 sm:p-6">
     <!-- Basic usage -->
     <section class="flex flex-col gap-4">
       <h3 class="text-xl font-bold">Basic (Root mode)</h3>
@@ -41,7 +41,9 @@ const externalCollapsible = useCollapsible({ defaultOpen: false })
         heading="Controlled Collapsible"
         @open-change="(d: CollapsibleOpenChangeDetails) => console.log('openChange', d)"
       >
-        This panel is controlled from outside via <code>v-model</code>.
+        <span class="break-words">
+          This panel is controlled from outside via <code class="break-words">v-model</code>.
+        </span>
       </UICollapsible>
     </section>
 
@@ -69,9 +71,9 @@ const externalCollapsible = useCollapsible({ defaultOpen: false })
     <!-- RootProvider mode -->
     <section class="flex flex-col gap-4">
       <h3 class="text-xl font-bold">RootProvider mode (external API)</h3>
-      <p class="text-sm text-neutral-text-subtle">
-        Created via <code>useCollapsible()</code> — call
-        <code>externalCollapsible.value.setOpen()</code> from outside.
+      <p class="min-w-0 text-sm break-words text-neutral-text-subtle">
+        Created via <code class="break-words">useCollapsible()</code> — call
+        <code class="break-words">externalCollapsible.value.setOpen()</code> from outside.
       </p>
       <div class="flex gap-2">
         <UIButton size="sm" variant="subtle" @click="externalCollapsible.setOpen(true)">
@@ -86,7 +88,10 @@ const externalCollapsible = useCollapsible({ defaultOpen: false })
         heading="Externally Controlled"
         @open-change="(d: CollapsibleOpenChangeDetails) => console.log('openChange', d)"
       >
-        This panel is controlled entirely by <code>useCollapsible()</code>.
+        <span class="break-words">
+          This panel is controlled entirely by
+          <code class="break-words">useCollapsible()</code>.
+        </span>
       </UICollapsible>
     </section>
   </div>

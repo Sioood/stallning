@@ -291,21 +291,25 @@ const stopLabels = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as con
         </p>
       </div>
       <div class="flex flex-col gap-1.5">
-        <div v-for="scale in scales" :key="scale.label" class="flex items-center gap-3">
-          <span class="txt-mono-caption w-20 shrink-0 text-neutral-text-muted">
+        <div
+          v-for="scale in scales"
+          :key="scale.label"
+          class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3"
+        >
+          <span class="txt-mono-caption w-full shrink-0 text-neutral-text-muted sm:w-20">
             {{ scale.label }}
           </span>
-          <div class="flex flex-1 overflow-hidden border border-neutral-border-subtle">
+          <div class="flex min-w-0 flex-1 overflow-hidden border border-neutral-border-subtle">
             <div v-for="token in scale.stops" :key="token" class="h-8 flex-1" :class="token" />
           </div>
         </div>
-        <div class="mt-1 flex items-center gap-3">
-          <span class="w-20 shrink-0" />
-          <div class="flex flex-1">
+        <div class="mt-1 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+          <span class="hidden w-20 shrink-0 sm:block" />
+          <div class="flex min-w-0 flex-1">
             <span
               v-for="stop in stopLabels"
               :key="stop"
-              class="txt-mono-small flex-1 text-center text-neutral-text-muted"
+              class="txt-mono-small min-w-0 flex-1 text-center text-neutral-text-muted"
             >
               {{ stop }}
             </span>

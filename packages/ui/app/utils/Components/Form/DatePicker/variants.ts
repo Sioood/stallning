@@ -85,11 +85,11 @@ export const datePickerPositionerCVA = cva('origin-(--transform-origin)')
 
 export const datePickerContentCVA = cva(
   [
-    'flex flex-col gap-3 border p-3 shadow-md outline-none',
+    'flex flex-col gap-3 border p-2 shadow-md outline-none sm:p-3',
     'data-[state=closed]:animate-out data-[state=open]:animate-in',
     'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
     'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
-    'max-w-[calc(100vw-2rem)] min-w-[17.5rem]',
+    'max-w-[calc(100vw-2rem)] min-w-0 sm:min-w-[19.5rem]',
   ],
   {
     variants: {
@@ -107,7 +107,7 @@ export const datePickerContentCVA = cva(
   },
 )
 
-export const datePickerViewCVA = cva('flex flex-col gap-3 data-[hidden]:hidden')
+export const datePickerViewCVA = cva('flex min-w-0 flex-col gap-3 data-[hidden]:hidden')
 
 export const datePickerViewControlCVA = cva('flex min-h-8 items-stretch justify-between gap-2')
 
@@ -123,7 +123,7 @@ export const datePickerRangeTextCVA = cva('txt-label font-semibold', {
 })
 
 export const datePickerSelectCVA = cva(
-  'txt-caption h-8 border bg-transparent px-2 outline-none focus-visible:focus-ring',
+  'txt-caption h-8 min-w-0 border bg-transparent px-2 outline-none focus-visible:focus-ring',
   {
     variants: {
       intent: {
@@ -136,10 +136,10 @@ export const datePickerSelectCVA = cva(
   },
 )
 
-export const datePickerTableCVA = cva('w-full border-collapse border-spacing-0')
+export const datePickerTableCVA = cva('w-full min-w-0 border-collapse border-spacing-0')
 
 export const datePickerTableHeaderCVA = cva(
-  'txt-caption px-0 py-2 text-center font-medium tracking-wide uppercase',
+  'txt-caption min-w-0 px-0 py-2 text-center font-medium tracking-wide uppercase',
   {
     variants: {
       intent: {
@@ -152,7 +152,7 @@ export const datePickerTableHeaderCVA = cva(
   },
 )
 
-export const datePickerTableCellCVA = cva('p-0 text-center')
+export const datePickerTableCellCVA = cva('min-w-0 p-0 text-center')
 
 const dayCellIntentClasses = {
   accent:
@@ -166,7 +166,7 @@ const dayCellIntentClasses = {
 } satisfies Record<DatePickerIntent, string>
 
 export const datePickerDayCellTriggerCVA = cva(
-  'txt-label inline-flex size-10 cursor-pointer items-center justify-center border-0 bg-transparent outline-none select-none focus-visible:focus-ring data-[focus]:focus-ring',
+  'txt-label inline-flex aspect-square min-h-8 w-full max-w-10 cursor-pointer items-center justify-center border-0 bg-transparent outline-none select-none focus-visible:focus-ring data-[focus]:focus-ring',
   {
     variants: {
       intent: dayCellIntentClasses,
@@ -193,7 +193,7 @@ export const datePickerYearCellTriggerCVA = cva(
 )
 
 export const datePickerWeekNumberHeaderCellCVA = cva(
-  'txt-caption w-8 px-0 py-2 text-center font-medium tracking-wide uppercase',
+  'txt-caption w-6 px-0 py-2 text-center font-medium tracking-wide uppercase sm:w-8',
   {
     variants: {
       intent: {
@@ -206,7 +206,7 @@ export const datePickerWeekNumberHeaderCellCVA = cva(
   },
 )
 
-export const datePickerWeekNumberCellCVA = cva('txt-caption w-8 p-0 text-center', {
+export const datePickerWeekNumberCellCVA = cva('txt-caption w-6 p-0 text-center sm:w-8', {
   variants: {
     intent: {
       accent: 'bg-accent-fill-subtle text-accent-text-subtle',
@@ -279,4 +279,6 @@ export const datePickerIconSizeCVA = cva('shrink-0', {
   },
 })
 
-export const datePickerMultipleMonthsCVA = cva('flex gap-4')
+export const datePickerMultipleMonthsCVA = cva(
+  'flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start',
+)

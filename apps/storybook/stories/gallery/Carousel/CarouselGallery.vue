@@ -6,12 +6,64 @@ import {
   type CarouselPageChangeDetails,
 } from '@ark-ui/vue/carousel'
 
+interface SlidePalette {
+  accent: string
+  bottom: string
+  label: string
+  top: string
+}
+
+function slideBackground({ accent, bottom, label, top }: SlidePalette) {
+  const svg = [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">',
+    `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>`,
+    '<rect width="800" height="480" fill="url(#sky)"/>',
+    `<circle cx="610" cy="130" r="56" fill="${accent}"/>`,
+    `<path d="M0 372 L150 262 L296 338 L470 196 L640 326 L800 246 L800 480 L0 480 Z" fill="${bottom}" opacity="0.72"/>`,
+    `<path d="M0 420 L190 342 L340 394 L540 300 L720 378 L800 346 L800 480 L0 480 Z" fill="${top}" opacity="0.35"/>`,
+    `<text x="40" y="64" font-family="system-ui, sans-serif" font-size="26" fill="${accent}">${label}</text>`,
+    '</svg>',
+  ].join('')
+
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`
+}
+
 const images = [
-  { alt: 'Nature landscape', src: 'https://picsum.photos/seed/carousel-1/800/480' },
-  { alt: 'City skyline', src: 'https://picsum.photos/seed/carousel-2/800/480' },
-  { alt: 'Mountain view', src: 'https://picsum.photos/seed/carousel-3/800/480' },
-  { alt: 'Ocean sunset', src: 'https://picsum.photos/seed/carousel-4/800/480' },
-  { alt: 'Forest path', src: 'https://picsum.photos/seed/carousel-5/800/480' },
+  {
+    alt: 'Dawn valley landscape',
+    src: slideBackground({ accent: '#ffe4b8', bottom: '#3c5a4a', label: 'Dawn', top: '#f6c48b' }),
+  },
+  {
+    alt: 'City skyline at dusk',
+    src: slideBackground({ accent: '#f2d28a', bottom: '#283653', label: 'City', top: '#9fb8d8' }),
+  },
+  {
+    alt: 'Mountain ridge landscape',
+    src: slideBackground({
+      accent: '#f0f4f8',
+      bottom: '#2f4a58',
+      label: 'Ridge',
+      top: '#b8d4e6',
+    }),
+  },
+  {
+    alt: 'Ocean sunset landscape',
+    src: slideBackground({
+      accent: '#ffe0b0',
+      bottom: '#4a3148',
+      label: 'Sunset',
+      top: '#f2a88c',
+    }),
+  },
+  {
+    alt: 'Forest path landscape',
+    src: slideBackground({
+      accent: '#e8f0c8',
+      bottom: '#24402f',
+      label: 'Forest',
+      top: '#c6dcc4',
+    }),
+  },
 ]
 
 const thumbnailImages = images.slice(0, 4)
@@ -41,11 +93,9 @@ function removeSlide() {
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-5xl flex-col gap-6 p-4 sm:gap-8 sm:p-6">
+  <div class="mx-auto flex min-w-0 max-w-5xl flex-col gap-6 p-4 sm:gap-8 sm:p-6">
     <!-- Basic assembled -->
-    <section
-      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
-    >
+    <UICardBase variant="subtle" :ui="{ body: 'flex flex-col gap-4 p-4 text-neutral-text sm:p-5' }">
       <div class="flex flex-col gap-1">
         <h2 class="text-xl font-bold">Basic (assembled)</h2>
         <p class="text-sm text-neutral-text-subtle">
@@ -57,24 +107,20 @@ function removeSlide() {
         @page-change="(d: CarouselPageChangeDetails) => console.log('pageChange', d)"
         @drag-status-change="(d: CarouselDragStatusDetails) => console.log('dragStatusChange', d)"
       />
-    </section>
+    </UICardBase>
 
     <!-- Thumbnail indicators -->
-    <section
-      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
-    >
+    <UICardBase variant="subtle" :ui="{ body: 'flex flex-col gap-4 p-4 text-neutral-text sm:p-5' }">
       <h2 class="text-xl font-bold">Thumbnail indicators</h2>
       <p class="text-sm text-neutral-text-subtle">
         Set <code>indicator-variant="thumbnail"</code> — thumbnails render from item
         <code>src</code>.
       </p>
       <UICarousel :items="thumbnailImages" indicator-variant="thumbnail" intent="accent" />
-    </section>
+    </UICardBase>
 
     <!-- Controlled -->
-    <section
-      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
-    >
+    <UICardBase variant="subtle" :ui="{ body: 'flex flex-col gap-4 p-4 text-neutral-text sm:p-5' }">
       <h2 class="text-xl font-bold">Controlled (v-model:page)</h2>
       <div class="flex flex-wrap gap-2">
         <UIButton
@@ -89,12 +135,10 @@ function removeSlide() {
       </div>
       <p class="font-mono text-xs text-neutral-text-subtle">Current page: {{ currentPage }}</p>
       <UICarousel v-model:page="currentPage" :items="images" intent="secondary" />
-    </section>
+    </UICardBase>
 
     <!-- Autoplay -->
-    <section
-      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
-    >
+    <UICardBase variant="subtle" :ui="{ body: 'flex flex-col gap-4 p-4 text-neutral-text sm:p-5' }">
       <h2 class="text-xl font-bold">Autoplay + loop</h2>
       <UICarousel
         :items="images.slice(0, 3)"
@@ -103,12 +147,10 @@ function removeSlide() {
         pause-on-hover
         show-progress
       />
-    </section>
+    </UICardBase>
 
     <!-- Slides per page -->
-    <section
-      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
-    >
+    <UICardBase variant="subtle" :ui="{ body: 'flex flex-col gap-4 p-4 text-neutral-text sm:p-5' }">
       <h2 class="text-xl font-bold">Slides per page + spacing</h2>
       <UICarousel
         :items="['One', 'Two', 'Three', 'Four', 'Five', 'Six']"
@@ -116,12 +158,10 @@ function removeSlide() {
         spacing="16px"
         :padding="'10%'"
       />
-    </section>
+    </UICardBase>
 
     <!-- Vertical -->
-    <section
-      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
-    >
+    <UICardBase variant="subtle" :ui="{ body: 'flex flex-col gap-4 p-4 text-neutral-text sm:p-5' }">
       <h2 class="text-xl font-bold">Vertical</h2>
       <UICarousel
         :items="['Top', 'Middle', 'Bottom']"
@@ -129,23 +169,19 @@ function removeSlide() {
         class="max-w-xs"
         :ui="{ root: 'h-64' }"
       />
-    </section>
+    </UICardBase>
 
     <!-- Sizes -->
-    <section
-      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
-    >
+    <UICardBase variant="subtle" :ui="{ body: 'flex flex-col gap-4 p-4 text-neutral-text sm:p-5' }">
       <h2 class="text-xl font-bold">Sizes</h2>
       <div v-for="size in sizes" :key="size" class="flex flex-col gap-2">
         <p class="text-sm font-medium text-neutral-text-subtle capitalize">{{ size }}</p>
         <UICarousel :items="images.slice(0, 3)" :size />
       </div>
-    </section>
+    </UICardBase>
 
     <!-- Intents -->
-    <section
-      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
-    >
+    <UICardBase variant="subtle" :ui="{ body: 'flex flex-col gap-4 p-4 text-neutral-text sm:p-5' }">
       <h2 class="text-xl font-bold">Intents</h2>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div v-for="intent in intents" :key="intent" class="flex flex-col gap-2">
@@ -153,12 +189,10 @@ function removeSlide() {
           <UICarousel :items="images.slice(0, 3)" :intent />
         </div>
       </div>
-    </section>
+    </UICardBase>
 
     <!-- RootProvider -->
-    <section
-      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
-    >
+    <UICardBase variant="subtle" :ui="{ body: 'flex flex-col gap-4 p-4 text-neutral-text sm:p-5' }">
       <h2 class="text-xl font-bold">RootProvider mode</h2>
       <p class="text-sm text-neutral-text-subtle">
         Created via <code>useCarousel()</code> — imperative navigation from outside.
@@ -181,12 +215,10 @@ function removeSlide() {
         Page: {{ externalCarousel.page }} / {{ externalCarousel.pageSnapPoints.length }}
       </p>
       <UICarousel :value="externalCarousel" :items="images" />
-    </section>
+    </UICardBase>
 
     <!-- Manual composition -->
-    <section
-      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
-    >
+    <UICardBase variant="subtle" :ui="{ body: 'flex flex-col gap-4 p-4 text-neutral-text sm:p-5' }">
       <h2 class="text-xl font-bold">Manual composition — pause on hover</h2>
       <UICarouselRoot :slide-count="images.length" :autoplay="{ delay: 4000 }" loop>
         <UICarouselContext v-slot="carousel">
@@ -227,24 +259,20 @@ function removeSlide() {
           </div>
         </UICarouselContext>
       </UICarouselRoot>
-    </section>
+    </UICardBase>
 
     <!-- Dynamic slides -->
-    <section
-      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
-    >
+    <UICardBase variant="subtle" :ui="{ body: 'flex flex-col gap-4 p-4 text-neutral-text sm:p-5' }">
       <h2 class="text-xl font-bold">Dynamic slides</h2>
       <div class="flex gap-2">
         <UIButton size="sm" variant="subtle" @click="addSlide">Add slide</UIButton>
         <UIButton size="sm" variant="subtle" @click="removeSlide">Remove slide</UIButton>
       </div>
       <UICarousel :items="dynamicSlides" loop />
-    </section>
+    </UICardBase>
 
     <!-- Variable size -->
-    <section
-      class="flex flex-col gap-4 rounded-xl border border-neutral-border-subtle bg-neutral-fill-subtle/40 p-4 sm:p-5"
-    >
+    <UICardBase variant="subtle" :ui="{ body: 'flex flex-col gap-4 p-4 text-neutral-text sm:p-5' }">
       <h2 class="text-xl font-bold">Variable slide sizes</h2>
       <UICarouselRoot :slide-count="4" auto-size spacing="12px">
         <UICarouselControl>
@@ -291,6 +319,6 @@ function removeSlide() {
           </UICarouselIndicatorGroup>
         </UICarouselContext>
       </UICarouselRoot>
-    </section>
+    </UICardBase>
   </div>
 </template>

@@ -73,7 +73,10 @@ function onTimeInput(
     <UIFormDatePickerContext v-slot="datePicker">
       <UIFormDatePickerViewControl :ui="ui?.viewControl">
         <UIFormDatePickerPrevTrigger :ui="ui?.prevTrigger" />
-        <div v-if="showMonthYearSelect" class="flex flex-1 items-center justify-center gap-2">
+        <div
+          v-if="showMonthYearSelect"
+          class="flex min-w-0 flex-1 items-center justify-center gap-2"
+        >
           <UIFormDatePickerMonthSelect :ui="ui?.monthSelect" />
           <UIFormDatePickerYearSelect :ui="ui?.yearSelect" />
         </div>
@@ -83,7 +86,7 @@ function onTimeInput(
         <UIFormDatePickerNextTrigger :ui="ui?.nextTrigger" />
       </UIFormDatePickerViewControl>
 
-      <div :class="cn(numOfMonths > 1 ? datePickerMultipleMonthsCVA() : undefined)">
+      <div :class="cn('min-w-0', numOfMonths > 1 ? datePickerMultipleMonthsCVA() : undefined)">
         <UIFormDatePickerDayGrid
           v-for="monthIndex in monthIndexes"
           :key="monthIndex"

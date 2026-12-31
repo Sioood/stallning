@@ -37,6 +37,108 @@ export const DisabledTrailing: Story = {
   },
 }
 
+/** Inline calendar keeps its grid inside the content box and keeps keyboard selection. */
+export const InlineCalendar: Story = {
+  args: {
+    defaultValue: [parseDate('2025-05-15')],
+    inline: true,
+    label: 'Inline date',
+    showTrigger: false,
+  },
+  play: async ({ canvasElement }) => {
+    const table = canvasElement.querySelector<HTMLTableElement>('table')
+    if (!table) throw new Error('Date picker table not found')
+    const content = table.closest<HTMLElement>('[data-part="content"]')
+    if (!content) throw new Error('Date picker content not found')
+
+    expect(table.getBoundingClientRect().right).toBeLessThanOrEqual(
+      content.getBoundingClientRect().right + 1,
+    )
+
+    const selectedDate = await waitFor(() => {
+      const element = canvasElement.querySelector<HTMLElement>(
+        '[data-part="table-cell-trigger"][data-selected]',
+      )
+      if (!element) throw new Error('Selected date cell not found')
+      return element
+    })
+    selectedDate.focus()
+    await userEvent.keyboard('{ArrowRight}{Enter}')
+
+    await waitFor(() => {
+      const selected = canvasElement.querySelector<HTMLElement>(
+        '[data-part="table-cell-trigger"][data-selected]',
+      )
+      expect(selected?.textContent?.trim()).toBe('16')
+    })
+  },
+}
+
+/** Calendar variants at narrow and wide container widths. */
+export const CalendarLayouts: Story = {
+  play: async ({ canvasElement }) => {
+    const tables = Array.from(canvasElement.querySelectorAll<HTMLTableElement>('table')).filter(
+      (table) => !table.closest('[hidden]') && table.getBoundingClientRect().width > 0,
+    )
+    expect(tables).toHaveLength(5)
+
+    for (const table of tables) {
+      const content = table.closest<HTMLElement>('[data-part="content"]')
+      if (!content) throw new Error('Date picker content not found')
+      expect(table.getBoundingClientRect().right).toBeLessThanOrEqual(
+        content.getBoundingClientRect().right + 1,
+      )
+    }
+  },
+  render: () => ({
+    components: { UIComponent: Component },
+    setup: () => ({ defaultValue: [parseDate('2025-05-15')] }),
+    template: `
+      <div class="flex min-w-0 flex-col gap-8 p-4 sm:p-6">
+        <section class="flex min-w-0 max-w-xs flex-col gap-3">
+          <h3 class="txt-h5 text-neutral-text">Single month</h3>
+          <UIComponent
+            inline
+            :show-trigger="false"
+            label="Inline date"
+            :default-value="defaultValue"
+          />
+        </section>
+        <section class="flex min-w-0 max-w-xs flex-col gap-3">
+          <h3 class="txt-h5 text-neutral-text">Month and year select</h3>
+          <UIComponent
+            inline
+            :show-trigger="false"
+            :show-month-year-select="true"
+            label="Month and year"
+            :default-value="defaultValue"
+          />
+        </section>
+        <section class="flex min-w-0 max-w-xs flex-col gap-3">
+          <h3 class="txt-h5 text-neutral-text">Week numbers</h3>
+          <UIComponent
+            inline
+            :show-trigger="false"
+            :show-week-numbers="true"
+            label="Week numbers"
+            :default-value="defaultValue"
+          />
+        </section>
+        <section class="flex min-w-0 max-w-xl flex-col gap-3">
+          <h3 class="txt-h5 text-neutral-text">Two months</h3>
+          <UIComponent
+            inline
+            :show-trigger="false"
+            :num-of-months="2"
+            label="Two months"
+            :default-value="defaultValue"
+          />
+        </section>
+      </div>
+    `,
+  }),
+}
+
 /** Validates keyboard selection and clear behavior. */
 export const KeyboardSelectionAndClear: Story = {
   args: {

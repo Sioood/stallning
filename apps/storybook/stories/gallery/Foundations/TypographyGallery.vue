@@ -31,22 +31,24 @@ const mono = [
 </script>
 
 <template>
-  <div class="flex flex-col gap-12 p-6">
+  <div class="flex flex-col gap-12 p-4 sm:p-6">
     <section class="flex flex-col gap-4">
       <div>
         <p class="txt-overline mb-1 text-neutral-text-muted">Pretendard</p>
         <h3 class="txt-h5 text-neutral-text">Échelle typographique</h3>
       </div>
-      <div class="flex flex-col gap-4 border border-neutral-border-subtle bg-neutral-surface p-6">
+      <div
+        class="flex min-w-0 flex-col gap-4 border border-neutral-border-subtle bg-neutral-surface p-4 sm:p-6"
+      >
         <div
           v-for="item in scale"
           :key="item.label"
-          class="flex flex-col gap-1 border-b border-neutral-border-subtle pb-4 last:border-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-6"
+          class="flex min-w-0 flex-col gap-1 border-b border-neutral-border-subtle pb-4 last:border-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-6"
         >
-          <span class="txt-mono-caption w-28 shrink-0 text-neutral-text-muted">
+          <span class="txt-mono-caption w-auto shrink-0 text-neutral-text-muted sm:w-28">
             {{ item.label }}
           </span>
-          <span class="txt-numeric txt-small w-20 shrink-0 text-neutral-text-muted">
+          <span class="txt-numeric txt-small w-auto shrink-0 text-neutral-text-muted sm:w-20">
             {{ item.size }}
           </span>
           <span :class="item.className" class="min-w-0 truncate text-neutral-text">
@@ -64,19 +66,23 @@ const mono = [
           Identifiants, mesures et libellés de colonne — le détail « instrument » du système.
         </p>
       </div>
-      <div class="flex flex-col gap-4 border border-neutral-border-subtle bg-neutral-surface p-6">
+      <div
+        class="flex min-w-0 flex-col gap-4 border border-neutral-border-subtle bg-neutral-surface p-4 sm:p-6"
+      >
         <div
           v-for="item in mono"
           :key="item.label"
-          class="flex flex-col gap-1 border-b border-neutral-border-subtle pb-4 last:border-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-6"
+          class="flex min-w-0 flex-col gap-1 border-b border-neutral-border-subtle pb-4 last:border-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-6"
         >
-          <span class="txt-mono-caption w-40 shrink-0 text-neutral-text-muted">
+          <span class="txt-mono-caption w-auto shrink-0 text-neutral-text-muted sm:w-40">
             {{ item.label }}
           </span>
-          <span :class="item.className" class="text-neutral-text">{{ item.sample }}</span>
+          <span :class="item.className" class="min-w-0 break-words text-neutral-text">
+            {{ item.sample }}
+          </span>
         </div>
-        <div class="flex items-center gap-2 pt-2">
-          <span class="txt-mono-caption w-40 shrink-0 text-neutral-text-muted">kbd</span>
+        <div class="flex flex-wrap items-center gap-2 pt-2">
+          <span class="txt-mono-caption w-auto shrink-0 text-neutral-text-muted sm:w-40">kbd</span>
           <span class="flex items-center gap-1.5">
             <kbd class="kbd">⌘</kbd>
             <kbd class="kbd">K</kbd>

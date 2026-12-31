@@ -39,12 +39,14 @@ export const IntentsAndSizes: Story = {
     setup: () => ({ intents, sizes }),
     template: `
       <div class="flex w-full max-w-xl flex-col gap-6 p-6">
-        <section v-for="intent in intents" :key="intent" class="flex flex-col gap-3">
-          <h3 class="text-sm font-medium capitalize text-neutral-fg">{{ intent }}</h3>
+        <section v-for="intent in intents" :key="intent" class="flex min-w-0 flex-col gap-3">
+          <h3 class="text-sm font-medium capitalize text-neutral-text">{{ intent }}</h3>
           <div class="flex flex-col gap-4">
-            <div v-for="size in sizes" :key="size" class="flex items-center gap-3">
-              <span class="w-8 shrink-0 text-xs uppercase text-neutral-fg-subtle">{{ size }}</span>
-              <UIComponent :intent="intent" :size="size" />
+            <div v-for="size in sizes" :key="size" class="flex min-w-0 items-center gap-3">
+              <span class="w-8 shrink-0 text-xs uppercase text-neutral-text-subtle">{{ size }}</span>
+              <div class="flex min-w-0 flex-1">
+                <UIComponent :intent="intent" :size="size" />
+              </div>
             </div>
           </div>
         </section>
@@ -59,18 +61,18 @@ export const Orientations: Story = {
     components: { UIComponent: Divider },
     template: `
       <div class="flex w-full max-w-xl flex-col gap-6 p-6">
-        <section class="flex flex-col gap-3">
-          <h3 class="text-sm font-medium text-neutral-fg">Horizontal</h3>
+        <section class="flex min-w-0 flex-col gap-3">
+          <h3 class="text-sm font-medium text-neutral-text">Horizontal</h3>
           <div class="flex flex-col gap-4">
-            <span class="text-sm text-neutral-fg-subtle">Content above</span>
+            <span class="text-sm text-neutral-text-subtle">Content above</span>
             <UIComponent intent="neutral" />
-            <span class="text-sm text-neutral-fg-subtle">Content below</span>
+            <span class="text-sm text-neutral-text-subtle">Content below</span>
           </div>
         </section>
-        <section class="flex h-24 items-center gap-4">
-          <span class="text-sm text-neutral-fg-subtle">Leading content</span>
+        <section class="flex h-24 min-w-0 items-center gap-4">
+          <span class="min-w-0 text-sm text-neutral-text-subtle">Leading content</span>
           <UIComponent orientation="vertical" intent="neutral" />
-          <span class="text-sm text-neutral-fg-subtle">Trailing content</span>
+          <span class="min-w-0 text-sm text-neutral-text-subtle">Trailing content</span>
         </section>
       </div>
     `,

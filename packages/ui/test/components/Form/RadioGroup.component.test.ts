@@ -91,4 +91,43 @@ describe('UIFormRadioGroup', () => {
     expect(wrapper.text()).toContain('One')
     expect(wrapper.text()).toContain('Two')
   })
+
+  it('exposes readOnly through cursor, styling and ARIA', async () => {
+    const wrapper = await mountSuspended(RadioGroup, {
+      props: {
+        items,
+        label: 'Pick one',
+        modelValue: '1',
+        'onUpdate:modelValue': () => {},
+        readOnly: true,
+      },
+    })
+
+    expect(wrapper.find('[role="radiogroup"]').attributes('aria-readonly')).toBe('true')
+    const item = wrapper.find('[data-part="item"]')
+    expect(item.classes().join(' ')).toContain('data-[readonly]:not-data-[disabled]:cursor-default')
+    expect(wrapper.find('[data-part="item-control"]').classes().join(' ')).toContain(
+      'data-[readonly]:not-data-[invalid]:border-primary-border-subtle',
+    )
+    expect(wrapper.find('[data-part="item-text"]').classes().join(' ')).toContain(
+      'data-[readonly]:not-data-[disabled]:text-primary-text-subtle',
+    )
+  })
+
+  it('exposes required state on the radiogroup and inputs', async () => {
+    const wrapper = await mountSuspended(RadioGroup, {
+      props: {
+        items,
+        label: 'Pick one',
+        modelValue: null,
+        'onUpdate:modelValue': () => {},
+        required: true,
+      },
+    })
+
+    expect(wrapper.find('[role="radiogroup"]').attributes('aria-required')).toBe('true')
+    for (const input of wrapper.findAll('input[type="radio"]')) {
+      expect(input.attributes('required')).toBeDefined()
+    }
+  })
 })

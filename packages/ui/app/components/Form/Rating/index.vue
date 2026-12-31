@@ -61,7 +61,14 @@ const invalid = computed(() => Boolean(props.invalid || String(props.error ?? ''
 const isProvider = computed(() => props.value !== undefined)
 
 const rootPassthrough = computed(() => {
-  const { error: _error, helperText: _helperText, label: _label, ui: _ui, ...rest } = props
+  const {
+    error: _error,
+    helperText: _helperText,
+    invalid: _invalid,
+    label: _label,
+    ui: _ui,
+    ...rest
+  } = props
   return rest
 })
 
@@ -96,7 +103,13 @@ function formatValue(value: number | undefined, count: number): string {
 
 <template>
   <UIFormField v-bind="fieldProps">
-    <UIFormRatingRoot v-if="isProvider" v-bind="{ ...rootPassthrough, ...attrs }" :intent :size>
+    <UIFormRatingRoot
+      v-if="isProvider"
+      v-bind="{ ...rootPassthrough, ...attrs }"
+      :intent
+      :invalid="invalid"
+      :size
+    >
       <div class="flex flex-wrap items-center gap-2">
         <UIFormRatingControl :ui="ui?.control">
           <UIFormRatingContext v-slot="{ items }">
@@ -134,6 +147,7 @@ function formatValue(value: number | undefined, count: number): string {
       v-bind="{ ...rootPassthrough, ...attrs }"
       v-model="modelValue"
       :intent
+      :invalid="invalid"
       :size
     >
       <div class="flex flex-wrap items-center gap-2">

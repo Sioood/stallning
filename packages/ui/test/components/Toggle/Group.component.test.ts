@@ -191,4 +191,39 @@ describe('Toggle/Group', () => {
     await wrapper.get('button').trigger('click')
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   })
+
+  it('hides titles and keeps accessible names when iconOnly', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, {
+      props: {
+        iconOnly: true,
+        options: [
+          { icon: 'tabler:layout-grid', title: 'Grid', value: 'grid' },
+          { ariaLabel: 'Show list', icon: 'tabler:list', title: 'List title', value: 'list' },
+        ],
+      },
+    })
+
+    expect(wrapper.text()).not.toContain('Grid')
+    expect(wrapper.text()).not.toContain('List title')
+    const buttons = wrapper.findAll('button')
+    expect(buttons[0]!.attributes('aria-label')).toBe('Grid')
+    expect(buttons[0]!.attributes('title')).toBe('Grid')
+    expect(buttons[1]!.attributes('aria-label')).toBe('Show list')
+    expect(buttons[1]!.attributes('title')).toBe('List title')
+  })
+
+  it('names titleless options and respects ariaLabel', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, {
+      props: {
+        options: [
+          { icon: 'tabler:lock', value: 'private' },
+          { ariaLabel: 'Visible to everyone', icon: 'tabler:world', value: 'public' },
+        ],
+      },
+    })
+
+    const buttons = wrapper.findAll('button')
+    expect(buttons[0]!.attributes('aria-label')).toBe('private')
+    expect(buttons[1]!.attributes('aria-label')).toBe('Visible to everyone')
+  })
 })

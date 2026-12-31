@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import {
+  ratingChromeKey,
+  type RatingIntent,
+  type RatingSize,
+} from '~/utils/Components/Form/Rating/context'
 import { ratingStarIconCVA } from '~/utils/Components/Form/Rating/variants'
 
 import type { ClassValue } from 'vue'
-import type { RatingIntent, RatingSize } from '~/utils/Components/Form/Rating/context'
 
 defineOptions({ inheritAttrs: false })
 
@@ -22,6 +26,9 @@ const props = withDefaults(defineProps<RatingStarIndicatorProps>(), {
   ui: undefined,
 })
 
+const chrome = inject(ratingChromeKey, null)
+const invalid = computed(() => chrome?.invalid?.value ?? false)
+
 const state = computed<'empty' | 'full' | 'half'>(() => {
   if (!props.highlighted) return 'empty'
   if (props.half) return 'half'
@@ -38,7 +45,7 @@ const iconName = computed(() => {
 <template>
   <Icon
     :name="iconName"
-    :class="cn(ratingStarIconCVA({ intent, size, state }), ui)"
+    :class="cn(ratingStarIconCVA({ intent, invalid, size, state }), ui)"
     aria-hidden="true"
   />
 </template>

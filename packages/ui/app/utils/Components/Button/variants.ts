@@ -172,7 +172,7 @@ export const buttonCVA = cva('inline-flex h-full items-center justify-center', {
     variant: {
       default: 'border',
       ghost:
-        'border border-transparent hover:border-inherit active:border-inherit disabled:border-inherit',
+        'border border-transparent hover:border-inherit active:border-inherit disabled:border-transparent',
       subtle: 'border',
     } satisfies Record<ButtonVariant, string>,
   },

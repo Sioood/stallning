@@ -104,20 +104,25 @@ function formatPercentage(value: number, _index: number): string {
     <!-- ── Orientation (Vertical) ───────────────────────────────────── -->
     <section class="flex flex-col gap-3">
       <h2 class="text-lg font-semibold">Orientation</h2>
-      <div class="flex items-end gap-8">
-        <UIFormSlider label="Vertical" orientation="vertical" :default-value="[30]" class="h-48" />
+      <div class="flex flex-wrap items-start gap-4 sm:gap-6">
+        <UIFormSlider
+          label="Vertical"
+          orientation="vertical"
+          :default-value="[30]"
+          class="h-60 w-24"
+        />
         <UIFormSlider
           label="Vertical Range"
           orientation="vertical"
           :default-value="[20, 80]"
-          class="h-48"
+          class="h-60 w-24"
         />
         <UIFormSlider
           label="Vertical + Marks"
           orientation="vertical"
           :default-value="[50]"
           :marks="marks"
-          class="h-48"
+          class="h-60 w-24"
         />
       </div>
     </section>

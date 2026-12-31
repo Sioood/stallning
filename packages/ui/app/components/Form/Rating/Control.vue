@@ -22,6 +22,7 @@ const chrome = inject(ratingChromeKey, null)
 const attrs = useAttrs()
 
 const size = computed(() => props.size ?? chrome?.size.value ?? 'md')
+const invalid = computed(() => chrome?.invalid?.value ?? false)
 
 const controlAttrs = computed(() => {
   const {
@@ -39,6 +40,8 @@ const controlAttrs = computed(() => {
 <template>
   <ArkRatingGroup.Control
     v-bind="controlAttrs"
+    :aria-invalid="invalid || undefined"
+    :data-invalid="invalid ? '' : undefined"
     :class="cn(ratingControlCVA({ size }), controlAttrs.class as ClassValue, ui)"
   >
     <slot />

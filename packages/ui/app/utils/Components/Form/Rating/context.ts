@@ -9,6 +9,7 @@ export type RatingSize = NonNullable<ComponentSize>
 
 export interface RatingChromeContext {
   intent: Ref<RatingIntent>
+  invalid?: Ref<boolean>
   size: Ref<RatingSize>
 }
 

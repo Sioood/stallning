@@ -14,6 +14,12 @@ describe('buttonVariants', () => {
     expect(result).toContain('border-transparent')
   })
 
+  it('keeps disabled ghost borders transparent instead of currentColor', () => {
+    const result = button({ disabled: true, intent: 'primary', variant: 'ghost' })
+    expect(result).toContain('disabled:border-transparent')
+    expect(result).not.toContain('disabled:border-inherit')
+  })
+
   it('applies size classes', () => {
     const sm = button({ size: 'sm' })
     expect(sm).toContain('txt-caption')

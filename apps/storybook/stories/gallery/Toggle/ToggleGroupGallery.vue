@@ -45,6 +45,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
       >
         <UIToggleGroup
           v-model="align"
+          aria-label="Text alignment"
           :options="alignOptions"
           active-background
           intent="primary"
@@ -63,6 +64,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
       >
         <UIToggleGroup
           v-model="formatting"
+          aria-label="Rich text formatting"
           :options="formattingOptions"
           multiple
           active-background
@@ -82,6 +84,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
       >
         <UIToggleGroup
           v-model="align"
+          aria-label="Size"
           :options="verticalOptions"
           active-background
           orientation="vertical"
@@ -99,6 +102,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
       >
         <UIToggleGroup
           v-model="align"
+          aria-label="Text alignment with disabled options"
           :options="[
             { value: 'left', title: 'Left', icon: 'tabler:align-left' },
             { value: 'center', title: 'Center', icon: 'tabler:align-center' },
@@ -120,6 +124,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
       >
         <UIToggleGroup
           v-model="devices"
+          aria-label="Devices"
           :options="deviceOptions"
           active-background
           intent="secondary"
@@ -155,6 +160,7 @@ const externalGroup = useToggleGroup({ defaultValue: ['bold'], multiple: true })
       </div>
       <UIToggleGroup
         :value="externalGroup"
+        aria-label="Rich text formatting"
         :options="formattingOptions"
         active-background
         intent="primary"

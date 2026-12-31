@@ -18,6 +18,9 @@ const sizes = ['sm', 'md', 'lg'] as const
 const externalApi = useRatingGroup({
   count: 5,
   defaultValue: 2,
+  translations: {
+    ratingValueText: (index: number) => (index === 1 ? '1 star' : `${index} stars`),
+  },
 })
 
 function onValueChange(d: RatingGroupValueChangeDetails) {
@@ -108,6 +111,7 @@ function onHoverChange(d: RatingGroupHoverChangeDetails) {
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <UIFormRating disabled label="Disabled" :default-value="3" />
         <UIFormRating v-model="readOnlyRating" read-only label="Read-only" />
+        <UIFormRating error="Rating is required" invalid label="Invalid" :default-value="2" />
       </div>
     </section>
 

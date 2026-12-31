@@ -229,4 +229,63 @@ describe('UIFormSignaturePad', () => {
     expect(shellClassName(wrapper)).toMatch(/opacity-40/)
     expect(shellClassName(wrapper)).toMatch(/pointer-events-none/)
   })
+
+  it('links the control to the field label', async () => {
+    const wrapper = await mountSuspended(UIFormSignaturePad, {
+      props: { label: 'Sign here', id: 'sig' },
+    })
+
+    const label = wrapper.find('label')
+    const control = wrapper.find('[data-part="control"]')
+    expect(label.exists()).toBe(true)
+    expect(label.text()).toContain('Sign here')
+    expect(label.attributes('id')).toBe('field::sig::label')
+    expect(control.attributes('aria-labelledby')).toBe(label.attributes('id'))
+    expect(control.attributes('aria-label')).toBe('Signature pad')
+  })
+
+  it('accepts localized translations for control and clear trigger', async () => {
+    const wrapper = await mountSuspended(UIFormSignaturePad, {
+      props: {
+        label: 'Signature',
+        translations: { clearTrigger: 'Effacer la signature', control: 'Zone de signature' },
+      },
+    })
+
+    expect(wrapper.find('[data-part="control"]').attributes('aria-label')).toBe('Zone de signature')
+    expect(wrapper.find('button[aria-label="Effacer la signature"]').exists()).toBe(true)
+  })
+
+  it('exposes readOnly state via ARIA and visual distinction', async () => {
+    const wrapper = await mountSuspended(UIFormSignaturePad, {
+      props: { label: 'Signature', readOnly: true },
+    })
+
+    const control = wrapper.find('[data-part="control"]')
+    expect(control.attributes('aria-readonly')).toBeUndefined()
+    expect(control.attributes('tabindex')).toBe('-1')
+    expect(control.attributes('data-readonly')).toBeDefined()
+    expect(control.classes()).toContain('pointer-events-none')
+    expect(shellClassName(wrapper)).toMatch(/opacity-80/)
+    expect(shellClassName(wrapper)).toMatch(/cursor-default/)
+  })
+
+  it('exposes readOnly state in RootProvider mode', async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'SignaturePadProviderReadOnlyTest',
+        components: { UIFormSignaturePad },
+        setup() {
+          const signaturePad = useSignaturePad()
+          return { signaturePad }
+        },
+        template: `<UIFormSignaturePad :value="signaturePad" label="Signature" read-only />`,
+      }),
+    )
+
+    const control = wrapper.find('[data-part="control"]')
+    expect(control.attributes('tabindex')).toBe('-1')
+    expect(control.attributes('data-readonly')).toBeDefined()
+    expect(control.classes()).toContain('pointer-events-none')
+  })
 })

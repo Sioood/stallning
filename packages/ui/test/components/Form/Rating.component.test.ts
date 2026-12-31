@@ -133,4 +133,76 @@ describe('UIFormRating', () => {
     expect(onValueChange).not.toHaveBeenCalled()
     expect(onHoverChange).not.toHaveBeenCalled()
   })
+
+  it('uses singular and plural accessible item names', async () => {
+    const wrapper = await mountSuspended(UIFormRating, {
+      props: { count: 5, defaultValue: 1, label: 'Rating' },
+    })
+
+    const items = wrapper.findAll('[data-part="item"]')
+    expect(items[0]!.attributes('aria-label')).toBe('1 star')
+    expect(items[1]!.attributes('aria-label')).toBe('2 stars')
+  })
+
+  it('forwards custom rating translations', async () => {
+    const wrapper = await mountSuspended(UIFormRating, {
+      props: {
+        count: 3,
+        defaultValue: 1,
+        translations: { ratingValueText: (index: number) => `${index} étoiles` },
+      },
+    })
+
+    expect(wrapper.find('[data-part="item"]').attributes('aria-label')).toBe('1 étoiles')
+  })
+
+  it('moves readOnly pointer handling off the root and onto control and items', async () => {
+    const wrapper = await mountSuspended(UIFormRating, {
+      props: { count: 5, defaultValue: 3, readOnly: true },
+    })
+
+    const root = wrapper.find('[data-part="root"]')
+    const control = wrapper.find('[data-part="control"]')
+    const item = wrapper.find('[data-part="item"]')
+
+    expect(root.classes()).not.toContain('data-[readonly]:pointer-events-none')
+    expect(control.classes()).toContain('data-[readonly]:pointer-events-none')
+    expect(control.classes()).toContain('data-[readonly]:cursor-default')
+    expect(item.classes()).toContain('data-[readonly]:not-data-[disabled]:cursor-default')
+    expect(item.classes()).toContain('data-[readonly]:not-data-[disabled]:opacity-80')
+  })
+
+  it('keeps at least a 24px hit target for every size', async () => {
+    const small = await mountSuspended(UIFormRating, {
+      props: { count: 5, defaultValue: 2, size: 'sm' },
+    })
+    expect(small.find('[data-part="control"]').classes()).toContain('gap-0')
+    expect(small.find('[data-part="item"]').classes()).toContain('p-1')
+
+    const medium = await mountSuspended(UIFormRating, {
+      props: { count: 5, defaultValue: 2, size: 'md' },
+    })
+    expect(medium.find('[data-part="control"]').classes()).toContain('gap-0')
+    expect(medium.find('[data-part="item"]').classes()).toContain('p-0.5')
+
+    const large = await mountSuspended(UIFormRating, {
+      props: { count: 5, defaultValue: 2, size: 'lg' },
+    })
+    expect(large.find('[data-part="control"]').classes()).toContain('gap-1.5')
+  })
+
+  it('exposes invalid state through ARIA and error-colored stars', async () => {
+    const wrapper = await mountSuspended(UIFormRating, {
+      props: { count: 5, defaultValue: 2, error: 'Required', invalid: true, name: 'rating' },
+    })
+
+    expect(wrapper.find('[data-part="control"]').attributes('aria-invalid')).toBe('true')
+    expect(wrapper.find('[data-part="control"]').attributes('data-invalid')).toBeDefined()
+    for (const item of wrapper.findAll('[data-part="item"]')) {
+      expect(item.attributes('aria-invalid')).toBe('true')
+    }
+    expect(wrapper.find('input[name="rating"]').attributes('aria-invalid')).toBe('true')
+    expect(wrapper.html()).toContain('text-error-fill')
+    expect(wrapper.html()).toContain('text-error-text-subtle')
+  })
 })

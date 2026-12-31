@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority'
 
 import type { RatingIntent, RatingSize } from './context'
 
-export const ratingRootCVA = cva('flex flex-col gap-1.5 data-[readonly]:pointer-events-none', {
+export const ratingRootCVA = cva('flex flex-col gap-1.5', {
   defaultVariants: {
     intent: 'primary',
   },
@@ -36,18 +36,26 @@ export const ratingLabelCVA = cva('select-none data-[disabled]:opacity-50', {
   },
 })
 
-export const ratingControlCVA = cva('inline-flex items-center', {
-  defaultVariants: {
-    size: 'md',
+/**
+ * Item padding doubles as hit area: every rating target is at least 24×24
+ * (sm star 16 + p-1, md star 20 + p-0.5, lg star 24), so the gap shrinks to
+ * keep the visual star rhythm intact.
+ */
+export const ratingControlCVA = cva(
+  'inline-flex items-center data-[readonly]:pointer-events-none data-[readonly]:cursor-default',
+  {
+    defaultVariants: {
+      size: 'md',
+    },
+    variants: {
+      size: {
+        lg: 'gap-1.5',
+        md: 'gap-0',
+        sm: 'gap-0',
+      } satisfies Record<RatingSize, string>,
+    },
   },
-  variants: {
-    size: {
-      lg: 'gap-1.5',
-      md: 'gap-1',
-      sm: 'gap-0.5',
-    } satisfies Record<RatingSize, string>,
-  },
-})
+)
 
 /**
  * Focus uses the shared `focus-ring` utility rather than a per-intent ring: a focus
@@ -55,7 +63,19 @@ export const ratingControlCVA = cva('inline-flex items-center', {
  * everywhere. Intent and size are expressed on `ratingStarIconCVA`.
  */
 export const ratingItemCVA = cva(
-  'inline-flex items-center justify-center outline-none not-data-[disabled]:cursor-pointer focus-visible:focus-ring data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[disabled]:grayscale',
+  'inline-flex shrink-0 items-center justify-center outline-none not-data-[disabled]:cursor-pointer focus-visible:focus-ring data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[disabled]:grayscale data-[readonly]:not-data-[disabled]:cursor-default data-[readonly]:not-data-[disabled]:opacity-80',
+  {
+    defaultVariants: {
+      size: 'md',
+    },
+    variants: {
+      size: {
+        lg: '',
+        md: 'p-0.5',
+        sm: 'p-1',
+      } satisfies Record<RatingSize, string>,
+    },
+  },
 )
 
 export const ratingStarIconCVA = cva('shrink-0', {
@@ -120,9 +140,25 @@ export const ratingStarIconCVA = cva('shrink-0', {
       intent: 'accent',
       state: 'full',
     },
+    {
+      class: 'text-error-text-subtle',
+      invalid: true,
+      state: 'empty',
+    },
+    {
+      class: 'text-error-fill',
+      invalid: true,
+      state: 'half',
+    },
+    {
+      class: 'text-error-fill',
+      invalid: true,
+      state: 'full',
+    },
   ],
   defaultVariants: {
     intent: 'primary',
+    invalid: false,
     size: 'md',
     state: 'empty',
   },
@@ -133,6 +169,10 @@ export const ratingStarIconCVA = cva('shrink-0', {
       primary: '',
       secondary: '',
     } satisfies Record<RatingIntent, string>,
+    invalid: {
+      false: '',
+      true: '',
+    } satisfies Record<'false' | 'true', string>,
     size: {
       lg: 'size-6',
       md: 'size-5',

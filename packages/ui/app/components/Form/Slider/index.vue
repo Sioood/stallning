@@ -9,6 +9,7 @@ import { cva } from 'class-variance-authority'
 
 import type { FieldProps } from '~ui/app/components/Form/Field.vue'
 
+import type { ClassValue } from 'vue'
 import type { UISliderSlots } from '~/utils/Components/Form/context'
 
 defineOptions({ inheritAttrs: false })
@@ -22,8 +23,11 @@ const sliderRootCVA = cva('flex w-full flex-col', {
   },
 })
 
-const sliderLabelCVA = cva('', {
+const sliderLabelCVA = cva('min-w-0 data-[disabled]:text-neutral-text-subtle', {
   variants: {
+    disabled: {
+      true: 'opacity-[0.85]',
+    },
     intent: {
       accent: 'text-accent-text',
       neutral: 'text-neutral-text',
@@ -38,14 +42,20 @@ const sliderLabelCVA = cva('', {
   },
 })
 
-const sliderValueTextCVA = cva('text-right font-mono tabular-nums', {
+const sliderValueTextCVA = cva('shrink-0 text-right font-mono whitespace-nowrap tabular-nums', {
   variants: {
+    disabled: {
+      true: 'opacity-[0.85]',
+    },
     intent: {
       accent: 'text-accent-text-subtle',
       neutral: 'text-neutral-text-subtle',
       primary: 'text-primary-text-subtle',
       secondary: 'text-secondary-text-subtle',
     } satisfies Record<FormSliderIntent, string>,
+    invalid: {
+      true: 'text-error-text',
+    },
     size: {
       lg: 'txt-base',
       md: 'txt-caption',
@@ -55,15 +65,20 @@ const sliderValueTextCVA = cva('text-right font-mono tabular-nums', {
 })
 
 const sliderWrapperCVA = cva('flex', {
+  compoundVariants: [
+    { class: 'h-6', orientation: 'horizontal', size: 'lg' },
+    { class: 'h-5', orientation: 'horizontal', size: 'md' },
+    { class: 'h-4', orientation: 'horizontal', size: 'sm' },
+  ],
   variants: {
     orientation: {
       horizontal: 'w-full flex-col',
-      vertical: 'h-40',
+      vertical: 'min-h-40 flex-1',
     } satisfies Record<'horizontal' | 'vertical', string>,
     size: {
-      lg: 'mt-4 h-6',
-      md: 'mt-3 h-5',
-      sm: 'mt-2 h-4',
+      lg: 'mt-4',
+      md: 'mt-3',
+      sm: 'mt-2',
     } satisfies Record<FormSliderSize, string>,
   },
 })
@@ -74,22 +89,23 @@ const sliderControlCVA = cva('relative flex touch-none select-none', {
       horizontal: 'w-full items-center',
       vertical: 'h-full flex-col items-center',
     } satisfies Record<'horizontal' | 'vertical', string>,
-    size: {
-      lg: 'data-[orientation=vertical]:h-40',
-      md: 'data-[orientation=vertical]:h-40',
-      sm: 'data-[orientation=vertical]:h-40',
-    } satisfies Record<FormSliderSize, string>,
   },
 })
 
 const sliderTrackCVA = cva('relative overflow-hidden', {
   variants: {
+    disabled: {
+      true: 'opacity-50',
+    },
     intent: {
       accent: 'bg-accent-fill-subtle-hover',
       neutral: 'bg-neutral-fill-subtle-hover',
       primary: 'bg-primary-fill-subtle-hover',
       secondary: 'bg-secondary-fill-subtle-hover',
     } satisfies Record<FormSliderIntent, string>,
+    invalid: {
+      true: 'bg-error-fill-subtle-hover',
+    },
     orientation: {
       horizontal: 'w-full',
       vertical: 'h-full',
@@ -104,12 +120,18 @@ const sliderTrackCVA = cva('relative overflow-hidden', {
 
 const sliderRangeCVA = cva('', {
   variants: {
+    disabled: {
+      true: 'opacity-50',
+    },
     intent: {
       accent: 'bg-accent-fill',
       neutral: 'bg-neutral-fill',
       primary: 'bg-primary-fill',
       secondary: 'bg-secondary-fill',
     } satisfies Record<FormSliderIntent, string>,
+    invalid: {
+      true: 'bg-error-fill',
+    },
     orientation: {
       horizontal: 'h-full',
       vertical: 'w-full',
@@ -118,19 +140,26 @@ const sliderRangeCVA = cva('', {
 })
 
 const sliderThumbCVA = cva(
-  ['not-data-[disabled]:cursor-pointer data-[disabled]:cursor-not-allowed'],
+  [
+    'not-data-[disabled]:cursor-pointer',
+    'data-[disabled]:cursor-not-allowed',
+    'data-[readonly]:not-data-[disabled]:cursor-default',
+  ],
   {
     variants: {
       intent: {
         accent:
-          'border-accent-border bg-accent-fill disabled:pointer-events-none disabled:opacity-40 data-[disabled]:bg-accent-fill-subtle',
+          'border-accent-border bg-accent-fill disabled:pointer-events-none disabled:opacity-40 data-[disabled]:bg-accent-fill-subtle data-[readonly]:not-data-[disabled]:not-data-[invalid]:border-accent-border-subtle data-[readonly]:not-data-[disabled]:not-data-[invalid]:bg-accent-fill-subtle',
         neutral:
-          'border-neutral-border bg-neutral-fill disabled:pointer-events-none disabled:opacity-40 data-[disabled]:bg-neutral-fill-subtle',
+          'border-neutral-border bg-neutral-fill disabled:pointer-events-none disabled:opacity-40 data-[disabled]:bg-neutral-fill-subtle data-[readonly]:not-data-[disabled]:not-data-[invalid]:border-neutral-border-subtle data-[readonly]:not-data-[disabled]:not-data-[invalid]:bg-neutral-fill-subtle',
         primary:
-          'border-primary-border bg-primary-fill disabled:pointer-events-none disabled:opacity-40 data-[disabled]:bg-primary-fill-subtle',
+          'border-primary-border bg-primary-fill disabled:pointer-events-none disabled:opacity-40 data-[disabled]:bg-primary-fill-subtle data-[readonly]:not-data-[disabled]:not-data-[invalid]:border-primary-border-subtle data-[readonly]:not-data-[disabled]:not-data-[invalid]:bg-primary-fill-subtle',
         secondary:
-          'border-secondary-border bg-secondary-fill disabled:pointer-events-none disabled:opacity-40 data-[disabled]:bg-secondary-fill-subtle',
+          'border-secondary-border bg-secondary-fill disabled:pointer-events-none disabled:opacity-40 data-[disabled]:bg-secondary-fill-subtle data-[readonly]:not-data-[disabled]:not-data-[invalid]:border-secondary-border-subtle data-[readonly]:not-data-[disabled]:not-data-[invalid]:bg-secondary-fill-subtle',
       } satisfies Record<FormSliderIntent, string>,
+      invalid: {
+        true: 'border-error-border bg-error-fill',
+      },
       size: {
         lg: 'size-5 rounded-xs border',
         md: 'size-4 rounded-xs border',
@@ -176,7 +205,7 @@ const sliderMarkerGroupCVA = cva('flex', {
   variants: {
     orientation: {
       horizontal: 'mt-3 w-full justify-between px-1',
-      vertical: 'ml-6 h-40 flex-col justify-between py-1',
+      vertical: 'ml-6 h-full flex-col justify-between py-1',
     } satisfies Record<'horizontal' | 'vertical', string>,
   },
 })
@@ -282,16 +311,22 @@ const arkAttrs = computed(() =>
   splitArkAttrs(attrs, ['ui', 'label', 'error', 'helperText', 'formatValue', 'marks']),
 )
 
-const orientation = computed(() => {
-  if (isProvider.value) return undefined
-  return props.orientation ?? 'horizontal'
-})
+const orientation = computed(() => props.orientation ?? 'horizontal')
+
+const disabled = computed(() => Boolean(props.disabled))
+const invalid = computed(() => Boolean(props.invalid || String(props.error ?? '').length > 0))
+const readOnly = computed(() => Boolean(props.readOnly))
 
 const rootBindings = computed(() => {
   const base: Record<string, unknown> = {
     ...rootProps.value,
     ...arkAttrs.value,
-    class: cn(sliderRootCVA({ orientation: orientation.value })),
+    class: cn(
+      sliderRootCVA({ orientation: orientation.value }),
+      arkAttrs.value.class as ClassValue,
+    ),
+    'data-invalid': invalid.value ? '' : undefined,
+    'data-readonly': readOnly.value ? '' : undefined,
   }
   if (!isProvider.value) {
     base.modelValue = modelValue.value
@@ -314,7 +349,7 @@ const fieldProps = computed(() => ({
     'readOnly',
     'required',
   ] as const),
-  invalid: props.invalid || String(props.error ?? '').length > 0,
+  invalid: invalid.value,
 }))
 
 const defaultFormatValue = (v: number, _index: number): string => `${v}`
@@ -326,38 +361,49 @@ const formatFn = computed(() => props.formatValue ?? defaultFormatValue)
   <UIFormField v-bind="fieldProps" :ui hide-label>
     <component :is="rootComponent" v-bind="rootBindings">
       <ArkSlider.Context v-slot="api">
-        <div class="flex items-center justify-between gap-2">
-          <ArkSlider.Label :class="cn(sliderLabelCVA({ intent, size }), ui?.label)">
+        <div
+          :class="
+            cn(
+              'flex items-center justify-between gap-2',
+              orientation === 'vertical' && 'flex-col gap-1',
+            )
+          "
+        >
+          <ArkSlider.Label
+            :class="
+              cn(
+                sliderLabelCVA({ intent, size, disabled }),
+                orientation === 'vertical' && 'text-center',
+                ui?.label,
+              )
+            "
+          >
             {{ label }}
           </ArkSlider.Label>
-          <ArkSlider.ValueText :class="cn(sliderValueTextCVA({ intent, size }), ui?.valueText)">
+          <ArkSlider.ValueText
+            :class="
+              cn(
+                sliderValueTextCVA({ intent, size, disabled, invalid }),
+                orientation === 'vertical' && 'text-center',
+                ui?.valueText,
+              )
+            "
+          >
             <slot name="value-text" :values="api.value" :format="formatFn">
               {{ api.value.map((v: number, i: number) => formatFn(v, i)).join(' – ') }}
             </slot>
           </ArkSlider.ValueText>
         </div>
 
-        <div :class="sliderWrapperCVA({ orientation: orientation ?? 'horizontal', size })">
-          <ArkSlider.Control
-            :class="
-              cn(sliderControlCVA({ orientation: orientation ?? 'horizontal', size }), ui?.control)
-            "
-          >
+        <div :class="sliderWrapperCVA({ orientation, size })">
+          <ArkSlider.Control :class="cn(sliderControlCVA({ orientation }), ui?.control)">
             <ArkSlider.Track
               :class="
-                cn(
-                  sliderTrackCVA({ intent, orientation: orientation ?? 'horizontal', size }),
-                  ui?.track,
-                )
+                cn(sliderTrackCVA({ intent, orientation, size, disabled, invalid }), ui?.track)
               "
             >
               <ArkSlider.Range
-                :class="
-                  cn(
-                    sliderRangeCVA({ intent, orientation: orientation ?? 'horizontal' }),
-                    ui?.range,
-                  )
-                "
+                :class="cn(sliderRangeCVA({ intent, orientation, disabled, invalid }), ui?.range)"
               />
             </ArkSlider.Track>
 
@@ -365,7 +411,11 @@ const formatFn = computed(() => props.formatValue ?? defaultFormatValue)
               v-for="(_, idx) in api.value"
               :key="idx"
               :index="idx"
-              :class="cn(sliderThumbCVA({ intent, size }), ui?.thumb)"
+              :data-invalid="invalid ? '' : undefined"
+              :data-readonly="readOnly ? '' : undefined"
+              :aria-invalid="invalid || undefined"
+              :aria-readonly="readOnly || undefined"
+              :class="cn(sliderThumbCVA({ intent, size, invalid }), ui?.thumb)"
             >
               <slot name="dragging-indicator" :index="idx" :value="api.value[idx]">
                 <ArkSlider.DraggingIndicator

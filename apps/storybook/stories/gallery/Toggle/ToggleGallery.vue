@@ -56,7 +56,7 @@ const pressed = ref(false)
         </div>
         <div class="flex flex-col gap-1">
           <span class="txt-caption text-neutral-text-subtle">Disabled</span>
-          <UIToggle aria-label="Locked state" disabled :model-value="true">
+          <UIToggle aria-label="Locked state" disabled :pressed="true">
             <template #on><Icon name="tabler:lock" class="size-5" /></template>
             <template #off><Icon name="tabler:lock-open" class="size-5" /></template>
           </UIToggle>
@@ -76,7 +76,7 @@ const pressed = ref(false)
       <h3 class="text-lg font-bold">Controlled (v-model)</h3>
       <div class="flex items-center gap-3">
         <UIToggle
-          v-model="pressed"
+          v-model:pressed="pressed"
           aria-label="Toggle microphone"
           active-background
           intent="accent"

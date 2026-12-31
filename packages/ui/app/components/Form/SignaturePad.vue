@@ -6,6 +6,7 @@ import {
   type UseSignaturePadReturn,
 } from '@ark-ui/vue/signature-pad'
 import { cva } from 'class-variance-authority'
+import { useI18n } from 'vue-i18n'
 
 import type {
   FormFieldIntent,
@@ -259,6 +260,9 @@ const signaturePadShellCVA = cva('flex w-full min-w-0 items-stretch gap-0.5 bord
     invalid: {
       true: 'border-error-border!',
     },
+    readOnly: {
+      true: 'cursor-default opacity-80',
+    },
     size: {
       lg: 'min-h-48',
       md: 'min-h-40',
@@ -357,6 +361,28 @@ const props = withDefaults(defineProps<SignaturePadProps>(), {
 
 const attrs = useAttrs()
 
+const { t, te } = useI18n()
+
+const generatedId = useId()
+const fieldId = computed(() => props.id ?? generatedId)
+const readOnly = computed(() => Boolean(props.readOnly))
+const hasLabel = computed(() => Boolean(props.label))
+const labelId = computed(() => props.ids?.label ?? `field::${fieldId.value}::label`)
+
+/**
+ * Ark defaults to English strings. Prefer `signaturePad.*` i18n keys when the
+ * locale defines them; otherwise keep an English fallback. Consumer-provided
+ * `translations` still win.
+ */
+const translations = computed(() => ({
+  clearTrigger:
+    props.translations?.clearTrigger ??
+    (te('signaturePad.clearTrigger') ? t('signaturePad.clearTrigger') : 'Clear signature'),
+  control:
+    props.translations?.control ??
+    (te('signaturePad.control') ? t('signaturePad.control') : 'Signature pad'),
+}))
+
 const isProvider = computed(() => props.value !== undefined)
 
 const rootComponent = computed(() =>
@@ -367,17 +393,18 @@ const rootProps = computed(() => {
   if (isProvider.value) {
     return pick(props, ['asChild', 'value'])
   }
-  return pick(props, [
-    'asChild',
-    'disabled',
-    'drawing',
-    'id',
-    'ids',
-    'name',
-    'readOnly',
-    'required',
-    'translations',
-  ])
+  return {
+    ...pick(props, [
+      'asChild',
+      'disabled',
+      'drawing',
+      'ids',
+      'name',
+      'readOnly',
+      'required',
+    ] as const),
+    id: fieldId.value,
+  }
 })
 
 const arkAttrs = computed(() =>
@@ -404,6 +431,7 @@ const rootBindings = computed(() => {
   }
 
   if (!isProvider.value) {
+    base.translations = translations.value
     if (modelValue.value !== undefined && modelValue.value.length > 0) {
       base.defaultPaths = [...modelValue.value]
     }
@@ -421,12 +449,12 @@ const fieldProps = computed(() => ({
     'disabled',
     'error',
     'helperText',
-    'id',
     'ids',
     'label',
     'readOnly',
     'required',
   ]),
+  id: fieldId.value,
   intent: props.intent,
   invalid: invalid.value,
   size: props.size,
@@ -453,13 +481,20 @@ const fieldProps = computed(() => ({
                 size,
                 invalid,
                 disabled: disabled ?? false,
+                readOnly,
               }),
               'relative',
               ui?.shell,
             )
           "
         >
-          <ArkSignaturePad.Control :class="cn('relative w-full flex-1', ui?.control)">
+          <ArkSignaturePad.Control
+            :aria-label="translations.control"
+            :aria-labelledby="hasLabel ? labelId : undefined"
+            :data-readonly="readOnly ? '' : undefined"
+            :tabindex="readOnly ? -1 : undefined"
+            :class="cn('relative w-full flex-1', readOnly && 'pointer-events-none', ui?.control)"
+          >
             <ArkSignaturePad.Segment
               :class="cn(signaturePadSegmentCVA({ intent, size }), ui?.segment)"
             />
@@ -470,7 +505,7 @@ const fieldProps = computed(() => ({
               v-if="clearable"
               :class="cn(signaturePadClearTriggerCVA({ intent }), ui?.clearTrigger)"
               :disabled="disabled || readOnly"
-              aria-label="Clear signature"
+              :aria-label="translations.clearTrigger"
             >
               <Icon name="tabler:x" class="size-4" />
             </ArkSignaturePad.ClearTrigger>

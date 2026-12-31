@@ -32,13 +32,14 @@ const attrs = useAttrs()
 
 const intent = computed(() => props.intent ?? chrome?.intent.value ?? 'primary')
 const size = computed(() => props.size ?? chrome?.size.value ?? 'md')
+const invalid = computed(() => chrome?.invalid?.value ?? false)
 
 /**
  * Re-provide the chrome so a per-item `intent` / `size` override reaches the indicator
  * rendered in this item's slot. Previously these props only tinted the item's own focus
  * ring, so overriding them on a single item had no visible effect on its star.
  */
-provide(ratingChromeKey, { intent, size })
+provide(ratingChromeKey, { intent, invalid, size })
 
 const itemProps = computed(() => pick(props, ['asChild', 'index']))
 
@@ -60,7 +61,9 @@ const itemAttrs = computed(() => {
 <template>
   <ArkRatingGroup.Item
     v-bind="{ ...itemProps, ...itemAttrs }"
-    :class="cn(ratingItemCVA(), itemAttrs.class as ClassValue, ui)"
+    :aria-invalid="invalid || undefined"
+    :data-invalid="invalid ? '' : undefined"
+    :class="cn(ratingItemCVA({ size }), itemAttrs.class as ClassValue, ui)"
   >
     <slot />
   </ArkRatingGroup.Item>

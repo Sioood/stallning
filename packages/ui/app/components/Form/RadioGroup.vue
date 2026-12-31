@@ -33,7 +33,7 @@ const radioGroupCVA = cva('', {
 })
 
 const radioItemCVA = cva(
-  'inline-flex items-center not-data-[disabled]:cursor-pointer data-[disabled]:cursor-not-allowed data-[focus-visible]:focus-ring',
+  'inline-flex items-center not-data-[disabled]:cursor-pointer data-[disabled]:cursor-not-allowed data-[focus-visible]:focus-ring data-[readonly]:not-data-[disabled]:cursor-default',
   {
     variants: {
       size: {
@@ -49,20 +49,20 @@ const radioControlCVA = cva('relative', {
   variants: {
     intent: {
       accent:
-        'border-accent-border data-hover:border-accent-border-hover data-[disabled]:border-accent-border-subtle data-[invalid]:border-error-border',
+        'border-accent-border data-hover:border-accent-border-hover data-[disabled]:border-accent-border-subtle data-[invalid]:border-error-border data-[readonly]:not-data-[invalid]:border-accent-border-subtle data-hover:data-[readonly]:not-data-[invalid]:border-accent-border-subtle',
       error:
-        'border-error-border data-hover:border-error-border-hover data-[disabled]:border-error-border-subtle data-[invalid]:border-error-border',
-      info: 'border-info-border data-hover:border-info-border-hover data-[disabled]:border-info-border-subtle data-[invalid]:border-error-border',
+        'border-error-border data-hover:border-error-border-hover data-[disabled]:border-error-border-subtle data-[invalid]:border-error-border data-[readonly]:not-data-[invalid]:border-error-border-subtle data-hover:data-[readonly]:not-data-[invalid]:border-error-border-subtle',
+      info: 'border-info-border data-hover:border-info-border-hover data-[disabled]:border-info-border-subtle data-[invalid]:border-error-border data-[readonly]:not-data-[invalid]:border-info-border-subtle data-hover:data-[readonly]:not-data-[invalid]:border-info-border-subtle',
       neutral:
-        'border-neutral-border data-hover:border-neutral-border-hover data-[disabled]:border-neutral-border-subtle data-[invalid]:border-error-border',
+        'border-neutral-border data-hover:border-neutral-border-hover data-[disabled]:border-neutral-border-subtle data-[invalid]:border-error-border data-[readonly]:not-data-[invalid]:border-neutral-border-subtle data-hover:data-[readonly]:not-data-[invalid]:border-neutral-border-subtle',
       primary:
-        'border-primary-border data-hover:border-primary-border-hover data-[disabled]:border-primary-border-subtle data-[invalid]:border-error-border',
+        'border-primary-border data-hover:border-primary-border-hover data-[disabled]:border-primary-border-subtle data-[invalid]:border-error-border data-[readonly]:not-data-[invalid]:border-primary-border-subtle data-hover:data-[readonly]:not-data-[invalid]:border-primary-border-subtle',
       secondary:
-        'border-secondary-border data-hover:border-secondary-border-hover data-[disabled]:border-secondary-border-subtle data-[invalid]:border-error-border',
+        'border-secondary-border data-hover:border-secondary-border-hover data-[disabled]:border-secondary-border-subtle data-[invalid]:border-error-border data-[readonly]:not-data-[invalid]:border-secondary-border-subtle data-hover:data-[readonly]:not-data-[invalid]:border-secondary-border-subtle',
       success:
-        'border-success-border data-hover:border-success-border-hover data-[disabled]:border-success-border-subtle data-[invalid]:border-error-border',
+        'border-success-border data-hover:border-success-border-hover data-[disabled]:border-success-border-subtle data-[invalid]:border-error-border data-[readonly]:not-data-[invalid]:border-success-border-subtle data-hover:data-[readonly]:not-data-[invalid]:border-success-border-subtle',
       warning:
-        'border-warning-border data-hover:border-warning-border-hover data-[disabled]:border-warning-border-subtle data-[invalid]:border-error-border',
+        'border-warning-border data-hover:border-warning-border-hover data-[disabled]:border-warning-border-subtle data-[invalid]:border-error-border data-[readonly]:not-data-[invalid]:border-warning-border-subtle data-hover:data-[readonly]:not-data-[invalid]:border-warning-border-subtle',
     } satisfies Record<FormFieldIntent, string>,
     /* Sizes must track `radioIndicatorCVA` exactly: Ark positions the indicator as a
        floating element over the selected control, so a mismatch shows as a halo. */
@@ -74,7 +74,7 @@ const radioControlCVA = cva('relative', {
   },
 })
 
-const radioIndicatorCVA = cva('block shrink-0', {
+const radioIndicatorCVA = cva('block shrink-0 data-[readonly]:not-data-[disabled]:opacity-70', {
   variants: {
     intent: {
       accent: 'bg-accent-fill',
@@ -98,14 +98,21 @@ const radioIndicatorCVA = cva('block shrink-0', {
 const radioItemLabelCVA = cva('', {
   variants: {
     intent: {
-      accent: 'text-accent-text data-[disabled]:text-accent-text-disabled',
-      error: 'text-error-text data-[disabled]:text-error-text-disabled',
-      info: 'text-info-text data-[disabled]:text-info-text-disabled',
-      neutral: 'text-neutral-text data-[disabled]:text-neutral-text-disabled',
-      primary: 'text-primary-text data-[disabled]:text-primary-text-disabled',
-      secondary: 'text-secondary-text data-[disabled]:text-secondary-text-disabled',
-      success: 'text-success-text data-[disabled]:text-success-text-disabled',
-      warning: 'text-warning-text data-[disabled]:text-warning-text-disabled',
+      accent:
+        'text-accent-text data-[disabled]:text-accent-text-disabled data-[readonly]:not-data-[disabled]:text-accent-text-subtle',
+      error:
+        'text-error-text data-[disabled]:text-error-text-disabled data-[readonly]:not-data-[disabled]:text-error-text-subtle',
+      info: 'text-info-text data-[disabled]:text-info-text-disabled data-[readonly]:not-data-[disabled]:text-info-text-subtle',
+      neutral:
+        'text-neutral-text data-[disabled]:text-neutral-text-disabled data-[readonly]:not-data-[disabled]:text-neutral-text-subtle',
+      primary:
+        'text-primary-text data-[disabled]:text-primary-text-disabled data-[readonly]:not-data-[disabled]:text-primary-text-subtle',
+      secondary:
+        'text-secondary-text data-[disabled]:text-secondary-text-disabled data-[readonly]:not-data-[disabled]:text-secondary-text-subtle',
+      success:
+        'text-success-text data-[disabled]:text-success-text-disabled data-[readonly]:not-data-[disabled]:text-success-text-subtle',
+      warning:
+        'text-warning-text data-[disabled]:text-warning-text-disabled data-[readonly]:not-data-[disabled]:text-warning-text-subtle',
     } satisfies Record<FormFieldIntent, string>,
     size: {
       lg: 'txt-base',
@@ -167,7 +174,7 @@ const fieldProps = computed(() => ({
 }))
 
 const groupProps = computed(() => ({
-  ...pick(props, ['disabled', 'readOnly', 'name', 'orientation'] as const),
+  ...pick(props, ['disabled', 'readOnly', 'name', 'orientation', 'required'] as const),
   invalid: invalid.value,
 }))
 

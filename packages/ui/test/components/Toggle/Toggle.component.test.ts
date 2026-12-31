@@ -133,4 +133,15 @@ describe('Toggle', () => {
     expect(button.exists()).toBe(true)
     expect(button.attributes('type')).toBe('button')
   })
+
+  it('keeps disabled ghost toggles borderless', async () => {
+    const wrapper = await mountSuspended(Toggle, {
+      props: { disabled: true, pressed: false, variant: 'ghost' },
+      slots: { off: 'Off', on: 'On' },
+    })
+
+    const classes = wrapper.find('button').classes().join(' ')
+    expect(classes).toContain('disabled:border-transparent')
+    expect(classes).not.toContain('disabled:border-inherit')
+  })
 })

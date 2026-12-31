@@ -30,6 +30,8 @@ const groupRootCVA = cva('join', {
 })
 
 export interface ToggleGroupOption {
+  /** Accessible name override; falls back to `title`, then `value`. */
+  ariaLabel?: string
   disabled?: boolean
   icon?: string
   title?: string
@@ -132,6 +134,10 @@ const rootBindings = computed(() => {
 function isOptionPressed(optionValue: string) {
   return coalescedValue.value.includes(optionValue)
 }
+
+function optionLabel(option: ToggleGroupOption) {
+  return option.ariaLabel ?? option.title ?? option.value
+}
 </script>
 
 <template>
@@ -146,6 +152,8 @@ function isOptionPressed(optionValue: string) {
       <UIToggle
         group-item
         :pressed="isOptionPressed(option.value)"
+        :aria-label="optionLabel(option)"
+        :title="iconOnly ? (option.title ?? option.ariaLabel) : undefined"
         :active-background="activeBackground"
         :disabled="disabled || option.disabled"
         :icon-only="iconOnly"
@@ -157,13 +165,13 @@ function isOptionPressed(optionValue: string) {
         <template #on>
           <slot name="item" :option="option" :pressed="true">
             <Icon v-if="option.icon" :name="option.icon" class="size-4 shrink-0" />
-            <span v-if="option.title">{{ option.title }}</span>
+            <span v-if="option.title && !iconOnly">{{ option.title }}</span>
           </slot>
         </template>
         <template #off>
           <slot name="item" :option="option" :pressed="false">
             <Icon v-if="option.icon" :name="option.icon" class="size-4 shrink-0" />
-            <span v-if="option.title">{{ option.title }}</span>
+            <span v-if="option.title && !iconOnly">{{ option.title }}</span>
           </slot>
         </template>
       </UIToggle>

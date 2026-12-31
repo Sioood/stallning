@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { cva, type VariantProps } from 'class-variance-authority'
+import { computed } from 'vue'
 
 import { cn } from '../utils/cn'
 import { intentVariants } from '../utils/Components/Intent/variants'
@@ -41,8 +42,22 @@ const chipCVA = cva(
         disabled: true,
         onIconAction: false,
       },
+      { actionKind: 'button', class: 'pl-5.5', size: 'sm' },
+      { actionKind: 'button', class: 'pl-6', size: 'md' },
+      { actionKind: 'button', class: 'pl-6', size: 'lg' },
+      { actionKind: 'icon', class: 'pl-2', size: 'sm' },
+      { actionKind: 'icon', class: 'pl-3', size: 'md' },
+      { actionKind: 'icon', class: 'pl-4', size: 'lg' },
+      { actionKind: 'none', class: 'pl-1', size: 'sm' },
+      { actionKind: 'none', class: 'pl-1.5', size: 'md' },
+      { actionKind: 'none', class: 'pl-2', size: 'lg' },
     ],
     variants: {
+      actionKind: {
+        button: '',
+        icon: '',
+        none: '',
+      },
       disabled: {
         false: '',
         true: '',
@@ -81,9 +96,9 @@ const chipCVA = cva(
         true: '',
       },
       size: {
-        lg: 'gap-1.5 rounded-full p-1.5',
-        md: 'gap-1 rounded-full p-1',
-        sm: 'gap-0.5 rounded-full p-0.5',
+        lg: 'gap-2 rounded-full py-2 pr-2',
+        md: 'gap-1.5 rounded-full py-1.5 pr-1.5',
+        sm: 'gap-1 rounded-full py-1 pr-1',
       } satisfies Record<ChipSize, string>,
     },
   },
@@ -216,6 +231,11 @@ const props = withDefaults(defineProps<ChipProps>(), {
 
 const { iconName } = useComponentIcons(() => ({ mode: 'single', ...props }))
 
+const actionKind = computed(() => {
+  if (!props.actionIcon) return 'none'
+  return props.onIconAction ? 'button' : 'icon'
+})
+
 const handleClick = async () => {
   if (props.disabled || !props.onClick) return
   await props.onClick()
@@ -235,7 +255,7 @@ const handleRootKeydown = (event: KeyboardEvent) => {
   <div
     :class="
       cn(
-        chipCVA({ intent, size, disabled, onIconAction }),
+        chipCVA({ actionKind: actionKind, intent, size, disabled, onIconAction }),
         intentVariants[intent].chipFill,
         ui?.root,
       )

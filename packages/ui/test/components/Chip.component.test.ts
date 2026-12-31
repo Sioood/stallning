@@ -36,6 +36,41 @@ describe('Chip', () => {
     }
   })
 
+  it('balances left padding with the visual right inset per action mode and size', async () => {
+    const sizes = {
+      lg: {
+        spacing: ['gap-2', 'py-2', 'pr-2'],
+        leftPadding: { button: 'pl-6', icon: 'pl-4', none: 'pl-2' },
+      },
+      md: {
+        spacing: ['gap-1.5', 'py-1.5', 'pr-1.5'],
+        leftPadding: { button: 'pl-6', icon: 'pl-3', none: 'pl-1.5' },
+      },
+      sm: {
+        spacing: ['gap-1', 'py-1', 'pr-1'],
+        leftPadding: { button: 'pl-5.5', icon: 'pl-2', none: 'pl-1' },
+      },
+    } as const
+
+    for (const action of ['button', 'icon', 'none'] as const) {
+      for (const [size, { leftPadding, spacing }] of Object.entries(sizes)) {
+        const wrapper = await mountSuspended(Chip, {
+          props: {
+            actionIcon: action === 'none' ? (null as unknown as 'tabler:x') : undefined,
+            label: 'X',
+            onIconAction: action === 'button',
+            size: size as keyof typeof sizes,
+          },
+        })
+
+        const root = wrapper.find('div.group')
+        expect(root.classes(), `action=${action} size=${size}`).toEqual(
+          expect.arrayContaining([...spacing, leftPadding[action]]),
+        )
+      }
+    }
+  })
+
   it('applies chipIcon size classes for each size variant', async () => {
     const sizes = [
       { iconSizeClass: 'size-2.5', size: 'sm' as const },

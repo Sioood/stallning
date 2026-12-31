@@ -31,7 +31,7 @@ defineOptions({ inheritAttrs: false })
 
 const popoverContentCVA = cva(
   [
-    'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0',
+    'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!',
     'w-[min(var(--available-width),max-content)] max-w-[min(var(--available-width),28rem)] border border-neutral-border-subtle shadow-lg',
   ],
   {
@@ -235,6 +235,7 @@ const positionerRef = useFloatingLayerPositionerRef()
           <ArkPopover.CloseTrigger
             v-if="showCloseTrigger"
             as-child
+            :aria-label="$t('close')"
             :class="cn(popoverCloseCVA(), ui?.closeTrigger)"
           >
             <slot name="close-trigger">

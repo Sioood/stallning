@@ -1,4 +1,5 @@
 import { useTour } from '@ark-ui/vue/tour'
+import { expect, userEvent, waitFor } from 'storybook/test'
 import { onMounted } from 'vue'
 
 import Component from './index.vue'
@@ -16,6 +17,21 @@ type Story = StoryObj<typeof meta>
 
 /** Controllable canvas story — starts a dialog tour step. */
 export const Playground: Story = {
+  play: async ({ canvasElement }) => {
+    const doc = canvasElement.ownerDocument
+    const close = await waitFor(() => {
+      const el = doc.querySelector<HTMLButtonElement>(
+        '[data-scope="tour"][data-part="close-trigger"]',
+      )
+      if (!el) throw new Error('Tour close trigger not found')
+      return el
+    })
+    await expect(close).toHaveAccessibleName('Fermer')
+    await userEvent.click(close)
+    await waitFor(() =>
+      expect(doc.querySelector('[data-scope="tour"][data-part="content"]')).not.toBeVisible(),
+    )
+  },
   render: () => ({
     components: { UIComponent: Component },
     setup() {

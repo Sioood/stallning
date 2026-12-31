@@ -6,6 +6,7 @@ import {
   type UseTourReturn,
 } from '@ark-ui/vue/tour'
 import { cva } from 'class-variance-authority'
+import { useI18n } from 'vue-i18n'
 
 import { resolveActionVariant } from '~ui/app/utils/Components/Tour/variants'
 
@@ -82,7 +83,7 @@ const tourArrowTipCVA = cva('border-t border-l border-neutral-border', {
 })
 
 const tourCloseTriggerCVA = cva(
-  'absolute top-2 right-2 inline-flex size-6 cursor-pointer items-center justify-center border-none bg-transparent text-neutral-text-subtle transition-colors hover:bg-neutral-fill-subtle',
+  'absolute top-2 right-2 inline-flex size-6 cursor-pointer items-center justify-center border-none bg-transparent text-neutral-text-subtle transition-colors hover:bg-neutral-fill-subtle motion-reduce:transition-none!',
   {
     defaultVariants: {
       intent: 'neutral',
@@ -126,7 +127,7 @@ const tourDescriptionCVA = cva('txt-caption m-0 leading-relaxed text-neutral-tex
   },
 })
 
-const tourProgressTextCVA = cva('txt-caption text-neutral-text-subtle opacity-80', {
+const tourProgressTextCVA = cva('txt-caption text-neutral-text-subtle', {
   defaultVariants: {
     intent: 'neutral',
   },
@@ -143,7 +144,7 @@ const tourProgressTextCVA = cva('txt-caption text-neutral-text-subtle opacity-80
 const tourControlCVA = cva('mt-3 flex items-center gap-2')
 
 const tourActionTriggerCVA = cva(
-  'txt-caption inline-flex cursor-pointer items-center justify-center gap-1.5 border bg-transparent px-3.5 py-1.5 font-medium whitespace-nowrap text-neutral-text transition-colors select-none hover:bg-neutral-fill-subtle',
+  'txt-caption inline-flex cursor-pointer items-center justify-center gap-1.5 border bg-transparent px-3.5 py-1.5 font-medium whitespace-nowrap text-neutral-text transition-colors select-none hover:bg-neutral-fill-subtle motion-reduce:transition-none!',
   {
     defaultVariants: {
       intent: 'neutral',
@@ -203,7 +204,8 @@ export interface UITourSlotProps {
 export interface TourProps extends Omit<ArkTourRootBaseProps, 'tour'> {
   /**
    * Pass the return value of `useTour()` to control the tour —
-   * the component will be controlled entirely via the Ark API object.
+   * the component is controlled via the Ark API object (Root-only API, no
+   * `RootProvider` mode; compose `ArkTour.Root` directly if needed).
    */
   tour: UseTourReturn['value']
   intent?: TourIntent
@@ -222,6 +224,14 @@ export interface TourProps extends Omit<ArkTourRootBaseProps, 'tour'> {
   lazyMount?: boolean
   /** Whether to unmount on exit. */
   unmountOnExit?: boolean
+  /**
+   * Label overrides for built-in Tour chrome rendered by this component.
+   * Ark's `Tour.Root` accepts no `translations` prop; pass machine translations
+   * to `useTour()` for Ark-generated labels (action triggers, progress text).
+   */
+  translations?: {
+    close?: string
+  }
   ui?: Partial<UITourSlots>
 }
 
@@ -234,15 +244,17 @@ const props = withDefaults(defineProps<TourProps>(), {
   showProgressBar: false,
   showSpotlight: true,
   size: 'md',
+  translations: undefined,
   ui: undefined,
   unmountOnExit: false,
 })
 
 const attrs = useAttrs()
+const { t } = useI18n()
 
-const rootProps = computed(() => ({
-  ...pick(props, ['lazyMount', 'unmountOnExit']),
-}))
+const rootProps = computed(() => pick(props, ['lazyMount', 'unmountOnExit']))
+
+const closeLabel = computed(() => props.translations?.close ?? t('close'))
 
 const arkAttrs = computed(() => splitArkAttrs(attrs, ['class', 'asChild']))
 
@@ -292,6 +304,7 @@ const positionerLayerRef = useLayerZIndexRef('modal')
                 <ArkTour.CloseTrigger v-if="showClose" as-child>
                   <button
                     type="button"
+                    :aria-label="closeLabel"
                     :class="cn(tourCloseTriggerCVA({ intent }), ui?.closeTrigger)"
                   >
                     <slot name="close-trigger-icon">

@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="T extends Record<string, unknown> = Record<string, unknown>">
 import { VisAxis } from '@unovis/vue'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { buildChartAxisVisBind } from '@/utils/Components/Chart/axis'
 
@@ -25,8 +26,21 @@ const props = withDefaults(defineProps<ChartAxisComponentProps<T>>(), {
 })
 
 const visAxisBind = computed((): AxisConfigInterface<T> => buildChartAxisVisBind(props, props.type))
+
+const { t, te } = useI18n()
+
+const axisAriaLabel = computed(() => {
+  if (typeof props.label === 'string' && props.label.length > 0) return props.label
+  return te('chart.axis') ? t('chart.axis') : 'Chart axis'
+})
 </script>
 
 <template>
-  <VisAxis v-if="props.show" v-bind="visAxisBind" :class="cn(props.ui?.root)" />
+  <VisAxis
+    v-if="props.show"
+    v-bind="visAxisBind"
+    role="img"
+    :aria-label="axisAriaLabel"
+    :class="cn(props.ui?.root)"
+  />
 </template>

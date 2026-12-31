@@ -51,7 +51,7 @@ function legendSwatchStyle(color: string | undefined, index: number): { backgrou
     v-if="props.show && props.series.length > 0"
     :class="legendClass"
     role="list"
-    aria-label="Chart legend"
+    :aria-label="$te('chart.legend') ? $t('chart.legend') : 'Chart legend'"
   >
     <span
       v-for="(seriesItem, index) in props.series"

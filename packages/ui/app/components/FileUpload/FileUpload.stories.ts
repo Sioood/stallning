@@ -40,6 +40,26 @@ export const KeyboardActivation: Story = {
   },
 }
 
+/** Error state surfaces the field error and keeps the dropzone name distinct from the field label. */
+export const ErrorState: Story = {
+  args: {
+    error: 'Le fichier est trop volumineux',
+    invalid: true,
+    label: 'Upload files',
+    maxFiles: 1,
+  },
+  play: async ({ canvasElement }) => {
+    const dropzone = canvasElement.querySelector<HTMLElement>(
+      '[data-scope="file-upload"][data-part="dropzone"]',
+    )
+    await expect(dropzone).not.toBeNull()
+    const dropzoneName = dropzone?.getAttribute('aria-label')
+    await expect(dropzoneName).toBeTruthy()
+    await expect(dropzoneName).not.toBe('Upload files')
+    await expect(canvasElement.textContent).toContain('Le fichier est trop volumineux')
+  },
+}
+
 /** Disabled dropzones must not open the file input from keyboard activation. */
 export const DisabledKeyboardActivation: Story = {
   args: { disabled: true },

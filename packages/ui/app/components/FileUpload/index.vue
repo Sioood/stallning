@@ -9,6 +9,7 @@ import {
   type FileUploadFileValidateDetails,
 } from '@ark-ui/vue/file-upload'
 import { cva, type VariantProps } from 'class-variance-authority'
+import { useI18n } from 'vue-i18n'
 
 import type { FieldProps } from '~ui/app/components/Form/Field.vue'
 
@@ -348,6 +349,23 @@ const resolvedValidate = computed<FileUploadProps['validate']>(() => {
 })
 
 const attrs = useAttrs()
+const { t, te } = useI18n()
+
+/**
+ * The dropzone keeps its own accessible name (description of the drop area),
+ * distinct from the visible field label so `getByLabelText(label)` matches only
+ * the labeled file input.
+ */
+const resolvedDropzoneLabel = computed(() => {
+  const key = 'fileUpload.dropzoneLabel'
+  if (te(key)) return t(key)
+  return te(props.dropzoneText) ? t(props.dropzoneText) : props.dropzoneText
+})
+
+const resolvedTranslations = computed(() => ({
+  ...props.translations,
+  dropzone: props.translations?.dropzone ?? resolvedDropzoneLabel.value,
+}))
 
 const isProvider = computed(() => props.value !== undefined)
 
@@ -380,8 +398,8 @@ const rootProps = computed(() => {
       'readOnly',
       'required',
       'transformFiles',
-      'translations',
     ] as const),
+    translations: resolvedTranslations.value,
     validate: resolvedValidate.value,
   }
 })
@@ -471,6 +489,7 @@ const resolveErrorText = (key: FileUploadFileError) => {
 
         <template v-if="props.dropzone">
           <ArkFileUpload.Dropzone
+            :aria-label="resolvedDropzoneLabel"
             :class="
               cn(
                 fileUploadDropzoneCVA({ intent, size }),

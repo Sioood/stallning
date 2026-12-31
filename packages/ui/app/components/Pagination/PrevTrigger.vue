@@ -3,6 +3,7 @@ import {
   Pagination as ArkPagination,
   type PaginationPrevTriggerBaseProps,
 } from '@ark-ui/vue/pagination'
+import { useI18n } from 'vue-i18n'
 
 import {
   paginationChromeKey,
@@ -31,6 +32,11 @@ const props = withDefaults(defineProps<PaginationPrevTriggerProps>(), {
 })
 
 const attrs = useAttrs()
+const { t, te } = useI18n()
+
+const previousLabel = computed(() =>
+  te('pagination.previous') ? t('pagination.previous') : 'Previous page',
+)
 
 const chrome = inject(paginationChromeKey, null)
 
@@ -51,7 +57,7 @@ const triggerAttrs = computed(() => {
   <ArkPagination.PrevTrigger
     v-if="triggerProps.asChild"
     v-bind="{ ...triggerProps, ...triggerAttrs }"
-    :aria-label="triggerAttrs['aria-label'] ?? 'Previous page'"
+    :aria-label="triggerAttrs['aria-label'] ?? previousLabel"
     :class="ui?.root"
   >
     <slot>
@@ -61,7 +67,7 @@ const triggerAttrs = computed(() => {
   <ArkPagination.PrevTrigger
     v-else
     v-bind="triggerAttrs"
-    :aria-label="triggerAttrs['aria-label'] ?? 'Previous page'"
+    :aria-label="triggerAttrs['aria-label'] ?? previousLabel"
     as-child
     :class="ui?.root"
   >

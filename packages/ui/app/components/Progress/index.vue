@@ -60,7 +60,7 @@ const progressTrackCVA = cva('overflow-hidden rounded-xs', {
 })
 
 const progressRangeCVA = cva(
-  'rounded-xs transition-[width,height] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+  'rounded-xs transition-[width,height] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none!',
   {
     variants: {
       intent: {
@@ -126,7 +126,28 @@ const props = withDefaults(defineProps<UIProgressProps>(), {
   value: undefined,
 })
 
-const { locale } = useI18n()
+const { locale, t, te } = useI18n()
+const generatedId = useId()
+
+const labelId = computed(() => props.ids?.label ?? `progress-${generatedId}-label`)
+
+const resolvedTranslations = computed(() => ({
+  value: ({
+    value,
+    percent,
+    formatter,
+  }: {
+    value: number | null
+    percent: number
+    formatter: Intl.NumberFormat
+  }) => {
+    if (value === null) return te('progress.loading') ? t('progress.loading') : 'loading...'
+    return te('progress.value')
+      ? t('progress.value', { percent: Math.round(percent) })
+      : formatter.format(percent / 100)
+  },
+  ...props.translations,
+}))
 
 const isProvider = computed(() => props.value !== undefined)
 
@@ -150,7 +171,9 @@ const rootProps = computed(() => {
       'orientation',
       'translations',
     ] as const),
+    ids: { ...props.ids, label: labelId.value },
     locale: locale.value,
+    translations: resolvedTranslations.value,
   }
 })
 
@@ -181,11 +204,18 @@ const rootBindings = computed(() => {
 
 <template>
   <component :is="rootComponent" v-bind="rootBindings">
-    <ArkProgress.Label v-if="label" :class="cn(progressLabelCVA({ intent, size }), ui?.label)">
+    <ArkProgress.Label
+      v-if="label"
+      :id="labelId"
+      :class="cn(progressLabelCVA({ intent, size }), ui?.label)"
+    >
       {{ $te(label) ? $t(label) : label }}
     </ArkProgress.Label>
     <ArkProgress.ValueText :class="cn(progressValueTextCVA({ intent, size }), ui?.valueText)" />
-    <ArkProgress.Track :class="cn(progressTrackCVA({ intent, size, orientation }), ui?.track)">
+    <ArkProgress.Track
+      :aria-labelledby="label ? labelId : undefined"
+      :class="cn(progressTrackCVA({ intent, size, orientation }), ui?.track)"
+    >
       <ArkProgress.Range :class="cn(progressRangeCVA({ intent, size }), ui?.range)" />
     </ArkProgress.Track>
   </component>
@@ -207,5 +237,15 @@ const rootBindings = computed(() => {
 :deep([data-part='range'][data-state='indeterminate']) {
   @apply w-1/2;
   animation: indeterminate 1500ms ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :deep([data-part='range']) {
+    transition: none;
+  }
+
+  :deep([data-part='range'][data-state='indeterminate']) {
+    animation: none;
+  }
 }
 </style>

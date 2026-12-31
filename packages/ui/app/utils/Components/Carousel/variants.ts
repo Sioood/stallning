@@ -63,7 +63,7 @@ export const carouselTriggerButtonCVA = cva('h-auto shrink-0 shadow-sm backdrop-
 
 export const carouselOverlayTriggerCVA = cva(
   [
-    'absolute z-10 opacity-0 transition-opacity',
+    'absolute z-10 opacity-0 transition-opacity motion-reduce:transition-none!',
     'group-hover/viewport:opacity-100 group-focus-within/viewport:opacity-100',
     'focus-visible:opacity-100',
   ].join(' '),
@@ -125,8 +125,17 @@ export const carouselIndicatorGroupCVA = cva('flex items-center', {
   },
 })
 
+/**
+ * 24px hit area (`size-6`) with a centered 10px visual dot painted by `::before`.
+ * The outer button satisfies WCAG 2.2 target-size without enlarging the dot.
+ */
 export const carouselDotIndicatorCVA = cva(
-  'size-2.5 shrink-0 cursor-pointer border-0 p-0 transition-colors focus-visible:focus-ring disabled:cursor-not-allowed disabled:opacity-50 data-[current]:ring',
+  [
+    'inline-flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-colors',
+    "before:block before:size-2.5 before:rounded-full before:transition-colors before:content-['']",
+    'data-[current]:before:ring focus-visible:focus-ring motion-reduce:transition-none! motion-reduce:before:transition-none!',
+    'disabled:cursor-not-allowed disabled:opacity-50',
+  ].join(' '),
   {
     defaultVariants: {
       intent: 'primary',
@@ -134,13 +143,13 @@ export const carouselDotIndicatorCVA = cva(
     variants: {
       intent: {
         accent:
-          'bg-accent-fill-subtle data-[current]:bg-accent-fill data-[current]:ring-accent-border',
+          'before:bg-accent-fill-subtle data-[current]:before:bg-accent-fill data-[current]:before:ring-accent-border',
         neutral:
-          'bg-neutral-fill-subtle data-[current]:bg-neutral-fill data-[current]:ring-neutral-border',
+          'before:bg-neutral-fill-subtle data-[current]:before:bg-neutral-fill data-[current]:before:ring-neutral-border',
         primary:
-          'bg-primary-fill-subtle data-[current]:bg-primary-fill data-[current]:ring-primary-border',
+          'before:bg-primary-fill-subtle data-[current]:before:bg-primary-fill data-[current]:before:ring-primary-border',
         secondary:
-          'bg-secondary-fill-subtle data-[current]:bg-secondary-fill data-[current]:ring-secondary-border',
+          'before:bg-secondary-fill-subtle data-[current]:before:bg-secondary-fill data-[current]:before:ring-secondary-border',
       } satisfies Record<CarouselIntent, string>,
     },
   },
@@ -149,7 +158,7 @@ export const carouselDotIndicatorCVA = cva(
 export const carouselThumbnailIndicatorCVA = cva(
   [
     'block aspect-video min-h-0 min-w-0 flex-1 basis-0 cursor-pointer overflow-hidden',
-    'border-2 border-transparent p-0 opacity-60 transition-[opacity,border-color]',
+    'border-2 border-transparent p-0 opacity-60 transition-[opacity,border-color] motion-reduce:transition-none!',
     'focus-visible:focus-ring disabled:cursor-not-allowed disabled:opacity-50',
     'data-[current]:opacity-100 data-[current]:ring',
   ].join(' '),

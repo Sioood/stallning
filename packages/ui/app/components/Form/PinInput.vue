@@ -5,6 +5,7 @@ import {
   type PinInputRootProviderProps as ArkPinInputRootProviderProps,
   type UsePinInputReturn,
 } from '@ark-ui/vue/pin-input'
+import { useI18n } from 'vue-i18n'
 
 import { fieldInputCVA, pinSlotCVA } from '~/utils/Components/Form/variants'
 
@@ -70,6 +71,15 @@ const props = withDefaults(defineProps<PinInputProps>(), {
 })
 
 const attrs = useAttrs()
+const { t, te } = useI18n()
+
+const resolvedTranslations = computed(() => ({
+  inputLabel: (index: number, length: number) =>
+    te('pinInput.inputLabel')
+      ? t('pinInput.inputLabel', { current: index + 1, total: length })
+      : `pin code ${index + 1} of ${length}`,
+  ...props.translations,
+}))
 
 const isProvider = computed(() => props.value !== undefined)
 
@@ -81,26 +91,28 @@ const rootProps = computed(() => {
   if (isProvider.value) {
     return { value: props.value }
   }
-  return pick(props, [
-    'autoFocus',
-    'autoSubmit',
-    'blurOnComplete',
-    'count',
-    'disabled',
-    'form',
-    'id',
-    'mask',
-    'name',
-    'otp',
-    'pattern',
-    'placeholder',
-    'readOnly',
-    'required',
-    'sanitizeValue',
-    'selectOnFocus',
-    'translations',
-    'type',
-  ] as const)
+  return {
+    ...pick(props, [
+      'autoFocus',
+      'autoSubmit',
+      'blurOnComplete',
+      'count',
+      'disabled',
+      'form',
+      'id',
+      'mask',
+      'name',
+      'otp',
+      'pattern',
+      'placeholder',
+      'readOnly',
+      'required',
+      'sanitizeValue',
+      'selectOnFocus',
+      'type',
+    ] as const),
+    translations: resolvedTranslations.value,
+  }
 })
 
 const arkAttrs = computed(() => splitArkAttrs(attrs))

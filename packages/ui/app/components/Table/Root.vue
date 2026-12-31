@@ -18,8 +18,38 @@ const props = withDefaults(defineProps<TableRootProps<TData>>(), {
 })
 
 const attrs = useAttrs()
+const { t, te } = useI18n()
 const tableRef = useTemplateRef<HTMLTableElement>('tableRef')
 const scrollRef = useTemplateRef<HTMLDivElement>('scrollRef')
+const isScrollable = ref(false)
+let scrollObserver: ResizeObserver | undefined
+
+function syncScrollable() {
+  const el = scrollRef.value
+  if (!el) return
+  isScrollable.value = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1
+}
+
+onMounted(() => {
+  syncScrollable()
+  if (typeof ResizeObserver === 'undefined' || !scrollRef.value) return
+  scrollObserver = new ResizeObserver(syncScrollable)
+  scrollObserver.observe(scrollRef.value)
+  const content = scrollRef.value.firstElementChild
+  if (content) scrollObserver.observe(content)
+})
+
+onUpdated(syncScrollable)
+
+onBeforeUnmount(() => {
+  scrollObserver?.disconnect()
+})
+
+const scrollRegionLabel = computed(() => {
+  const explicit = attrs['aria-label']
+  if (typeof explicit === 'string' && explicit.length > 0) return explicit
+  return te('table.scrollRegion') ? t('table.scrollRegion') : 'Scrollable table'
+})
 
 const intent = toRef(props, 'intent')
 const size = toRef(props, 'size')
@@ -55,6 +85,9 @@ defineExpose({
       cn(tableRootCVA({ sticky: stickyVariant }), ui?.root, attrs.class as ClassValue | undefined)
     "
     v-bind="omit(attrs, ['class'] as const)"
+    :tabindex="isScrollable ? 0 : undefined"
+    :role="isScrollable ? 'region' : undefined"
+    :aria-label="isScrollable ? scrollRegionLabel : undefined"
   >
     <slot name="toolbar" />
     <div class="relative">

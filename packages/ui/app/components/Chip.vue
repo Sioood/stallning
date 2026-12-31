@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { cva, type VariantProps } from 'class-variance-authority'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { cn } from '../utils/cn'
 import { intentVariants } from '../utils/Components/Intent/variants'
@@ -230,6 +231,12 @@ const props = withDefaults(defineProps<ChipProps>(), {
 })
 
 const { iconName } = useComponentIcons(() => ({ mode: 'single', ...props }))
+const { t, te } = useI18n()
+
+const actionAriaLabel = computed(() => {
+  const fallback = `${props.label || 'Chip'} action`
+  return te('chip.action') ? t('chip.action', { label: props.label || 'Chip' }) : fallback
+})
 
 const actionKind = computed(() => {
   if (!props.actionIcon) return 'none'
@@ -285,7 +292,7 @@ const handleRootKeydown = (event: KeyboardEvent) => {
       type="button"
       :class="cn(chipActionButtonCVA({ size }), intentVariants[props.intent].chipForeground)"
       :disabled="disabled"
-      :aria-label="`${label || 'Chip'} action`"
+      :aria-label="actionAriaLabel"
       @click.stop="handleClick()"
     >
       <Icon

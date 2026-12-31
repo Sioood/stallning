@@ -1,5 +1,11 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
 import type { BasicColorSchema } from '@vueuse/core'
+
+const { t, te } = useI18n()
+
+const resolveLabel = (key: string, fallback: string) => (te(key) ? t(key) : fallback)
 
 const mode = useColorMode({
   emitAuto: true,
@@ -30,15 +36,19 @@ const iconName = computed(() => {
   }
 })
 
+const systemLabel = computed(() =>
+  resolveLabel('theme.system', 'Thème système (cliquer pour clair)'),
+)
+
 const ariaLabel = computed(() => {
   switch (state.value) {
     case 'dark':
-      return 'Thème sombre (cliquer pour système)'
+      return resolveLabel('theme.dark', 'Thème sombre (cliquer pour système)')
     case 'auto':
-      return 'Thème système (cliquer pour clair)'
+      return systemLabel.value
     case 'light':
     default:
-      return 'Thème clair (cliquer pour sombre)'
+      return resolveLabel('theme.light', 'Thème clair (cliquer pour sombre)')
   }
 })
 </script>
@@ -60,8 +70,8 @@ const ariaLabel = computed(() => {
         variant="ghost"
         intent="neutral"
         size="sm"
-        aria-label="Thème système (cliquer pour clair)"
-        title="Thème système (cliquer pour clair)"
+        :aria-label="systemLabel"
+        :title="systemLabel"
         disabled
       >
         <Icon name="tabler:device-desktop" class="size-4" />

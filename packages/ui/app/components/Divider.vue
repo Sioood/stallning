@@ -57,5 +57,9 @@ withDefaults(defineProps<DividerProps>(), {
 </script>
 
 <template>
-  <span :class="cn(dividerCVA({ intent, size, orientation }), ui?.root)" />
+  <span
+    role="separator"
+    :aria-orientation="orientation"
+    :class="cn(dividerCVA({ intent, size, orientation }), ui?.root)"
+  />
 </template>

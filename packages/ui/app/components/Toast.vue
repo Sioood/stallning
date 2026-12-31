@@ -26,7 +26,7 @@ type ToastSize = 'md'
 const toaster = useToast()
 
 const toastRootCVA = cva(
-  'relative z-(--z-index) h-(--height) translate-x-(--x) translate-y-(--y) scale-(--scale) flex-col overflow-hidden border opacity-(--opacity) transition-all duration-300 ease-in-out will-change-[transform,opacity]',
+  'relative z-(--z-index) h-(--height) translate-x-(--x) translate-y-(--y) scale-(--scale) flex-col overflow-hidden border opacity-(--opacity) transition-all duration-300 ease-in-out will-change-[transform,opacity] motion-reduce:transition-none!',
   {
     variants: {
       intent: {
@@ -184,6 +184,7 @@ const toastLayerRef = useLayerZIndexRef('toast')
         <ArkToast.CloseTrigger
           v-if="toast.closable"
           as-child
+          :aria-label="$t('close')"
           :class="cn(toastErrorCVA({ size }), ui?.closeTrigger)"
         >
           <UIButton
@@ -198,11 +199,3 @@ const toastLayerRef = useLayerZIndexRef('toast')
     </ArkToaster>
   </Teleport>
 </template>
-
-<style scoped>
-@media (prefers-reduced-motion: reduce) {
-  :deep(.toastRoot) {
-    transition-duration: 0ms !important;
-  }
-}
-</style>

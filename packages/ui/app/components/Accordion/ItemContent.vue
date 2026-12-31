@@ -51,13 +51,7 @@ const contentAttrs = computed(() => {
 <template>
   <ArkAccordion.ItemContent
     v-bind="{ ...contentProps, ...contentAttrs }"
-    :class="
-      cn(
-        accordionItemContentCVA({ intent, size }),
-        'text-muted-foreground pb-5 text-sm leading-6',
-        ui?.root,
-      )
-    "
+    :class="cn(accordionItemContentCVA({ intent, size }), 'pb-5 text-sm leading-6', ui?.root)"
   >
     <slot />
   </ArkAccordion.ItemContent>

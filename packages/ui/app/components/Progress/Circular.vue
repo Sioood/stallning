@@ -11,6 +11,8 @@ import { useI18n } from 'vue-i18n'
 import type { ClassValue } from 'vue'
 import type { ProgressCircularSize, ProgressIntent } from '~/utils/Components/Progress/context'
 
+defineOptions({ inheritAttrs: false })
+
 const progressCircleRootCVA = cva('inline-flex flex-col items-center', {
   variants: {
     intent: {
@@ -74,7 +76,7 @@ const progressCircleTrackCVA = cva('', {
 })
 
 const progressCircleRangeCVA = cva(
-  'transition-[stroke-dashoffset,stroke] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+  'transition-[stroke-dashoffset,stroke] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none!',
   {
     variants: {
       intent: {
@@ -142,7 +144,30 @@ const props = withDefaults(defineProps<UIProgressCircularProps>(), {
   value: undefined,
 })
 
-const { locale } = useI18n()
+const { locale, t, te } = useI18n()
+const generatedId = useId()
+const attrs = useAttrs()
+const arkAttrs = computed(() => splitArkAttrs(attrs))
+
+const labelId = computed(() => props.ids?.label ?? `progress-${generatedId}-label`)
+
+const resolvedTranslations = computed(() => ({
+  value: ({
+    value,
+    percent,
+    formatter,
+  }: {
+    value: number | null
+    percent: number
+    formatter: Intl.NumberFormat
+  }) => {
+    if (value === null) return te('progress.loading') ? t('progress.loading') : 'loading...'
+    return te('progress.value')
+      ? t('progress.value', { percent: Math.round(percent) })
+      : formatter.format(percent / 100)
+  },
+  ...props.translations,
+}))
 
 const isProvider = computed(() => props.value !== undefined)
 
@@ -166,34 +191,49 @@ const rootProps = computed(() => {
       'orientation',
       'translations',
     ] as const),
+    ids: { ...props.ids, label: labelId.value },
     locale: locale.value,
+    translations: resolvedTranslations.value,
   }
+})
+
+const rootBindings = computed(() => {
+  const base: Record<string, unknown> = {
+    ...arkAttrs.value,
+    ...rootProps.value,
+    class: cn(
+      progressCircleRootCVA({ intent: props.intent, size: props.size }),
+      arkAttrs.value.class as ClassValue,
+      props.ui?.root,
+    ),
+  }
+
+  if (!isProvider.value) {
+    base.modelValue = modelValue.value ?? null
+    base['onUpdate:modelValue'] = (v: number) => {
+      modelValue.value = v
+    }
+  }
+
+  return base
 })
 </script>
 
 <template>
-  <component
-    :is="rootComponent"
-    v-bind="
-      isProvider
-        ? rootProps
-        : {
-            ...rootProps,
-            modelValue: modelValue,
-            'onUpdate:modelValue': (v: number) => (modelValue = v),
-          }
-    "
-    :class="cn(progressCircleRootCVA({ intent, size }), ui?.root)"
-  >
+  <component :is="rootComponent" v-bind="rootBindings">
     <ArkProgress.Label
       v-if="label"
+      :id="labelId"
       :class="cn(progressCircleLabelCVA({ intent, size }), ui?.label)"
     >
       {{ $te(label) ? $t(label) : label }}
     </ArkProgress.Label>
 
     <div class="relative inline-flex items-center justify-center">
-      <ArkProgress.Circle :class="cn(progressCircleCVA({ size }), ui?.circle)">
+      <ArkProgress.Circle
+        :aria-labelledby="label ? labelId : undefined"
+        :class="cn(progressCircleCVA({ size }), ui?.circle)"
+      >
         <ArkProgress.CircleTrack :class="cn(progressCircleTrackCVA({ intent }), ui?.track)" />
         <ArkProgress.CircleRange :class="cn(progressCircleRangeCVA({ intent }), ui?.range)" />
       </ArkProgress.Circle>
@@ -222,5 +262,12 @@ const rootProps = computed(() => {
 }
 :deep([data-part='circle-range']) {
   stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :deep([data-part='circle-range']) {
+    animation: none;
+    transition: none;
+  }
 }
 </style>

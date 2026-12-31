@@ -1,3 +1,5 @@
+import { expect, waitFor } from 'storybook/test'
+
 import Component from './index.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -19,7 +21,23 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /** Controllable canvas story — use Controls to tweak props. */
-export const Playground: Story = {}
+export const Playground: Story = {
+  play: async ({ canvasElement }) => {
+    const dots = await waitFor(() => {
+      const els = canvasElement.querySelectorAll<HTMLElement>(
+        '[data-scope="carousel"][data-part="indicator"]',
+      )
+      if (els.length === 0) throw new Error('Carousel indicators not found')
+      return Array.from(els)
+    })
+
+    for (const dot of dots) {
+      const rect = dot.getBoundingClientRect()
+      await expect(rect.width).toBeGreaterThanOrEqual(24)
+      await expect(rect.height).toBeGreaterThanOrEqual(24)
+    }
+  },
+}
 
 /** Autoplay, looping, and progress controls. */
 export const Autoplay: Story = {

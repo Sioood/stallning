@@ -54,7 +54,7 @@ const indicatorAttrs = computed(() => {
     :class="
       cn(
         accordionItemIndicatorCVA({ intent, size }),
-        'text-muted-foreground size-4 shrink-0 transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none',
+        'size-4 shrink-0 transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none!',
         ui?.root,
       )
     "

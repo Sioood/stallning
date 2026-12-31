@@ -7,6 +7,7 @@ import {
   type UseQrCodeReturn,
 } from '@ark-ui/vue/qr-code'
 import { cva, type VariantProps } from 'class-variance-authority'
+import { useI18n } from 'vue-i18n'
 
 import type { ClassValue } from 'vue'
 
@@ -82,12 +83,18 @@ const props = withDefaults(defineProps<QrCodeProps>(), {
   encoding: () => ({ boostEcc: true, ecc: 'M' }),
   fileName: 'qr-code.png',
   intent: 'neutral',
-  label: 'QR code',
+  label: undefined,
   mimeType: 'image/png',
   quality: 1,
   size: 'md',
   ui: undefined,
   value: undefined,
+})
+
+const { t, te } = useI18n()
+const resolvedLabel = computed(() => {
+  if (props.label !== undefined) return props.label
+  return te('qrCode.label') ? t('qrCode.label') : 'QR code'
 })
 
 const isProvider = computed(() => props.value !== undefined)
@@ -132,7 +139,10 @@ const downloadTriggerProps = computed(() => ({
     :class="cn(qrCodeRootCVA({ intent, size }), ui?.root)"
   >
     <div class="relative size-full">
-      <ArkQrCode.Frame :class="cn(qrCodeFrameCVA({ intent }), ui?.frame)" :aria-label="label">
+      <ArkQrCode.Frame
+        :class="cn(qrCodeFrameCVA({ intent }), ui?.frame)"
+        :aria-label="resolvedLabel"
+      >
         <ArkQrCode.Pattern :class="cn(ui?.pattern)" />
       </ArkQrCode.Frame>
       <ArkQrCode.Overlay

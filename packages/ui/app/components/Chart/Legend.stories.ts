@@ -1,3 +1,5 @@
+import { expect } from 'storybook/test'
+
 import Component from './Legend.vue'
 import { musicFormatSeries } from './stacked-bar-data'
 
@@ -19,4 +21,10 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /** Controllable canvas story — use Controls to tweak props. */
-export const Playground: Story = {}
+export const Playground: Story = {
+  play: async ({ canvasElement }) => {
+    const legend = canvasElement.querySelector<HTMLElement>('[role="list"]')
+    await expect(legend).not.toBeNull()
+    await expect(legend?.getAttribute('aria-label')).toBeTruthy()
+  },
+}

@@ -19,17 +19,20 @@ const props = withDefaults(defineProps<TreeViewNodeProps>(), {
 
 const attrs = useAttrs()
 const chrome = inject(treeViewChromeKey, null)
+const { t, te } = useI18n()
 
 const resolvedMode = computed<TreeViewMode>(() => props.mode ?? chrome?.mode.value ?? 'normal')
 const isCheckboxMode = computed(() => resolvedMode.value === 'checkbox')
 const hasChildren = computed(() => (props.node.children?.length ?? 0) > 0)
 
 function branchToggleLabel(expanded: boolean, label: string) {
+  const key = expanded ? 'treeView.collapse' : 'treeView.expand'
+  if (te(key)) return t(key, { label })
   return expanded ? `Collapse ${label}` : `Expand ${label}`
 }
 
 function nodeCheckboxLabel(label: string) {
-  return `Toggle ${label}`
+  return te('treeView.toggle') ? t('treeView.toggle', { label }) : `Toggle ${label}`
 }
 </script>
 

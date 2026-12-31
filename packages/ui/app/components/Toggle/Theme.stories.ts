@@ -1,3 +1,5 @@
+import { expect, userEvent, waitFor } from 'storybook/test'
+
 import Theme from './Theme.vue'
 
 import type { Meta, StoryObj } from '@storybook/vue3'
@@ -20,7 +22,18 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /** Controllable canvas story — use Controls to tweak props. */
-export const Playground: Story = {}
+export const Playground: Story = {
+  play: async ({ canvasElement }) => {
+    const button = canvasElement.querySelector<HTMLButtonElement>('button')
+    await expect(button).not.toBeNull()
+    const initialLabel = button!.getAttribute('aria-label')
+    await expect(initialLabel).toBeTruthy()
+    await expect(button!.getAttribute('title')).toBe(initialLabel)
+
+    await userEvent.click(button!)
+    await waitFor(() => expect(button!.getAttribute('aria-label')).not.toBe(initialLabel))
+  },
+}
 
 export const Sizes: Story = {
   parameters: { controls: { disable: true } },

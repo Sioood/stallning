@@ -148,6 +148,50 @@ describe('Tour', () => {
     expect(wrapper.exists()).toBe(true)
   })
 
+  it('applies translations.close to the close trigger without root prop warnings', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      const wrapper = await mountSuspended(
+        defineComponent({
+          name: 'TourTestHarness',
+          components: { Tour },
+          setup() {
+            const tour = useTour({ steps })
+            return { tour }
+          },
+          template: `
+            <Tour :tour="tour" :translations="{ close: 'Dismiss tour' }">
+              <div id="target">Target</div>
+            </Tour>
+          `,
+        }),
+      )
+
+      wrapper.vm.tour.start()
+      await nextTick()
+
+      await vi.waitFor(() => {
+        const close = wrapper.find('[data-scope="tour"][data-part="close-trigger"]')
+        expect(close.exists()).toBe(true)
+        expect(close.attributes('aria-label')).toBe('Dismiss tour')
+      })
+      expect(
+        warn.mock.calls.some((args) =>
+          args.some(
+            (message) =>
+              typeof message === 'string' &&
+              (message.includes('Extraneous non-props attributes') ||
+                message.includes('translations')),
+          ),
+        ),
+      ).toBe(false)
+
+      wrapper.unmount()
+    } finally {
+      warn.mockRestore()
+    }
+  })
+
   it('accepts showClose prop', async () => {
     const wrapper = await mountSuspended(
       defineComponent({

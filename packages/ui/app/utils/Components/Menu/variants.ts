@@ -99,11 +99,22 @@ export const menuItemGroupLabelCVA = cva('', {
     } satisfies Record<MenuSize, string>,
   },
 })
+/**
+ * Keeps menu bodies inside the viewport: clamps to Floating UI's available space (falling back to the
+ * viewport) and lets tall menus scroll instead of overflowing horizontally.
+ */
+export const menuContentViewportClamp = [
+  'min-w-[min(12rem,max(6rem,var(--available-width,12rem)))]',
+  'max-w-[min(calc(100vw_-_1rem),max(6rem,var(--available-width,calc(100vw_-_1rem))))]',
+  'max-h-[var(--available-height,calc(100dvh_-_1rem))]',
+  'overflow-y-auto overscroll-contain',
+].join(' ')
+
 export const menuContentCVA = cva(
   [
     'border',
     'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0',
-    'min-w-48 p-1',
+    'p-1',
   ],
   {
     variants: {

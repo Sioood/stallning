@@ -2,6 +2,9 @@
 import { Menu as ArkMenu } from '@ark-ui/vue/menu'
 import { cva } from 'class-variance-authority'
 
+import { resolveEntryOnSelect } from '~/utils/Components/Menu/resolve-entry-on-select'
+import { menuContentViewportClamp } from '~/utils/Components/Menu/variants'
+
 import type { ClassValue } from 'vue'
 import type { MenuIntent } from '~/utils/Components/Menu/context'
 import type { MenuSubmenuEntry } from '~/utils/Components/Menu/entries'
@@ -65,7 +68,7 @@ export interface MenuSubmenuProps extends MenuSubmenuEntry {
   itemText?: ClassValue
 }
 
-withDefaults(defineProps<MenuSubmenuProps>(), {
+const props = withDefaults(defineProps<MenuSubmenuProps>(), {
   customClass: undefined,
   intent: 'neutral',
   item: undefined,
@@ -76,10 +79,14 @@ withDefaults(defineProps<MenuSubmenuProps>(), {
   separator: undefined,
   size: 'md',
 })
+
+function handleSelect(details: { value: string }) {
+  resolveEntryOnSelect(props.items, details.value)
+}
 </script>
 
 <template>
-  <ArkMenu.Root>
+  <ArkMenu.Root @select="handleSelect">
     <ArkMenu.TriggerItem :class="cn(menuSubmenuTriggerCVA({ intent, size }), customClass)">
       <span>{{ label }}</span>
       <ClientOnly fallback-tag="span">
@@ -89,7 +96,13 @@ withDefaults(defineProps<MenuSubmenuProps>(), {
     <Teleport to="body">
       <UIMenuPositioner>
         <ArkMenu.Content
-          :class="cn(menuSubmenuContentCVA({ intent, size }), 'rounded-md shadow-lg')"
+          :class="
+            cn(
+              menuSubmenuContentCVA({ intent, size }),
+              menuContentViewportClamp,
+              'rounded-md shadow-lg',
+            )
+          "
         >
           <UIMenuEntryRenderer
             :items

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // oxlint-disable no-console
-import { useMenu, type MenuOpenChangeDetails, type MenuSelectionDetails } from '@ark-ui/vue/menu'
+import { useMenu, type MenuOpenChangeDetails } from '@ark-ui/vue/menu'
 
 import type { MenuListEntry } from '@/components/Menu/index.vue'
 
@@ -11,6 +11,7 @@ const statusBarVisible = ref(false)
 const sortBy = ref('date')
 const selectedAction = ref<string | null>(null)
 const controlledOpen = ref(false)
+const providerOpen = ref(false)
 
 function logAction(name: string, payload?: unknown) {
   console.log(`[menu-example] ${name}`, payload)
@@ -35,6 +36,19 @@ function onControlledMenuSelect(event: { value: string }) {
 
 function onMultipleTriggerMenuSelect(event: { value: string }) {
   handleSelect('multiple-trigger-select', event)
+}
+
+function onProviderMenuSelect(event: { value: string }) {
+  handleSelect('provider-select', event)
+}
+
+function onProviderMenuOpenChange(details: MenuOpenChangeDetails) {
+  providerOpen.value = details.open
+  logAction('provider-open-change', details.open)
+}
+
+function onProviderMenuEscapeKeyDown(event: KeyboardEvent) {
+  logAction('provider-escape-key-down', event.key)
 }
 
 function logControlledMenuOpen(open: boolean) {
@@ -177,6 +191,7 @@ const actionItems = computed<MenuListEntry[]>(() => [
   { type: 'separator' },
   {
     checked: toolbarVisible.value,
+    closeOnSelect: false,
     label: 'Show Toolbar',
     onCheckedChange: (checked: boolean) => {
       toolbarVisible.value = checked
@@ -187,6 +202,7 @@ const actionItems = computed<MenuListEntry[]>(() => [
   },
   {
     checked: statusBarVisible.value,
+    closeOnSelect: false,
     label: 'Show Status Bar',
     onCheckedChange: (checked: boolean) => {
       statusBarVisible.value = checked
@@ -377,7 +393,7 @@ function onAccountMenuSelect(event: { value: string }) {
         @select="onAccountMenuSelect"
       >
         <template #trigger>
-          <UIAvatar :name="accountUser.name" size="md" intent="primary" />
+          <UIAvatar :name="accountUser.name" alt="" size="md" intent="primary" />
           <span class="sr-only">Account menu for {{ accountUser.name }}</span>
         </template>
       </UIMenu>
@@ -505,9 +521,9 @@ function onAccountMenuSelect(event: { value: string }) {
       :value="externalMenu"
       :items="actionItems"
       trigger-text="RootProvider Menu"
-      @select="(e: MenuSelectionDetails) => console.log('select', e)"
-      @open-change="(d: MenuOpenChangeDetails) => console.log('openChange', d)"
-      @escape-key-down="(d: KeyboardEvent) => console.log('escapeKeyDown', d)"
+      @select="onProviderMenuSelect"
+      @open-change="onProviderMenuOpenChange"
+      @escape-key-down="onProviderMenuEscapeKeyDown"
     />
     <div class="flex items-center gap-2">
       <UIButton size="sm" variant="subtle" @click="externalMenu.api.value.setOpen(true)">
@@ -519,10 +535,10 @@ function onAccountMenuSelect(event: { value: string }) {
     </div>
 
     <p class="txt-caption text-neutral-text-subtle">
-      Selected: {{ selectedAction ?? 'none' }} | toolbar={{ toolbarVisible }} | statusBar={{
-        statusBarVisible
+      Selected: {{ selectedAction ?? 'none' }} | providerOpen={{ providerOpen }} | toolbar={{
+        toolbarVisible
       }}
-      | sortBy={{ sortBy }}
+      | statusBar={{ statusBarVisible }} | sortBy={{ sortBy }}
     </p>
   </div>
 </template>

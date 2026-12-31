@@ -37,8 +37,6 @@ const props = withDefaults(defineProps<MenuRadioGroupProps>(), {
   value: undefined,
 })
 
-const groupProps = computed(() => pick(props, ['value'] as const))
-
 function handleValueChange(value: string) {
   props.onValueChange?.(value)
 }
@@ -46,7 +44,7 @@ function handleValueChange(value: string) {
 
 <template>
   <ArkMenu.RadioItemGroup
-    v-bind="groupProps"
+    :model-value="value"
     :class="cn(itemGroup)"
     @update:model-value="handleValueChange(($event as string) ?? '')"
   >

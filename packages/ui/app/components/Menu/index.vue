@@ -7,6 +7,7 @@ import {
 } from '@ark-ui/vue/menu'
 
 import { buttonCVA } from '~/utils/Components/Button/variants'
+import { controlHeightBySize } from '~/utils/Components/controlHeight'
 import {
   menuCloseOnSelectKey,
   type MenuIntent,
@@ -18,6 +19,7 @@ import {
   menuArrowCVA,
   menuArrowTipCVA,
   menuContentCVA,
+  menuContentViewportClamp,
   menuIndicatorCVA,
   menuUnstyledTriggerCVA,
 } from '~/utils/Components/Menu/variants'
@@ -83,8 +85,12 @@ export interface MenuProps
 const open = defineModel<boolean>('open', { required: false })
 
 const props = withDefaults(defineProps<MenuProps>(), {
-  /** Zag defaults to `true`; Vue boolean props must be explicit or they coerce to `false`. */
+  /**
+   * Zag defaults to `true`; Vue boolean props must be explicit or they coerce to `false`.
+   * `composite` drives `role="menu"` / `aria-haspopup="menu"`; `typeahead` enables typeahead.
+   */
   closeOnSelect: true,
+  composite: true,
   contextTriggerText: '',
   indicatorIcon: 'tabler:chevron-down',
   intent: 'neutral',
@@ -96,6 +102,7 @@ const props = withDefaults(defineProps<MenuProps>(), {
   size: 'md',
   teleportTo: 'body',
   triggerText: 'Actions',
+  typeahead: true,
   ui: undefined,
   unstyled: false,
   value: undefined,
@@ -117,12 +124,6 @@ function menuRootPropsWithoutUndefined<T extends Record<string, unknown>>(props:
 }
 
 const rootProps = computed(() => {
-  if (isProvider.value) {
-    return menuRootPropsWithoutUndefined(
-      pick(props, ['asChild', 'closeOnSelect', 'lazyMount', 'unmountOnExit', 'value'] as const),
-    )
-  }
-
   const base = menuRootPropsWithoutUndefined({
     ...pick(props, [
       'anchorPoint',
@@ -160,11 +161,102 @@ const rootProps = computed(() => {
 const attrs = useAttrs()
 const arkAttrs = computed(() => splitArkAttrs(attrs, ['ui', 'onSelect']))
 
+/**
+ * `RootProvider` only declares `value` + render strategy / polymorphic props.
+ * Forwarding `closeOnSelect` or machine event listeners triggers Vue fallthrough warnings.
+ * Provider callbacks are configured on `useMenu()` or relayed by this component (select/openChange/escapeKeyDown).
+ */
+const providerRootProps = computed(() =>
+  menuRootPropsWithoutUndefined({
+    ...pick(props, ['asChild', 'lazyMount', 'unmountOnExit', 'value'] as const),
+    ...pick(attrs, ['onExitComplete'] as const),
+  }),
+)
+
+const rootBindings = computed(() =>
+  isProvider.value ? providerRootProps.value : { ...arkAttrs.value, ...rootProps.value },
+)
+
+const rootListeners = computed(() => (isProvider.value ? {} : { select: handleMenuSelect }))
+
+const contentRef = ref<unknown>(null)
+
+function resolveContentEl(): HTMLElement | null {
+  const target = contentRef.value
+  const element =
+    typeof target === 'object' && target !== null && '$el' in target
+      ? (target as { $el?: unknown }).$el
+      : target
+  return element instanceof HTMLElement ? element : null
+}
+
+function restoreTriggerFocusAfterClose() {
+  const content = resolveContentEl()
+  const triggerId = content?.getAttribute('aria-labelledby')
+  const trigger = triggerId ? document.getElementById(triggerId) : null
+  if (!content || !trigger) return
+  // Zag schedules a pending `focusMenu` rAF on pointer move that can run after close on fast clicks.
+  requestAnimationFrame(() => {
+    if (!trigger.isConnected) return
+    if (content.getAttribute('data-state') === 'open' && !content.hasAttribute('hidden')) return
+    trigger.focus({ preventScroll: true })
+  })
+}
+
 function handleMenuSelect(details: MenuSelectionDetails) {
   resolveEntryOnSelect(props.items, details.value)
   const userOnSelect = attrs.onSelect as ((details: MenuSelectionDetails) => void) | undefined
   userOnSelect?.(details)
+  restoreTriggerFocusAfterClose()
 }
+
+function handleProviderContentSelect(event: Event) {
+  const { detail } = event as CustomEvent<{ value?: unknown }>
+  if (typeof detail?.value === 'string') {
+    handleMenuSelect({ value: detail.value })
+  }
+}
+
+function handleProviderContentEscape(event: Event) {
+  const keyboardEvent = event as KeyboardEvent
+  if (keyboardEvent.key !== 'Escape') return
+  const listener = attrs.onEscapeKeyDown as ((event: KeyboardEvent) => void) | undefined
+  listener?.(keyboardEvent)
+}
+
+let attachedContentEl: HTMLElement | null = null
+
+function syncProviderContentListeners() {
+  const nextEl = isProvider.value ? resolveContentEl() : null
+  if (nextEl === attachedContentEl) return
+  attachedContentEl?.removeEventListener('menu:select', handleProviderContentSelect, true)
+  attachedContentEl?.removeEventListener('keydown', handleProviderContentEscape, true)
+  attachedContentEl = null
+  if (nextEl) {
+    nextEl.addEventListener('menu:select', handleProviderContentSelect, true)
+    nextEl.addEventListener('keydown', handleProviderContentEscape, true)
+    attachedContentEl = nextEl
+  }
+}
+
+watch([contentRef, isProvider], syncProviderContentListeners, { flush: 'post' })
+
+if (isProvider.value) {
+  watch(
+    () => props.value?.api.value.open,
+    (open, previousOpen) => {
+      if (previousOpen === undefined || open === previousOpen) return
+      const listener = attrs.onOpenChange as ((details: { open: boolean }) => void) | undefined
+      listener?.({ open: Boolean(open) })
+    },
+  )
+}
+
+onBeforeUnmount(() => {
+  attachedContentEl?.removeEventListener('menu:select', handleProviderContentSelect, true)
+  attachedContentEl?.removeEventListener('keydown', handleProviderContentEscape, true)
+  attachedContentEl = null
+})
 
 const itemUiProps = computed(() => ({
   item: props.ui?.item,
@@ -192,6 +284,7 @@ const styledTriggerClass = computed(() =>
     ? unstyledTriggerClass.value
     : cn(
         'w-fit transition-colors',
+        controlHeightBySize.sm,
         buttonCVA({
           disabled: false,
           intent: props.intent,
@@ -204,7 +297,7 @@ const styledTriggerClass = computed(() =>
 </script>
 
 <template>
-  <component :is="rootComponent" v-bind="{ ...arkAttrs, ...rootProps }" @select="handleMenuSelect">
+  <component :is="rootComponent" v-bind="rootBindings" v-on="rootListeners">
     <ArkMenu.Context v-slot="menu">
       <slot
         name="context-trigger"
@@ -246,7 +339,15 @@ const styledTriggerClass = computed(() =>
       <Teleport :to="teleportTo" :disabled="!portalled">
         <UIMenuPositioner :ui="ui?.positioner">
           <ArkMenu.Content
-            :class="cn(menuContentCVA({ intent, size }), 'rounded-md shadow-lg', ui?.content)"
+            ref="contentRef"
+            :class="
+              cn(
+                menuContentCVA({ intent, size }),
+                menuContentViewportClamp,
+                'rounded-md shadow-lg',
+                ui?.content,
+              )
+            "
           >
             <ArkMenu.Arrow v-if="showArrow" :class="cn(menuArrowCVA({ intent, size }), ui?.arrow)">
               <ArkMenu.ArrowTip :class="cn(menuArrowTipCVA(), ui?.arrowTip)" />

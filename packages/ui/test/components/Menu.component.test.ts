@@ -1,3 +1,4 @@
+import { useMenu, type UseMenuReturn } from '@ark-ui/vue/menu'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { DOMWrapper, flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
@@ -41,6 +42,133 @@ describe('Menu', () => {
     expect(wrapper.find('[data-part="content"][data-state="open"]').exists()).toBe(false)
     wrapper.unmount()
     await flushPromises()
+  })
+
+  it('renders menu semantics and supports typeahead by default', async () => {
+    const wrapper = await mountSuspended(Menu, {
+      attachTo: document.body,
+      props: {
+        items: [
+          { label: 'New File', type: 'item', value: 'new-file' },
+          { label: 'Open', type: 'item', value: 'open' },
+          { label: 'Save', type: 'item', value: 'save' },
+        ],
+        portalled: false,
+      },
+    })
+
+    const trigger = wrapper.find('[data-part="trigger"]')
+    expect(trigger.attributes('aria-haspopup')).toBe('menu')
+
+    await trigger.trigger('click')
+    await flushPromises()
+
+    const content = wrapper.find('[data-part="content"]')
+    expect(content.attributes('role')).toBe('menu')
+
+    await content.trigger('keydown', { code: 'KeyS', key: 's' })
+    await flushPromises()
+
+    expect(
+      wrapper.find('[data-part="item"][data-value="save"]').attributes('data-highlighted'),
+    ).toBeDefined()
+
+    wrapper.unmount()
+    await flushPromises()
+  })
+
+  it('marks the selected radio item as checked', async () => {
+    const wrapper = await mountSuspended(Menu, {
+      attachTo: document.body,
+      props: {
+        items: [
+          {
+            items: [
+              { label: 'Name', value: 'name' },
+              { label: 'Date Modified', value: 'date' },
+            ],
+            label: 'Sort By',
+            type: 'radio-group',
+            value: 'date',
+          },
+        ],
+        open: true,
+        portalled: false,
+      },
+    })
+    await flushPromises()
+
+    const dateItem = document.body.querySelector('[role="menuitemradio"][data-value="date"]')
+    const nameItem = document.body.querySelector('[role="menuitemradio"][data-value="name"]')
+    expect(dateItem?.getAttribute('aria-checked')).toBe('true')
+    expect(nameItem?.getAttribute('aria-checked')).toBe('false')
+
+    wrapper.unmount()
+    await flushPromises()
+  })
+
+  it('supports RootProvider without Vue warnings and relays callbacks', async () => {
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const onSelect = vi.fn()
+    const onOpenChange = vi.fn()
+    const onEscapeKeyDown = vi.fn()
+    const entrySelect = vi.fn()
+    let menu: UseMenuReturn | undefined
+
+    const Harness = defineComponent({
+      setup() {
+        menu = useMenu({ defaultOpen: false })
+        return () =>
+          h(Menu, {
+            items: [
+              {
+                label: 'Provider action',
+                onSelect: entrySelect,
+                type: 'item',
+                value: 'provider-action',
+              },
+            ],
+            onEscapeKeyDown,
+            onOpenChange,
+            onSelect,
+            portalled: false,
+            value: menu!,
+          })
+      },
+    })
+
+    const wrapper = await mountSuspended(Harness, { attachTo: document.body })
+    await flushPromises()
+    expect(warnSpy.mock.calls.flat().join(' ')).not.toContain('[Vue warn]')
+
+    menu?.api.value.setOpen(true)
+    await flushPromises()
+    expect(onOpenChange).toHaveBeenCalledWith({ open: true })
+
+    const content = document.body.querySelector('[data-part="content"][data-state="open"]')
+    expect(content).not.toBeNull()
+
+    const itemEl = document.body.querySelector('[data-part="item"][data-value="provider-action"]')
+    expect(itemEl).not.toBeNull()
+    await new DOMWrapper(itemEl as HTMLElement).trigger('pointerdown')
+    await new DOMWrapper(itemEl as HTMLElement).trigger('click')
+    await flushPromises()
+
+    expect(entrySelect).toHaveBeenCalledTimes(1)
+    expect(onSelect).toHaveBeenCalledWith({ value: 'provider-action' })
+    expect(onOpenChange).toHaveBeenCalledWith({ open: false })
+
+    menu?.api.value.setOpen(true)
+    await flushPromises()
+    const reopenedContent = document.body.querySelector('[data-part="content"][data-state="open"]')
+    expect(reopenedContent).not.toBeNull()
+    await new DOMWrapper(reopenedContent as HTMLElement).trigger('keydown', { key: 'Escape' })
+    expect(onEscapeKeyDown).toHaveBeenCalled()
+    expect(warnSpy.mock.calls.flat().join(' ')).not.toContain('[Vue warn]')
+
+    wrapper.unmount()
+    await flushPromises()
+    warnSpy.mockRestore()
   })
 
   it('provides an accessible, keyboard-operable custom trigger', async () => {
@@ -483,7 +611,9 @@ describe('Menu', () => {
       props: { triggerText: 'Actions' },
     })
 
-    expect(wrapper.find('[data-part="trigger"]').classes()).toContain('w-fit')
+    const trigger = wrapper.find('[data-part="trigger"]')
+    expect(trigger.classes()).toContain('w-fit')
+    expect(trigger.classes()).toContain('min-h-8')
   })
 
   it('does not apply default button styles when unstyled is true', async () => {

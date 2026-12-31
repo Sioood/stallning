@@ -136,7 +136,12 @@ const resolvedAlt = computed(
 
 <template>
   <component :is="rootComponent" v-bind="rootBindings">
-    <ArkAvatar.Fallback :class="cn(avatarFallbackCVA(), props.ui?.fallback)">
+    <ArkAvatar.Fallback
+      :role="resolvedAlt ? 'img' : undefined"
+      :aria-label="resolvedAlt || undefined"
+      :aria-hidden="resolvedAlt ? undefined : 'true'"
+      :class="cn(avatarFallbackCVA(), props.ui?.fallback)"
+    >
       <slot name="fallback">
         {{ initials }}
       </slot>

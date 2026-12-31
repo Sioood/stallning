@@ -23,7 +23,7 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-3xl flex-col gap-12 overflow-x-auto p-6">
+  <div class="mx-auto flex max-w-3xl min-w-0 flex-col gap-12 p-6">
     <!-- Basic -->
     <section class="flex flex-col gap-4">
       <div class="flex flex-col gap-1">
@@ -32,7 +32,12 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
           Default segment group with animated indicator.
         </p>
       </div>
-      <UISegmentGroup v-model="selected" :options @value-change="onValueChange" />
+      <UISegmentGroup
+        v-model="selected"
+        aria-label="Basic"
+        :options
+        @value-change="onValueChange"
+      />
       <p class="font-mono text-xs text-neutral-text-subtle">Value: {{ selected || '(empty)' }}</p>
     </section>
 
@@ -47,7 +52,12 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
         <UIButton size="sm" variant="subtle" @click="selected = 'vue'">Vue</UIButton>
         <UIButton size="sm" variant="subtle" @click="selected = ''">Clear</UIButton>
       </div>
-      <UISegmentGroup v-model="selected" :options intent="secondary" />
+      <UISegmentGroup
+        v-model="selected"
+        aria-label="Controlled (v-model)"
+        :options
+        intent="secondary"
+      />
     </section>
 
     <!-- Intents -->
@@ -56,7 +66,12 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div v-for="intent in intents" :key="intent" class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle capitalize">{{ intent }}</p>
-          <UISegmentGroup :options :intent :model-value="options[0]?.value" />
+          <UISegmentGroup
+            :options
+            :intent
+            :aria-label="`Intent ${intent}`"
+            :model-value="options[0]?.value"
+          />
         </div>
       </div>
     </section>
@@ -67,11 +82,17 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
       <div class="flex flex-col gap-6">
         <div v-for="size in sizes" :key="size" class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle capitalize">{{ size }}</p>
-          <UISegmentGroup :options :size :model-value="options[0]?.value" />
+          <UISegmentGroup
+            :options
+            :size
+            :aria-label="`Size ${size} line`"
+            :model-value="options[0]?.value"
+          />
           <UISegmentGroup
             :options
             :size
             variant="pill"
+            :aria-label="`Size ${size} pill`"
             :model-value="options[0]?.value"
             :ui="{ root: 'w-full' }"
           />
@@ -85,11 +106,21 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">Horizontal (default)</p>
-          <UISegmentGroup :options :model-value="options[0]?.value" orientation="horizontal" />
+          <UISegmentGroup
+            :options
+            aria-label="Orientation horizontal"
+            :model-value="options[0]?.value"
+            orientation="horizontal"
+          />
         </div>
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">Vertical</p>
-          <UISegmentGroup :options :model-value="options[0]?.value" orientation="vertical" />
+          <UISegmentGroup
+            :options
+            aria-label="Orientation vertical"
+            :model-value="options[0]?.value"
+            orientation="vertical"
+          />
         </div>
       </div>
     </section>
@@ -103,12 +134,13 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">Horizontal pill</p>
-          <UISegmentGroup v-model="selected" :options variant="pill" />
+          <UISegmentGroup v-model="selected" aria-label="Horizontal pill" :options variant="pill" />
         </div>
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">Vertical pill</p>
           <UISegmentGroup
             :options
+            aria-label="Vertical pill"
             :model-value="options[0]?.value"
             variant="pill"
             orientation="vertical"
@@ -126,12 +158,18 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">Horizontal pill-subtle</p>
-          <UISegmentGroup v-model="selected" :options variant="pill-subtle" />
+          <UISegmentGroup
+            v-model="selected"
+            aria-label="Horizontal pill-subtle"
+            :options
+            variant="pill-subtle"
+          />
         </div>
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">Vertical pill-subtle</p>
           <UISegmentGroup
             :options
+            aria-label="Vertical pill-subtle"
             :model-value="options[0]?.value"
             variant="pill-subtle"
             orientation="vertical"
@@ -146,11 +184,17 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">Group disabled</p>
-          <UISegmentGroup disabled :options :model-value="options[0]?.value" />
+          <UISegmentGroup
+            disabled
+            aria-label="Group disabled"
+            :options
+            :model-value="options[0]?.value"
+          />
         </div>
         <div class="flex flex-col gap-2">
           <p class="text-sm font-medium text-neutral-text-subtle">Item disabled</p>
           <UISegmentGroup
+            aria-label="Item disabled"
             :options="[
               { value: 'a', label: 'Active' },
               { value: 'b', label: 'Disabled', disabled: true },
@@ -177,7 +221,12 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
         </UIButton>
         <UIButton size="sm" variant="subtle" @click="externalApi.setValue('')"> Clear </UIButton>
       </div>
-      <UISegmentGroup :value="externalApi" :options intent="accent" />
+      <UISegmentGroup
+        :value="externalApi"
+        aria-label="RootProvider mode"
+        :options
+        intent="accent"
+      />
     </section>
 
     <!-- Custom slot content -->
@@ -186,7 +235,7 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
       <p class="text-sm text-neutral-text-subtle">
         Use the default slot to render custom items with icons.
       </p>
-      <UISegmentGroup v-model="selected" intent="primary">
+      <UISegmentGroup v-model="selected" aria-label="Custom slot content" intent="primary">
         <UISegmentGroupItem value="react">
           <UISegmentGroupItemText>⚛️ React</UISegmentGroupItemText>
           <UISegmentGroupItemControl class="hidden" />
@@ -201,3 +250,10 @@ function onValueChange(d: SegmentGroupValueChangeDetails) {
     </section>
   </div>
 </template>
+
+<style scoped>
+:deep([data-scope='segment-group'][data-part='root']) {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+</style>

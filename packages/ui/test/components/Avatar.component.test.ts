@@ -1,5 +1,6 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
+import { nextTick } from 'vue'
 
 import Avatar from '../../app/components/Avatar/index.vue'
 
@@ -53,6 +54,46 @@ describe('UIAvatar', () => {
     })
     expect(wrapper.find('.custom-root').exists()).toBe(true)
     expect(wrapper.find('.custom-fallback').exists()).toBe(true)
+  })
+
+  it('synthesizes the default alt from name and exposes it on the fallback', async () => {
+    const wrapper = await mountSuspended(Avatar, {
+      props: { name: 'Ada Lovelace' },
+    })
+
+    expect(wrapper.find('img').attributes('alt')).toBe('Ada Lovelace avatar')
+    const fallback = wrapper.find('[data-part="fallback"]')
+    expect(fallback.attributes('role')).toBe('img')
+    expect(fallback.attributes('aria-label')).toBe('Ada Lovelace avatar')
+    expect(fallback.attributes('aria-hidden')).toBeUndefined()
+  })
+
+  it('honours alt="" as decorative without a synthesized name', async () => {
+    const wrapper = await mountSuspended(Avatar, {
+      props: { alt: '', name: 'Marie Dupont' },
+    })
+
+    expect(wrapper.find('img').attributes('alt')).toBe('')
+    const fallback = wrapper.find('[data-part="fallback"]')
+    expect(fallback.attributes('role')).toBeUndefined()
+    expect(fallback.attributes('aria-label')).toBeUndefined()
+    expect(fallback.attributes('aria-hidden')).toBe('true')
+  })
+
+  it('keeps the resolved alt on the fallback when the image fails to load', async () => {
+    const wrapper = await mountSuspended(Avatar, {
+      props: { alt: 'Profile photo', name: 'Ada Lovelace' },
+    })
+
+    const image = wrapper.find('img')
+    await image.trigger('error')
+    await nextTick()
+
+    const fallback = wrapper.find('[data-part="fallback"]')
+    expect(fallback.attributes('hidden')).toBeUndefined()
+    expect(fallback.attributes('role')).toBe('img')
+    expect(fallback.attributes('aria-label')).toBe('Profile photo')
+    expect(image.attributes('hidden')).toBeDefined()
   })
 
   it('applies intent and size variants', async () => {

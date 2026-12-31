@@ -126,7 +126,7 @@ const accountMenuItems: MenuListEntry[] = [
         }"
       >
         <template #trigger>
-          <UIAvatar :name="accountUser.name" size="md" intent="primary" />
+          <UIAvatar :name="accountUser.name" alt="" size="md" intent="primary" />
           <span class="sr-only">Account menu for {{ accountUser.name }}</span>
         </template>
       </UIMenu>

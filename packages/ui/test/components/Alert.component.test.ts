@@ -53,7 +53,7 @@ describe('Alert', () => {
     })
 
     expect(wrapper.find('.relative').exists()).toBe(true)
-    const closeButton = wrapper.get('button[aria-label="Dismiss alert"]')
+    const closeButton = wrapper.get('button[aria-label="Fermer"]')
     await closeButton.trigger('click')
     expect(wrapper.find('.relative').exists()).toBe(false)
     expect(wrapper.emitted('update:visible')).toEqual([[false]])
@@ -66,12 +66,12 @@ describe('Alert', () => {
       },
     })
 
-    const closeButton = wrapper.get('button[aria-label="Dismiss alert"]')
+    const closeButton = wrapper.get('button[aria-label="Fermer"]')
     expect(closeButton.exists()).toBe(true)
-    expect(closeButton.classes()).toContain('size-7')
-    expect(closeButton.classes()).toContain('!min-h-7')
+    expect(closeButton.classes()).toContain('size-8')
+    expect(closeButton.classes()).toContain('min-h-8')
     expect(closeButton.classes()).toContain('p-0')
-    expect(closeButton.attributes('aria-label')).toBe('Dismiss alert')
+    expect(closeButton.attributes('aria-label')).toBe('Fermer')
     expect(wrapper.attributes('role')).toBe('status')
   })
 

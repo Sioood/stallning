@@ -12,9 +12,11 @@
     <section class="flex flex-col gap-2">
       <h2 class="text-lg font-semibold">In text</h2>
       <p class="max-w-prose leading-relaxed">
-        Links stay readable in longer copy, with a clear underline that separates interactive text
-        from surrounding content. The quiet variant keeps the underline until hover or keyboard
-        focus.
+        Links stay readable in longer copy thanks to the default underline, which separates
+        interactive text from surrounding content without relying on colour alone. See the
+        <UILink to="/test" intent="primary">link styles guide</UILink> for every variant. Reserve
+        the quiet ghost variant for standalone links: it hides the underline at rest and restores it
+        on hover and keyboard focus.
       </p>
     </section>
   </div>

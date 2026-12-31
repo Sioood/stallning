@@ -66,6 +66,17 @@ describe('Link', () => {
     expect(anchor.attributes('ui')).toBeUndefined()
   })
 
+  it('exposes a focus-visible underline on the ghost variant', async () => {
+    const wrapper = await mountSuspended(Link, {
+      props: { intent: 'neutral', to: '/team', variant: 'ghost' },
+      slots: { default: 'Team' },
+    })
+
+    const anchor = wrapper.find('a')
+    expect(anchor.classes()).toContain('focus-visible:underline')
+    expect(anchor.classes()).toContain('decoration-transparent')
+  })
+
   it('forwards attrs to custom slot bindings', async () => {
     const wrapper = await mountSuspended(Link, {
       props: { custom: true, to: '/team' },

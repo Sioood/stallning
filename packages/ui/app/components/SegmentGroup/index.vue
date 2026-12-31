@@ -62,10 +62,13 @@ const modelValue = defineModel<string>()
 
 const props = withDefaults(defineProps<SegmentGroupProps>(), {
   disabled: false,
+  form: undefined,
   fullWidth: false,
   intent: 'primary',
+  name: undefined,
   options: () => [],
   orientation: 'horizontal',
+  readOnly: false,
   size: 'md',
   ui: undefined,
   value: undefined,
@@ -92,10 +95,27 @@ const rootProps = computed(() => {
   if (isProvider.value) {
     return pick(props, ['asChild', 'value'] as const)
   }
-  return pick(props, ['asChild', 'defaultValue', 'disabled', 'id', 'ids', 'orientation'] as const)
+  return pick(props, [
+    'asChild',
+    'defaultValue',
+    'disabled',
+    'form',
+    'id',
+    'ids',
+    'name',
+    'orientation',
+    'readOnly',
+  ] as const)
 })
 
 const arkAttrs = computed(() => splitArkAttrs(attrs))
+
+const rootBindings = computed(() => ({
+  ...rootProps.value,
+  ...arkAttrs.value,
+  ...(arkAttrs.value['aria-labelledby'] ? {} : { 'aria-labelledby': undefined }),
+  class: rootClass.value,
+}))
 
 const resolvedOptions = computed(() => (props.options.length > 0 ? props.options : []))
 
@@ -115,11 +135,7 @@ const rootClass = computed(() =>
 </script>
 
 <template>
-  <component
-    :is="rootComponent"
-    v-if="isProvider"
-    v-bind="{ ...rootProps, ...arkAttrs, class: rootClass }"
-  >
+  <component :is="rootComponent" v-if="isProvider" v-bind="rootBindings">
     <UISegmentGroupIndicator :class="ui?.indicator" />
     <UISegmentGroupItem
       v-for="option in resolvedOptions"
@@ -140,7 +156,7 @@ const rootClass = computed(() =>
   <component
     :is="rootComponent"
     v-else
-    v-bind="{ ...rootProps, ...arkAttrs, class: rootClass }"
+    v-bind="rootBindings"
     :model-value="modelValue"
     @update:model-value="(next) => (modelValue = next ?? undefined)"
     @value-change="(details) => (modelValue = details.value ?? undefined)"

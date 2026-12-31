@@ -26,7 +26,7 @@ const linkCVA = cva(
       } satisfies Record<linkIntent, string>,
       variant: {
         default: 'underline',
-        ghost: 'decoration-transparent hover:underline',
+        ghost: 'decoration-transparent hover:underline focus-visible:underline',
       } satisfies Record<linkVariant, string>,
     },
   },

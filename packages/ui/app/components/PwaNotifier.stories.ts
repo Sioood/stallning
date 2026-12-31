@@ -94,7 +94,11 @@ export const StateTransitions: Story = {
 
     await userEvent.click(canvas.getByRole('button', { name: 'Activer hors ligne' }))
     await waitFor(() => expect(page.getByText('Hors ligne disponible')).toBeVisible())
-    await userEvent.click(page.getByRole('button', { name: 'Dismiss notification' }))
+    const closeTrigger = canvasElement.ownerDocument.querySelector<HTMLButtonElement>(
+      '[data-part="close-trigger"]',
+    )
+    await waitFor(() => expect(closeTrigger).toBeVisible())
+    await userEvent.click(closeTrigger!)
 
     await userEvent.click(canvas.getByRole('button', { name: 'Rendre la mise à jour disponible' }))
     const reload = page.getByRole('button', { name: 'Recharger' })

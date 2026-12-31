@@ -207,8 +207,8 @@ const defaultIntent = computed(() => {
         variant="ghost"
         size="sm"
         :intent="defaultIntent"
-        aria-label="Dismiss alert"
-        :ui="{ root: ['size-7', '!min-h-7', 'p-0', ui?.close] }"
+        :aria-label="$t('close')"
+        :ui="{ root: ['size-8', 'min-h-8', 'p-0', ui?.close] }"
         @click="visible = false"
       />
       <UIButton

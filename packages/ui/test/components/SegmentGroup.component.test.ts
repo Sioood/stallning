@@ -239,6 +239,85 @@ describe('UISegmentGroup', () => {
     expect(wrapper.exists()).toBe(true)
   })
 
+  it('forwards readOnly to the root and blocks selection changes', async () => {
+    const wrapper = await mountSuspended(UISegmentGroup, {
+      props: {
+        modelValue: 'a',
+        options: [
+          { label: 'A', value: 'a' },
+          { label: 'B', value: 'b' },
+        ],
+        readOnly: true,
+      },
+    })
+
+    const root = wrapper.find('[role="radiogroup"]')
+    expect(root.attributes('aria-readonly')).toBe('true')
+    expect(wrapper.find('[data-part="item"]').attributes('data-readonly')).toBe('')
+
+    const inputs = wrapper.findAll('input[type="radio"]')
+    expect(inputs).toHaveLength(2)
+    expect(inputs[1]!.attributes('disabled')).toBeDefined()
+    await inputs[1]!.trigger('click')
+    await nextTick()
+    expect(wrapper.findAll('[data-part="item"]')[0]!.attributes('data-state')).toBe('checked')
+    expect(wrapper.findAll('[data-part="item"]')[1]!.attributes('data-state')).not.toBe('checked')
+  })
+
+  it('forwards name and form to the hidden inputs', async () => {
+    const wrapper = await mountSuspended(UISegmentGroup, {
+      props: {
+        form: 'settings-form',
+        name: 'framework',
+        options: [
+          { label: 'A', value: 'a' },
+          { label: 'B', value: 'b' },
+        ],
+      },
+    })
+
+    const inputs = wrapper.findAll('input[type="radio"]')
+    expect(inputs).toHaveLength(2)
+    for (const input of inputs) {
+      expect(input.attributes('name')).toBe('framework')
+      expect(input.attributes('form')).toBe('settings-form')
+    }
+  })
+
+  it('does not emit an orphan aria-labelledby and forwards accessible names', async () => {
+    const unnamed = await mountSuspended(UISegmentGroup, {
+      props: { options: [{ label: 'A', value: 'a' }] },
+    })
+    expect(unnamed.find('[role="radiogroup"]').attributes('aria-labelledby')).toBeUndefined()
+
+    const labelled = await mountSuspended(UISegmentGroup, {
+      attrs: { 'aria-label': 'Framework' },
+      props: { options: [{ label: 'A', value: 'a' }] },
+    })
+    const labelledRoot = labelled.find('[role="radiogroup"]')
+    expect(labelledRoot.attributes('aria-label')).toBe('Framework')
+    expect(labelledRoot.attributes('aria-labelledby')).toBeUndefined()
+
+    const referenced = await mountSuspended(UISegmentGroup, {
+      attrs: { 'aria-labelledby': 'framework-heading' },
+      props: { options: [{ label: 'A', value: 'a' }] },
+    })
+    expect(referenced.find('[role="radiogroup"]').attributes('aria-labelledby')).toBe(
+      'framework-heading',
+    )
+  })
+
+  it('merges the ui.itemText slot class on the item text', async () => {
+    const wrapper = await mountSuspended(UISegmentGroup, {
+      props: {
+        options: [{ label: 'A', value: 'a' }],
+        ui: { itemText: 'custom-item-text' },
+      },
+    })
+
+    expect(wrapper.find('[data-part="item-text"]').classes()).toContain('custom-item-text')
+  })
+
   it('updates v-model when segment selection changes internally', async () => {
     const model = ref('a')
 

@@ -82,7 +82,7 @@ watch([fullName, bio], () => {
             variant="subtle"
             intent="neutral"
             size="lg"
-            class="flex w-full flex-col gap-5"
+            :ui="{ body: 'flex w-full flex-col gap-5' }"
           >
             <div class="flex items-center justify-between gap-3">
               <h2 class="txt-label text-neutral-text">Profil public</h2>
@@ -114,7 +114,7 @@ watch([fullName, bio], () => {
             variant="subtle"
             intent="neutral"
             size="lg"
-            class="flex w-full flex-col gap-5"
+            :ui="{ body: 'flex w-full flex-col gap-5' }"
           >
             <h2 class="txt-label text-neutral-text">Préférences notifications</h2>
             <div class="flex flex-col gap-4">
@@ -137,7 +137,7 @@ watch([fullName, bio], () => {
               variant="subtle"
               intent="neutral"
               size="lg"
-              class="flex w-full flex-col gap-4"
+              :ui="{ body: 'flex w-full flex-col gap-4' }"
             >
               <div class="flex items-center justify-between gap-3">
                 <h2 class="txt-label text-neutral-text">Sécurité</h2>
@@ -168,8 +168,7 @@ watch([fullName, bio], () => {
               variant="subtle"
               intent="neutral"
               size="lg"
-              class="flex w-full flex-col gap-4"
-              :ui="{ root: 'border-error-border-subtle' }"
+              :ui="{ root: 'border-error-border-subtle', body: 'flex w-full flex-col gap-4' }"
             >
               <h2 class="txt-label text-error-text">Zone de danger</h2>
               <p class="txt-caption text-neutral-text-subtle">

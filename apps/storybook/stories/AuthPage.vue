@@ -128,7 +128,7 @@ function sendResetLink() {
           intent="neutral"
           variant="subtle"
           size="sm"
-          class="mt-9 rounded-sm"
+          class="mt-9"
           :ui="{ body: 'p-5 sm:p-6' }"
         >
           <p class="txt-label text-neutral-text">
@@ -144,13 +144,7 @@ function sendResetLink() {
       </section>
 
       <section class="mx-auto w-full max-w-md" aria-label="Authentification">
-        <UICardBase
-          intent="neutral"
-          variant="default"
-          size="sm"
-          class="rounded-sm"
-          :ui="{ body: 'p-5 sm:p-8' }"
-        >
+        <UICardBase intent="neutral" variant="default" size="sm" :ui="{ body: 'p-5 sm:p-8' }">
           <div class="mb-6">
             <p class="txt-caption font-semibold uppercase tracking-wide text-neutral-text-subtle">
               Northstar Studio

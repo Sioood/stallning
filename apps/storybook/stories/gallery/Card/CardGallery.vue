@@ -31,6 +31,7 @@
       tag="REVIEW"
       size="lg"
       variant="subtle"
+      :card-base-ui="{ body: 'h-full' }"
     >
       <template #header>
         <span>02 / FIELD NOTE</span>
@@ -52,6 +53,7 @@
       description="A dense, high-priority panel with the same clear structure."
       tag="LIVE"
       variant="strong"
+      :card-base-ui="{ body: 'h-full' }"
     >
       <template #header>
         <span>03 / ACTIVE QUEUE</span>
@@ -70,6 +72,7 @@
       title="Historical signal"
       description="An inverse surface completes the frame system without changing the card contract."
       tag="CLOSED"
+      :card-base-ui="{ body: 'h-full' }"
     >
       <template #header>
         <span>04 / ARCHIVE</span>

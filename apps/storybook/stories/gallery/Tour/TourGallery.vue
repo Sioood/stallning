@@ -546,11 +546,11 @@ const scenarios = [
           Lancer la visite
         </UIButton>
         <div class="flex gap-3">
-          <UICardBase id="basic-upload" class="flex items-center gap-2">
+          <UICardBase id="basic-upload" :ui="{ body: 'flex items-center gap-2' }">
             <Icon name="tabler:upload" class="size-5" />
             <span class="txt-label">Téléverser</span>
           </UICardBase>
-          <UICardBase id="basic-save" class="flex items-center gap-2">
+          <UICardBase id="basic-save" :ui="{ body: 'flex items-center gap-2' }">
             <Icon name="tabler:device-floppy" class="size-5" />
             <span class="txt-label">Sauvegarder</span>
           </UICardBase>
@@ -569,10 +569,10 @@ const scenarios = [
           Lancer la visite avec barre de progression
         </UIButton>
         <div class="flex flex-wrap gap-3">
-          <UICardBase id="progress-1" class="txt-label">Étape 1</UICardBase>
-          <UICardBase id="progress-2" class="txt-label">Étape 2</UICardBase>
-          <UICardBase id="progress-3" class="txt-label">Étape 3</UICardBase>
-          <UICardBase id="progress-4" class="txt-label">Étape 4</UICardBase>
+          <UICardBase id="progress-1" :ui="{ body: 'txt-label' }">Étape 1</UICardBase>
+          <UICardBase id="progress-2" :ui="{ body: 'txt-label' }">Étape 2</UICardBase>
+          <UICardBase id="progress-3" :ui="{ body: 'txt-label' }">Étape 3</UICardBase>
+          <UICardBase id="progress-4" :ui="{ body: 'txt-label' }">Étape 4</UICardBase>
         </div>
         <UITour :tour="progressTour" intent="neutral" size="md" show-progress-bar />
       </div>
@@ -588,9 +588,9 @@ const scenarios = [
           Lancer la visite avec option ignorer
         </UIButton>
         <div class="flex gap-3">
-          <UICardBase id="skip-1" class="txt-label">Élément 1</UICardBase>
-          <UICardBase id="skip-2" class="txt-label">Élément 2</UICardBase>
-          <UICardBase id="skip-3" class="txt-label">Élément 3</UICardBase>
+          <UICardBase id="skip-1" :ui="{ body: 'txt-label' }">Élément 1</UICardBase>
+          <UICardBase id="skip-2" :ui="{ body: 'txt-label' }">Élément 2</UICardBase>
+          <UICardBase id="skip-3" :ui="{ body: 'txt-label' }">Élément 3</UICardBase>
         </div>
         <UITour :tour="skipTour" intent="neutral" size="md" />
       </div>
@@ -611,9 +611,9 @@ const scenarios = [
           description="Utilisez les flèches pour naviguer, Échap pour fermer"
         />
         <div class="flex gap-3">
-          <UICardBase id="key-1" class="txt-label">Étape 1</UICardBase>
-          <UICardBase id="key-2" class="txt-label">Étape 2</UICardBase>
-          <UICardBase id="key-3" class="txt-label">Étape 3</UICardBase>
+          <UICardBase id="key-1" :ui="{ body: 'txt-label' }">Étape 1</UICardBase>
+          <UICardBase id="key-2" :ui="{ body: 'txt-label' }">Étape 2</UICardBase>
+          <UICardBase id="key-3" :ui="{ body: 'txt-label' }">Étape 3</UICardBase>
         </div>
         <UITour :tour="keyboardTour" intent="neutral" size="md" />
       </div>
@@ -728,7 +728,7 @@ const scenarios = [
         >
           Lancer la visite asynchrone
         </UIButton>
-        <UICardBase id="async-user-card" class="flex items-center gap-3">
+        <UICardBase id="async-user-card" :ui="{ body: 'flex items-center gap-3' }">
           <Icon name="tabler:user-circle" class="size-8 text-neutral-text-subtle" />
           <span class="txt-label text-neutral-text">Carte profil utilisateur</span>
         </UICardBase>
@@ -746,11 +746,11 @@ const scenarios = [
           Lancer la visite avec journal d'événements
         </UIButton>
         <div class="flex gap-3">
-          <UICardBase id="event-1" class="txt-label">Étape 1</UICardBase>
-          <UICardBase id="event-2" class="txt-label">Étape 2</UICardBase>
-          <UICardBase id="event-3" class="txt-label">Étape 3</UICardBase>
+          <UICardBase id="event-1" :ui="{ body: 'txt-label' }">Étape 1</UICardBase>
+          <UICardBase id="event-2" :ui="{ body: 'txt-label' }">Étape 2</UICardBase>
+          <UICardBase id="event-3" :ui="{ body: 'txt-label' }">Étape 3</UICardBase>
         </div>
-        <UICardBase class="max-h-32 overflow-y-auto">
+        <UICardBase :ui="{ body: 'max-h-32 overflow-y-auto' }">
           <div class="flex flex-col gap-1">
             <strong class="txt-caption text-neutral-text">Journal d'événements :</strong>
             <div v-if="eventLogs.length === 0" class="text-neutral-text-subtle">
@@ -774,7 +774,7 @@ const scenarios = [
         >
           Lancer la visite (types mixtes)
         </UIButton>
-        <UICardBase id="mixed-target" class="txt-label">Élément cible</UICardBase>
+        <UICardBase id="mixed-target" :ui="{ body: 'txt-label' }">Élément cible</UICardBase>
         <UITour :tour="mixedTour" intent="neutral" size="md" />
       </div>
     </div>

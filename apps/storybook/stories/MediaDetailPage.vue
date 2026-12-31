@@ -267,7 +267,7 @@ const collapsibleTriggerUi = {
                   variant="default"
                   intent="neutral"
                   size="sm"
-                  class="flex flex-col gap-1"
+                  :ui="{ body: 'flex flex-col gap-1' }"
                 >
                   <span class="txt-caption text-neutral-text-muted">{{ score.label }}</span>
                   <span class="txt-label tabular-nums" :class="scoreValueClass[score.tone]">
@@ -378,8 +378,7 @@ const collapsibleTriggerUi = {
             variant="subtle"
             intent="neutral"
             size="lg"
-            :ui="{ root: 'h-full' }"
-            class="flex h-full flex-col gap-3"
+            :ui="{ root: 'h-full', body: 'flex h-full flex-col gap-3' }"
           >
             <h2 class="txt-label text-neutral-text-muted">Synopsis</h2>
             <p class="txt-base flex-1 leading-relaxed text-neutral-text">
@@ -391,8 +390,7 @@ const collapsibleTriggerUi = {
             variant="subtle"
             intent="neutral"
             size="lg"
-            :ui="{ root: 'h-full' }"
-            class="flex h-full flex-col gap-3"
+            :ui="{ root: 'h-full', body: 'flex h-full flex-col gap-3' }"
           >
             <h2 class="txt-label text-neutral-text-muted">Distribution</h2>
             <ul class="flex flex-1 flex-wrap content-start gap-2" aria-label="Distribution">
@@ -403,7 +401,12 @@ const collapsibleTriggerUi = {
           </UICardBase>
         </div>
 
-        <UICardBase variant="subtle" intent="neutral" size="lg" class="flex flex-col gap-4">
+        <UICardBase
+          variant="subtle"
+          intent="neutral"
+          size="lg"
+          :ui="{ body: 'flex flex-col gap-4' }"
+        >
           <h2 class="txt-label text-neutral-text-muted">Fiche technique</h2>
           <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             <UICardBase
@@ -412,7 +415,7 @@ const collapsibleTriggerUi = {
               variant="default"
               intent="neutral"
               size="sm"
-              class="flex flex-col gap-1"
+              :ui="{ body: 'flex flex-col gap-1' }"
             >
               <span class="txt-caption text-neutral-text-muted">{{ fact.label }}</span>
               <span class="txt-caption text-neutral-text">{{ fact.value }}</span>
@@ -424,7 +427,7 @@ const collapsibleTriggerUi = {
           variant="subtle"
           intent="neutral"
           size="lg"
-          class="divide-y divide-neutral-border-subtle overflow-hidden p-0"
+          :ui="{ body: 'divide-y divide-neutral-border-subtle overflow-hidden p-0' }"
         >
           <UICollapsible v-model="crewOpen" :ui="collapsibleTriggerUi">
             <template #title>

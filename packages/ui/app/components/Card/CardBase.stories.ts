@@ -25,7 +25,7 @@ export const Playground: Story = {
     components: { UIComponent: Component },
     setup: () => ({ args }),
     template: `
-      <UIComponent v-bind="args" class="max-w-sm p-4">
+      <UIComponent v-bind="args" class="max-w-sm" :ui="{ body: 'p-4' }">
         <p class="txt-base text-neutral-text">Card body content</p>
       </UIComponent>
     `,

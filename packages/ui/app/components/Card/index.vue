@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { cva } from 'class-variance-authority'
-import { useAttrs } from 'vue'
 
 import { cn } from '../../utils/cn'
 import { pick } from '../../utils/object'
@@ -94,24 +93,29 @@ const CardBodyTitleCVA = cva('', {
 const CardBodyDescriptionCVA = cva('', {
   variants: {
     intent: {
-      accent: 'text-accent-text',
-      neutral: 'text-neutral-text',
-      primary: 'text-primary-text',
-      secondary: 'text-secondary-text',
+      accent: 'text-accent-text-subtle',
+      neutral: 'text-neutral-text-subtle',
+      primary: 'text-primary-text-subtle',
+      secondary: 'text-secondary-text-subtle',
     } as const satisfies Record<CardIntent, string>,
     size: {
-      lg: 'txt-base text-neutral-text-subtle',
-      md: 'txt-label text-neutral-text-subtle',
-      sm: 'txt-caption text-neutral-text-subtle',
+      lg: 'txt-base',
+      md: 'txt-label',
+      sm: 'txt-caption',
     } as const satisfies Record<CardSize, string>,
   },
 })
 
-export interface CardProps
-  extends /* @vue-ignore */ Omit<CardBaseProps, 'ui'>, UseComponentIconsProps {
+export type CardTitleTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+
+export interface CardProps extends UseComponentIconsProps {
+  variant?: CardBaseProps['variant']
+  intent?: CardBaseProps['intent']
+  size?: CardBaseProps['size']
   subtitle?: string
   tag?: string
   title?: string
+  titleAs?: CardTitleTag
   description?: string
   cardBaseUi?: Partial<UICardBaseSlots>
   elementIntent?: CardIntent
@@ -127,11 +131,16 @@ const props = withDefaults(defineProps<CardProps>(), {
   subtitle: undefined,
   tag: undefined,
   title: undefined,
+  titleAs: 'h3',
   ui: undefined,
+  variant: 'default',
 })
-const attrs = useAttrs()
 
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
+
+const inverseTextClass = computed(() =>
+  props.variant === 'inverse' ? 'text-neutral-text-inverse' : undefined,
+)
 
 const cardBaseProps = computed(() => ({
   ...pick(props, ['intent', 'variant', 'size']),
@@ -148,12 +157,12 @@ const cardBaseProps = computed(() => ({
     <div :class="cn(CardBodyCVA({ intent, size }), ui?.content)">
       <div
         v-if="subtitle || leadingIconName || trailingIconName || tag"
-        :class="cn('card-metadata', CardBodyHeaderCVA({ intent, size }))"
+        :class="cn('card-metadata', CardBodyHeaderCVA({ intent, size }), inverseTextClass)"
       >
         <Icon
           v-if="isLeading && leadingIconName"
           :name="leadingIconName"
-          :class="cn(CardIconCVA({ intent: elementIntent, size }))"
+          :class="cn(CardIconCVA({ intent: elementIntent, size }), inverseTextClass)"
           aria-hidden="true"
         />
         <span class="min-w-0 flex-1 break-words">{{ subtitle }}</span>
@@ -161,7 +170,7 @@ const cardBaseProps = computed(() => ({
         <Icon
           v-if="isTrailing && trailingIconName"
           :name="trailingIconName"
-          :class="cn(CardIconCVA({ intent: elementIntent, size }))"
+          :class="cn(CardIconCVA({ intent: elementIntent, size }), inverseTextClass)"
           aria-hidden="true"
         />
       </div>
@@ -170,27 +179,27 @@ const cardBaseProps = computed(() => ({
         v-if="title || description"
         :class="cn(CardBodyTitleDescriptionWrapperCVA({ size }), ui?.bodyTitleDescriptionWrapper)"
       >
-        <h3
+        <component
+          :is="titleAs"
           v-if="title"
           :class="
             cn(
               'min-w-0 font-semibold tracking-tight break-words',
               CardBodyTitleCVA({ intent, size }),
+              inverseTextClass,
               ui?.bodyTitle,
             )
           "
         >
           {{ $te(title) ? $t(title) : title }}
-        </h3>
+        </component>
         <p
           v-if="description"
           :class="
             cn(
               'min-w-0 leading-relaxed break-words',
               CardBodyDescriptionCVA({ intent, size }),
-              props.variant === 'inverse' || attrs.variant === 'inverse'
-                ? 'text-neutral-text-inverse'
-                : 'text-neutral-text-subtle',
+              inverseTextClass,
               ui?.bodyDescription,
             )
           "

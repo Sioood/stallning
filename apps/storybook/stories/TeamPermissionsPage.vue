@@ -246,18 +246,33 @@ function inviteMember() {
           >
         </div>
         <div class="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <UICardBase intent="neutral" variant="default" size="md" class="flex flex-col gap-2">
+          <UICardBase
+            intent="neutral"
+            variant="default"
+            size="md"
+            :ui="{ body: 'flex flex-col gap-2' }"
+          >
             <span class="txt-overline text-neutral-text-subtle">Membres actifs</span>
             <strong class="txt-h4 text-neutral-text"
               >{{ activeCount
               }}<small class="txt-label font-normal text-neutral-text-subtle"> / 12</small></strong
             >
           </UICardBase>
-          <UICardBase intent="neutral" variant="default" size="md" class="flex flex-col gap-2">
+          <UICardBase
+            intent="neutral"
+            variant="default"
+            size="md"
+            :ui="{ body: 'flex flex-col gap-2' }"
+          >
             <span class="txt-overline text-neutral-text-subtle">Invitations en attente</span>
             <strong class="txt-h4 text-neutral-text">{{ pendingCount }}</strong>
           </UICardBase>
-          <UICardBase intent="neutral" variant="default" size="md" class="flex flex-col gap-2">
+          <UICardBase
+            intent="neutral"
+            variant="default"
+            size="md"
+            :ui="{ body: 'flex flex-col gap-2' }"
+          >
             <span class="txt-overline text-neutral-text-subtle">Rôle par défaut</span>
             <strong class="txt-h6 font-semibold text-neutral-text">Viewer</strong>
           </UICardBase>
@@ -373,7 +388,7 @@ function inviteMember() {
             intent="neutral"
             variant="default"
             size="md"
-            class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-1.5"
+            :ui="{ body: 'grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-1.5' }"
           >
             <span
               class="grid size-7 place-items-center border border-neutral-border font-mono txt-caption text-neutral-text"

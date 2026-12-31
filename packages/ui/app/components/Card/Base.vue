@@ -12,7 +12,7 @@ import type {
 } from '~/utils/Components/Card/context'
 
 const cardFrameCVA = cva(
-  'relative isolate flex w-full flex-col rounded-xs bg-neutral-surface text-neutral-text focus-within:focus-ring',
+  'relative isolate flex w-full flex-col rounded-xs bg-neutral-surface text-neutral-text',
   {
     compoundVariants: [
       { class: 'border border-neutral-border-frame', intent: 'neutral', variant: 'default' },
@@ -108,11 +108,6 @@ const cardCVA = cva('', {
       class:
         'border-secondary-border-subtle bg-secondary-surface-subtle text-secondary-text-subtle',
       intent: 'secondary',
-      variant: 'subtle',
-    },
-    {
-      class: 'border-accent-border-subtle bg-accent-surface-subtle text-accent-text-subtle',
-      intent: 'accent',
       variant: 'subtle',
     },
     /** strong */
@@ -225,11 +220,6 @@ const cardHeaderFooterCVA = cva('', {
       intent: 'secondary',
       variant: 'subtle',
     },
-    {
-      class: 'border-accent-border-subtle bg-accent-surface text-accent-text',
-      intent: 'accent',
-      variant: 'subtle',
-    },
     /** strong */
     {
       class: 'border-neutral-border-strong bg-neutral-surface text-neutral-text',
@@ -308,7 +298,7 @@ export interface CardBaseProps {
 defineOptions({ inheritAttrs: false })
 
 withDefaults(defineProps<CardBaseProps>(), {
-  intent: 'primary',
+  intent: 'neutral',
   size: 'md',
   ui: undefined,
   variant: 'default',
@@ -316,14 +306,18 @@ withDefaults(defineProps<CardBaseProps>(), {
 
 const attrs = useAttrs()
 
-const bodyAttrs = computed(() => {
+const rootAttrs = computed(() => {
   const { class: _class, ...rest } = attrs
   return rest
 })
 </script>
 
 <template>
-  <div data-slot="card" :class="cn(cardFrameCVA({ variant, intent }), ui?.root)">
+  <div
+    v-bind="rootAttrs"
+    data-slot="card"
+    :class="cn(cardFrameCVA({ variant, intent }), ui?.root, attrs.class as ClassValue)"
+  >
     <div
       v-if="$slots.header"
       :class="
@@ -337,7 +331,6 @@ const bodyAttrs = computed(() => {
       <slot name="header" />
     </div>
     <div
-      v-bind="bodyAttrs"
       :class="
         cn(
           'card-body min-w-0 break-words',
@@ -348,7 +341,6 @@ const bodyAttrs = computed(() => {
           cardCVA({ variant, intent, size }),
           ui?.body,
           ui?.content,
-          attrs.class as ClassValue,
         )
       "
     >

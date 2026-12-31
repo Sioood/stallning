@@ -16,7 +16,7 @@
       </template>
     </UICardBase>
 
-    <UICardBase class="h-full" intent="neutral" variant="subtle" size="sm">
+    <UICardBase class="h-full" intent="neutral" variant="subtle" size="sm" :ui="{ body: 'h-full' }">
       <template #header>
         <span>02 / SUBTLE TRACE</span>
       </template>
@@ -30,7 +30,7 @@
       </div>
     </UICardBase>
 
-    <UICardBase class="h-full" intent="neutral" variant="strong" size="lg">
+    <UICardBase class="h-full" intent="neutral" variant="strong" size="lg" :ui="{ body: 'h-full' }">
       <template #header>
         <span>03 / FOCUS RECORD</span>
       </template>
@@ -45,7 +45,7 @@
       </template>
     </UICardBase>
 
-    <UICardBase class="h-full" intent="neutral" variant="inverse">
+    <UICardBase class="h-full" intent="neutral" variant="inverse" :ui="{ body: 'h-full' }">
       <template #header>
         <span>04 / ARCHIVE PANEL</span>
       </template>

@@ -18,7 +18,7 @@ defineProps<{
     variant="subtle"
     intent="neutral"
     size="lg"
-    :class="cn('flex min-w-0 flex-col gap-5 overflow-hidden', $props.class)"
+    :ui="{ body: cn('flex min-w-0 flex-col gap-5 overflow-hidden', $props.class) }"
   >
     <header class="flex flex-col gap-2">
       <div class="flex items-start justify-between gap-3">

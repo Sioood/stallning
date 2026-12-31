@@ -102,7 +102,6 @@ function placeOrder() {
             intent="neutral"
             variant="default"
             size="sm"
-            class="rounded-sm"
             :ui="{ body: 'flex flex-col gap-4 p-5 sm:p-6' }"
           >
             <div class="flex flex-wrap items-start justify-between gap-2">
@@ -139,7 +138,6 @@ function placeOrder() {
             intent="neutral"
             variant="default"
             size="sm"
-            class="rounded-sm"
             :ui="{ body: 'flex flex-col gap-4 p-5 sm:p-6' }"
           >
             <div class="flex flex-wrap items-start justify-between gap-2">
@@ -186,7 +184,6 @@ function placeOrder() {
             intent="neutral"
             variant="default"
             size="sm"
-            class="rounded-sm"
             :ui="{ body: 'flex flex-col gap-4 p-5 sm:p-6' }"
           >
             <div class="flex flex-wrap items-start justify-between gap-2">
@@ -262,7 +259,7 @@ function placeOrder() {
           intent="neutral"
           variant="subtle"
           size="sm"
-          class="rounded-sm lg:sticky lg:top-6"
+          class="lg:sticky lg:top-6"
           :ui="{ body: 'flex flex-col gap-5 p-5 sm:p-6' }"
         >
           <div class="flex items-center justify-between gap-3">

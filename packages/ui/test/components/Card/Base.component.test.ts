@@ -13,7 +13,7 @@ describe('Card/Base', () => {
     expect(wrapper.text()).toContain('Card inner')
   })
 
-  it('shows focus context for a keyboard-focusable slotted action', async () => {
+  it('leaves focus rings to slotted controls instead of the card frame', async () => {
     const wrapper = await mountSuspended(CardBase, {
       slots: {
         default: () => h('button', { type: 'button' }, 'Open trace'),
@@ -23,7 +23,7 @@ describe('Card/Base', () => {
     const action = wrapper.get('button')
 
     expect(root.classes()).not.toContain('overflow-hidden')
-    expect(root.classes()).toContain('focus-within:focus-ring')
+    expect(root.classes()).not.toContain('focus-within:focus-ring')
     expect(action.element.tabIndex).toBe(0)
   })
   it('keeps card semantics neutral with a uniform frame', async () => {
@@ -34,8 +34,9 @@ describe('Card/Base', () => {
     expect(root.attributes('role')).toBeUndefined()
     expect(root.attributes('tabindex')).toBeUndefined()
     expect(root.classes()).toContain('border')
+    expect(root.classes()).toContain('border-neutral-border-frame')
     expect(body.classes()).not.toContain('border-l-2')
-    expect(body.classes()).toContain('bg-primary-surface')
+    expect(body.classes()).toContain('bg-neutral-surface')
   })
 
   it('applies default neutral frame using the frame role', async () => {
@@ -119,11 +120,39 @@ describe('Card/Base', () => {
     expect(wrapper.find('.card-body').text()).toContain('Card inner')
   })
 
-  it('merges custom class onto the body', async () => {
+  it('routes class and fallthrough attrs to the card frame, not the body', async () => {
     const wrapper = await mountSuspended(CardBase, {
-      attrs: { class: 'gap-8' },
+      attrs: {
+        class: 'max-w-sm p-4',
+        'data-testid': 'frame-card',
+        id: 'frame-id',
+      },
     })
-    expect(wrapper.find('.card-body').classes()).toContain('gap-8')
+    const root = wrapper.find('[data-slot="card"]')
+    const body = wrapper.find('.card-body')
+
+    expect(root.classes()).toContain('max-w-sm')
+    expect(root.classes()).toContain('p-4')
+    expect(root.attributes('id')).toBe('frame-id')
+    expect(root.attributes('data-testid')).toBe('frame-card')
+    expect(body.classes()).not.toContain('max-w-sm')
+    expect(body.classes()).not.toContain('p-4')
+    expect(body.attributes('id')).toBeUndefined()
+    expect(body.attributes('data-testid')).toBeUndefined()
+  })
+
+  it('keeps body-only overrides in ui.body', async () => {
+    const wrapper = await mountSuspended(CardBase, {
+      attrs: { class: 'max-w-sm' },
+      props: { ui: { body: 'p-4' } },
+    })
+    const root = wrapper.find('[data-slot="card"]')
+    const body = wrapper.find('.card-body')
+
+    expect(root.classes()).toContain('max-w-sm')
+    expect(root.classes()).not.toContain('p-4')
+    expect(body.classes()).toContain('p-4')
+    expect(body.classes()).not.toContain('max-w-sm')
   })
 })
 
@@ -160,6 +189,117 @@ describe('Card', () => {
 
       expect(description.classes()).toContain('text-neutral-text-inverse')
       expect(description.classes()).not.toContain('text-neutral-text-subtle')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('renders the title with the requested heading level and keeps the h3 default', async () => {
+    vi.stubGlobal('useComponentIcons', () => ({
+      isLeading: false,
+      isTrailing: false,
+      leadingIconName: '',
+      trailingIconName: '',
+    }))
+
+    try {
+      const globalOptions = {
+        mocks: {
+          $t: (value: string) => value,
+          $te: () => false,
+        },
+        stubs: {
+          Icon: true,
+          UIBadge: true,
+          UICardBase: {
+            template: '<div><slot /></div>',
+          },
+        },
+      }
+      const defaultTitle = await mountSuspended(Card, {
+        global: globalOptions,
+        props: { title: 'Default heading' },
+      })
+      expect(defaultTitle.find('h3').text()).toBe('Default heading')
+
+      const customTitle = await mountSuspended(Card, {
+        global: globalOptions,
+        props: { title: 'Section heading', titleAs: 'h2' },
+      })
+      expect(customTitle.find('h2').text()).toBe('Section heading')
+      expect(customTitle.find('h3').exists()).toBe(false)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('uses intent-specific subtle text for the description', async () => {
+    vi.stubGlobal('useComponentIcons', () => ({
+      isLeading: false,
+      isTrailing: false,
+      leadingIconName: '',
+      trailingIconName: '',
+    }))
+
+    try {
+      const wrapper = await mountSuspended(Card, {
+        global: {
+          mocks: {
+            $t: (value: string) => value,
+            $te: () => false,
+          },
+          stubs: {
+            Icon: true,
+            UIBadge: true,
+            UICardBase: {
+              template: '<div><slot /></div>',
+            },
+          },
+        },
+        props: {
+          description: 'Accent card description',
+          intent: 'accent',
+        },
+      })
+      const description = wrapper.find('p')
+
+      expect(description.classes()).toContain('text-accent-text-subtle')
+      expect(description.classes()).not.toContain('text-neutral-text-subtle')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('forwards class and fallthrough attrs to the card frame', async () => {
+    vi.stubGlobal('useComponentIcons', () => ({
+      isLeading: false,
+      isTrailing: false,
+      leadingIconName: '',
+      trailingIconName: '',
+    }))
+
+    try {
+      const wrapper = await mountSuspended(Card, {
+        attrs: { class: 'h-full', id: 'card-frame' },
+        global: {
+          mocks: {
+            $t: (value: string) => value,
+            $te: () => false,
+          },
+          stubs: {
+            Icon: true,
+            UIBadge: true,
+          },
+        },
+        props: { title: 'Framed card' },
+      })
+      const root = wrapper.find('[data-slot="card"]')
+      const body = wrapper.find('.card-body')
+
+      expect(root.classes()).toContain('h-full')
+      expect(root.attributes('id')).toBe('card-frame')
+      expect(body.classes()).not.toContain('h-full')
+      expect(body.attributes('id')).toBeUndefined()
     } finally {
       vi.unstubAllGlobals()
     }

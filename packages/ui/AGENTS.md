@@ -12,7 +12,8 @@ Storybook is the single design-system showcase/reference (`pnpm storybook` or `p
 - Do not discover names from gitignored generated `.nuxt/components.d.ts`. Use Storybook stories, SFC types/exports, and the `UI*` auto-import convention (explicit `~ui/app/components/...` imports outside `app/` or in Storybook page/preview SFCs).
 - `Icon` is the global `@nuxt/icon` component, not `UIIcon`.
 - `UIButton`: `variant` is `default | subtle | ghost` (not `solid`/`outline`); intents are `neutral | primary | secondary | accent | info | warning | error | success`; sizes are `sm | md | lg`.
-- `UICardBase`: `size` is `sm | md | lg` (not `none`); `variant` is `default | subtle | strong | inverse`; intents are `neutral | primary | secondary | accent`.
+- `UICardBase`: `size` is `sm | md | lg` (not `none`); `variant` is `default | subtle | strong | inverse`; intents are `neutral | primary | secondary | accent`; default `intent` is `neutral` (same as `UICard`). Fallthrough `class`/attrs bind to the card frame (`[data-slot="card"]`); use `ui.body` for body-only overrides.
+- `UICard`: `titleAs` sets the title heading tag (`h1`–`h6`, default `h3`).
 - `UIAlert`: `type` and `intent` accept `neutral | info | success | warning | error`; `type` drives the semantic icon and intent; `title` is required.
 - `UISwitch`: use `v-model` (`modelValue`), not `v-model:checked`.
 - Form labels and accessible names:

@@ -156,4 +156,125 @@ describe('UIFormCheckbox', () => {
 
     expect(onUpdateModelValue).toHaveBeenCalledWith(true)
   })
+
+  it('exposes readOnly state in ARIA and styles and blocks toggling', async () => {
+    const onUpdateModelValue = vi.fn()
+    const wrapper = await mountSuspended(Checkbox, {
+      props: {
+        label: 'Read-only checkbox',
+        modelValue: false,
+        name: 'ro',
+        readOnly: true,
+        'onUpdate:modelValue': onUpdateModelValue,
+      },
+    })
+
+    const root = wrapper.find('[data-scope="checkbox"][data-part="root"]')
+    expect(root.attributes('data-readonly')).toBe('')
+    expect(root.classes()).toContain('data-[readonly]:not-data-[disabled]:cursor-default')
+
+    const hiddenInput = wrapper.find('input[type="checkbox"]')
+    expect(hiddenInput.attributes('aria-readonly')).toBe('true')
+
+    const control = wrapper.find('[data-scope="checkbox"][data-part="control"]')
+    expect(control.classes()).toContain(
+      'data-[readonly]:not-data-[invalid]:border-primary-border-subtle',
+    )
+    const label = wrapper.find('[data-scope="checkbox"][data-part="label"]')
+    expect(label.classes()).toContain(
+      'data-[readonly]:not-data-[disabled]:text-primary-text-subtle',
+    )
+
+    await hiddenInput.trigger('click')
+    await flushPromises()
+
+    expect(onUpdateModelValue).not.toHaveBeenCalled()
+    expect((hiddenInput.element as HTMLInputElement).checked).toBe(false)
+  })
+
+  it('exposes required on the hidden input', async () => {
+    const wrapper = await mountSuspended(Checkbox, {
+      props: {
+        label: 'Required checkbox',
+        name: 'req-input',
+        required: true,
+      },
+    })
+
+    const hiddenInput = wrapper.find('input[type="checkbox"]')
+    expect((hiddenInput.element as HTMLInputElement).required).toBe(true)
+  })
+
+  it('does not leak internal props or root bindings onto the root element', async () => {
+    const standalone = await mountSuspended(Checkbox, {
+      props: {
+        intent: 'error',
+        label: 'Standalone',
+        name: 'attrs',
+        size: 'lg',
+      },
+    })
+
+    const standaloneRoot = standalone.find('[data-scope="checkbox"][data-part="root"]')
+    expect(standaloneRoot.attributes()).not.toHaveProperty('intent')
+    expect(standaloneRoot.attributes()).not.toHaveProperty('size')
+    expect(standaloneRoot.attributes()).not.toHaveProperty('root-bindings')
+
+    const grouped = await mountSuspended(Checkbox, {
+      props: {
+        inGroup: true,
+        intent: 'error',
+        label: 'Grouped',
+        size: 'lg',
+        value: 'a',
+      },
+    })
+
+    const groupedRoot = grouped.find('[data-scope="checkbox"][data-part="root"]')
+    expect(groupedRoot.attributes()).not.toHaveProperty('intent')
+    expect(groupedRoot.attributes()).not.toHaveProperty('size')
+    expect(groupedRoot.attributes()).not.toHaveProperty('root-bindings')
+  })
+
+  it('applies intent and size tokens to the control, indicator, and label', async () => {
+    const success = await mountSuspended(Checkbox, {
+      props: {
+        intent: 'success',
+        label: 'Success',
+        modelValue: true,
+        name: 'success',
+        size: 'sm',
+      },
+    })
+
+    const control = success.find('[data-scope="checkbox"][data-part="control"]')
+    expect(control.classes()).toEqual(expect.arrayContaining(['border-success-border', 'size-3.5']))
+
+    const indicator = success.findAll('[data-scope="checkbox"][data-part="indicator"]')[0]!
+    expect(indicator.classes()).toEqual(
+      expect.arrayContaining([
+        'bg-success-fill-subtle',
+        'group-data-[state=checked]:bg-success-fill',
+      ]),
+    )
+
+    const label = success.find('[data-scope="checkbox"][data-part="label"]')
+    expect(label.classes()).toEqual(expect.arrayContaining(['text-success-text', 'txt-caption']))
+
+    const large = await mountSuspended(Checkbox, {
+      props: {
+        intent: 'accent',
+        label: 'Accent',
+        name: 'accent',
+        size: 'lg',
+      },
+    })
+
+    expect(large.find('[data-scope="checkbox"][data-part="control"]').classes()).toEqual(
+      expect.arrayContaining(['border-accent-border', 'size-5']),
+    )
+    expect(large.find('[data-scope="checkbox"][data-part="label"]').classes()).toEqual(
+      expect.arrayContaining(['text-accent-text', 'txt-base']),
+    )
+  })
 })

@@ -102,6 +102,8 @@ const passthroughAttrs = computed(() => {
         :intent
         :invalid="invalid"
         :label="item.label"
+        :read-only="readOnly"
+        :required="required"
         :size
         :value="item.value"
       />

@@ -22,33 +22,36 @@ export type { UICheckboxSlots } from '~/utils/Components/Form/context'
 
 defineOptions({ inheritAttrs: false })
 
-const checkboxRootCVA = cva('group relative inline-flex items-center gap-2', {
-  variants: {
-    disabled: {
-      false: 'cursor-pointer',
-      true: 'cursor-not-allowed',
-    } satisfies Record<'false' | 'true', string>,
-    intent: {
-      accent: '',
-      error: '',
-      info: '',
-      neutral: '',
-      primary: '',
-      secondary: '',
-      success: '',
-      warning: '',
-    } satisfies Record<FormFieldIntent, string>,
-    invalid: {
-      false: '',
-      true: '',
-    } satisfies Record<'false' | 'true', string>,
-    size: {
-      lg: '',
-      md: '',
-      sm: '',
-    } satisfies Record<FormFieldSize, string>,
+const checkboxRootCVA = cva(
+  'group relative inline-flex items-center gap-2 data-[readonly]:not-data-[disabled]:cursor-default',
+  {
+    variants: {
+      disabled: {
+        false: 'cursor-pointer',
+        true: 'cursor-not-allowed',
+      } satisfies Record<'false' | 'true', string>,
+      intent: {
+        accent: '',
+        error: '',
+        info: '',
+        neutral: '',
+        primary: '',
+        secondary: '',
+        success: '',
+        warning: '',
+      } satisfies Record<FormFieldIntent, string>,
+      invalid: {
+        false: '',
+        true: '',
+      } satisfies Record<'false' | 'true', string>,
+      size: {
+        lg: '',
+        md: '',
+        sm: '',
+      } satisfies Record<FormFieldSize, string>,
+    },
   },
-})
+)
 
 type CheckboxRootVariants = VariantProps<typeof checkboxRootCVA>
 
@@ -58,14 +61,21 @@ const invalidState = computed(() => Boolean(invalid.value))
 const fieldLabelCVA = cva('', {
   variants: {
     intent: {
-      accent: 'text-accent-text data-[disabled]:text-accent-text-disabled',
-      error: 'text-error-text data-[disabled]:text-error-text-disabled',
-      info: 'text-info-text data-[disabled]:text-info-text-disabled',
-      neutral: 'text-neutral-text data-[disabled]:text-neutral-text-disabled',
-      primary: 'text-primary-text data-[disabled]:text-primary-text-disabled',
-      secondary: 'text-secondary-text data-[disabled]:text-secondary-text-disabled',
-      success: 'text-success-text data-[disabled]:text-success-text-disabled',
-      warning: 'text-warning-text data-[disabled]:text-warning-text-disabled',
+      accent:
+        'text-accent-text data-[disabled]:text-accent-text-disabled data-[readonly]:not-data-[disabled]:text-accent-text-subtle',
+      error:
+        'text-error-text data-[disabled]:text-error-text-disabled data-[readonly]:not-data-[disabled]:text-error-text-subtle',
+      info: 'text-info-text data-[disabled]:text-info-text-disabled data-[readonly]:not-data-[disabled]:text-info-text-subtle',
+      neutral:
+        'text-neutral-text data-[disabled]:text-neutral-text-disabled data-[readonly]:not-data-[disabled]:text-neutral-text-subtle',
+      primary:
+        'text-primary-text data-[disabled]:text-primary-text-disabled data-[readonly]:not-data-[disabled]:text-primary-text-subtle',
+      secondary:
+        'text-secondary-text data-[disabled]:text-secondary-text-disabled data-[readonly]:not-data-[disabled]:text-secondary-text-subtle',
+      success:
+        'text-success-text data-[disabled]:text-success-text-disabled data-[readonly]:not-data-[disabled]:text-success-text-subtle',
+      warning:
+        'text-warning-text data-[disabled]:text-warning-text-disabled data-[readonly]:not-data-[disabled]:text-warning-text-subtle',
     } satisfies Record<FormFieldIntent, string>,
     size: {
       lg: 'txt-base',
@@ -139,18 +149,30 @@ const ROOT_PROP_KEYS = [
   'form',
   'id',
   'ids',
-  'intent',
   'invalid',
   'readOnly',
   'required',
-  'size',
   'value',
 ] as const satisfies readonly (keyof CheckboxProps)[]
 
-const rootProps = computed(() => ({
-  ...pick(props, props.inGroup ? ROOT_PROP_KEYS : [...ROOT_PROP_KEYS, 'name']),
-  invalid: invalid.value,
-}))
+const rootProps = computed(() => {
+  if (props.inGroup) {
+    /* Group context already supplies disabled/readOnly/invalid/name/checked.
+       Forwarding `false`/`undefined` here would overwrite the group item props
+       (including `disabled` from `maxSelectedValues`), so only truthy overrides pass through. */
+    return {
+      ...pick(props, ['asChild', 'form', 'id', 'ids', 'value'] as const),
+      ...(disabled.value ? { disabled: true } : {}),
+      ...(invalidState.value ? { invalid: true } : {}),
+      ...(props.readOnly ? { readOnly: true } : {}),
+      ...(props.required ? { required: true } : {}),
+    }
+  }
+  return {
+    ...pick(props, [...ROOT_PROP_KEYS, 'name'] as const),
+    invalid: invalid.value,
+  }
+})
 
 const rootBindings = computed(() => {
   const base = {
@@ -176,7 +198,7 @@ type CheckboxControlBindings = {
 }
 
 const [DefineCheckboxControl, ReuseCheckboxControl] =
-  createReusableTemplate<CheckboxControlBindings>()
+  createReusableTemplate<CheckboxControlBindings>({ inheritAttrs: false })
 </script>
 <template>
   <DefineCheckboxControl v-slot="p">
@@ -228,7 +250,11 @@ const [DefineCheckboxControl, ReuseCheckboxControl] =
 
         <span v-if="required" class="txt-caption text-error-icon" aria-hidden="true"> * </span>
       </ArkCheckbox.Label>
-      <ArkCheckbox.HiddenInput :class="cn(ui?.hiddenInput)" @blur="emit('blur', $event)" />
+      <ArkCheckbox.HiddenInput
+        :class="cn(ui?.hiddenInput)"
+        :aria-readonly="readOnly || undefined"
+        @blur="emit('blur', $event)"
+      />
     </ArkCheckbox.Root>
   </DefineCheckboxControl>
 

@@ -70,8 +70,11 @@ const props = withDefaults(defineProps<ComboboxProps>(), {
   label: undefined,
   loading: false,
   loadingText: 'combobox.loading',
+  loopFocus: true,
   maxSelection: undefined,
   multiple: false,
+  openOnChange: true,
+  openOnKeyPress: true,
   placeholder: 'combobox.placeholder',
   portalled: true,
   selectionBehavior: undefined,
@@ -203,9 +206,6 @@ function handleValueChange(details: { value: string[] }) {
 const resolvedPositioning = computed(() => props.positioning ?? formTagsInputComboboxPositioning)
 
 function handleInputValueChange(details: ComboboxInputValueChangeDetails) {
-  if (inputValue.value !== details.inputValue) {
-    inputValue.value = details.inputValue
-  }
   if (!isProvider.value) {
     open.value = details.inputValue.length > 0
   }
@@ -250,9 +250,9 @@ function handleInputKeydown(event: KeyboardEvent) {
 <template>
   <UIFormComboboxRoot
     v-bind="{ ...rootPassthrough, ...attrs, ids: resolvedIds }"
-    v-model="modelValue"
     v-model:open="open"
     v-model:input-value="inputValue"
+    :model-value="modelValue"
     :collection="isProvider ? undefined : collection"
     :close-on-select="resolvedCloseOnSelect"
     :positioning="resolvedPositioning"

@@ -12,8 +12,8 @@ Storybook is the single design-system showcase/reference (`pnpm storybook` or `p
 - Do not discover names from gitignored generated `.nuxt/components.d.ts`. Use Storybook stories, SFC types/exports, and the `UI*` auto-import convention (explicit `~ui/app/components/...` imports outside `app/` or in Storybook page/preview SFCs).
 - `Icon` is the global `@nuxt/icon` component, not `UIIcon`.
 - `UIButton`: `variant` is `default | subtle | ghost` (not `solid`/`outline`); intents are `neutral | primary | secondary | accent | info | warning | error | success`; sizes are `sm | md | lg`.
-- `UICardBase`: `size` is `sm | md | lg` (not `none`); `variant` is `default | subtle | strong | inverse`; intents are `neutral | primary | secondary | accent`; default `intent` is `neutral` (same as `UICard`). Fallthrough `class`/attrs bind to the card frame (`[data-slot="card"]`); use `ui.body` for body-only overrides.
-- `UICard`: `titleAs` sets the title heading tag (`h1`–`h6`, default `h3`).
+- `UICardBase`: `size` is `sm | md | lg` (not `none`); `variant` is `default | subtle | strong | inverse`; intents are `neutral | primary | secondary | accent`; default `intent` is `neutral` (same as `UICard`). Fallthrough `class`/attrs (`id`, `data-*`, `aria-*`, listeners) bind to the card frame (`[data-slot="card"]`); use `ui.body` for body-only overrides. Header/footer subtle surfaces use `bg-neutral-surface-subtle`, matching body subtle.
+- `UICard`: `titleAs` sets the title heading tag (`h1`–`h6`, default `h3`); `subtitle`, `description`, `tag`, `elementIntent`, and `cardBaseUi` compose the card body.
 - `UIAlert`: `type` and `intent` accept `neutral | info | success | warning | error`; `type` drives the semantic icon and intent; `title` is required.
 - `UISwitch`: use `v-model` (`modelValue`), not `v-model:checked`.
 - Form labels and accessible names:
@@ -21,14 +21,32 @@ Storybook is the single design-system showcase/reference (`pnpm storybook` or `p
   - `UIFormTextarea`: same label and `id`/`ids` association as `UIFormInput`; `rows` forwards to the `<textarea>` (there is no `autoresize` prop).
   - `UIFormSearchInput`: `label` works (forwarded to `UIFormInput`); fallthrough attrs (`aria-label`, `id`, `class`, `data-*`, listeners) bind to the `role="searchbox"` input.
   - `UIFormSelect`: visible `label` renders a `<label>` that names the Ark trigger (label `for` targets the trigger id); `aria-label`/`aria-labelledby` on the component forward to the trigger. When rendering an external label, pass `ids.label` (plus an element with that id) or rely on `<label for>` matching the trigger id; without a label the placeholder/value text names the trigger. Options render in a listbox inside the content dialog; clear trigger target is 24px.
+  - `UIFormCombobox`: `label`/`ids` (`ids.input`, `ids.label`) associate via Ark Field; provider mode (`value` prop) renders a non-labelling label; `ArrowDown` opens closed content and highlights the first option, `Enter` selects the highlighted option or an exact/filtered match; selection writes through the `value-change` path with the `maxSelection` guard (single write path).
+  - `UIFormDatePicker` / `UIFormTagsInput`: labels associate via Ark Field (`ids.input`); provider mode or a tags-only layout with no input renders a non-labelling label.
+  - `UIFormPhoneInput`: the country select is named by `phoneInput.country`.
+  - `UIFormTreeView`: the visible label names the tree group, not one control (`labelAssociatesControl: false`).
+  - `UIFormPinInput`: default per-input labels resolve `pinInput.inputLabel` with `{current}`/`{total}`; override with `translations.inputLabel`.
+  - `UIFormInput` password toggle labels resolve `password.show` / `password.hide`.
   - Grouped `UIFormControlShell` fields: one visible label cannot name multiple grouped controls; name each control explicitly.
-- `UIProgress` / `UIProgressCircular`: `label` is visible text only (i18n keys resolve) and no `aria-labelledby` links it to the progressbar; the progressbar accessible name/value string comes from `translations.value` (Ark defaults format the value) — pass `:translations="{ value: () => '…' }"` to name it.
+- i18n convention: component keys live in `packages/ui/i18n/locales/fr-FR/translations.yaml`; resolve with `te(key) ? t(key, params) : '<English fallback>'`. Text props that accept a key (e.g. `table.empty`, `downloadQRCode`, `fileUpload.*Text`) resolve via `$te`, otherwise render literal text. Component keys: `table.empty`, `table.scrollRegion`, `treeView.expand`/`collapse`/`toggle` (`{label}`), `pagination.previous`/`next`, `chip.action` (`{label}`), `theme.light`/`dark`/`system`, `chart.legend`/`axis`, `qrCode.label`, `progress.loading`/`value` (`{percent}`), `pinInput.inputLabel`, `fileUpload.dropzoneLabel`, `password.show`/`hide`.
+- `UITour`: pass the `useTour()` return value as the `tour` prop (the only Ark Root prop; other Ark labels go through `useTour({ translations })`). Optional `translations?: { close?: string }` names the close trigger and falls back to the `close` key.
+- `UIProgress` / `UIProgressCircular`: visible `label` gets a stable id wired to the progressbar via `aria-labelledby`; the default `translations.value` resolves `progress.loading` / `progress.value` (`{percent}`) — override `translations.value` to customize the value text. `UIProgressCircular` forwards attrs/class/ids like `UIProgress`; reduced-motion disables indeterminate animations.
+- `UITable`: an overflowing scroll container becomes `role="region"` + `tabindex="0"` with an accessible name from `table.scrollRegion` (override via `aria-label`); default empty text resolves `table.empty`.
+- `UIDivider`: renders `role="separator"` with `aria-orientation` matching `orientation`.
+- `UICarousel`: dot indicators have a 24×24 px hit target (`size-6` outer button, 10px visual dot via `::before`).
+- `UIFileUpload`: the dropzone accessible name resolves `fileUpload.dropzoneLabel`, distinct from the visible field label; `translations.dropzone` overrides it.
+- `UIChip`: action button name resolves `chip.action` (`{label}`).
+- `UITreeView`: branch/checkbox names resolve `treeView.expand` / `collapse` / `toggle` (`{label}`).
+- `UIPagination`: triggers are named from `pagination.previous` / `pagination.next`.
+- Chart (`Chart/Axis`, `Chart/Legend`): `aria-label` resolves `chart.axis` / `chart.legend`; Axis renders `role="img"` and a `label` prop overrides the name.
+- `UIQRCode`: default `aria-label` resolves `qrCode.label` (`label` prop overrides); `downloadLabel` accepts a key or text (default `downloadQRCode`).
+- `UIToggleTheme`: labels resolve `theme.light` / `theme.dark` / `theme.system`.
 - `UILink` forwards fallthrough attrs (`class`, `aria-*`, `data-*`, listeners); `to`, `external`, `intent`, `variant` (`default | ghost`) are the wrapper API.
 - Interactive: Ark Root by default; pass `:value` (from `useXxx()`) for RootProvider; forward attrs via `splitArkAttrs`
 - Style with semantic tokens + CVA + `cn()`; Tailwind full class strings only; optional `ui` slot overrides
 - Forms: Zod → `useSchemaForm` / `<UIForm>`; icons `tabler:*`; images via `<NuxtImg>`
 - Discriminated unions + `assertNever`; export types from `<script setup>`; `defineModel` for two-way state
-- Prefer VueUse over custom DOM/reactivity helpers; Storybook stories co-located as `*.stories.ts` (`Playground` + named stories), Gallery fixtures/stories under `apps/storybook/stories/gallery/`
+- Prefer VueUse over custom DOM/reactivity helpers; Storybook stories co-located as `*.stories.ts` (`Playground` + named variant/state/keyboard stories with `play` assertions), Gallery fixtures/stories under `apps/storybook/stories/gallery/`. Showcase conventions: use real DS primitives (no hand-rolled cards/buttons/inputs/tables), interactive targets ≥24×24 px, reduced-motion for animated/overlay primitives, and verify touched stories with axe light/dark at 1280 and 320 in Chromium.
 - Tests in `test/` (unit/component/visual); mutation on utils/composables (`pnpm mutation`)
 
 ## Colour tokens are generated — never hand-edit them

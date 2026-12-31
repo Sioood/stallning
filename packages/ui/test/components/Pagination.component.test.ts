@@ -108,8 +108,8 @@ describe('UIPagination (assembled)', () => {
       }),
     )
 
-    const previous = wrapper.find('button[aria-label="Previous page"]')
-    const next = wrapper.find('button[aria-label="Next page"]')
+    const previous = wrapper.find('button[aria-label="Page précédente"]')
+    const next = wrapper.find('button[aria-label="Page suivante"]')
     expect(previous.exists()).toBe(true)
     expect(next.exists()).toBe(true)
 

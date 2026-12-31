@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
 import { trackTableState } from '~/utils/Components/Table/context'
 import { tableEmptyCVA } from '~/utils/Components/Table/variants'
 

@@ -21,6 +21,7 @@ filter:
   open: 'Filtres'
   reset: 'Réinitialiser les filtres'
 fileUpload:
+  dropzoneLabel: 'Zone de dépôt de fichiers'
   dropzoneText: 'Glissez & déposez des fichiers ici, ou cliquez pour parcourir'
   clearText: 'Tout effacer'
   triggerText: 'Choisir des fichier(s)'
@@ -33,3 +34,32 @@ fileUpload:
     file_exists: 'Le fichier existe déjà'
 tour:
   progressText: '{currentStep} sur {totalSteps}'
+table:
+  empty: 'Aucune donnée'
+  scrollRegion: 'Tableau défilant'
+treeView:
+  expand: 'Développer {label}'
+  collapse: 'Réduire {label}'
+  toggle: 'Basculer {label}'
+pagination:
+  previous: 'Page précédente'
+  next: 'Page suivante'
+chip:
+  action: 'Action pour {label}'
+theme:
+  light: 'Thème clair (cliquer pour sombre)'
+  dark: 'Thème sombre (cliquer pour système)'
+  system: 'Thème système (cliquer pour clair)'
+chart:
+  legend: 'Légende du graphique'
+  axis: 'Axe du graphique'
+qrCode:
+  label: 'Code QR'
+progress:
+  loading: 'Chargement…'
+  value: '{percent} %'
+pinInput:
+  inputLabel: 'Chiffre {current} sur {total}'
+password:
+  show: 'Afficher le mot de passe'
+  hide: 'Masquer le mot de passe'

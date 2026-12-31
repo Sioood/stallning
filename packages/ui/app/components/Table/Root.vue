@@ -1,4 +1,6 @@
 <script setup lang="ts" generic="TData extends RowData">
+import { useI18n } from 'vue-i18n'
+
 import { tableChromeKey } from '~/utils/Components/Table/context'
 import { resolveStickyVariant, tableBaseCVA, tableRootCVA } from '~/utils/Components/Table/variants'
 

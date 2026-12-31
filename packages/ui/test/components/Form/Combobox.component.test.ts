@@ -338,6 +338,43 @@ describe('UIFormCombobox', () => {
     expect(wrapper.find('input[data-part="input"]').exists()).toBe(true)
   })
 
+  it('opens closed content on ArrowDown and selects the highlighted option on Enter', async () => {
+    const wrapper = await mountSuspended(UIFormCombobox, {
+      attachTo: document.body,
+      props: { items, label: 'Framework', portalled: false },
+    })
+
+    const input = wrapper.find('input[data-part="input"]')
+    input.element.focus()
+    await flushPromises()
+    await input.trigger('keydown', { key: 'ArrowDown' })
+    await flushPromises()
+
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([true])
+    expect(wrapper.find('[data-part="content"]').attributes('data-state')).toBe('open')
+    const firstItem = wrapper.find('[data-part="item"]')
+    expect(input.attributes('aria-activedescendant')).toBe(firstItem.attributes('id'))
+
+    await input.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([['react']])
+  })
+
+  it('applies a single guarded write path for selection', async () => {
+    const wrapper = await mountSuspended(UIFormCombobox, {
+      props: { items, maxSelection: 1, modelValue: ['react'], multiple: true, portalled: false },
+    })
+
+    await wrapper.find('input[data-part="input"]').setValue('vue')
+    await flushPromises()
+
+    await wrapper.find('input[data-part="input"]').trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  })
+
   it('shows empty state', async () => {
     const wrapper = await mountSuspended(UIFormCombobox, {
       props: {

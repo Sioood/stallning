@@ -120,7 +120,7 @@ describe('Chip', () => {
       },
     })
 
-    const action = wrapper.find('button[aria-label="Remove action"]')
+    const action = wrapper.find('button[aria-label="Action pour Remove"]')
     expect(action.exists()).toBe(true)
     await action.trigger('click')
     expect(onClick).toHaveBeenCalledTimes(1)
@@ -167,7 +167,7 @@ describe('Chip', () => {
       },
     })
 
-    const action = wrapper.find('button[aria-label="Off action"]')
+    const action = wrapper.find('button[aria-label="Action pour Off"]')
     expect(action.exists()).toBe(true)
     expect(action.attributes('disabled')).toBeDefined()
     await action.trigger('click')

@@ -74,22 +74,22 @@ describe('UITreeView', () => {
 
     const checkboxes = wrapper.findAll('[data-part="node-checkbox"]')
     expect(checkboxes.map((checkbox) => checkbox.attributes('aria-label'))).toEqual([
-      'Toggle src',
-      'Toggle main.ts',
-      'Toggle app.vue',
-      'Toggle package.json',
+      'Basculer src',
+      'Basculer main.ts',
+      'Basculer app.vue',
+      'Basculer package.json',
     ])
     expect(checkboxes.every((checkbox) => checkbox.attributes('tabindex') === undefined)).toBe(true)
 
     const trigger = wrapper.find('[data-part="branch-trigger"]')
-    expect(trigger.attributes('aria-label')).toBe('Collapse src')
+    expect(trigger.attributes('aria-label')).toBe('Réduire src')
     expect(wrapper.find('[role="treeitem"][aria-label="src"]').exists()).toBe(true)
     expect(wrapper.find('[data-part="branch-control"]').attributes('aria-label')).toBe('src')
 
     await trigger.trigger('click')
     await nextTick()
 
-    expect(trigger.attributes('aria-label')).toBe('Expand src')
+    expect(trigger.attributes('aria-label')).toBe('Développer src')
   })
 
   it('names branch triggers in normal mode', async () => {
@@ -99,7 +99,9 @@ describe('UITreeView', () => {
       },
     })
 
-    expect(wrapper.find('[data-part="branch-trigger"]').attributes('aria-label')).toBe('Expand src')
+    expect(wrapper.find('[data-part="branch-trigger"]').attributes('aria-label')).toBe(
+      'Développer src',
+    )
     expect(wrapper.find('[data-part="branch-control"]').attributes('aria-label')).toBe('src')
   })
 

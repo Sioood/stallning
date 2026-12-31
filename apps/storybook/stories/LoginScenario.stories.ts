@@ -34,7 +34,7 @@ export const KeyboardInteractions: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const password = canvas.getByLabelText('Mot de passe')
-    const passwordToggle = canvas.getByRole('button', { name: 'Show password' })
+    const passwordToggle = canvas.getByRole('button', { name: 'Afficher le mot de passe' })
 
     await expect(canvas.getByLabelText('Adresse e-mail')).toHaveValue('marie.dupont@example.com')
     await expect(password).toHaveAttribute('type', 'password')

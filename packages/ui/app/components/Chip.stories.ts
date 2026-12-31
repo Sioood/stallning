@@ -81,7 +81,7 @@ export const DismissAction: Story = {
     onIconAction: true,
   },
   play: async ({ args, canvasElement }) => {
-    const action = within(canvasElement).getByRole('button', { name: 'Dismiss me action' })
+    const action = within(canvasElement).getByRole('button', { name: 'Action pour Dismiss me' })
     await userEvent.tab()
     await expect(action).toHaveFocus()
     await userEvent.click(action)

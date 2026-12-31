@@ -3,6 +3,7 @@ import {
   Field as ArkField,
   type FieldInputBaseProps as ArkFieldInputBaseProps,
 } from '@ark-ui/vue/field'
+import { useI18n } from 'vue-i18n'
 
 import type { FormControlShellProps } from '~ui/app/components/Form/FormControlShell.vue'
 
@@ -103,7 +104,12 @@ const inputProps = computed(() => ({
 
 const isPasswordField = computed(() => props.type === 'password')
 const showPassword = ref(false)
-const passwordToggleLabel = computed(() => (showPassword.value ? 'Hide password' : 'Show password'))
+const { t, te } = useI18n()
+const passwordToggleLabel = computed(() => {
+  const key = showPassword.value ? 'password.hide' : 'password.show'
+  if (te(key)) return t(key)
+  return showPassword.value ? 'Hide password' : 'Show password'
+})
 
 const attrs = useAttrs()
 

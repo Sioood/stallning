@@ -42,7 +42,7 @@ describe('QRCode', () => {
     const defaultWrapper = await mountSuspended(QRCode, {
       props: downloadDefaults,
     })
-    expect(defaultWrapper.find('svg').attributes('aria-label')).toBe('QR code')
+    expect(defaultWrapper.find('svg').attributes('aria-label')).toBe('Code QR')
 
     const customWrapper = await mountSuspended(QRCode, {
       props: { ...downloadDefaults, label: 'QR code for event registration' },

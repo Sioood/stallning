@@ -61,9 +61,9 @@ const rootComponent = computed(() =>
 
 const rootProps = computed(() => {
   if (isProvider.value) {
-    return pick(props, ['asChild', 'lazyMount', 'unmountOnExit', 'value'])
+    return pickDefined(props, ['asChild', 'lazyMount', 'unmountOnExit', 'value'])
   }
-  return pick(props, [
+  return pickDefined(props, [
     'allowCustomValue',
     'alwaysSubmitOnEnter',
     'asChild',
@@ -129,12 +129,6 @@ const rootBindings = computed(() => {
 
   return base
 })
-
-function onValueChange(details: { value: string[] }) {
-  if (modelValue.value !== undefined) {
-    modelValue.value = details.value
-  }
-}
 </script>
 
 <template>
@@ -142,14 +136,7 @@ function onValueChange(details: { value: string[] }) {
     <slot />
   </component>
 
-  <component
-    :is="rootComponent"
-    v-else
-    v-bind="rootBindings"
-    :model-value="coalescedModelValue"
-    @update:model-value="(next: string[]) => (modelValue = next)"
-    @value-change="onValueChange"
-  >
+  <component :is="rootComponent" v-else v-bind="rootBindings" :model-value="coalescedModelValue">
     <slot />
   </component>
 </template>

@@ -84,7 +84,7 @@ describe('UIFormInput', () => {
 
     expect(wrapper.find('input').attributes('type')).toBe('password')
 
-    const toggle = wrapper.find('button[aria-label="Show password"]')
+    const toggle = wrapper.find('button[aria-label="Afficher le mot de passe"]')
     expect(toggle.exists()).toBe(true)
     await toggle.trigger('click')
 
@@ -148,7 +148,9 @@ describe('UIFormInput', () => {
     const input = wrapper.find('input')
     expect(input.attributes('disabled')).toBeDefined()
     expect(wrapper.find('button[aria-label="Clear input"]').attributes('disabled')).toBeDefined()
-    expect(wrapper.find('button[aria-label="Show password"]').attributes('disabled')).toBeDefined()
+    expect(
+      wrapper.find('button[aria-label="Afficher le mot de passe"]').attributes('disabled'),
+    ).toBeDefined()
   })
 
   it('renders clearable input with readOnly state', async () => {
@@ -166,6 +168,8 @@ describe('UIFormInput', () => {
     const input = wrapper.find('input')
     expect(input.attributes('readonly')).toBeDefined()
     expect(wrapper.find('button[aria-label="Clear input"]').attributes('disabled')).toBeDefined()
-    expect(wrapper.find('button[aria-label="Show password"]').attributes('disabled')).toBeDefined()
+    expect(
+      wrapper.find('button[aria-label="Afficher le mot de passe"]').attributes('disabled'),
+    ).toBeDefined()
   })
 })

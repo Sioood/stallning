@@ -36,7 +36,7 @@ export const Default: Story = {
 
     await expect(canvas.getByText('1 permission(s) accordée(s)')).toBeVisible()
 
-    const write = canvas.getByRole('checkbox', { name: 'Toggle Écriture' })
+    const write = canvas.getByRole('checkbox', { name: 'Basculer Écriture' })
     await userEvent.click(write)
     await waitFor(() => expect(canvas.getByText('2 permission(s) accordée(s)')).toBeVisible())
     await expect(write).toBeChecked()

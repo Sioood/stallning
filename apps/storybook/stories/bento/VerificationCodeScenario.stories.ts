@@ -38,7 +38,7 @@ export const Default: Story = {
     await expect(validate).toBeDisabled()
     await expect(canvas.getByText('Vérifiez votre boîte mail')).toBeVisible()
 
-    const firstPin = canvas.getByRole('textbox', { name: 'pin code 1 of 4' })
+    const firstPin = canvas.getByRole('textbox', { name: 'Chiffre 1 sur 4' })
     firstPin.focus()
     await userEvent.keyboard('1234')
 

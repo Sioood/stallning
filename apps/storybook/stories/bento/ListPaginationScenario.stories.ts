@@ -34,11 +34,11 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
 
-    await expect(canvas.getByRole('button', { name: 'Actifs action' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Action pour Actifs' })).toBeVisible()
     await expect(canvas.getByText('Projet 2', { exact: true })).toBeVisible()
     await expect(canvas.queryByText('Projet 1', { exact: true })).toBeNull()
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Actifs action' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Action pour Actifs' }))
     await expect(canvas.getByText('Aucun filtre actif')).toBeVisible()
     await expect(canvas.getByText('Projet 1', { exact: true })).toBeVisible()
 

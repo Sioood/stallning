@@ -1,5 +1,6 @@
+import { FieldInput as ArkFieldInput } from '@ark-ui/vue/field'
 import { expect, userEvent, within } from 'storybook/test'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 import Checkbox from '~ui/app/components/Form/Checkbox.vue'
 
@@ -32,13 +33,17 @@ export const Playground: Story = {
 
     await expect(input).toBeVisible()
     await expect(canvas.getByText('We never share your email.')).toBeVisible()
+    const helperText = canvasElement.querySelector('[data-part="helper-text"]')
+    await expect(helperText).not.toBeNull()
+    await expect(input.getAttribute('aria-describedby') ?? '').toContain(helperText!.id)
     input.focus()
     await userEvent.keyboard('hello@example.com')
     await expect(input).toHaveValue('hello@example.com')
   },
   render: (args) => ({
-    components: { UIFormField: Component },
+    components: { ArkFieldInput, UIFormField: Component },
     setup() {
+      const value = ref('')
       const shellClass = computed(() =>
         controlShellCVA({
           disabled: args.disabled,
@@ -54,13 +59,14 @@ export const Playground: Story = {
           size: args.size,
         }),
       )
-      return { args, inputClass, shellClass }
+      return { args, inputClass, shellClass, value }
     },
     template: `
       <div class="max-w-sm p-4">
         <UIFormField v-bind="args">
           <div :class="shellClass">
-            <input
+            <ArkFieldInput
+              v-model="value"
               :id="args.id"
               :class="inputClass"
               :disabled="args.disabled"
@@ -88,12 +94,22 @@ export const Invalid: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
 
-    await expect(canvas.getByRole('textbox', { name: /Email/ })).toBeVisible()
+    const input = canvas.getByRole('textbox', { name: /Email/ })
+    await expect(input).toBeVisible()
     await expect(canvas.getByText('Enter a valid email address.')).toBeVisible()
+    await expect(input.getAttribute('aria-invalid')).toBe('true')
+    const describedBy = input.getAttribute('aria-describedby') ?? ''
+    const helperText = canvasElement.querySelector('[data-part="helper-text"]')
+    const errorText = canvasElement.querySelector('[data-part="error-text"]')
+    await expect(helperText).not.toBeNull()
+    await expect(errorText).not.toBeNull()
+    await expect(describedBy).toContain(helperText!.id)
+    await expect(describedBy).toContain(errorText!.id)
   },
   render: (args) => ({
-    components: { UIFormField: Component },
+    components: { ArkFieldInput, UIFormField: Component },
     setup() {
+      const value = ref('')
       const shellClass = computed(() =>
         controlShellCVA({
           disabled: args.disabled,
@@ -109,13 +125,14 @@ export const Invalid: Story = {
           size: args.size,
         }),
       )
-      return { args, inputClass, shellClass }
+      return { args, inputClass, shellClass, value }
     },
     template: `
       <div class="max-w-sm p-4">
         <UIFormField v-bind="args">
           <div :class="shellClass">
-            <input
+            <ArkFieldInput
+              v-model="value"
               :id="args.id"
               :class="inputClass"
               :aria-invalid="args.invalid || undefined"

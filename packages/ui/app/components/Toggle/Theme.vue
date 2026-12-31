@@ -1,31 +1,66 @@
 <script setup lang="ts">
+import { useMutationObserver, type BasicColorSchema } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
-import type { BasicColorSchema } from '@vueuse/core'
+import type { ButtonProps } from '~ui/app/components/Button.vue'
+
+const props = withDefaults(defineProps<{ size?: ButtonProps['size'] }>(), {
+  size: 'sm',
+})
 
 const { t, te } = useI18n()
 
 const resolveLabel = (key: string, fallback: string) => (te(key) ? t(key) : fallback)
+
+const modes = ['light', 'dark', 'auto'] as const satisfies readonly BasicColorSchema[]
+
+type ThemeMode = (typeof modes)[number]
 
 const mode = useColorMode({
   emitAuto: true,
   initialValue: 'auto',
 })
 
-const modes = ['light', 'dark', 'auto'] as const satisfies readonly BasicColorSchema[]
+/** Real current mode — never a stale copy captured at mount. */
+const current = computed<ThemeMode>(() =>
+  modes.includes(mode.value as ThemeMode) ? (mode.value as ThemeMode) : 'auto',
+)
 
-const { state, next } = useCycleList(modes, {
-  initialValue: modes.includes(mode.value as BasicColorSchema)
-    ? (mode.value as BasicColorSchema)
-    : 'auto',
+const next = computed<ThemeMode>(() => {
+  const index = modes.indexOf(current.value)
+  return modes[(index + 1) % modes.length]!
 })
 
-watchEffect(() => {
-  mode.value = state.value
+/** Mode actually reflected on `<html>`: `auto` resolves to the system preference. */
+const resolved = computed<ThemeMode>(() =>
+  current.value === 'auto' ? (mode.state.value === 'dark' ? 'dark' : 'light') : current.value,
+)
+
+const htmlElement = computed(() =>
+  typeof document === 'undefined' ? null : document.documentElement,
+)
+
+/** External class changes (Storybook toolbar, another toggle) become the source of truth. */
+function syncFromDocument() {
+  const el = htmlElement.value
+  if (!el) return
+  const actual = el.classList.contains('dark')
+    ? 'dark'
+    : el.classList.contains('light')
+      ? 'light'
+      : null
+  if (actual && actual !== resolved.value) {
+    mode.value = actual
+  }
+}
+
+useMutationObserver(htmlElement, syncFromDocument, {
+  attributeFilter: ['class'],
+  attributes: true,
 })
 
 const iconName = computed(() => {
-  switch (state.value) {
+  switch (current.value) {
     case 'dark':
       return 'tabler:moon'
     case 'auto':
@@ -41,7 +76,7 @@ const systemLabel = computed(() =>
 )
 
 const ariaLabel = computed(() => {
-  switch (state.value) {
+  switch (current.value) {
     case 'dark':
       return resolveLabel('theme.dark', 'Thème sombre (cliquer pour système)')
     case 'auto':
@@ -51,6 +86,10 @@ const ariaLabel = computed(() => {
       return resolveLabel('theme.light', 'Thème clair (cliquer pour sombre)')
   }
 })
+
+function cycleMode() {
+  mode.value = next.value
+}
 </script>
 
 <template>
@@ -58,10 +97,10 @@ const ariaLabel = computed(() => {
     <UIButton
       variant="ghost"
       intent="neutral"
-      size="sm"
+      :size="props.size"
       :aria-label="ariaLabel"
       :title="ariaLabel"
-      :on-click="() => next()"
+      :on-click="cycleMode"
     >
       <Icon :name="iconName" class="size-4" />
     </UIButton>
@@ -69,7 +108,7 @@ const ariaLabel = computed(() => {
       <UIButton
         variant="ghost"
         intent="neutral"
-        size="sm"
+        :size="props.size"
         :aria-label="systemLabel"
         :title="systemLabel"
         disabled

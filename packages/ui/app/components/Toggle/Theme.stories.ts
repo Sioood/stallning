@@ -9,10 +9,11 @@ import type { Meta, StoryObj } from '@storybook/vue3'
  * writes `light` / `dark` onto `<html>`. Wrapped in `<ClientOnly>` — it renders a disabled
  * placeholder during SSR.
  *
- * In Storybook the toolbar theme decorator also writes that class, so the two can disagree
- * until the toggle is clicked; the playground chrome is the truer place to exercise it.
+ * The icon and label always derive from the real `mode` value, including external class
+ * changes written by the Storybook toolbar theme decorator.
  */
 const meta = {
+  args: { size: 'sm' },
   component: Theme,
   tags: ['autodocs'],
   title: 'UI/Toggle/Theme',
@@ -37,6 +38,12 @@ export const Playground: Story = {
 
 export const Sizes: Story = {
   parameters: { controls: { disable: true } },
+  play: async ({ canvasElement }) => {
+    const buttons = [...canvasElement.querySelectorAll<HTMLButtonElement>('button')]
+    await expect(buttons).toHaveLength(3)
+    const heights = buttons.map((button) => Math.round(button.getBoundingClientRect().height))
+    await expect(heights).toEqual([32, 40, 48])
+  },
   render: () => ({
     components: { Theme },
     setup: () => ({ sizes: ['sm', 'md', 'lg'] }),

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useDialog } from '@ark-ui/vue/dialog'
 import { shallowRef, useTemplateRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import UIBadge from '~ui/app/components/Badge.vue'
 import UIButton from '~ui/app/components/Button.vue'
@@ -9,13 +10,15 @@ import UIDialog from '~ui/app/components/Dialog/index.vue'
 import UIFormInput from '~ui/app/components/Form/Input.vue'
 import UIFormTextarea from '~ui/app/components/Form/Textarea.vue'
 
+const { t } = useI18n()
+
 const controlledOpen = shallowRef(false)
 const activeProduct = shallowRef<string | null>(null)
 const finalFocusButton = useTemplateRef<InstanceType<typeof UIButton>>('finalFocusButton')
 const searchInput = useTemplateRef<InstanceType<typeof UIFormInput>>('searchInput')
 const providerDialog = useDialog({ defaultOpen: false })
-const workspaceName = shallowRef('Northstar workspace')
-const workspaceSummary = shallowRef('Product operations')
+const workspaceName = shallowRef('Espace de travail Northstar')
+const workspaceSummary = shallowRef('Opérations produit')
 const projectSearch = shallowRef('')
 
 function getFinalFocusButton() {
@@ -27,30 +30,41 @@ function getSearchInput() {
 }
 
 const intents = ['neutral', 'primary', 'secondary', 'accent'] as const
+const intentLabels = {
+  accent: 'accent',
+  neutral: 'neutre',
+  primary: 'primaire',
+  secondary: 'secondaire',
+} as const
 const sizes = ['sm', 'md', 'lg', 'full'] as const
 const products = {
-  jacket: {
-    description: 'Waterproof shell for alpine conditions.',
-    name: 'Shell Jacket',
-    price: '$240',
+  chaussures: {
+    description: 'Chaussures de trail légères et adhérentes.',
+    name: 'Chaussures de trail',
+    price: '120 €',
   },
-  pack: {
-    description: 'A 30L daypack with a hydration sleeve.',
-    name: 'Summit Pack',
-    price: '$180',
+  sac: {
+    description: 'Sac à dos de 30 L avec poche d’hydratation.',
+    name: 'Sac de randonnée',
+    price: '180 €',
   },
-  shoes: { description: 'Lightweight trail running shoes.', name: 'Trail Runners', price: '$120' },
+  veste: {
+    description: 'Coque imperméable pour les conditions alpines.',
+    name: 'Veste imperméable',
+    price: '240 €',
+  },
 } as const
 </script>
 
 <template>
   <main class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-8 md:px-8">
     <header class="flex flex-col gap-2 border-b border-neutral-border pb-6">
-      <p class="txt-label text-neutral-text-subtle">UI / Dialog</p>
-      <h1 class="txt-h2 text-neutral-text">Focused decisions, clear context</h1>
+      <p class="txt-label text-neutral-text-subtle">UI / Dialogue</p>
+      <h1 class="txt-h2 text-neutral-text">Des décisions claires, un contexte maîtrisé</h1>
       <p class="txt-base max-w-2xl text-neutral-text-subtle">
-        A project settings flow demonstrates the Dialog component in context, with focused examples
-        for confirmation, sizing, scrolling, and programmatic control.
+        Un parcours de paramètres de projet présente le composant Dialog en contexte, avec des
+        exemples ciblés pour la confirmation, les tailles, le défilement et le contrôle
+        programmatique.
       </p>
     </header>
 
@@ -63,51 +77,54 @@ const products = {
       >
         <div class="flex items-start justify-between gap-4">
           <div class="flex flex-col gap-1">
-            <h2 class="txt-h4 text-neutral-text">Northstar workspace</h2>
-            <p class="txt-base text-neutral-text-subtle">Product operations · Updated just now</p>
+            <h2 class="txt-h4 text-neutral-text">Espace de travail Northstar</h2>
+            <p class="txt-base text-neutral-text-subtle">
+              Opérations produit · Mis à jour à l’instant
+            </p>
           </div>
-          <UIBadge intent="neutral" label="Private" size="sm" variant="subtle" />
+          <UIBadge intent="neutral" label="Privé" size="sm" variant="subtle" />
         </div>
         <div class="grid gap-4 border-y border-neutral-border py-4 sm:grid-cols-3">
           <div>
-            <p class="txt-caption text-neutral-text-subtle">Members</p>
-            <p class="txt-h5 text-neutral-text">12 people</p>
+            <p class="txt-caption text-neutral-text-subtle">Membres</p>
+            <p class="txt-h5 text-neutral-text">12 personnes</p>
           </div>
           <div>
-            <p class="txt-caption text-neutral-text-subtle">Visibility</p>
-            <p class="txt-h5 text-neutral-text">Invite only</p>
+            <p class="txt-caption text-neutral-text-subtle">Visibilité</p>
+            <p class="txt-h5 text-neutral-text">Sur invitation</p>
           </div>
           <div>
-            <p class="txt-caption text-neutral-text-subtle">Region</p>
+            <p class="txt-caption text-neutral-text-subtle">Région</p>
             <p class="txt-h5 text-neutral-text">Europe</p>
           </div>
         </div>
         <div class="flex flex-wrap gap-2">
           <UIDialog
-            title="Edit workspace settings"
-            description="Update the details your team uses to identify this workspace."
+            title="Modifier les paramètres de l’espace de travail"
+            description="Mettez à jour les informations que votre équipe utilise pour identifier cet espace de travail."
             size="md"
           >
             <template #trigger>
-              <UIButton type="button" intent="primary">Edit project</UIButton>
+              <UIButton type="button" intent="primary">Modifier le projet</UIButton>
             </template>
             <template #default>
               <div class="flex flex-col gap-4">
                 <UIFormInput
                   id="workspace-name"
                   v-model="workspaceName"
-                  label="Workspace name"
-                  aria-label="Workspace name"
+                  label="Nom de l’espace de travail"
+                  aria-label="Nom de l’espace de travail"
                 />
                 <UIFormTextarea
                   id="workspace-summary"
                   v-model="workspaceSummary"
-                  label="Short description"
-                  aria-label="Short description"
+                  label="Description courte"
+                  aria-label="Description courte"
                   :rows="3"
                 />
                 <p class="txt-caption text-neutral-text-subtle">
-                  Changes are visible to everyone with workspace access.
+                  Les modifications sont visibles par toutes les personnes ayant accès à l’espace de
+                  travail.
                 </p>
               </div>
             </template>
@@ -118,10 +135,10 @@ const products = {
                   variant="subtle"
                   intent="neutral"
                   @click="dialog.setOpen(false)"
-                  >Cancel</UIButton
+                  >Annuler</UIButton
                 >
                 <UIButton type="button" intent="primary" @click="dialog.setOpen(false)"
-                  >Save changes</UIButton
+                  >Enregistrer les modifications</UIButton
                 >
               </div>
             </template>
@@ -129,17 +146,19 @@ const products = {
 
           <UIDialog
             role="alertdialog"
-            title="Archive this workspace?"
-            description="Members will lose access, but an owner can restore it later."
+            title="Archiver cet espace de travail ?"
+            description="Les membres perdront l’accès, mais un propriétaire pourra le restaurer ultérieurement."
             intent="accent"
             :close-on-interact-outside="false"
           >
             <template #trigger>
-              <UIButton type="button" variant="subtle" intent="neutral">Archive workspace</UIButton>
+              <UIButton type="button" variant="subtle" intent="neutral"
+                >Archiver l’espace de travail</UIButton
+              >
             </template>
             <template #default>
               <p class="txt-base text-neutral-text">
-                The workspace and its projects will be moved to your archived list.
+                L’espace de travail et ses projets seront déplacés dans votre liste d’archives.
               </p>
             </template>
             <template #footer="{ dialog }">
@@ -149,10 +168,10 @@ const products = {
                   variant="subtle"
                   intent="neutral"
                   @click="dialog.setOpen(false)"
-                  >Keep workspace</UIButton
+                  >Conserver l’espace de travail</UIButton
                 >
                 <UIButton type="button" intent="accent" @click="dialog.setOpen(false)"
-                  >Archive</UIButton
+                  >Archiver</UIButton
                 >
               </div>
             </template>
@@ -166,46 +185,48 @@ const products = {
         size="md"
         :ui="{ body: 'flex flex-col gap-4 p-5' }"
       >
-        <h2 class="txt-h5 text-neutral-text">Component behavior</h2>
+        <h2 class="txt-h5 text-neutral-text">Comportement du composant</h2>
         <ul class="flex flex-col gap-3 txt-base text-neutral-text-subtle">
-          <li>Modal overlay with focus containment and Escape dismissal.</li>
-          <li>Return focus to the invoking control after dismissal.</li>
-          <li>Semantic title and description announced by assistive technology.</li>
+          <li>Superposition modale avec confinement du focus et fermeture par Échap.</li>
+          <li>Restauration du focus sur le contrôle d’origine après fermeture.</li>
+          <li>Titre et description sémantiques annoncés par les technologies d’assistance.</li>
         </ul>
         <UIDialog
-          title="Search projects"
-          description="Search the projects available in this workspace."
+          title="Rechercher des projets"
+          description="Recherchez les projets disponibles dans cet espace de travail."
           :initial-focus-el="getSearchInput"
           size="sm"
         >
           <template #trigger>
-            <UIButton type="button" variant="subtle" intent="neutral">Search projects</UIButton>
+            <UIButton type="button" variant="subtle" intent="neutral"
+              >Rechercher des projets</UIButton
+            >
           </template>
           <template #default>
             <UIFormInput
               id="project-search"
               ref="searchInput"
               v-model="projectSearch"
-              label="Project name"
-              aria-label="Project name"
-              placeholder="Try Atlas"
+              label="Nom du projet"
+              aria-label="Nom du projet"
+              placeholder="Essayez Atlas"
             />
           </template>
         </UIDialog>
         <div class="flex flex-wrap items-center gap-2">
           <UIDialog
-            title="Focus destination"
-            description="The focus target is outside the dialog."
+            title="Destination du focus"
+            description="La cible du focus se trouve en dehors du dialogue."
             :final-focus-el="getFinalFocusButton"
           >
             <template #trigger
               ><UIButton type="button" variant="subtle" intent="neutral"
-                >Open focus example</UIButton
+                >Ouvrir l’exemple de focus</UIButton
               ></template
             >
             <template #default
               ><p class="txt-base text-neutral-text">
-                Close this dialog and focus returns to the designated action.
+                Fermez ce dialogue : le focus revient sur l’action désignée.
               </p></template
             >
           </UIDialog>
@@ -214,7 +235,7 @@ const products = {
             type="button"
             variant="subtle"
             intent="neutral"
-            text="Focus destination"
+            text="Destination du focus"
           />
         </div>
       </UICardBase>
@@ -222,9 +243,10 @@ const products = {
 
     <section class="flex flex-col gap-4 border-t border-neutral-border pt-6">
       <div>
-        <h2 class="txt-h4 text-neutral-text">Intent and size</h2>
+        <h2 class="txt-h4 text-neutral-text">Intention et taille</h2>
         <p class="txt-base text-neutral-text-subtle">
-          Semantic surfaces and responsive max-widths adapt to the selected variant.
+          Les surfaces sémantiques et les largeurs maximales responsives s’adaptent à la variante
+          sélectionnée.
         </p>
       </div>
       <div class="grid gap-5 md:grid-cols-2">
@@ -233,15 +255,17 @@ const products = {
             v-for="intent in intents"
             :key="intent"
             :intent
-            :title="`${intent} intent`"
-            description="Intent changes the semantic surface and title colors."
+            :title="`Intention ${intentLabels[intent]}`"
+            description="L’intention modifie la surface sémantique et les couleurs du titre."
           >
             <template #trigger
-              ><UIButton type="button" variant="subtle" :intent>{{ intent }}</UIButton></template
+              ><UIButton type="button" variant="subtle" :intent>{{
+                intentLabels[intent]
+              }}</UIButton></template
             >
             <template #default
               ><p class="txt-base text-neutral-text">
-                The dialog remains readable in both light and dark themes.
+                Le dialogue reste lisible dans les thèmes clair et sombre.
               </p></template
             >
           </UIDialog>
@@ -251,8 +275,8 @@ const products = {
             v-for="size in sizes"
             :key="size"
             :size
-            :title="`Size: ${size}`"
-            description="Content width follows the selected size."
+            :title="`Taille : ${size}`"
+            description="La largeur du contenu suit la taille sélectionnée."
           >
             <template #trigger
               ><UIButton type="button" variant="subtle" intent="neutral">{{
@@ -261,7 +285,8 @@ const products = {
             >
             <template #default
               ><p class="txt-base text-neutral-text">
-                On narrow screens the dialog is constrained to the viewport with consistent gutters.
+                Sur les écrans étroits, le dialogue est contraint à la fenêtre avec des marges
+                constantes.
               </p></template
             >
           </UIDialog>
@@ -271,20 +296,21 @@ const products = {
 
     <section class="grid gap-8 border-t border-neutral-border pt-6 lg:grid-cols-2">
       <div class="flex flex-col gap-3">
-        <h2 class="txt-h4 text-neutral-text">Scroll behavior</h2>
+        <h2 class="txt-h4 text-neutral-text">Comportement de défilement</h2>
         <p class="txt-base text-neutral-text-subtle">
-          Choose a fixed body region or let the dialog flow with the page.
+          Choisissez un corps fixe avec défilement interne ou laissez le dialogue défiler avec la
+          page.
         </p>
         <div class="flex flex-wrap gap-2">
           <UIDialog
-            title="Project activity"
-            description="The body scrolls while the header and actions stay in place."
+            title="Activité du projet"
+            description="Le corps défile tandis que l’en-tête et les actions restent en place."
             scroll-behavior="inside"
             size="sm"
           >
             <template #trigger
               ><UIButton type="button" variant="subtle" intent="neutral"
-                >Scroll inside</UIButton
+                >Défilement interne</UIButton
               ></template
             >
             <template #default
@@ -294,20 +320,20 @@ const products = {
                   :key="item"
                   class="border-b border-neutral-border pb-3 txt-base text-neutral-text"
                 >
-                  Update {{ item }} — project milestones and member activity.
+                  Mise à jour {{ item }} — jalons du projet et activité des membres.
                 </li>
               </ol></template
             >
           </UIDialog>
           <UIDialog
-            title="Review request"
-            description="The positioner scrolls for long forms."
+            title="Demande de revue"
+            description="Le positionneur défile pour les formulaires longs."
             scroll-behavior="outside"
             size="sm"
           >
             <template #trigger
               ><UIButton type="button" variant="subtle" intent="neutral"
-                >Scroll outside</UIButton
+                >Défilement externe</UIButton
               ></template
             >
             <template #default
@@ -316,76 +342,76 @@ const products = {
                   v-for="item in 8"
                   :key="item"
                   :id="`review-field-${item}`"
-                  :label="`Review field ${item}`"
-                  :aria-label="`Review field ${item}`"
+                  :label="`Champ de revue ${item}`"
+                  :aria-label="`Champ de revue ${item}`"
                 /></div
             ></template>
           </UIDialog>
         </div>
       </div>
       <div class="flex flex-col gap-3">
-        <h2 class="txt-h4 text-neutral-text">Controlled and trigger context</h2>
+        <h2 class="txt-h4 text-neutral-text">Contrôle et contexte de déclenchement</h2>
         <p class="txt-base text-neutral-text-subtle">
-          Use v-model for parent-owned state, multiple trigger values for contextual content, or
-          Ark's RootProvider.
+          Utilisez v-model pour un état détenu par le parent, plusieurs valeurs de déclencheur pour
+          un contenu contextuel, ou le RootProvider d’Ark.
         </p>
         <div class="flex flex-wrap gap-2">
           <UIButton type="button" variant="subtle" intent="neutral" @click="controlledOpen = true"
-            >Open controlled dialog</UIButton
+            >Ouvrir le dialogue contrôlé</UIButton
           >
           <UIButton
             type="button"
             variant="subtle"
             intent="neutral"
             @click="providerDialog.setOpen(true)"
-            >Open provider dialog</UIButton
+            >Ouvrir le dialogue fournisseur</UIButton
           >
         </div>
         <p class="txt-caption text-neutral-text-subtle">
-          Controlled state: {{ controlledOpen ? 'open' : 'closed' }}
+          État contrôlé : {{ controlledOpen ? 'ouvert' : 'fermé' }}
         </p>
         <UIDialog
           v-model:open="controlledOpen"
           :hide-trigger="true"
-          title="Controlled dialog"
-          description="The page owns this dialog's open state."
+          title="Dialogue contrôlé"
+          description="La page détient l’état d’ouverture de ce dialogue."
         >
           <template #default
             ><p class="txt-base text-neutral-text">
-              This dialog can be closed from its footer or the parent controls.
+              Ce dialogue peut être fermé depuis son pied de page ou par les contrôles parentaux.
             </p></template
           >
           <template #footer="{ dialog }"
             ><div class="flex justify-end">
-              <UIButton type="button" intent="primary" @click="dialog.setOpen(false)"
-                >Close</UIButton
-              >
+              <UIButton type="button" intent="primary" @click="dialog.setOpen(false)">{{
+                t('close')
+              }}</UIButton>
             </div></template
           >
         </UIDialog>
         <UIDialog
           :value="providerDialog"
           :hide-trigger="true"
-          title="Provider dialog"
-          description="This instance is controlled through useDialog()."
+          title="Dialogue fournisseur"
+          description="Cette instance est contrôlée via useDialog()."
         >
           <template #default
             ><p class="txt-base text-neutral-text">
-              The Ark RootProvider keeps its own state owner.
+              Le RootProvider d’Ark conserve son propre propriétaire d’état.
             </p></template
           >
           <template #footer="{ dialog }"
             ><div class="flex justify-end">
-              <UIButton type="button" intent="primary" @click="dialog.setOpen(false)"
-                >Close</UIButton
-              >
+              <UIButton type="button" intent="primary" @click="dialog.setOpen(false)">{{
+                t('close')
+              }}</UIButton>
             </div></template
           >
         </UIDialog>
         <UIDialog
           :trigger-value="activeProduct"
-          title="Product details"
-          description="The selected action determines the dialog content."
+          title="Détails du produit"
+          description="L’action sélectionnée détermine le contenu du dialogue."
           @trigger-value-change="activeProduct = $event.value"
         >
           <template #triggers="{ trigger: Trigger }">
@@ -420,59 +446,65 @@ const products = {
     </section>
     <section class="grid gap-6 border-t border-neutral-border pt-6 md:grid-cols-2">
       <div class="flex flex-col gap-3">
-        <h2 class="txt-h4 text-neutral-text">Non-modal panel</h2>
+        <h2 class="txt-h4 text-neutral-text">Panneau non modal</h2>
         <p class="txt-base text-neutral-text-subtle">
-          Use a non-modal dialog when the surrounding workspace should remain interactive.
+          Utilisez un dialogue non modal lorsque l’espace de travail environnant doit rester
+          interactif.
         </p>
         <UIDialog
-          title="Quick note"
-          description="This panel does not trap focus or prevent page interaction."
+          title="Note rapide"
+          description="Ce panneau ne piège pas le focus et n’empêche pas l’interaction avec la page."
           :modal="false"
           size="sm"
         >
           <template #trigger>
-            <UIButton type="button" variant="subtle" intent="neutral">Open quick note</UIButton>
+            <UIButton type="button" variant="subtle" intent="neutral"
+              >Ouvrir la note rapide</UIButton
+            >
           </template>
           <template #default
             ><p class="txt-base text-neutral-text">
-              You can still interact with the workspace behind this panel.
+              Vous pouvez toujours interagir avec l’espace de travail derrière ce panneau.
             </p></template
           >
         </UIDialog>
       </div>
       <div class="flex flex-col gap-3">
-        <h2 class="txt-h4 text-neutral-text">Nested decision</h2>
+        <h2 class="txt-h4 text-neutral-text">Décision imbriquée</h2>
         <p class="txt-base text-neutral-text-subtle">
-          Nested dialogs stack above the current task and return focus to their parent.
+          Les dialogues imbriqués s’empilent au-dessus de la tâche en cours et rendent le focus à
+          leur parent.
         </p>
         <UIDialog
-          title="Project actions"
-          description="Choose an action for this project."
+          title="Actions du projet"
+          description="Choisissez une action pour ce projet."
           size="sm"
         >
           <template #trigger>
             <UIButton type="button" variant="subtle" intent="neutral"
-              >Open project actions</UIButton
+              >Ouvrir les actions du projet</UIButton
             >
           </template>
           <template #default>
             <p class="mb-3 txt-base text-neutral-text">
-              Archive the project or review its details.
+              Archivez le projet ou consultez ses détails.
             </p>
             <UIDialog
-              title="Archive project?"
-              description="This action can be reversed by a workspace owner."
+              title="Archiver le projet ?"
+              description="Cette action peut être annulée par un propriétaire de l’espace de travail."
               intent="accent"
               size="sm"
               role="alertdialog"
               :close-on-interact-outside="false"
             >
               <template #trigger>
-                <UIButton type="button" variant="subtle" intent="accent">Archive project</UIButton>
+                <UIButton type="button" variant="subtle" intent="accent"
+                  >Archiver le projet</UIButton
+                >
               </template>
               <template #default
                 ><p class="txt-base text-neutral-text">
-                  Project members will lose access until it is restored.
+                  Les membres du projet perdront l’accès jusqu’à sa restauration.
                 </p></template
               >
               <template #footer="{ dialog }">
@@ -482,10 +514,10 @@ const products = {
                     variant="subtle"
                     intent="neutral"
                     @click="dialog.setOpen(false)"
-                    >Cancel</UIButton
+                    >Annuler</UIButton
                   >
                   <UIButton type="button" intent="accent" @click="dialog.setOpen(false)"
-                    >Archive</UIButton
+                    >Archiver</UIButton
                   >
                 </div>
               </template>

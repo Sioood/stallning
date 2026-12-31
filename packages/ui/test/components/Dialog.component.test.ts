@@ -231,18 +231,30 @@ describe('UIDialog', () => {
     expect(content).not.toBeNull()
     await expect.poll(() => content?.contains(document.activeElement)).toBe(true)
 
-    for (const shiftKey of [false, true]) {
-      const event = new KeyboardEvent('keydown', {
-        bubbles: true,
-        cancelable: true,
-        key: 'Tab',
-        shiftKey,
-      })
-      document.activeElement?.dispatchEvent(event)
-      await nextTick()
-      expect(event.defaultPrevented).toBe(true)
-      expect(content?.contains(document.activeElement)).toBe(true)
-    }
+    const closeButton = content?.querySelector<HTMLElement>('[data-part="close-trigger"]')
+    expect(closeButton).not.toBeNull()
+
+    closeButton?.focus()
+    const backward = new KeyboardEvent('keydown', {
+      bubbles: true,
+      cancelable: true,
+      key: 'Tab',
+      shiftKey: true,
+    })
+    closeButton?.dispatchEvent(backward)
+    await nextTick()
+    expect(backward.defaultPrevented).toBe(true)
+    expect(content?.contains(document.activeElement)).toBe(true)
+
+    const forward = new KeyboardEvent('keydown', {
+      bubbles: true,
+      cancelable: true,
+      key: 'Tab',
+    })
+    document.activeElement?.dispatchEvent(forward)
+    await nextTick()
+    expect(forward.defaultPrevented).toBe(true)
+    expect(content?.contains(document.activeElement)).toBe(true)
 
     wrapper.unmount()
   })
@@ -284,6 +296,71 @@ describe('UIDialog', () => {
     expect(document.activeElement).toBe(outside)
 
     outside.remove()
+    wrapper.unmount()
+  })
+
+  it('makes the inside-scroll body keyboard focusable while keeping the modal trap', async () => {
+    const wrapper = await mountSuspended(UIDialog, {
+      attachTo: document.body,
+      props: {
+        description: 'Long content',
+        scrollBehavior: 'inside',
+        title: 'Project activity',
+      },
+      slots: {
+        default: '<ol><li>Item</li></ol>',
+      },
+    })
+
+    const trigger = document.querySelector<HTMLButtonElement>('button')
+    trigger?.focus()
+    await trigger?.click()
+
+    const content = document.querySelector<HTMLElement>('[data-part="content"]')
+    expect(content).not.toBeNull()
+    await expect.poll(() => content?.contains(document.activeElement)).toBe(true)
+    const body = content?.querySelector<HTMLElement>(':scope > div.overflow-y-auto')
+    expect(body?.getAttribute('tabindex')).toBe('0')
+    body?.focus()
+    expect(document.activeElement).toBe(body)
+
+    const event = new KeyboardEvent('keydown', {
+      bubbles: true,
+      cancelable: true,
+      key: 'Tab',
+    })
+    document.activeElement?.dispatchEvent(event)
+    await nextTick()
+    expect(event.defaultPrevented).toBe(true)
+    expect(content?.contains(document.activeElement)).toBe(true)
+
+    wrapper.unmount()
+  })
+
+  it('drops aria-controls on closed triggers and resolves it while open', async () => {
+    const wrapper = await mountSuspended(UIDialog, {
+      attachTo: document.body,
+      props: {
+        description: 'Irreversible',
+        title: 'Confirm',
+      },
+    })
+
+    const trigger = document.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')
+    expect(trigger).not.toBeNull()
+    expect(trigger?.getAttribute('aria-controls')).toBeNull()
+
+    trigger?.focus()
+    await trigger?.click()
+    const content = document.querySelector<HTMLElement>('[data-part="content"]')
+    expect(content).not.toBeNull()
+    expect(trigger?.getAttribute('aria-controls')).toBe(content?.id)
+
+    await expect.poll(() => content?.contains(document.activeElement)).toBe(true)
+    content?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'Escape' }))
+    await expect.poll(() => document.querySelector('[data-part="content"]')).toBeNull()
+    expect(trigger?.getAttribute('aria-controls')).toBeNull()
+
     wrapper.unmount()
   })
 

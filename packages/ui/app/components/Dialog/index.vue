@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import {
   Dialog as ArkDialog,
+  useDialogContext,
   type DialogRootBaseProps as ArkDialogRootBaseProps,
   type DialogRootProviderBaseProps as ArkDialogRootProviderBaseProps,
   type UseDialogReturn,
 } from '@ark-ui/vue/dialog'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { nextTick, useSlots, watch, type ClassValue } from 'vue'
+import { defineComponent, h, nextTick, unref, useSlots, watch, type ClassValue } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useLayerZIndexRef } from '../../composables/useLayerZIndexRef'
@@ -208,6 +209,37 @@ const resolvedAriaLabel = computed(() => {
 
 const rootComponent = computed(() => (isProvider.value ? ArkDialog.RootProvider : ArkDialog.Root))
 
+/**
+ * Ark always emits `aria-controls` to the content id, even while the content is
+ * unmounted (`lazyMount` / `unmountOnExit`). Strip that dangling reference while
+ * closed and keep the generated one once the content is mounted.
+ */
+const DialogTrigger = defineComponent({
+  inheritAttrs: false,
+  props: {
+    asChild: { default: undefined, type: Boolean },
+    value: { default: undefined, type: String },
+  },
+  setup(triggerProps, { attrs, slots }) {
+    const dialog = useDialogContext()
+    return () => {
+      const api = unref(dialog)
+      return h(
+        ArkDialog.Trigger,
+        {
+          ...attrs,
+          'aria-controls': api.open
+            ? api.getTriggerProps({ value: triggerProps.value })['aria-controls']
+            : undefined,
+          asChild: triggerProps.asChild,
+          value: triggerProps.value,
+        },
+        slots,
+      )
+    }
+  },
+})
+
 let opener: HTMLElement | undefined
 let pendingFocusRestore = false
 
@@ -284,12 +316,12 @@ const positionerLayerRef = useLayerZIndexRef('modal')
   <component :is="rootComponent" v-bind="{ ...rootAttrs, ...rootProps }">
     <ArkDialog.Context v-slot="dialog">
       <!-- Trigger area -->
-      <slot name="triggers" :trigger="ArkDialog.Trigger" :dialog="dialog">
-        <ArkDialog.Trigger v-if="!hideTrigger" as-child>
+      <slot name="triggers" :trigger="DialogTrigger" :dialog="dialog">
+        <DialogTrigger v-if="!hideTrigger" as-child>
           <slot name="trigger">
             <UIButton type="button" variant="subtle" :intent>{{ $t('open') }}</UIButton>
           </slot>
-        </ArkDialog.Trigger>
+        </DialogTrigger>
       </slot>
 
       <Teleport to="body" :disabled="!portalled">
@@ -344,7 +376,14 @@ const positionerLayerRef = useLayerZIndexRef('modal')
             </slot>
 
             <div
-              :class="cn('flex-1 p-4', scrollBehavior === 'inside' && 'overflow-y-auto', ui?.body)"
+              :tabindex="scrollBehavior === 'inside' ? 0 : undefined"
+              :class="
+                cn(
+                  'flex-1 p-4',
+                  scrollBehavior === 'inside' && 'overflow-y-auto focus-visible:focus-ring',
+                  ui?.body,
+                )
+              "
             >
               <slot :dialog="dialog" />
             </div>

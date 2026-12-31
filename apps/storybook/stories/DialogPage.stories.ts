@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Dialog patterns composed from the production UI component, with realistic workspace actions, semantic theme tokens, focus management, and responsive layouts.',
+          'Parcours de dialogue composés à partir du composant UI de production, avec des actions réalistes d’espace de travail, des jetons de thème sémantiques, la gestion du focus et des mises en page responsives.',
       },
     },
     layout: 'fullscreen',
@@ -27,7 +27,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const body = within(document.body)
-    const editTrigger = canvas.getByRole('button', { name: 'Edit project' })
+    const editTrigger = canvas.getByRole('button', { name: 'Modifier le projet' })
 
     await userEvent.click(editTrigger)
     await waitFor(() =>
@@ -55,13 +55,13 @@ export const Default: Story = {
     await expect(titleId).not.toBeNull()
     await expect(descriptionId).not.toBeNull()
     await expect(document.getElementById(titleId ?? '')?.textContent).toContain(
-      'Edit workspace settings',
+      'Modifier les paramètres de l’espace de travail',
     )
     await expect(document.getElementById(descriptionId ?? '')?.textContent).toContain(
-      'Update the details',
+      'Mettez à jour les informations',
     )
 
-    const cancelButton = body.getByRole('button', { name: 'Cancel' })
+    const cancelButton = body.getByRole('button', { name: 'Annuler' })
     cancelButton.focus()
     await waitFor(() => expect(cancelButton).toHaveFocus())
     await userEvent.keyboard('{Escape}')
@@ -75,27 +75,27 @@ export const FocusManagement: Story = {
     const canvas = within(canvasElement)
     const body = within(document.body)
 
-    const searchTrigger = canvas.getByRole('button', { name: 'Search projects' })
+    const searchTrigger = canvas.getByRole('button', { name: 'Rechercher des projets' })
     await userEvent.click(searchTrigger)
     await waitFor(() =>
       expect(
         document.body.querySelector('[data-part="content"][data-state="open"]'),
       ).not.toBeNull(),
     )
-    const searchInput = body.getByRole('textbox', { name: 'Project name' })
+    const searchInput = body.getByRole('textbox', { name: 'Nom du projet' })
     await waitFor(() => expect(document.activeElement).toBe(searchInput))
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(document.body.querySelector('[data-part="content"]')).toBeNull())
     await waitFor(() => expect(document.activeElement).toBe(searchTrigger))
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Open focus example' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Ouvrir l’exemple de focus' }))
     await waitFor(() =>
       expect(
         document.body.querySelector('[data-part="content"][data-state="open"]'),
       ).not.toBeNull(),
     )
     await userEvent.click(await body.findByRole('button', { name: 'Fermer' }))
-    const focusDestination = canvas.getByRole('button', { name: 'Focus destination' })
+    const focusDestination = canvas.getByRole('button', { name: 'Destination du focus' })
     await waitFor(() => expect(document.body.querySelector('[data-part="content"]')).toBeNull())
     await waitFor(() => expect(document.activeElement).toBe(focusDestination))
   },

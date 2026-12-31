@@ -45,7 +45,7 @@ function chartLegendPlacementClass(side: ChartLegendSide, align: ChartLegendAlig
         start: 'justify-start',
       } as const
     )[align]
-    return `flex ${direction} gap-x-5 gap-y-2 ${crossAlign} ${mainAlign}`
+    return `flex shrink-0 max-w-[min(50%,14rem)] max-sm:max-w-[min(35%,14rem)] ${direction} gap-x-5 gap-y-2 ${crossAlign} ${mainAlign}`
   }
   const mainAlign = (
     {
@@ -75,27 +75,61 @@ function buildLegendPlacementVariants(
 const chartRootPlacementVariants = buildLegendPlacementVariants(chartRootPlacementClass)
 const chartLegendPlacementVariants = buildLegendPlacementVariants(chartLegendPlacementClass)
 
-const chartTooltipCVA = cva('[--vis-tooltip-border-radius:0]', {
+/**
+ * Chart data-viz palette exposed as `--vis-color0..7` on chart roots and tooltips.
+ *
+ * Light slots use stops 500–950 and dark slots stops 50–400 so every series clears 3:1
+ * against the card surface in both themes. Multicolor uses the theme-aware `-icon` family
+ * tokens (700 light / 300 dark); the eighth slot mixes blue and green for an extra hue.
+ * Slots 6–7 repeat the start of each ramp so `index % 8` never resolves to an undefined token.
+ */
+const chartPaletteIntentClasses = {
+  accent:
+    '[--vis-color0:var(--color-accent-500)] [--vis-color1:var(--color-accent-600)] [--vis-color2:var(--color-accent-700)] [--vis-color3:var(--color-accent-800)] [--vis-color4:var(--color-accent-900)] [--vis-color5:var(--color-accent-950)] [--vis-color6:var(--color-accent-500)] [--vis-color7:var(--color-accent-600)] dark:[--vis-color0:var(--color-accent-50)] dark:[--vis-color1:var(--color-accent-100)] dark:[--vis-color2:var(--color-accent-200)] dark:[--vis-color3:var(--color-accent-300)] dark:[--vis-color4:var(--color-accent-400)] dark:[--vis-color5:var(--color-accent-50)] dark:[--vis-color6:var(--color-accent-100)] dark:[--vis-color7:var(--color-accent-200)]',
+  multicolor:
+    '[--vis-color0:var(--color-blue-icon)] [--vis-color1:var(--color-red-icon)] [--vis-color2:var(--color-green-icon)] [--vis-color3:var(--color-purple-icon)] [--vis-color4:var(--color-yellow-icon)] [--vis-color5:var(--color-pink-icon)] [--vis-color6:var(--color-orange-icon)] [--vis-color7:color-mix(in_oklab,var(--color-blue-icon)_55%,var(--color-green-icon))]',
+  neutral:
+    '[--vis-color0:var(--color-neutral-500)] [--vis-color1:var(--color-neutral-600)] [--vis-color2:var(--color-neutral-700)] [--vis-color3:var(--color-neutral-800)] [--vis-color4:var(--color-neutral-900)] [--vis-color5:var(--color-neutral-950)] [--vis-color6:var(--color-neutral-500)] [--vis-color7:var(--color-neutral-600)] dark:[--vis-color0:var(--color-neutral-50)] dark:[--vis-color1:var(--color-neutral-100)] dark:[--vis-color2:var(--color-neutral-200)] dark:[--vis-color3:var(--color-neutral-300)] dark:[--vis-color4:var(--color-neutral-400)] dark:[--vis-color5:var(--color-neutral-50)] dark:[--vis-color6:var(--color-neutral-100)] dark:[--vis-color7:var(--color-neutral-200)]',
+  primary:
+    '[--vis-color0:var(--color-primary-500)] [--vis-color1:var(--color-primary-600)] [--vis-color2:var(--color-primary-700)] [--vis-color3:var(--color-primary-800)] [--vis-color4:var(--color-primary-900)] [--vis-color5:var(--color-primary-950)] [--vis-color6:var(--color-primary-500)] [--vis-color7:var(--color-primary-600)] dark:[--vis-color0:var(--color-primary-50)] dark:[--vis-color1:var(--color-primary-100)] dark:[--vis-color2:var(--color-primary-200)] dark:[--vis-color3:var(--color-primary-300)] dark:[--vis-color4:var(--color-primary-400)] dark:[--vis-color5:var(--color-primary-50)] dark:[--vis-color6:var(--color-primary-100)] dark:[--vis-color7:var(--color-primary-200)]',
+  secondary:
+    '[--vis-color0:var(--color-secondary-500)] [--vis-color1:var(--color-secondary-600)] [--vis-color2:var(--color-secondary-700)] [--vis-color3:var(--color-secondary-800)] [--vis-color4:var(--color-secondary-900)] [--vis-color5:var(--color-secondary-950)] [--vis-color6:var(--color-secondary-500)] [--vis-color7:var(--color-secondary-600)] dark:[--vis-color0:var(--color-secondary-50)] dark:[--vis-color1:var(--color-secondary-100)] dark:[--vis-color2:var(--color-secondary-200)] dark:[--vis-color3:var(--color-secondary-300)] dark:[--vis-color4:var(--color-secondary-400)] dark:[--vis-color5:var(--color-secondary-50)] dark:[--vis-color6:var(--color-secondary-100)] dark:[--vis-color7:var(--color-secondary-200)]',
+} satisfies Record<ChartIntent, string>
+
+export const chartPaletteCVA = cva('', {
   variants: {
-    intent: {
-      accent:
-        '[--vis-tooltip-background-color:var(--color-accent-surface)] [--vis-tooltip-border-color:transparent] [--vis-tooltip-text-color:var(--color-accent-text)]',
-      multicolor:
-        '[--vis-tooltip-background-color:var(--color-neutral-surface)] [--vis-tooltip-border-color:transparent] [--vis-tooltip-text-color:var(--color-neutral-text)]',
-      neutral:
-        '[--vis-tooltip-background-color:var(--color-neutral-surface)] [--vis-tooltip-border-color:transparent] [--vis-tooltip-text-color:var(--color-neutral-text)]',
-      primary:
-        '[--vis-tooltip-background-color:var(--color-primary-surface)] [--vis-tooltip-border-color:transparent] [--vis-tooltip-text-color:var(--color-primary-text)]',
-      secondary:
-        '[--vis-tooltip-background-color:var(--color-secondary-surface)] [--vis-tooltip-border-color:transparent] [--vis-tooltip-text-color:var(--color-secondary-text)]',
-    } satisfies Record<ChartIntent, string>,
-    size: {
-      lg: 'txt-base [--vis-tooltip-padding:calc(var(--spacing)*1.5)_calc(var(--spacing)*3)]',
-      md: 'txt-caption [--vis-tooltip-padding:var(--spacing)_calc(var(--spacing)*2)]',
-      sm: 'txt-small [--vis-tooltip-padding:calc(var(--spacing)*0.5)_var(--spacing)]',
-    } satisfies Record<ChartSize, string>,
+    intent: chartPaletteIntentClasses,
   },
 })
+
+export function chartPaletteClasses(chartIntent: ChartIntent): string {
+  return chartPaletteCVA({ intent: chartIntent })
+}
+
+const chartTooltipCVA = cva(
+  '[--vis-tooltip-border-color:var(--color-neutral-border)] [--vis-tooltip-border-radius:calc(var(--spacing)*1)] [--vis-tooltip-box-shadow:var(--shadow-lg)]',
+  {
+    variants: {
+      intent: {
+        accent:
+          '[--vis-tooltip-background-color:var(--color-accent-surface)] [--vis-tooltip-text-color:var(--color-accent-text)]',
+        multicolor:
+          '[--vis-tooltip-background-color:var(--color-neutral-surface-inverse)] [--vis-tooltip-text-color:var(--color-neutral-text-inverse)]',
+        neutral:
+          '[--vis-tooltip-background-color:var(--color-neutral-surface-inverse)] [--vis-tooltip-text-color:var(--color-neutral-text-inverse)]',
+        primary:
+          '[--vis-tooltip-background-color:var(--color-primary-surface)] [--vis-tooltip-text-color:var(--color-primary-text)]',
+        secondary:
+          '[--vis-tooltip-background-color:var(--color-secondary-surface)] [--vis-tooltip-text-color:var(--color-secondary-text)]',
+      } satisfies Record<ChartIntent, string>,
+      size: {
+        lg: 'txt-base [--vis-tooltip-padding:calc(var(--spacing)*1.5)_calc(var(--spacing)*3)]',
+        md: 'txt-caption [--vis-tooltip-padding:var(--spacing)_calc(var(--spacing)*2)]',
+        sm: 'txt-small [--vis-tooltip-padding:calc(var(--spacing)*0.5)_var(--spacing)]',
+      } satisfies Record<ChartSize, string>,
+    },
+  },
+)
 
 const chartDonutCVA = cva('', {
   variants: {
@@ -152,18 +186,7 @@ const chartRootCVA = cva('flex w-full min-w-0 font-mono', {
       md: 'gap-3',
       sm: 'gap-2',
     } satisfies Record<ChartSize, string>,
-    intent: {
-      accent:
-        '[--vis-color0:var(--color-accent-300)] [--vis-color1:var(--color-accent-400)] [--vis-color2:var(--color-accent-500)] [--vis-color3:var(--color-accent-600)] [--vis-color4:var(--color-accent-700)] [--vis-color5:var(--color-accent-800)]',
-      multicolor:
-        '[--vis-color0:var(--color-blue-fill)] [--vis-color1:var(--color-red-fill)] [--vis-color2:var(--color-green-fill)] [--vis-color3:var(--color-purple-fill)] [--vis-color4:var(--color-yellow-fill)] [--vis-color5:var(--color-pink-fill)]',
-      neutral:
-        '[--vis-color0:var(--color-neutral-300)] [--vis-color1:var(--color-neutral-400)] [--vis-color2:var(--color-neutral-500)] [--vis-color3:var(--color-neutral-600)] [--vis-color4:var(--color-neutral-700)] [--vis-color5:var(--color-neutral-800)]',
-      primary:
-        '[--vis-color0:var(--color-primary-300)] [--vis-color1:var(--color-primary-400)] [--vis-color2:var(--color-primary-500)] [--vis-color3:var(--color-primary-600)] [--vis-color4:var(--color-primary-700)] [--vis-color5:var(--color-primary-800)]',
-      secondary:
-        '[--vis-color0:var(--color-secondary-300)] [--vis-color1:var(--color-secondary-400)] [--vis-color2:var(--color-secondary-500)] [--vis-color3:var(--color-secondary-600)] [--vis-color4:var(--color-secondary-700)] [--vis-color5:var(--color-secondary-800)]',
-    } satisfies Record<ChartIntent, string>,
+    intent: chartPaletteIntentClasses,
     legendPlacement: chartRootPlacementVariants,
   },
 })
@@ -194,7 +217,10 @@ function chartAxisThemeClasses(options: {
   )
 }
 
-function chartTooltipThemeClasses(options: { intent: ChartIntent; size: ChartSize }): string {
+export function chartTooltipThemeClasses(options: {
+  intent: ChartIntent
+  size: ChartSize
+}): string {
   return chartTooltipCVA({ intent: options.intent, size: options.size })
 }
 
@@ -221,7 +247,7 @@ export function chartThemeClasses(options: {
 export function chartLegendPlacementClasses({
   size,
   placement = 'top-end',
-  intent = 'multicolor',
+  intent: chartIntent = 'multicolor',
 }: {
   placement: ChartLegendPlacement
   size: ChartSize
@@ -231,6 +257,6 @@ export function chartLegendPlacementClasses({
   const placementKey: ChartLegendPlacement = align === 'center' ? side : `${side}-${align}`
   return {
     legend: chartLegendCVA({ legendPlacement: placementKey, size }),
-    root: chartRootCVA({ intent, legendPlacement: placementKey }),
+    root: chartRootCVA({ intent: chartIntent, legendPlacement: placementKey }),
   }
 }

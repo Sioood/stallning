@@ -55,6 +55,17 @@ theme:
 chart:
   legend: 'Légende du graphique'
   axis: 'Axe du graphique'
+  axisX: 'Axe des abscisses'
+  axisY: 'Axe des ordonnées'
+  series: 'Série {index}'
+  donutLabel: 'Graphique en anneau'
+  stackedBarLabel: 'Graphique à barres empilées'
+  empty:
+    donut: 'Fournissez {data} et {value} pour afficher le graphique.'
+    stackedBar: 'Fournissez {data}, {x}, et {series} ou {y} pour afficher le graphique.'
+  table:
+    label: 'Catégorie'
+    value: 'Valeur'
 qrCode:
   label: 'Code QR'
 progress:

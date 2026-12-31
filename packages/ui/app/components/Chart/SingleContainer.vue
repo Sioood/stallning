@@ -23,6 +23,7 @@ const visSingleContainerBind = computed(() => buildChartSingleContainerVisBind(p
   <VisSingleContainer
     :data="props.data"
     v-bind="visSingleContainerBind"
+    tabindex="0"
     :class="cn(props.ui?.root)"
   >
     <slot />

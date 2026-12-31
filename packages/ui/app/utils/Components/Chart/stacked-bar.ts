@@ -1,6 +1,6 @@
 import { omitUndefinedValues, pickDefined } from '@/utils/object'
 
-import type { NumericAccessor, StackedBarConfigInterface } from '@unovis/ts'
+import type { NumericAccessor, StackedBarConfigInterface, StringAccessor } from '@unovis/ts'
 
 const CHART_STACKED_BAR_VIS_PROP_KEYS = [
   'attributes',
@@ -74,4 +74,96 @@ export function buildChartStackedBarVisBind<T extends Record<string, unknown>>(o
     ...pickDefined(passthrough, CHART_STACKED_BAR_VIS_PROP_KEYS),
     ...(color !== undefined ? { color } : {}),
   }) as StackedBarConfigInterface<T>
+}
+
+/** StackedBar accepts numeric x values and categorical (string) labels at runtime. */
+export type ChartStackedBarXAccessor<T extends Record<string, unknown>> =
+  | NumericAccessor<T>
+  | StringAccessor<T>
+
+export function resolveStackedBarXLabel<T extends Record<string, unknown>>(
+  datum: T,
+  xAccessor: ChartStackedBarXAccessor<T>,
+  index = 0,
+): string | number {
+  if (typeof xAccessor === 'function') {
+    const value = xAccessor(datum, index)
+    return value ?? ''
+  }
+  return xAccessor ?? ''
+}
+
+export function resolveStackedBarAccessorValue<T>(
+  accessor: NumericAccessor<T>,
+  datum: T,
+  index = 0,
+): number {
+  const raw = typeof accessor === 'function' ? accessor(datum, index) : accessor
+  if (typeof raw === 'number' && Number.isFinite(raw)) {
+    return raw
+  }
+  return Number(raw) || 0
+}
+
+export interface StackedBarXAxisModel<T extends Record<string, unknown>> {
+  categorical: boolean
+  labels: (string | number)[]
+  plotX: NumericAccessor<T>
+  tickFormat?: (tick: number | Date) => string
+  tickValues?: number[]
+}
+
+/**
+ * Unovis XY scales are continuous, so categorical x labels are translated to their category
+ * index for plotting; the axis tick formatter maps ticks back to the original labels.
+ * Numeric x is passed through unchanged.
+ */
+export function buildStackedBarXAxisModel<T extends Record<string, unknown>>(
+  data: T[],
+  xAccessor: ChartStackedBarXAccessor<T> | undefined,
+): StackedBarXAxisModel<T> {
+  const labels: (string | number)[] = []
+  const indexByLabel = new Map<string, number>()
+  let categorical = false
+
+  if (xAccessor !== undefined && xAccessor !== null) {
+    for (let index = 0; index < data.length; index++) {
+      const label = resolveStackedBarXLabel(data[index]!, xAccessor, index)
+      if (typeof label === 'string') {
+        categorical = true
+      }
+      const key = String(label)
+      if (!indexByLabel.has(key)) {
+        indexByLabel.set(key, labels.length)
+        labels.push(label)
+      }
+    }
+  }
+
+  const plotX: NumericAccessor<T> = (datum: T, index = 0) => {
+    if (xAccessor === undefined || xAccessor === null) {
+      return 0
+    }
+    const label = resolveStackedBarXLabel(datum, xAccessor, index)
+    if (categorical) {
+      return indexByLabel.get(String(label)) ?? 0
+    }
+    const numeric = typeof label === 'number' ? label : Number(label)
+    return Number.isFinite(numeric) ? numeric : 0
+  }
+
+  if (!categorical) {
+    return { categorical: false, labels, plotX }
+  }
+
+  return {
+    categorical: true,
+    labels,
+    plotX,
+    tickFormat: (tick) => {
+      const label = labels[Math.round(Number(tick))]
+      return label === undefined ? '' : String(label)
+    },
+    tickValues: labels.map((_, index) => index),
+  }
 }

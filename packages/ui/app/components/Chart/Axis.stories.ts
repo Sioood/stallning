@@ -54,7 +54,7 @@ export const Playground: Story = {
     }),
     template: `
       <div class="max-w-lg [--vis-axis-grid-color:var(--color-neutral-border-subtle)] [--vis-axis-text-color:var(--color-neutral-text)] [--vis-axis-tick-color:var(--color-neutral-border-subtle)]">
-        <VisXYContainer :data="data" :height="280">
+        <VisXYContainer :data="data" :height="280" aria-label="Tendance mensuelle" tabindex="0">
           <VisLine :x="x" :y="y" />
           <UIComponent v-bind="args" />
           <UIChartAxis type="y" label="Value" :grid-line="true" />

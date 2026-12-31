@@ -31,7 +31,9 @@ const { t, te } = useI18n()
 
 const axisAriaLabel = computed(() => {
   if (typeof props.label === 'string' && props.label.length > 0) return props.label
-  return te('chart.axis') ? t('chart.axis') : 'Chart axis'
+  const key = props.type === 'x' ? 'chart.axisX' : 'chart.axisY'
+  if (te(key)) return t(key)
+  return te('chart.axis') ? t('chart.axis') : `Chart ${props.type} axis`
 })
 </script>
 

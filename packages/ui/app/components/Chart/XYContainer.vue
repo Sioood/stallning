@@ -20,7 +20,12 @@ const visXYContainerBind = computed(() => buildChartXYContainerVisBind(props))
 </script>
 
 <template>
-  <VisXYContainer :data="props.data" v-bind="visXYContainerBind" :class="cn(props.ui?.root)">
+  <VisXYContainer
+    :data="props.data"
+    v-bind="visXYContainerBind"
+    tabindex="0"
+    :class="cn(props.ui?.root)"
+  >
     <slot />
   </VisXYContainer>
 </template>

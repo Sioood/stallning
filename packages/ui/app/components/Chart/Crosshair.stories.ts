@@ -41,7 +41,7 @@ export const Playground: Story = {
     setup: () => ({ args, data, x: (d: Point) => d.x, y: (d: Point) => d.y }),
     template: `
       <div class="max-w-lg [--vis-crosshair-line-stroke-color:var(--color-primary-text)] [--vis-crosshair-circle-stroke-color:var(--color-primary-text)]">
-        <VisXYContainer :data="data" :height="280" aria-label="Tendance mensuelle">
+        <VisXYContainer :data="data" :height="280" tabindex="0" aria-label="Tendance mensuelle">
           <VisLine :x="x" :y="y" />
           <UIComponent v-bind="args" :x="x" :y="y" />
         </VisXYContainer>

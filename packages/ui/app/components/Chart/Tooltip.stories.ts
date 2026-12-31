@@ -51,7 +51,7 @@ export const Playground: Story = {
     }),
     template: `
       <div class="max-w-lg">
-        <VisXYContainer :data="data" :height="280" aria-label="Tendance avec infobulle">
+        <VisXYContainer :data="data" :height="280" tabindex="0" aria-label="Tendance avec infobulle">
           <VisLine :x="x" :y="y" />
           <UIComponent v-bind="args" :triggers="triggers" />
         </VisXYContainer>

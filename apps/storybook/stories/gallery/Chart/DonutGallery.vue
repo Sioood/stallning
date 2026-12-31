@@ -27,6 +27,7 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
       <h3 class="txt-h3 text-neutral-text">Basic</h3>
       <p class="txt-caption text-neutral-text-subtle">Traffic mix (Unovis basic donut pattern).</p>
       <UIChartDonut
+        aria-label="Répartition du trafic par source"
         :data="trafficSourceData"
         :series="trafficSourceSeries"
         :value="value"
@@ -46,6 +47,7 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
         <code class="font-mono">series</code> is omitted.
       </p>
       <UIChartDonut
+        aria-label="Répartition du trafic avec légende latérale"
         :data="trafficSourceData"
         :value="value"
         :label="(d) => d.label"
@@ -59,6 +61,7 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
     >
       <h3 class="txt-h3 text-neutral-text">Half donut</h3>
       <UIChartDonut
+        aria-label="Demi-anneau des principaux canaux"
         :data="trafficSourceData"
         :series="trafficSourceSeries"
         :value="value"
@@ -78,6 +81,7 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
         <code class="font-mono">cornerRadius</code> and <code class="font-mono">padAngle</code>.
       </p>
       <UIChartDonut
+        aria-label="Trafic par source avec coins arrondis"
         :data="trafficSourceData"
         :series="trafficSourceSeries"
         :value="value"
@@ -95,6 +99,7 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
         Set <code class="font-mono">arcWidth={0}</code> for a filled pie.
       </p>
       <UIChartDonut
+        aria-label="Camembert du trafic par source"
         :data="trafficSourceData"
         :series="trafficSourceSeries"
         :value="value"
@@ -109,6 +114,7 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
     >
       <h3 class="txt-h3 text-neutral-text">Empty segments</h3>
       <UIChartDonut
+        aria-label="Trafic par source avec segment vide"
         :data="[...trafficSourceData, { label: 'Email', value: 0 }]"
         :value="value"
         :label="(d) => d.label"
@@ -125,6 +131,7 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
       <h3 class="txt-h3 text-neutral-text">Segment events</h3>
       <p class="txt-caption text-neutral-text-subtle">Click a segment — check the console.</p>
       <UIChartDonut
+        aria-label="Trafic par source avec événements de segment"
         :data="trafficSourceData"
         :series="trafficSourceSeries"
         :value="value"
@@ -139,6 +146,7 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
       <h3 class="txt-h3 text-neutral-text">Legend placement</h3>
       <div class="grid gap-8 lg:grid-cols-2">
         <UIChartDonut
+          aria-label="Trafic par source, intention primaire"
           :data="trafficSourceData"
           :series="trafficSourceSeries"
           :value="value"
@@ -147,6 +155,7 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
           :intent="'primary'"
         />
         <UIChartDonut
+          aria-label="Trafic par source, intention secondaire"
           :data="trafficSourceData"
           :series="trafficSourceSeries"
           :value="value"
@@ -162,6 +171,7 @@ const halfDonutAngleRange = DONUT_HALF_ANGLE_RANGE_TOP
     >
       <h3 class="txt-h3 text-neutral-text">Minimal chrome</h3>
       <UIChartDonut
+        aria-label="Trafic par source sans légende ni infobulle"
         :data="trafficSourceData"
         :series="trafficSourceSeries"
         :value="value"

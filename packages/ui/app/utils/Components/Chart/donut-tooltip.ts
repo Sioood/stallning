@@ -1,6 +1,7 @@
 import { Donut, type NumericAccessor, type TooltipConfigInterface } from '@unovis/ts'
 
 import { resolveDonutNumericValue, sumDonutValues } from '@/utils/Components/Chart/donut-legend'
+import { chartSeriesColor } from '@/utils/Components/Chart/palette'
 
 import type { ChartLegendSeries } from '@/utils/Components/Chart/context'
 
@@ -11,6 +12,11 @@ function formatPercent(value: number, total: number): string {
     return '0%'
   }
   return `${Math.round((value / total) * 100)}%`
+}
+
+/** `valueFormatter` may already render the percentage (e.g. demo data sums to 100); avoid `42% (42%)`. */
+function alreadyRendersPercent(formatted: string, percent: string): boolean {
+  return formatted.replace(/\s+/gu, '').includes(percent)
 }
 
 export function buildDonutDefaultTooltip<T>(options: {
@@ -28,11 +34,12 @@ export function buildDonutDefaultTooltip<T>(options: {
   }
   const value = resolveDonutNumericValue(datum, index, valueAccessor)
   const total = sumDonutValues(data, valueAccessor)
-  const color = seriesItem.color ?? `var(--vis-color${index})`
+  const color = chartSeriesColor(index, seriesItem.color)
   const label = formatValue(value, seriesItem)
   const percent = formatPercent(value, total)
+  const percentSuffix = alreadyRendersPercent(label, percent) ? '' : ` (${percent})`
 
-  return `<div class="max-w-[90vw] flex flex-col items-start gap-1"><span class="flex flex-wrap items-center gap-1"><span style="display:inline-block;width:0.625rem;height:0.625rem;background:${color}"></span><b>${seriesItem.label}</b>: ${label} (${percent})</span></div>`
+  return `<div class="max-w-[90vw] flex flex-col items-start gap-1 break-words"><span class="flex flex-wrap items-center gap-1"><span style="display:inline-block;width:0.625rem;height:0.625rem;background:${color}"></span><b>${seriesItem.label}</b>: ${label}${percentSuffix}</span></div>`
 }
 
 export function buildDonutTooltipTriggers<T>(

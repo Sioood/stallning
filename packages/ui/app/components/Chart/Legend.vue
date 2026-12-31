@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 
 import { parseChartLegendPlacement } from '@/utils/Components/Chart/legend-placement'
+import { chartSeriesColor } from '@/utils/Components/Chart/palette'
 import { chartLegendCVA } from '@/utils/Components/Chart/variants'
 
 import type {
@@ -17,6 +18,11 @@ export type {
   UIChartLegendSlots,
 } from '@/utils/Components/Chart/context'
 
+/**
+ * Read-only chart legend: renders `series` as a semantic list of swatch + label items.
+ * It is intentionally non-interactive (no selection/toggle); use the chart or a dedicated
+ * control when filtering is needed.
+ */
 export interface ChartLegendComponentProps {
   series: ChartLegendSeries[]
   placement?: ChartLegendPlacement
@@ -42,7 +48,7 @@ const legendClass = computed(() =>
 )
 
 function legendSwatchStyle(color: string | undefined, index: number): { backgroundColor: string } {
-  return { backgroundColor: color ?? `var(--vis-color${index})` }
+  return { backgroundColor: chartSeriesColor(index, color) }
 }
 </script>
 

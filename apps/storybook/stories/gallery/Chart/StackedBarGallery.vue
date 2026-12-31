@@ -36,6 +36,7 @@ const barEvents = {
         Music industry revenue by format (Unovis stacked bar demo data).
       </p>
       <UIChartStackedBar
+        aria-label="Revenus de l'industrie musicale par format"
         :data="musicFormatData"
         :series="musicFormatSeries"
         :x="x"
@@ -66,6 +67,7 @@ const barEvents = {
         </UIButton>
       </div>
       <UIChartStackedBar
+        aria-label="Revenus musicaux sur une fenêtre glissante"
         :data="chartData"
         :series="musicFormatSeries"
         :x="x"
@@ -82,6 +84,7 @@ const barEvents = {
         Horizontal layout: hover a bar row for the tooltip (Unovis crosshair is vertical-only).
       </p>
       <UIChartStackedBar
+        aria-label="Revenus musicaux en barres horizontales"
         :data="musicFormatData.slice(-12)"
         :series="musicFormatSeries"
         :x="x"
@@ -97,6 +100,7 @@ const barEvents = {
     >
       <h3 class="txt-h3 text-neutral-text">Rounded corners</h3>
       <UIChartStackedBar
+        aria-label="Revenus musicaux avec coins arrondis"
         :data="musicFormatData.slice(-15)"
         :series="musicFormatSeries"
         :x="x"
@@ -113,6 +117,7 @@ const barEvents = {
         Fixed <code class="font-mono">barWidth</code> and <code class="font-mono">barPadding</code>.
       </p>
       <UIChartStackedBar
+        aria-label="Revenus musicaux avec largeur de barres fixe"
         :data="musicFormatData.slice(-8)"
         :series="musicFormatSeries"
         :x="x"
@@ -127,6 +132,7 @@ const barEvents = {
     >
       <h3 class="txt-h3 text-neutral-text">Explicit y accessors</h3>
       <UIChartStackedBar
+        aria-label="Revenus musicaux avec accesseurs y explicites"
         :data="musicFormatData.slice(-10)"
         :x="x"
         :y="[(d) => d.streaming, (d) => d.download, (d) => d.cd]"
@@ -147,6 +153,7 @@ const barEvents = {
       <h3 class="txt-h3 text-neutral-text">Bar events</h3>
       <p class="txt-caption text-neutral-text-subtle">Click a bar — check the console.</p>
       <UIChartStackedBar
+        aria-label="Revenus musicaux avec événements de barre"
         :data="musicFormatData.slice(-12)"
         :series="musicFormatSeries"
         :x="x"
@@ -165,6 +172,7 @@ const barEvents = {
         <code class="font-mono">VisAxis</code> props).
       </p>
       <UIChartStackedBar
+        aria-label="Revenus musicaux avec axes configurés"
         :data="musicFormatData.slice(-12)"
         :series="musicFormatSeries"
         :x="x"
@@ -202,6 +210,7 @@ const barEvents = {
       </p>
       <div class="grid gap-8 lg:grid-cols-2">
         <UIChartStackedBar
+          aria-label="Revenus musicaux, légende en haut à droite"
           :data="musicFormatData.slice(-10)"
           :series="musicFormatSeries"
           :x="x"
@@ -211,6 +220,7 @@ const barEvents = {
           :intent="{ axis: 'neutral', data: 'primary' }"
         />
         <UIChartStackedBar
+          aria-label="Revenus musicaux, légende à droite"
           :data="musicFormatData.slice(-10)"
           :series="musicFormatSeries"
           :x="x"
@@ -220,6 +230,7 @@ const barEvents = {
           :intent="{ axis: 'neutral', data: 'secondary' }"
         />
         <UIChartStackedBar
+          aria-label="Revenus musicaux, légende en bas"
           :data="musicFormatData.slice(-10)"
           :series="musicFormatSeries"
           :x="x"
@@ -229,6 +240,7 @@ const barEvents = {
           :intent="{ axis: 'neutral', data: 'accent' }"
         />
         <UIChartStackedBar
+          aria-label="Revenus musicaux, légende à gauche"
           :data="musicFormatData.slice(-10)"
           :series="musicFormatSeries"
           :x="x"
@@ -245,6 +257,7 @@ const barEvents = {
     >
       <h3 class="txt-h3 text-neutral-text">Minimal chrome</h3>
       <UIChartStackedBar
+        aria-label="Revenus musicaux sans axes ni infobulle"
         :data="musicFormatData.slice(-6)"
         :series="musicFormatSeries"
         :x="x"

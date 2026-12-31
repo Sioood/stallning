@@ -27,7 +27,7 @@ const xTickFormat = (tick: number | Date) => `M${Number(tick)}`
       <div
         class="[--vis-axis-grid-color:var(--color-neutral-border-subtle)] [--vis-axis-grid-line-dasharray:5_5] [--vis-axis-text-color:var(--color-neutral-text)] [--vis-axis-tick-color:var(--color-neutral-border-subtle)]"
       >
-        <VisXYContainer :data="data" :height="280">
+        <VisXYContainer :data="data" :height="280" aria-label="Tendance mensuelle" tabindex="0">
           <VisLine :x="x" :y="y" />
           <UIChartAxis
             type="x"

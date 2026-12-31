@@ -27,6 +27,36 @@ describe('buildDonutDefaultTooltip', () => {
     expect(html).toContain('25')
     expect(html).toContain('25%')
   })
+
+  it('does not duplicate a percentage already rendered by valueFormatter', () => {
+    const html = buildDonutDefaultTooltip({
+      data: [
+        { label: 'A', value: 25 },
+        { label: 'B', value: 75 },
+      ],
+      datum: { label: 'A', value: 25 },
+      formatValue: (value) => `${value}%`,
+      index: 0,
+      series: [{ key: 'a', label: 'A' }],
+      valueAccessor: (d: { value: number }) => d.value,
+    })
+
+    expect(html).toContain('25%')
+    expect(html).not.toContain('25% (25%)')
+  })
+
+  it('falls back to a concrete DS token for swatch colors', () => {
+    const html = buildDonutDefaultTooltip({
+      data: [{ label: 'A', value: 1 }],
+      datum: { label: 'A', value: 1 },
+      formatValue: (value) => String(value),
+      index: 0,
+      series: [{ key: 'a', label: 'A' }],
+      valueAccessor: (d: { value: number }) => d.value,
+    })
+
+    expect(html).toContain('var(--vis-color0, var(--color-blue-icon))')
+  })
 })
 
 describe('buildDonutTooltipTriggers', () => {

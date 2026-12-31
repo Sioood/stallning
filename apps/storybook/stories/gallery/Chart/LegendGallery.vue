@@ -8,6 +8,10 @@ import { musicFormatSeries } from '~ui/app/components/Chart/stacked-bar-data'
       class="flex flex-col gap-2 rounded-xl border border-neutral-border-subtle bg-neutral-surface p-4"
     >
       <h3 class="txt-h3 text-neutral-text">Top center (default)</h3>
+      <p class="txt-caption text-neutral-text-subtle">
+        Read-only legend (no selection or toggle); swatch colors fall back to theme-aware DS tokens
+        when the legend is rendered outside a chart root.
+      </p>
       <UIChartLegend :series="musicFormatSeries" placement="top-center" />
     </section>
     <section

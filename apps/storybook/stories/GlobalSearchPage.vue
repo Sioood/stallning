@@ -197,7 +197,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         </p>
       </div>
       <div id="search" ref="searchBox" class="flex items-end gap-3">
-        <label class="min-w-0 flex-1">
+        <div class="min-w-0 flex-1">
           <UIFormSearchInput
             v-model="query"
             label="Rechercher dans le workspace"
@@ -206,7 +206,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
             size="lg"
             :ui="{ root: 'w-full' }"
           />
-        </label>
+        </div>
         <kbd class="kbd mb-2 hidden shrink-0 sm:inline-flex">⌘ K</kbd>
       </div>
       <UISegmentGroup

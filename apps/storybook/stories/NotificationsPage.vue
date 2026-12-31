@@ -222,7 +222,7 @@ function markAllRead() {
                 variant="pill-subtle"
                 @value-change="setFilter($event.value)"
               />
-              <label class="w-full sm:w-56">
+              <div class="w-full sm:w-56">
                 <UIFormSearchInput
                   v-model="query"
                   :debounce="0"
@@ -231,7 +231,7 @@ function markAllRead() {
                   size="sm"
                   :ui="{ root: 'w-full' }"
                 />
-              </label>
+              </div>
             </div>
             <UICardBase
               id="notifications-list"

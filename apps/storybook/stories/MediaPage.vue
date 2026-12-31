@@ -157,7 +157,7 @@ function selectMedia(item: MediaItem) {
               {{ visibleMedia.length === 1 ? 'élément affiché' : 'éléments affichés' }}
             </p>
           </div>
-          <label class="w-full sm:w-64">
+          <div class="w-full sm:w-64">
             <UIFormSearchInput
               v-model="query"
               label="Rechercher"
@@ -165,7 +165,7 @@ function selectMedia(item: MediaItem) {
               size="sm"
               :ui="{ root: 'w-full', input: 'txt-caption' }"
             />
-          </label>
+          </div>
         </div>
 
         <UISegmentGroup

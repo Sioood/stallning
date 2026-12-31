@@ -23,7 +23,7 @@ export const Playground: Story = {
     components: { UIComponent: Component },
     setup: () => ({ args }),
     template: `
-      <UIComponent v-bind="args">
+      <UIComponent v-bind="args" icon-only aria-label="Notifications">
         <template #on>
           <Icon name="tabler:bell-filled" class="size-4" />
         </template>

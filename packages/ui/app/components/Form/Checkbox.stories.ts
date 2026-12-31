@@ -6,6 +6,9 @@ import Component from './Checkbox.vue'
 import type { Meta, StoryObj } from '@storybook/vue3'
 
 const meta = {
+  args: {
+    label: 'Accept terms',
+  },
   component: Component,
   tags: ['autodocs'],
   title: 'UI/Form/Checkbox',

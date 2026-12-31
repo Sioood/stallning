@@ -39,6 +39,79 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+/** Controllable canvas story — use Controls to tweak props. */
+export const Playground: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    await expect(canvas.getByRole('textbox', { name: 'Phone number' })).toHaveValue('0701234567')
+    await expect(canvas.getByRole('combobox', { name: 'Pays et indicatif' })).toBeVisible()
+  },
+}
+
+/** Disabled, invalid, and empty country-list states. */
+export const Gallery: Story = {
+  parameters: { controls: { disable: true } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    await expect(canvas.getByRole('textbox', { name: /désactivé/ })).toBeDisabled()
+    await expect(canvas.getByRole('textbox', { name: /invalide/ })).toBeVisible()
+    await expect(canvas.getByText('Numéro de téléphone invalide')).toBeVisible()
+    await expect(canvas.getByRole('textbox', { name: /liste vide/ })).toBeVisible()
+  },
+  render: () => ({
+    components: { UIFormPhoneInput },
+    setup: () => ({ countryItems }),
+    template: `
+      <div class="grid gap-6 p-4 sm:grid-cols-2">
+        <div class="flex min-w-0 flex-col gap-1.5">
+          <span class="txt-mono-caption text-neutral-text-muted">default</span>
+          <UIFormPhoneInput
+            :items="countryItems"
+            label="Téléphone"
+            model-value="+46 0701234567"
+            placeholder="0701234567"
+          />
+        </div>
+
+        <div class="flex min-w-0 flex-col gap-1.5">
+          <span class="txt-mono-caption text-neutral-text-muted">disabled</span>
+          <UIFormPhoneInput
+            :disabled="true"
+            :items="countryItems"
+            label="Téléphone (désactivé)"
+            model-value="+46 0701234567"
+            placeholder="0701234567"
+          />
+        </div>
+
+        <div class="flex min-w-0 flex-col gap-1.5">
+          <span class="txt-mono-caption text-neutral-text-muted">invalid</span>
+          <UIFormPhoneInput
+            :invalid="true"
+            :error="'Numéro de téléphone invalide'"
+            :items="countryItems"
+            label="Téléphone (invalide)"
+            model-value="+46 0701234567"
+            placeholder="0701234567"
+          />
+        </div>
+
+        <div class="flex min-w-0 flex-col gap-1.5">
+          <span class="txt-mono-caption text-neutral-text-muted">empty items</span>
+          <UIFormPhoneInput
+            :items="[]"
+            label="Téléphone (liste vide)"
+            model-value="+46 0701234567"
+            placeholder="0701234567"
+          />
+        </div>
+      </div>
+    `,
+  }),
+}
+
 function assertSize(paddingClass: string, assertCountryModel = false): NonNullable<Story['play']> {
   return async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)

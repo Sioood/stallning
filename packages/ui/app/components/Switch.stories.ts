@@ -9,6 +9,7 @@ const meta = {
   args: {
     disabled: false,
     intent: 'primary',
+    label: 'Notifications',
     size: 'md',
   },
   component: Component,

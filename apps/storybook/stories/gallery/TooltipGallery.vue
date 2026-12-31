@@ -78,7 +78,12 @@ const externalTooltip = useTooltip({ openDelay: 0 })
           class="flex h-32 w-full cursor-crosshair items-center justify-center rounded-xs border border-primary-border-subtle bg-primary-surface-subtle p-4 text-center"
         >
           <template #trigger>
-            <span class="font-medium text-primary-text">Hover anywhere in this box</span>
+            <span
+              tabindex="0"
+              class="rounded-xs font-medium text-primary-text focus-visible:outline-2 focus-visible:outline-primary-border"
+            >
+              Hover anywhere in this box
+            </span>
           </template>
         </UITooltip>
       </section>
@@ -117,10 +122,11 @@ const externalTooltip = useTooltip({ openDelay: 0 })
               v-for="icon in ['tabler:home', 'tabler:user', 'tabler:settings', 'tabler:mail']"
               :key="icon"
               :value="icon.split(':')[1]"
+              :aria-label="`${icon.split(':')[1]} tooltip`"
               class="rounded-xs p-2 transition-colors hover:bg-neutral-fill-subtle"
               @pointermove="onTriggerPointerMove($event)"
             >
-              <Icon :name="icon" class="size-6 text-neutral-text" />
+              <Icon :name="icon" class="size-6 text-neutral-text" aria-hidden="true" />
             </component>
           </div>
         </template>

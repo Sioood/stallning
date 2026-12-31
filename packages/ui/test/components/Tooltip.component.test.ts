@@ -210,4 +210,36 @@ describe('Tooltip', () => {
       expect(content.exists()).toBe(true)
     }
   })
+
+  it('renders consumer trigger as a single element without nested buttons', async () => {
+    const wrapper = await mountSuspended(Tooltip, {
+      props: {
+        content: 'Info tooltip',
+      },
+      slots: {
+        trigger: '<button type="button" data-testid="custom-trigger">Info</button>',
+      },
+    })
+
+    const trigger = wrapper.find('[data-part="trigger"]')
+    expect(trigger.exists()).toBe(true)
+    expect(trigger.element.tagName).toBe('BUTTON')
+    expect(trigger.attributes('data-testid')).toBe('custom-trigger')
+    expect(wrapper.findAll('button')).toHaveLength(1)
+    expect(wrapper.find('button button').exists()).toBe(false)
+  })
+
+  it('renders the default trigger without nesting buttons', async () => {
+    const wrapper = await mountSuspended(Tooltip, {
+      props: {
+        content: 'Default tooltip',
+        open: true,
+      },
+    })
+
+    const trigger = wrapper.find('[data-part="trigger"]')
+    expect(trigger.exists()).toBe(true)
+    expect(trigger.element.tagName).toBe('BUTTON')
+    expect(wrapper.find('button button').exists()).toBe(false)
+  })
 })

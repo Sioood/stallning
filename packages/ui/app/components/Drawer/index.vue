@@ -6,6 +6,7 @@ import {
   type UseDrawerReturn,
 } from '@ark-ui/vue/drawer'
 import { cva } from 'class-variance-authority'
+import { nextTick, ref, watch } from 'vue'
 
 import { useLayerZIndexRef } from '~/composables/useLayerZIndexRef'
 
@@ -32,6 +33,7 @@ const drawerBackdropCVA = cva([
   'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
   'data-[state=closed]:duration-300 data-[state=open]:duration-500',
   'data-[state=closed]:ease-[cubic-bezier(0.4,0,0.2,1)] data-[state=open]:ease-[cubic-bezier(0.32,0.72,0,1)]',
+  'motion-reduce:animate-none! motion-reduce:transition-none! motion-reduce:duration-0!',
 ])
 
 /**
@@ -58,6 +60,7 @@ const drawerContentRootCVA = cva(
     'data-[state=open]:ease-[cubic-bezier(0.32,0.72,0,1)]',
     // Suppress transition during drag (Ark also inlines transitionDuration:0s)
     'data-[dragging]:transition-none!',
+    'motion-reduce:animate-none! motion-reduce:transition-none! motion-reduce:duration-0!',
   ],
   {
     variants: {
@@ -101,7 +104,11 @@ const drawerContentRootCVA = cva(
  * animation at `translate: 0 0` without cancelling it, preventing restarts.
  */
 const drawerBodyCVA = cva(
-  ['relative flex size-full min-h-0 min-w-0 shadow-xl', 'group-data-dragging:paused'],
+  [
+    'relative flex size-full min-h-0 min-w-0 shadow-xl',
+    'group-data-dragging:paused',
+    'motion-reduce:animate-none! motion-reduce:transition-none! motion-reduce:duration-0!',
+  ],
   {
     variants: {
       intent: {
@@ -147,17 +154,20 @@ const drawerGrabberCVA = cva(
   },
 )
 
-const drawerGrabberIndicatorCVA = cva('bg-neutral-border-inverse transition-colors duration-150', {
-  defaultVariants: { swipeDirection: 'down' },
-  variants: {
-    swipeDirection: {
-      down: 'h-1 w-10',
-      end: 'h-10 w-1',
-      start: 'h-10 w-1',
-      up: 'h-1 w-10',
-    } satisfies Record<DrawerSwipeDirection, string>,
+const drawerGrabberIndicatorCVA = cva(
+  'bg-neutral-border-inverse transition-colors duration-150 motion-reduce:transition-none',
+  {
+    defaultVariants: { swipeDirection: 'down' },
+    variants: {
+      swipeDirection: {
+        down: 'h-1 w-10',
+        end: 'h-10 w-1',
+        start: 'h-10 w-1',
+        up: 'h-1 w-10',
+      } satisfies Record<DrawerSwipeDirection, string>,
+    },
   },
-})
+)
 
 const drawerTitleCVA = cva('txt-h5', {
   variants: {
@@ -230,6 +240,7 @@ const props = withDefaults(defineProps<DrawerProps>(), {
   portalled: true,
   preventDragOnScroll: true,
   preventScroll: true,
+  restoreFocus: true,
   scrollable: false,
   showCloseTrigger: true,
   showGrabber: true,
@@ -242,10 +253,76 @@ const props = withDefaults(defineProps<DrawerProps>(), {
   value: undefined,
 })
 
-const arkAttrs = computed(() => splitArkAttrs(useAttrs()))
+const attrs = useAttrs()
+const arkAttrs = computed(() => splitArkAttrs(attrs))
 
 const isProvider = computed(() => props.value !== undefined)
 const rootComponent = computed(() => (isProvider.value ? ArkDrawer.RootProvider : ArkDrawer.Root))
+
+const internalOpen = ref<boolean>(props.defaultOpen ?? false)
+const isControlledOpen = computed(() => open.value !== undefined)
+const isOpen = computed(() => (isControlledOpen.value ? open.value === true : internalOpen.value))
+
+let opener: HTMLElement | undefined
+let pendingFocusRestore = false
+
+function isInsideDrawerContent(element: HTMLElement): boolean {
+  return element.closest('[data-scope="drawer"][data-part="content"]') !== null
+}
+
+function rememberOpener() {
+  const active = document.activeElement
+  if (active instanceof HTMLElement && active !== document.body && !isInsideDrawerContent(active)) {
+    opener = active
+  }
+}
+
+function handleOpenChange(details: { open: boolean }) {
+  if (details.open) {
+    pendingFocusRestore = false
+    rememberOpener()
+  }
+  if (isControlledOpen.value) {
+    open.value = details.open
+  } else {
+    internalOpen.value = details.open
+  }
+  const userHandler = (attrs as Record<string, unknown>).onOpenChange
+  if (typeof userHandler === 'function') {
+    ;(userHandler as (details: { open: boolean }) => void)(details)
+  }
+}
+
+function handleExitComplete() {
+  if (isProvider.value || !pendingFocusRestore) return
+  pendingFocusRestore = false
+  const el = props.finalFocusEl?.() ?? opener
+  if (!el?.isConnected) return
+  void nextTick(() => {
+    if (el.isConnected) el.focus({ preventScroll: true })
+  })
+}
+
+/**
+ * Focus restoration timing is owned by Ark/Zag. Re-applying focus before the
+ * presence exit finishes races the still-active focus trap (the close trigger
+ * steals focus back before unmount). Wait for the presence exit to complete
+ * (the content `exitcomplete` event), then restore the configured final target.
+ */
+watch(
+  isOpen,
+  (next, wasOpen) => {
+    if (isProvider.value) return
+    if (next) {
+      pendingFocusRestore = false
+      rememberOpener()
+      return
+    }
+    if (wasOpen !== true) return
+    pendingFocusRestore = props.restoreFocus !== false
+  },
+  { flush: 'pre' },
+)
 
 const rootProps = computed(() => {
   if (isProvider.value) {
@@ -275,15 +352,13 @@ const rootProps = computed(() => {
       'trapFocus',
       'unmountOnExit',
     ] as const),
+    onOpenChange: handleOpenChange,
     snapPoints: props.snapPoints,
     swipeDirection: swipeDirectionMap[props.swipeDirection],
   }
 
-  if (open.value !== undefined) {
+  if (isControlledOpen.value) {
     base.open = open.value
-    base.onOpenChange = (details: { open: boolean }) => {
-      open.value = details.open
-    }
   }
 
   return base
@@ -333,6 +408,7 @@ const positionerLayerRef = useLayerZIndexRef('modal')
             <ArkDrawer.Content
               :draggable
               :class="cn(drawerContentRootCVA({ swipeDirection, size }), ui?.content)"
+              @exitcomplete="handleExitComplete"
             >
               <div :class="cn(drawerBodyCVA({ intent, swipeDirection }), ui?.body)">
                 <!--
@@ -374,6 +450,8 @@ const positionerLayerRef = useLayerZIndexRef('modal')
                       </div>
                       <ArkDrawer.CloseTrigger
                         v-if="showCloseTrigger"
+                        as-child
+                        :aria-label="$t('close')"
                         :class="cn('-mt-1 shrink-0', ui?.closeTrigger)"
                       >
                         <slot name="close-trigger">

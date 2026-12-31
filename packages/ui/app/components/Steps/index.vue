@@ -88,6 +88,16 @@ const rootProps = computed(() => {
       </UIStepsItem>
     </UIStepsList>
 
+    <template v-if="!$slots.default">
+      <UIStepsContent v-for="(item, index) in normalizedItems" :key="index" :index="index">
+        <slot :name="`content-${index}`">
+          <p class="text-sm text-neutral-text-subtle">
+            {{ item.description ?? item.title }}
+          </p>
+        </slot>
+      </UIStepsContent>
+    </template>
+
     <slot />
 
     <div v-if="showTriggers" class="flex justify-between">

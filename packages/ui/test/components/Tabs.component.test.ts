@@ -250,12 +250,75 @@ describe('UITabs', () => {
           { label: 'A', value: 'a' },
           { label: 'B', value: 'b' },
         ],
+        modelValue: 'a',
         renderContent: false,
       },
     })
 
     expect(wrapper.findAll('[data-part="content"]')).toHaveLength(0)
-    expect(wrapper.findAll('[data-part="trigger"]')).toHaveLength(2)
+    const triggers = wrapper.findAll('[data-part="trigger"]')
+    expect(triggers).toHaveLength(2)
+    expect(wrapper.find('[role="tablist"]').exists()).toBe(false)
+
+    for (const trigger of triggers) {
+      expect(trigger.element.tagName).toBe('BUTTON')
+      expect(trigger.attributes('role')).toBeUndefined()
+      expect(trigger.attributes('aria-controls')).toBeUndefined()
+    }
+    expect(triggers[0]!.attributes('aria-current')).toBe('true')
+    expect(triggers[1]!.attributes('aria-current')).toBeUndefined()
+  })
+
+  it('updates v-model when a navigation trigger is clicked', async () => {
+    const model = ref('a')
+
+    const Controlled = defineComponent({
+      name: 'TabsNavigationVModelTest',
+      components: { UITabs },
+      setup() {
+        return { model }
+      },
+      template: `
+        <UITabs v-model="model" :render-content="false" :options="[
+          { value: 'a', label: 'A' },
+          { value: 'b', label: 'B' },
+        ]" />
+      `,
+    })
+
+    const wrapper = await mountSuspended(Controlled)
+
+    const triggers = wrapper.findAll('[data-part="trigger"]')
+    await triggers[1]!.trigger('click')
+    await nextTick()
+
+    expect(model.value).toBe('b')
+    expect(triggers[1]!.attributes('data-selected')).toBe('')
+    expect(triggers[1]!.attributes('aria-current')).toBe('true')
+  })
+
+  it('keeps tab semantics when renderContent is false but manual panels are provided', async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        name: 'TabsManualPanelsTest',
+        components: { UITabs, UITabsContent },
+        template: `
+          <UITabs
+            :model-value="'a'"
+            :render-content="false"
+            :options="[{ value: 'a', label: 'A' }]"
+          >
+            <UITabsContent value="a">Panel A</UITabsContent>
+          </UITabs>
+        `,
+      }),
+    )
+
+    const trigger = wrapper.find('[data-part="trigger"]')
+    expect(trigger.attributes('role')).toBe('tab')
+    const controls = trigger.attributes('aria-controls')
+    expect(controls).toBeTruthy()
+    expect(wrapper.find(`#${CSS.escape(controls!)}`).exists()).toBe(true)
   })
 
   it('hides labels when hideLabel is set on an option', async () => {
@@ -290,6 +353,7 @@ describe('UITabs', () => {
   it('renders a link when option has an external to', async () => {
     const wrapper = await mountSuspended(UITabs, {
       props: {
+        modelValue: 'home',
         options: [{ label: 'Home', to: 'https://example.com/home', value: 'home' }],
         renderContent: false,
       },
@@ -298,6 +362,9 @@ describe('UITabs', () => {
     const link = wrapper.find('a[href="https://example.com/home"]')
     expect(link.exists()).toBe(true)
     expect(link.attributes('data-part')).toBe('trigger')
+    expect(link.attributes('role')).toBeUndefined()
+    expect(link.attributes('aria-controls')).toBeUndefined()
+    expect(link.attributes('aria-current')).toBe('page')
   })
 
   it('updates v-model when tab selection changes internally', async () => {

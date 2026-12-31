@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { navigateTo, useRouter, useRuntimeConfig } from '#app'
-import { TabTrigger, type TabTriggerBaseProps } from '@ark-ui/vue/tabs'
+import {
+  TabTrigger,
+  useTabsContext,
+  type TabTriggerBaseProps,
+  type UseTabsContext,
+} from '@ark-ui/vue/tabs'
 
 import { segmentedItemCVA } from '~/utils/Components/Segmented/variants'
 import {
@@ -67,6 +72,10 @@ const itemOrientation = computed(() =>
 const triggerProps = computed(() => pick(props, ['asChild', 'disabled', 'value'] as const))
 const triggerAttrs = computed(() => splitArkAttrs(attrs))
 const usesLink = computed(() => props.to !== undefined && props.to !== null)
+const tabsApi = useTabsContext() as UseTabsContext | undefined
+const isNavigation = computed(() => chrome?.navigation.value === true)
+const isSelected = computed(() => tabsApi?.value?.value === props.value)
+const triggerId = computed(() => tabsApi?.value?.getTriggerProps({ value: props.value }).id)
 
 const isExternalLink = computed(() => {
   if (props.external) return true
@@ -106,14 +115,88 @@ const triggerClass = computed(() =>
 )
 
 function onInternalLinkClick(event: MouseEvent) {
-  if (isDisabled.value) return
+  if (isDisabled.value) {
+    event.preventDefault()
+    return
+  }
+  event.preventDefault()
+  tabsApi?.value?.setValue(props.value)
+  void navigateTo(props.to!)
+}
+
+function onNavigationLinkClick(event: MouseEvent) {
+  if (isDisabled.value) {
+    event.preventDefault()
+    return
+  }
+  tabsApi?.value?.setValue(props.value)
+  if (isExternalLink.value) return
   event.preventDefault()
   void navigateTo(props.to!)
+}
+
+function onNavigationButtonClick() {
+  if (isDisabled.value) return
+  tabsApi?.value?.setValue(props.value)
 }
 </script>
 
 <template>
-  <TabTrigger v-if="!usesLink" v-bind="{ ...triggerProps, ...triggerAttrs }" :class="triggerClass">
+  <a
+    v-if="isNavigation && usesLink && isExternalLink"
+    :id="triggerId"
+    :href="linkHref"
+    :target="linkTarget"
+    :rel="linkRel"
+    :class="triggerClass"
+    data-part="trigger"
+    :data-value="props.value"
+    :data-disabled="isDisabled ? '' : undefined"
+    :data-selected="isSelected ? '' : undefined"
+    :aria-current="isSelected ? 'page' : undefined"
+    :aria-disabled="isDisabled ? 'true' : undefined"
+    @click="onNavigationLinkClick"
+  >
+    <slot />
+  </a>
+
+  <a
+    v-else-if="isNavigation && usesLink"
+    :id="triggerId"
+    :href="anchorHref"
+    :class="triggerClass"
+    data-part="trigger"
+    :data-value="props.value"
+    :data-disabled="isDisabled ? '' : undefined"
+    :data-selected="isSelected ? '' : undefined"
+    :aria-current="isSelected ? 'page' : undefined"
+    :aria-disabled="isDisabled ? 'true' : undefined"
+    @click="onNavigationLinkClick"
+  >
+    <slot />
+  </a>
+
+  <button
+    v-else-if="isNavigation"
+    :id="triggerId"
+    type="button"
+    :disabled="isDisabled"
+    :class="triggerClass"
+    data-part="trigger"
+    :data-value="props.value"
+    :data-disabled="isDisabled ? '' : undefined"
+    :data-selected="isSelected ? '' : undefined"
+    :aria-current="isSelected ? 'true' : undefined"
+    @click="onNavigationButtonClick"
+  >
+    <slot />
+  </button>
+
+  <TabTrigger
+    v-else-if="!usesLink"
+    v-bind="{ ...triggerProps, ...triggerAttrs }"
+    :class="triggerClass"
+  >
     <slot />
   </TabTrigger>
 

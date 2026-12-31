@@ -16,6 +16,7 @@ tagsInput:
   loading: 'Chargement'
   noOptions: 'Aucun résultat'
 open: 'Ouvrir'
+close: 'Fermer'
 filter:
   open: 'Filtres'
   reset: 'Réinitialiser les filtres'

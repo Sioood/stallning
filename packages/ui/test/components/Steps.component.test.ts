@@ -458,6 +458,26 @@ describe('UIStepsRoot', () => {
     expect(root.exists()).toBe(true)
   })
 
+  it('marks item wrappers as presentational and exposes current step on the trigger', async () => {
+    const wrapper = await mountSuspended(stepsHarness())
+
+    const items = wrapper.findAll('[data-part="item"]')
+    expect(items).toHaveLength(3)
+    for (const item of items) {
+      expect(item.attributes('role')).toBe('presentation')
+      expect(item.attributes('aria-current')).toBeUndefined()
+    }
+
+    const triggers = wrapper.findAll('[data-part="trigger"]')
+    expect(triggers).toHaveLength(3)
+    for (const trigger of triggers) {
+      expect(trigger.attributes('role')).toBe('tab')
+    }
+    expect(triggers[0]!.attributes('aria-selected')).toBe('true')
+    expect(triggers[1]!.attributes('aria-selected')).toBe('false')
+    expect(triggers[2]!.attributes('aria-selected')).toBe('false')
+  })
+
   it('renders checkmark icon on completed steps', async () => {
     // Navigate to step 2 so step 0 is completed
     const wrapper = await mountSuspended(stepsHarness())
@@ -524,6 +544,22 @@ describe('UISteps (Automated)', () => {
 
     expect(wrapper.text()).not.toContain('Previous')
     expect(wrapper.text()).not.toContain('Next')
+  })
+
+  it('falls back to content panels when no default slot is provided', async () => {
+    const wrapper = await mountSuspended(UISteps, {
+      props: {
+        items: ['Step A', 'Step B', 'Step C'],
+      },
+    })
+
+    const triggers = wrapper.findAll('[data-part="trigger"]')
+    const panels = wrapper.findAll('[role="tabpanel"]')
+    expect(panels).toHaveLength(3)
+    const panelIds = panels.map((panel) => panel.attributes('id'))
+    for (const trigger of triggers) {
+      expect(panelIds).toContain(trigger.attributes('aria-controls'))
+    }
   })
 })
 

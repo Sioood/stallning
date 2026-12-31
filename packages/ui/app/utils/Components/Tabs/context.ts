@@ -17,6 +17,8 @@ export type TabsVariant = SegmentedVariant
 export type TabsTriggerLayout = 'inline' | 'stacked'
 
 export interface TabsContext {
+  /** Treat triggers as navigation links/buttons: no tablist/tab/tabpanel semantics. */
+  navigation: Ref<boolean>
   intent: Ref<TabsIntent>
   size: Ref<TabsSize>
   orientation: Ref<TabsOrientation>

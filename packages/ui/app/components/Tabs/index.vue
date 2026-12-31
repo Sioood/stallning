@@ -123,7 +123,12 @@ const shouldRenderAutoContent = computed(
 </script>
 
 <template>
-  <UITabsRoot v-bind="{ ...rootProps, ...attrs }" v-model="modelValue" :ui="{ root: ui?.root }">
+  <UITabsRoot
+    v-bind="{ ...rootProps, ...attrs }"
+    v-model="modelValue"
+    :navigation="!renderContent && !$slots.default"
+    :ui="{ root: ui?.root }"
+  >
     <UITabsList :ui="{ root: ui?.list }">
       <template v-if="resolvedOptions.length > 0">
         <UITabsTrigger

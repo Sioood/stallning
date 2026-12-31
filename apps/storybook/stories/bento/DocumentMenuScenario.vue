@@ -49,13 +49,14 @@ const menuItems = [
       />
       <UITooltip content="Actions sur le document">
         <template #trigger>
-          <span role="img" aria-label="Actions sur le document" class="inline-flex">
-            <Icon
-              name="tabler:info-circle"
-              class="size-4 text-neutral-icon-subtle"
-              aria-hidden="true"
-            />
-          </span>
+          <UIButton
+            type="button"
+            variant="ghost"
+            size="sm"
+            icon="tabler:info-circle"
+            aria-label="Actions sur le document"
+            :ui="{ root: 'size-7 p-0' }"
+          />
         </template>
       </UITooltip>
     </div>

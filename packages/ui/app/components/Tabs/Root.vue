@@ -45,6 +45,11 @@ export interface TabsRootProps
   size?: TabsSize
   /** Icon + label layout inside each trigger (`stacked` = icon above label). */
   triggerLayout?: TabsTriggerLayout
+  /**
+   * Render triggers as plain navigation links/buttons with current state instead of
+   * ARIA tabs (use when there are no content panels).
+   */
+  navigation?: boolean
   ui?: Partial<UITabsRootSlots>
 }
 
@@ -55,6 +60,7 @@ const props = withDefaults(defineProps<TabsRootProps>(), {
   composite: true,
   intent: 'primary',
   loopFocus: true,
+  navigation: false,
   orientation: 'horizontal',
   size: 'md',
   triggerLayout: 'inline',
@@ -67,6 +73,7 @@ const attrs = useAttrs()
 
 provide(tabsChromeKey, {
   intent: computed(() => props.intent),
+  navigation: computed(() => props.navigation),
   orientation: computed(() => props.orientation),
   size: computed(() => props.size),
   triggerLayout: computed(() => props.triggerLayout),

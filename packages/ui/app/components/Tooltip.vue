@@ -190,9 +190,15 @@ function handleTriggerPointerMove(
         :trigger-value="tooltipTriggerValue(tooltip)"
         :on-trigger-pointer-move="(event: PointerEvent) => handleTriggerPointerMove(event, tooltip)"
       >
-        <ArkTooltip.Trigger @pointermove="handleTriggerPointerMove($event, tooltip)">
+        <!--
+          `as-child` merges the Ark trigger behavior onto the consumer's element so the
+          tooltip never wraps a `<button>` in another `<button>`. Default `#trigger` slot
+          content MUST be a single focusable element (e.g. `UIButton`, `<a>`, or an
+          element with `tabindex="0"`).
+        -->
+        <ArkTooltip.Trigger as-child @pointermove="handleTriggerPointerMove($event, tooltip)">
           <slot name="trigger">
-            <span class="inline-flex">Hover me</span>
+            <UIButton type="button" variant="subtle">Hover me</UIButton>
           </slot>
         </ArkTooltip.Trigger>
       </slot>

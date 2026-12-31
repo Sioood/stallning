@@ -37,7 +37,14 @@ const itemAttrs = computed(() => {
   const { ui: _ui, ...rest } = attrs as Record<string, unknown> & {
     ui?: Partial<UIStepsItemSlots>
   }
-  return rest
+  return {
+    ...rest,
+    // The list is a `tablist`; its direct item wrappers must not be exposed as
+    // unroled elements with `aria-current`. The current step is exposed by the
+    // `role="tab"` trigger (`aria-selected`), so hide the wrapper from the AX tree.
+    'aria-current': undefined,
+    role: 'presentation',
+  }
 })
 </script>
 

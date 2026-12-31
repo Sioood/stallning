@@ -41,3 +41,26 @@ export const SelectsOnClick: Story = {
     await expect(react).toHaveAttribute('aria-selected', 'false')
   },
 }
+
+/** Link/navigation mode: plain links with current state, no dangling tab-panel ARIA. */
+export const LinkNavigation: Story = {
+  args: {
+    defaultValue: '/',
+    options: [
+      { label: 'Dashboard', to: '/', value: '/' },
+      { label: 'Training', to: '/training', value: '/training' },
+    ],
+    renderContent: false,
+  },
+  play: async ({ canvasElement }) => {
+    const links = [...canvasElement.querySelectorAll<HTMLAnchorElement>('a[data-part="trigger"]')]
+    await expect(links).toHaveLength(2)
+    await expect(canvasElement.querySelector('[role="tablist"]')).toBeNull()
+
+    for (const link of links) {
+      await expect(link.getAttribute('role')).toBeNull()
+      await expect(link.getAttribute('aria-controls')).toBeNull()
+    }
+    await expect(links[0]?.getAttribute('aria-current')).toBe('page')
+  },
+}

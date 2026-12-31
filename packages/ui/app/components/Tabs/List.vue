@@ -36,10 +36,20 @@ const variant = computed(() => chrome?.variant.value ?? 'line')
 
 const listProps = computed(() => pick(props, ['asChild'] as const))
 const listAttrs = computed(() => splitArkAttrs(attrs))
+const isNavigation = computed(() => chrome?.navigation.value === true)
 </script>
 
 <template>
+  <div
+    v-if="isNavigation"
+    v-bind="listAttrs"
+    data-part="list"
+    :class="cn(segmentedRootCVA({ variant, intent, size, orientation }), ui?.root)"
+  >
+    <slot />
+  </div>
   <TabList
+    v-else
     v-bind="{ ...listProps, ...listAttrs }"
     :class="cn(segmentedRootCVA({ variant, intent, size, orientation }), ui?.root)"
   >

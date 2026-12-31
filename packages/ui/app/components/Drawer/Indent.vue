@@ -30,4 +30,10 @@ const props = withDefaults(defineProps<DrawerIndentProps>(), {
     border-radius: calc(1rem * (1 - var(--drawer-swipe-progress, 0)));
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-indent {
+    transition: none;
+  }
+}
 </style>

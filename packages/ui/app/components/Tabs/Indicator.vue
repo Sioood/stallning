@@ -31,10 +31,12 @@ const orientation = computed(() => chrome?.orientation.value ?? 'horizontal')
 
 const indicatorProps = computed(() => pick(props, ['asChild'] as const))
 const indicatorAttrs = computed(() => splitArkAttrs(attrs))
+const isNavigation = computed(() => chrome?.navigation.value === true)
 </script>
 
 <template>
   <TabIndicator
+    v-if="!isNavigation"
     v-bind="{ ...indicatorProps, ...indicatorAttrs }"
     :data-variant="variant"
     :class="cn(segmentedIndicatorCVA({ variant, intent, orientation }), ui?.root)"

@@ -187,6 +187,7 @@ defineExpose<UIFilterBarExpose>({
 
       <UIPopover
         v-model:open="filtersOpen"
+        :aria-label="$t('filter.open')"
         :auto-focus="false"
         :lazy-mount="false"
         :intent

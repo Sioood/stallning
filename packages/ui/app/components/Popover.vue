@@ -123,6 +123,8 @@ interface PopoverProps
    * Omit (or leave `undefined`) to use the default **Root** mode with `v-model:open`.
    */
   value?: UsePopoverReturn['value']
+  /** Accessible name applied to the popover content dialog (role="dialog"). */
+  ariaLabel?: string
   title?: string
   content?: string
   description?: string
@@ -135,6 +137,7 @@ interface PopoverProps
 const open = defineModel<boolean>('open', { required: false })
 
 const props = withDefaults(defineProps<PopoverProps>(), {
+  ariaLabel: undefined,
   closeOnEscape: true,
   closeOnInteractOutside: true,
   content: '',
@@ -217,7 +220,10 @@ const positionerRef = useFloatingLayerPositionerRef()
       </slot>
 
       <ArkPopover.Positioner :ref="positionerRef" class="origin-(--transform-origin)">
-        <ArkPopover.Content :class="cn(popoverContentCVA({ intent, size }), ui?.content)">
+        <ArkPopover.Content
+          :aria-label="ariaLabel"
+          :class="cn(popoverContentCVA({ intent, size }), ui?.content)"
+        >
           <ArkPopover.Title v-if="title" :class="cn(popoverTitleCVA({ intent, size }), ui?.title)">
             {{ title }}
           </ArkPopover.Title>

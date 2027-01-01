@@ -57,6 +57,31 @@ describe('Popover', () => {
     expect(wrapper.find('[data-testid="dynamic-content"]').text()).toBe('Current: two')
   })
 
+  it('names the content dialog when ariaLabel is set', async () => {
+    const wrapper = await mountSuspended(Popover, {
+      props: {
+        ariaLabel: 'Filters',
+        content: 'Body',
+        open: true,
+      },
+    })
+
+    const content = wrapper.find('[data-part="content"]')
+    expect(content.attributes('role')).toBe('dialog')
+    expect(content.attributes('aria-label')).toBe('Filters')
+  })
+
+  it('leaves the content dialog unnamed when ariaLabel is omitted', async () => {
+    const wrapper = await mountSuspended(Popover, {
+      props: {
+        content: 'Body',
+        open: true,
+      },
+    })
+
+    expect(wrapper.find('[data-part="content"]').attributes('aria-label')).toBeUndefined()
+  })
+
   it('renders close trigger when enabled', async () => {
     const wrapper = await mountSuspended(Popover, {
       props: {

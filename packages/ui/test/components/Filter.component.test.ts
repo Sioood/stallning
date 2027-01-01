@@ -164,6 +164,10 @@ describe('UIFilterBar', () => {
     expect(wrapper.get('button[aria-label="Filtres"]').exists()).toBe(true)
     expect(wrapper.text()).toContain('Réinitialiser les filtres')
 
+    const dialog = wrapper.find('[data-part="content"]')
+    expect(dialog.attributes('role')).toBe('dialog')
+    expect(dialog.attributes('aria-label')).toBe('Filtres')
+
     vi.unstubAllGlobals()
   })
 

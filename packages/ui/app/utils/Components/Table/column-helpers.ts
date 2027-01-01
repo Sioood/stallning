@@ -1,4 +1,5 @@
-import { h } from 'vue'
+import { defineComponent, h } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import type { MenuListEntry } from '@/components/Menu/index.vue'
 import type { ColumnDef, Row } from '@tanstack/vue-table'
@@ -6,8 +7,25 @@ import type { Component, VNode } from 'vue'
 
 type RenderableComponent = Component | string
 
-function srOnlyHeader(label: string): () => VNode {
-  return () => h('span', { class: 'sr-only' }, label)
+const LocalizedSrOnlyHeader = defineComponent({
+  name: 'TableLocalizedSrOnlyHeader',
+  props: {
+    fallback: { required: true, type: String },
+    i18nKey: { required: true, type: String },
+  },
+  setup(headerProps) {
+    const { t, te } = useI18n()
+    return () =>
+      h(
+        'span',
+        { class: 'sr-only' },
+        te(headerProps.i18nKey) ? t(headerProps.i18nKey) : headerProps.fallback,
+      )
+  },
+})
+
+function srOnlyHeader(i18nKey: string, fallback: string): () => VNode {
+  return () => h(LocalizedSrOnlyHeader, { fallback, i18nKey })
 }
 
 export interface SelectionColumnComponents {
@@ -58,7 +76,7 @@ export function createExpandToggleColumn<TData>(
       }),
     enableHiding: false,
     enableSorting: false,
-    header: srOnlyHeader('Expand row'),
+    header: srOnlyHeader('table.expandRow', 'Expand row'),
     id: 'expand',
     meta: {
       class: {
@@ -89,7 +107,7 @@ export function createActionsColumn<TData>(
       }),
     enableHiding: false,
     enableSorting: false,
-    header: srOnlyHeader('Row actions'),
+    header: srOnlyHeader('table.rowActions', 'Row actions'),
     id,
     meta: {
       class: {

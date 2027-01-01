@@ -68,9 +68,10 @@ export const KeyboardControls: Story = {
     await expect(canvas.queryByRole('heading', { name: 'Relay' })).toBeNull()
 
     await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Clear input' })).toHaveFocus()
+    await expect(canvas.getByRole('button', { name: 'Effacer la saisie' })).toHaveFocus()
     await userEvent.keyboard('{Enter}')
     await expect(searchbox).toHaveValue('')
+    await expect(searchbox).toHaveFocus()
 
     const selectTrigger = canvas.getByRole('combobox', { name: 'Trier par' })
     selectTrigger.focus()

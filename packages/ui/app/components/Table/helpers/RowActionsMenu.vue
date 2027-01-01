@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
 import type { MenuListEntry } from '@/components/Menu/index.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -6,6 +8,11 @@ defineOptions({ inheritAttrs: false })
 defineProps<{
   items: MenuListEntry[]
 }>()
+
+const { t, te } = useI18n()
+const actionsLabel = computed(() =>
+  te('table.rowActions') ? t('table.rowActions') : 'Row actions',
+)
 </script>
 
 <template>
@@ -18,7 +25,7 @@ defineProps<{
             variant="ghost"
             size="sm"
             leading-icon="tabler:dots-vertical"
-            aria-label="Row actions"
+            :aria-label="actionsLabel"
           />
         </component>
       </template>

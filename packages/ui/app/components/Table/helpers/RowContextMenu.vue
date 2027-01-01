@@ -1,5 +1,6 @@
 <script setup lang="ts" generic="TData">
 import { useMenu } from '@ark-ui/vue/menu'
+import { useI18n } from 'vue-i18n'
 
 import type { MenuListEntry } from '@/components/Menu/index.vue'
 import type { Row } from '@tanstack/vue-table'
@@ -10,12 +11,18 @@ const props = defineProps<{
   getItems: (row: Row<TData>) => MenuListEntry[]
 }>()
 
+const { t, te } = useI18n()
+const contextMenuLabel = computed(() =>
+  te('table.rowContextMenu') ? t('table.rowContextMenu') : 'Row context menu',
+)
+
 const open = ref(false)
 const items = ref<MenuListEntry[]>([])
 const contentKey = ref(0)
 
 const menu = useMenu(
   computed(() => ({
+    'aria-label': contextMenuLabel.value,
     onOpenChange: (details) => {
       open.value = details.open
     },
@@ -57,7 +64,6 @@ async function handleContextmenu(event: Event, row: Row<TData>) {
       :show-indicator="false"
       lazy-mount
       unmount-on-exit
-      aria-label="Row context menu"
     >
       <template #context-trigger />
       <template #content>

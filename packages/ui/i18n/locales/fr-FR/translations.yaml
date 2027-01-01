@@ -1,5 +1,7 @@
 hell: 'Monde (UI)'
 downloadQRCode: 'Télécharger le QR code'
+input:
+  clear: 'Effacer la saisie'
 select:
   select: 'Sélectionner'
   loading: 'Chargement'
@@ -39,6 +41,16 @@ tour:
 table:
   empty: 'Aucune donnée'
   scrollRegion: 'Tableau défilant'
+  expandRow: 'Développer la ligne'
+  toggleRowExpansion: 'Basculer les détails de la ligne'
+  globalFilter: 'Rechercher dans le tableau'
+  searchPlaceholder: 'Rechercher…'
+  filter: 'Filtrer…'
+  filterColumn: 'Filtrer la colonne {column}'
+  rowActions: 'Actions de la ligne'
+  rowContextMenu: 'Menu contextuel de la ligne'
+  selectRow: 'Sélectionner la ligne'
+  selectAllRows: 'Sélectionner toutes les lignes de cette page'
 treeView:
   expand: 'Développer {label}'
   collapse: 'Réduire {label}'

@@ -4,7 +4,10 @@ import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, ref } from 'vue'
 
+import ColumnFilter from '~ui/app/components/Table/helpers/ColumnFilter.vue'
 import ExpandToggle from '~ui/app/components/Table/helpers/ExpandToggle.vue'
+import GlobalFilter from '~ui/app/components/Table/helpers/GlobalFilter.vue'
+import RowActionsMenu from '~ui/app/components/Table/helpers/RowActionsMenu.vue'
 import RowContextMenu from '~ui/app/components/Table/helpers/RowContextMenu.vue'
 import RowSelectionCell from '~ui/app/components/Table/helpers/RowSelectionCell.vue'
 import RowSelectionHeader from '~ui/app/components/Table/helpers/RowSelectionHeader.vue'
@@ -13,6 +16,7 @@ import UITable from '~ui/app/components/Table/index.vue'
 import { useUITable } from '~ui/app/composables/useUITable'
 
 import {
+  createActionsColumn,
   createExpandToggleColumn,
   createSelectionColumn,
 } from '~/utils/Components/Table/column-helpers'
@@ -333,9 +337,69 @@ describe('UITable (assembled)', () => {
       },
     })
 
+    expect(wrapper.find('[data-scope="checkbox"][data-part="root"]').attributes('aria-label')).toBe(
+      'Sélectionner la ligne',
+    )
+
     await wrapper.find('input[type="checkbox"]').trigger('click')
     await flushPromises()
     expect(toggleSelected).toHaveBeenCalledWith(true)
+  })
+
+  it('localizes table helper labels and placeholders in fr-FR', async () => {
+    const data = ref(sampleData)
+    const columns = ref<UITableColumn<Payment>[]>([
+      createSelectionColumn({ Cell: RowSelectionCell, Header: RowSelectionHeader }),
+      createExpandToggleColumn({ Toggle: ExpandToggle }),
+      {
+        accessorKey: 'email',
+        header: () => h(ColumnFilter, { columnId: 'email' }),
+      },
+      createActionsColumn({
+        components: { Cell: RowActionsMenu },
+        getItems: () => [{ label: 'Voir', type: 'item' as const, value: 'view' }],
+      }),
+    ])
+
+    const Host = defineComponent({
+      components: { GlobalFilter, UITable },
+      setup() {
+        return { columns, data, getRowId: (row: Payment) => row.id }
+      },
+      template: `
+        <UITable :data :columns :get-row-id="getRowId">
+          <template #toolbar>
+            <GlobalFilter />
+          </template>
+        </UITable>
+      `,
+    })
+
+    const wrapper = await mountSuspended(Host)
+
+    const globalFilter = wrapper.find('input[aria-label="Rechercher dans le tableau"]')
+    expect(globalFilter.exists()).toBe(true)
+    expect(globalFilter.attributes('placeholder')).toBe('Rechercher…')
+
+    const columnFilter = wrapper.find('input[aria-label="Filtrer la colonne email"]')
+    expect(columnFilter.exists()).toBe(true)
+    expect(columnFilter.attributes('placeholder')).toBe('Filtrer…')
+
+    expect(wrapper.find('button[aria-label="Basculer les détails de la ligne"]').exists()).toBe(
+      true,
+    )
+    expect(wrapper.find('tbody button[aria-label="Actions de la ligne"]').exists()).toBe(true)
+
+    const headText = wrapper.find('thead').text()
+    expect(headText).toContain('Développer la ligne')
+    expect(headText).toContain('Actions de la ligne')
+
+    expect(
+      wrapper.find('thead [data-scope="checkbox"][data-part="root"]').attributes('aria-label'),
+    ).toBe('Sélectionner toutes les lignes de cette page')
+    expect(
+      wrapper.find('tbody [data-scope="checkbox"][data-part="root"]').attributes('aria-label'),
+    ).toBe('Sélectionner la ligne')
   })
 
   it('selects rows when clicking the selection checkbox', async () => {
@@ -411,7 +475,9 @@ describe('UITable (assembled)', () => {
 
     expect(wrapper.find('[data-testid="expanded-content"]').exists()).toBe(true)
 
-    const expandButtons = wrapper.findAll('button[aria-label="Toggle row expansion"]')
+    expect(wrapper.find('thead').text()).toContain('Développer la ligne')
+
+    const expandButtons = wrapper.findAll('button[aria-label="Basculer les détails de la ligne"]')
     expect(expandButtons.length).toBeGreaterThan(1)
 
     await expandButtons[1]!.trigger('click')
@@ -458,6 +524,10 @@ describe('UITable (assembled)', () => {
     await flushPromises()
 
     expect(getItems).toHaveBeenCalledTimes(1)
+    const menuContent = [
+      ...document.querySelectorAll('[data-scope="menu"][data-part="content"]'),
+    ].find((el) => el.textContent?.includes('Log row data'))
+    expect(menuContent?.getAttribute('aria-label')).toBe('Menu contextuel de la ligne')
     expect(document.body.textContent).toContain('Log row data')
     expect(document.body.textContent).toContain('Copy email')
     expect(document.querySelectorAll('[data-part="item"]').length).toBeGreaterThanOrEqual(2)

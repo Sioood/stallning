@@ -1,4 +1,5 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
 import Input from '~ui/app/components/Form/Input.vue'
@@ -91,8 +92,9 @@ describe('UIFormInput', () => {
     expect(wrapper.find('input').attributes('type')).toBe('text')
   })
 
-  it('shows clear button when clearable is true and has value', async () => {
+  it('shows clear button with fr-FR label and restores input focus after clearing', async () => {
     const wrapper = await mountSuspended(Input, {
+      attachTo: document.body,
       props: {
         clearable: true,
         label: 'Search',
@@ -101,11 +103,14 @@ describe('UIFormInput', () => {
       },
     })
 
-    const clearButton = wrapper.find('button[aria-label="Clear input"]')
+    const input = wrapper.find('input')
+    const clearButton = wrapper.find('button[aria-label="Effacer la saisie"]')
     expect(clearButton.exists()).toBe(true)
     await clearButton.trigger('click')
-    expect(wrapper.find('input').element.value).toBe('')
+    await flushPromises()
+    expect(input.element.value).toBe('')
     expect(wrapper.emitted('update:modelValue')).toEqual([['']])
+    expect(document.activeElement).toBe(input.element)
   })
 
   it('hides clear button when clearable is true but value is empty', async () => {
@@ -147,7 +152,9 @@ describe('UIFormInput', () => {
 
     const input = wrapper.find('input')
     expect(input.attributes('disabled')).toBeDefined()
-    expect(wrapper.find('button[aria-label="Clear input"]').attributes('disabled')).toBeDefined()
+    expect(
+      wrapper.find('button[aria-label="Effacer la saisie"]').attributes('disabled'),
+    ).toBeDefined()
     expect(
       wrapper.find('button[aria-label="Afficher le mot de passe"]').attributes('disabled'),
     ).toBeDefined()
@@ -167,7 +174,9 @@ describe('UIFormInput', () => {
 
     const input = wrapper.find('input')
     expect(input.attributes('readonly')).toBeDefined()
-    expect(wrapper.find('button[aria-label="Clear input"]').attributes('disabled')).toBeDefined()
+    expect(
+      wrapper.find('button[aria-label="Effacer la saisie"]').attributes('disabled'),
+    ).toBeDefined()
     expect(
       wrapper.find('button[aria-label="Afficher le mot de passe"]').attributes('disabled'),
     ).toBeDefined()

@@ -110,6 +110,7 @@ const passwordToggleLabel = computed(() => {
   if (te(key)) return t(key)
   return showPassword.value ? 'Hide password' : 'Show password'
 })
+const clearLabel = computed(() => (te('input.clear') ? t('input.clear') : 'Clear input'))
 
 const attrs = useAttrs()
 
@@ -126,6 +127,12 @@ const controlElement = computed((): HTMLInputElement | null => {
   const el = (inst as { $el?: unknown }).$el
   return el instanceof HTMLInputElement ? el : null
 })
+
+async function clear(): Promise<void> {
+  modelValue.value = ''
+  await nextTick()
+  controlElement.value?.focus()
+}
 
 defineExpose({
   focus: (): void => {
@@ -163,12 +170,12 @@ defineExpose({
         intent="error"
         icon-only
         icon="tabler:x"
-        aria-label="Clear input"
+        :aria-label="clearLabel"
         :disabled="disabled || readOnly"
         :ui="{
           root: 'h-full min-h-0',
         }"
-        @click="modelValue = ''"
+        @click="clear"
       />
       <UIToggle
         v-if="isPasswordField"

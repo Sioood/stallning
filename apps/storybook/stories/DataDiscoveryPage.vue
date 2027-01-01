@@ -34,7 +34,7 @@ type TrafficRange = '24h' | '7d' | '30d'
 const orders: readonly Order[] = [
   {
     customer: 'Maya Chen',
-    date: 'Today, 10:42',
+    date: 'Aujourd’hui, 10:42',
     id: 'OD-2048',
     item: 'Studio headphones',
     status: 'Delivered',
@@ -42,7 +42,7 @@ const orders: readonly Order[] = [
   },
   {
     customer: 'Noah Williams',
-    date: 'Today, 09:18',
+    date: 'Aujourd’hui, 09:18',
     id: 'OD-2047',
     item: 'Field recorder',
     status: 'Processing',
@@ -50,7 +50,7 @@ const orders: readonly Order[] = [
   },
   {
     customer: 'Amara Okafor',
-    date: 'Yesterday',
+    date: 'Hier',
     id: 'OD-2046',
     item: 'USB-C interface',
     status: 'Delivered',
@@ -58,7 +58,7 @@ const orders: readonly Order[] = [
   },
   {
     customer: 'Luca Moretti',
-    date: 'Yesterday',
+    date: 'Hier',
     id: 'OD-2045',
     item: 'Studio headphones',
     status: 'Refunded',
@@ -66,7 +66,7 @@ const orders: readonly Order[] = [
   },
   {
     customer: 'Iris Park',
-    date: 'Jun 17',
+    date: '17 juin',
     id: 'OD-2044',
     item: 'Podcast microphone',
     status: 'Processing',
@@ -74,7 +74,7 @@ const orders: readonly Order[] = [
   },
   {
     customer: 'Ethan Brooks',
-    date: 'Jun 16',
+    date: '16 juin',
     id: 'OD-2043',
     item: 'Field recorder',
     status: 'Delivered',
@@ -108,33 +108,38 @@ const traceRows = [
   },
 ]
 const repository = [
-  { detail: '3 items', name: 'apps', type: 'folder' },
-  { detail: '8 items', name: 'packages', type: 'folder' },
-  { detail: '5 items', name: 'infra', type: 'folder' },
+  { detail: '3 éléments', name: 'apps', type: 'folder' },
+  { detail: '8 éléments', name: 'packages', type: 'folder' },
+  { detail: '5 éléments', name: 'infra', type: 'folder' },
   { detail: '2.4 KB', name: 'README.md', type: 'file' },
   { detail: '1.1 KB', name: 'pnpm-workspace.yaml', type: 'file' },
 ]
 const orderFilterOptions = [
-  { label: 'All', value: 'All' },
-  { label: 'Processing', value: 'Processing' },
-  { label: 'Delivered', value: 'Delivered' },
-  { label: 'Refunded', value: 'Refunded' },
+  { label: 'Toutes', value: 'All' },
+  { label: 'En cours', value: 'Processing' },
+  { label: 'Livrée', value: 'Delivered' },
+  { label: 'Remboursée', value: 'Refunded' },
 ] satisfies { label: string; value: OrderFilter }[]
 const rangeOptions = [
-  { label: '24h', value: '24h' },
-  { label: '7d', value: '7d' },
-  { label: '30d', value: '30d' },
+  { label: '24 h', value: '24h' },
+  { label: '7 jours', value: '7d' },
+  { label: '30 jours', value: '30d' },
 ] satisfies { label: string; value: TrafficRange }[]
 const traceFilterOptions: SelectItem[] = [
-  { label: 'All traces', value: 'All traces' },
-  { label: 'Errors', value: 'Errors' },
-  { label: 'Slow', value: 'Slow' },
+  { label: 'Toutes les traces', value: 'All traces' },
+  { label: 'Erreurs', value: 'Errors' },
+  { label: 'Lentes', value: 'Slow' },
 ]
 const statusIntent = {
   Delivered: 'success',
   Processing: 'warning',
   Refunded: 'error',
 } as const satisfies Record<Order['status'], 'success' | 'warning' | 'error'>
+const orderStatusLabels: Record<Order['status'], string> = {
+  Delivered: 'Livrée',
+  Processing: 'En cours',
+  Refunded: 'Remboursée',
+}
 const orderQuery = shallowRef('')
 const orderFilter = shallowRef<OrderFilter>('All')
 const orderPage = shallowRef(1)
@@ -164,23 +169,23 @@ const visibleTraces = computed(() =>
   }),
 )
 const traffic = [
-  { change: '+12.8%', label: 'Requests', value: '284.6k', width: '76%' },
-  { change: '−8.2%', label: 'p95 latency', value: '184 ms', width: '48%' },
-  { change: '−0.06%', label: 'Error rate', value: '0.42%', width: '20%' },
+  { change: '+12.8%', label: 'Requêtes', value: '284.6k', width: '76%' },
+  { change: '−8.2%', label: 'Latence p95', value: '184 ms', width: '48%' },
+  { change: '−0.06%', label: 'Taux d’erreur', value: '0.42%', width: '20%' },
 ]
 const profileMenuItems: MenuListEntry[] = [
   {
-    label: 'Profile',
+    label: 'Profil',
     onSelect: () => {
-      notice.value = 'Profile opened'
+      notice.value = 'Profil ouvert'
     },
     type: 'item',
     value: 'profile',
   },
   {
-    label: 'Workspace settings',
+    label: 'Paramètres de l’espace de travail',
     onSelect: () => {
-      notice.value = 'Workspace settings opened'
+      notice.value = 'Paramètres de l’espace de travail ouverts'
     },
     type: 'item',
     value: 'settings',
@@ -188,9 +193,9 @@ const profileMenuItems: MenuListEntry[] = [
   { type: 'separator' },
   {
     customClass: 'text-error-text data-[highlighted]:bg-error-fill-subtle-hover',
-    label: 'Sign out',
+    label: 'Se déconnecter',
     onSelect: () => {
-      notice.value = 'Sign out requested'
+      notice.value = 'Déconnexion demandée'
     },
     type: 'item',
     value: 'sign-out',
@@ -208,7 +213,7 @@ const orderColumns: UITableColumn<Order>[] = [
               'h-auto min-h-6 justify-start px-1 py-0 txt-mono-caption font-semibold text-primary-text underline-offset-2 hover:bg-transparent hover:underline',
             intent: 'primary',
             onClick: () => {
-              notice.value = `${row.original.id} details selected`
+              notice.value = `${row.original.id} : détails sélectionnés`
             },
             size: 'sm',
             type: 'button',
@@ -218,7 +223,7 @@ const orderColumns: UITableColumn<Order>[] = [
         ),
         h('span', { class: 'mt-1 block txt-caption text-neutral-text-subtle' }, row.original.date),
       ]),
-    header: 'Order',
+    header: 'Commande',
   },
   {
     accessorKey: 'customer',
@@ -227,18 +232,18 @@ const orderColumns: UITableColumn<Order>[] = [
         h('span', { class: 'block font-medium text-neutral-text' }, row.original.customer),
         h('span', { class: 'mt-1 block txt-caption text-neutral-text-subtle' }, row.original.item),
       ]),
-    header: 'Customer / item',
+    header: 'Client / article',
   },
   {
     accessorKey: 'status',
     cell: ({ row }) =>
       h(UIBadge, {
         intent: statusIntent[row.original.status],
-        label: row.original.status,
+        label: orderStatusLabels[row.original.status],
         size: 'sm',
         variant: 'subtle',
       }),
-    header: 'Status',
+    header: 'Statut',
   },
   {
     accessorKey: 'total',
@@ -299,10 +304,10 @@ function openRepository(name: string) {
         >
         Northstar
         <span class="hidden txt-caption font-normal text-neutral-text-subtle sm:inline"
-          >/ Data studio</span
+          >/ Studio de données</span
         >
       </UILink>
-      <nav aria-label="Main navigation" class="hidden gap-5 txt-label md:flex">
+      <nav aria-label="Navigation principale" class="hidden gap-5 txt-label md:flex">
         <UILink
           to="#overview"
           intent="neutral"
@@ -310,7 +315,7 @@ function openRepository(name: string) {
           :ui="{
             root: 'inline-flex min-h-6 items-center text-neutral-text-subtle no-underline hover:text-neutral-text hover:no-underline',
           }"
-          >Overview</UILink
+          >Vue d’ensemble</UILink
         >
         <UILink
           to="#orders"
@@ -320,7 +325,7 @@ function openRepository(name: string) {
           :ui="{
             root: 'inline-flex min-h-6 items-center font-medium text-neutral-text no-underline hover:no-underline',
           }"
-          >Data explorer</UILink
+          >Explorateur de données</UILink
         >
         <UILink
           to="#repository"
@@ -329,7 +334,7 @@ function openRepository(name: string) {
           :ui="{
             root: 'inline-flex min-h-6 items-center text-neutral-text-subtle no-underline hover:text-neutral-text hover:no-underline',
           }"
-          >Repositories</UILink
+          >Dépôts</UILink
         >
       </nav>
       <UIMenu
@@ -341,7 +346,7 @@ function openRepository(name: string) {
       >
         <template #trigger>
           <UIAvatar name="Maya Chen" letters-only size="sm" intent="primary" aria-hidden="true" />
-          <span class="sr-only">Open profile menu</span>
+          <span class="sr-only">Ouvrir le menu du profil</span>
         </template>
       </UIMenu>
     </header>
@@ -349,17 +354,18 @@ function openRepository(name: string) {
     <div class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-8 sm:py-9">
       <section id="overview" class="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="m-0 txt-overline text-neutral-text-subtle">Workspace / analytics</p>
-          <h1 id="data-discovery-title" class="m-0 mt-2 txt-h4">Data discovery</h1>
+          <p class="m-0 txt-overline text-neutral-text-subtle">Espace de travail / analytique</p>
+          <h1 id="data-discovery-title" class="m-0 mt-2 txt-h4">Exploration des données</h1>
           <p class="m-0 mt-2 max-w-2xl txt-label text-neutral-text-subtle">
-            Explore operational signals, recent activity, and the data behind your product.
+            Explorez les signaux opérationnels, l’activité récente et les données derrière votre
+            produit.
           </p>
         </div>
         <div class="min-w-0 max-w-full overflow-x-auto pt-0.5">
           <UISegmentGroup
             :model-value="selectedRange"
             :options="rangeOptions"
-            aria-label="Traffic time range"
+            aria-label="Période du trafic"
             intent="neutral"
             variant="pill-subtle"
             size="sm"
@@ -368,7 +374,7 @@ function openRepository(name: string) {
         </div>
       </section>
 
-      <section aria-label="Traffic metrics" class="mb-5 grid gap-4 sm:grid-cols-3">
+      <section aria-label="Indicateurs de trafic" class="mb-5 grid gap-4 sm:grid-cols-3">
         <UICardBase
           v-for="metric in traffic"
           :key="metric.label"
@@ -390,7 +396,7 @@ function openRepository(name: string) {
           <div
             class="mt-4 h-1.5 overflow-hidden rounded-full bg-neutral-bg-subtle"
             role="img"
-            :aria-label="`${metric.label} trend: ${metric.width} of scale`"
+            :aria-label="`${metric.label} · tendance : ${metric.width} de l’échelle`"
           >
             <div class="h-full rounded-full bg-primary-fill" :style="{ width: metric.width }" />
           </div>
@@ -404,17 +410,17 @@ function openRepository(name: string) {
               class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-border-subtle px-4 py-3 sm:px-5"
             >
               <div>
-                <h2 id="orders-heading" class="m-0 txt-h6 text-neutral-text">Recent orders</h2>
+                <h2 id="orders-heading" class="m-0 txt-h6 text-neutral-text">Commandes récentes</h2>
                 <p class="m-0 mt-1 txt-caption text-neutral-text-subtle">
-                  {{ filteredOrders.length }} orders in this view
+                  {{ filteredOrders.length }} commandes dans cette vue
                 </p>
               </div>
               <UIButton
-                text="Export"
+                text="Exporter"
                 size="sm"
                 intent="neutral"
                 variant="subtle"
-                @click="notice = 'Order export is ready'"
+                @click="notice = 'L’export des commandes est prêt.'"
               />
             </div>
             <div class="space-y-4 p-4 sm:p-5">
@@ -422,9 +428,9 @@ function openRepository(name: string) {
                 <div class="min-w-0 flex-1">
                   <UIFormSearchInput
                     :model-value="orderQuery"
-                    label="Search orders"
+                    label="Rechercher des commandes"
                     :debounce="0"
-                    placeholder="Order, customer, or item"
+                    placeholder="Commande, client ou article"
                     size="sm"
                     @update:model-value="setOrderQuery"
                   />
@@ -433,7 +439,7 @@ function openRepository(name: string) {
                   <UISegmentGroup
                     :model-value="orderFilter"
                     :options="orderFilterOptions"
-                    aria-label="Filter orders by status"
+                    aria-label="Filtrer les commandes par statut"
                     intent="neutral"
                     variant="pill-subtle"
                     size="sm"
@@ -444,35 +450,35 @@ function openRepository(name: string) {
               <UITable
                 :data="visibleOrders"
                 :columns="orderColumns"
-                caption="Recent customer orders"
-                empty="No orders match your search."
+                caption="Commandes clients récentes"
+                empty="Aucune commande ne correspond à votre recherche."
                 role="region"
                 tabindex="0"
-                aria-label="Recent customer orders"
+                aria-label="Commandes clients récentes"
                 :ui="{ caption: 'sr-only', base: 'min-w-[35rem]' }"
               />
               <div
                 class="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-border-subtle pt-3"
               >
                 <p class="m-0 txt-caption text-neutral-text-subtle">
-                  Page {{ orderPage }} of {{ orderPages }}
+                  Page {{ orderPage }} sur {{ orderPages }}
                 </p>
                 <UIPaginationRoot
                   v-model:page="orderPage"
                   :count="filteredOrders.length"
                   :page-size="pageSize"
                   :sibling-count="1"
-                  aria-label="Orders pagination"
+                  aria-label="Pagination des commandes"
                   size="sm"
                 >
-                  <UIPaginationPrevTrigger aria-label="Previous orders page" />
+                  <UIPaginationPrevTrigger aria-label="Page précédente des commandes" />
                   <UIPaginationPageTrigger
                     v-for="page in orderPages"
                     :key="page"
                     :value="page"
-                    :aria-label="`Orders page ${page}`"
+                    :aria-label="`Page ${page} des commandes`"
                   />
-                  <UIPaginationNextTrigger aria-label="Next orders page" />
+                  <UIPaginationNextTrigger aria-label="Page suivante des commandes" />
                 </UIPaginationRoot>
               </div>
             </div>
@@ -484,9 +490,11 @@ function openRepository(name: string) {
             <UICardBase intent="neutral" :ui="{ body: 'p-4 sm:p-5' }">
               <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 id="traces-heading" class="m-0 txt-h6 text-neutral-text">Trace explorer</h2>
+                  <h2 id="traces-heading" class="m-0 txt-h6 text-neutral-text">
+                    Explorateur de traces
+                  </h2>
                   <p class="m-0 mt-1 txt-caption text-neutral-text-subtle">
-                    Production · last hour
+                    Production · dernière heure
                   </p>
                 </div>
                 <div class="flex w-full min-w-0 flex-col gap-2 sm:w-40">
@@ -494,7 +502,7 @@ function openRepository(name: string) {
                     id="trace-filter-label"
                     class="txt-caption text-primary-text"
                     for="trace-filter-trigger"
-                    >Filter traces</label
+                    >Filtrer les traces</label
                   >
                   <UIFormSelect
                     id="trace-filter"
@@ -507,7 +515,7 @@ function openRepository(name: string) {
                   />
                 </div>
               </div>
-              <ul class="m-0 list-none space-y-1 p-0" aria-label="Recent traces">
+              <ul class="m-0 list-none space-y-1 p-0" aria-label="Traces récentes">
                 <li v-for="trace in visibleTraces" :key="trace.id">
                   <UIButton
                     type="button"
@@ -515,7 +523,7 @@ function openRepository(name: string) {
                     intent="neutral"
                     size="sm"
                     class="h-auto min-h-11 w-full justify-start gap-3 rounded-xs px-2 py-2 text-left text-neutral-text hover:bg-primary-bg-subtle hover:text-neutral-text"
-                    @click="notice = `${trace.id} trace selected`"
+                    @click="notice = `${trace.id} : trace sélectionnée`"
                   >
                     <span
                       class="size-2 shrink-0 rounded-full"
@@ -547,7 +555,7 @@ function openRepository(name: string) {
                 v-if="visibleTraces.length === 0"
                 class="m-0 py-5 text-center txt-caption text-neutral-text-subtle"
               >
-                No traces for this filter.
+                Aucune trace pour ce filtre.
               </p>
             </UICardBase>
           </section>
@@ -557,7 +565,7 @@ function openRepository(name: string) {
               <div class="mb-4 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <h2 id="repository-heading" class="m-0 txt-h6 text-neutral-text">
-                    Repository browser
+                    Explorateur de dépôt
                   </h2>
                   <p
                     class="m-0 mt-1 truncate txt-caption text-neutral-text-subtle"
@@ -576,7 +584,7 @@ function openRepository(name: string) {
               </div>
               <ul
                 class="m-0 list-none divide-y divide-neutral-border-subtle p-0"
-                aria-label="Repository files"
+                aria-label="Fichiers du dépôt"
               >
                 <li v-for="entry in repository" :key="entry.name">
                   <UIButton
@@ -608,16 +616,16 @@ function openRepository(name: string) {
               <div
                 class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-border-subtle pt-3 txt-caption text-neutral-text-subtle"
               >
-                <span>Synced 4 min ago</span>
+                <span>Synchronisé il y a 4 min</span>
                 <UIButton
                   type="button"
                   variant="ghost"
                   intent="primary"
                   size="sm"
                   class="h-auto min-h-6 px-1 py-0 txt-caption font-medium text-primary-text underline-offset-2 hover:bg-transparent hover:underline"
-                  @click="notice = 'Repository activity opened'"
+                  @click="notice = 'L’activité du dépôt est ouverte.'"
                 >
-                  View activity
+                  Voir l’activité
                 </UIButton>
               </div>
             </UICardBase>

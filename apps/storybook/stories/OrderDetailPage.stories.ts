@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Order detail page with deterministic shipment history, line items, payment summary, and explicit loading, empty, and error states.',
+          'Page de détail de commande avec historique d’expédition déterministe, articles, récapitulatif de paiement et états de chargement, vide et erreur explicites.',
       },
     },
     layout: 'fullscreen',
@@ -27,29 +27,31 @@ export const Default: Story = {
   args: { state: 'ready' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByRole('heading', { name: 'Order #AU-10482' })).toBeVisible()
+    await expect(canvas.getByRole('heading', { name: 'Commande #AU-10482' })).toBeVisible()
   },
 }
 export const Loading: Story = {
   args: { state: 'loading' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByRole('heading', { name: 'Loading your order' })).toBeVisible()
+    await expect(
+      canvas.getByRole('heading', { name: 'Chargement de votre commande' }),
+    ).toBeVisible()
   },
 }
 export const Empty: Story = {
   args: { state: 'empty' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByRole('heading', { name: 'Order not found' })).toBeVisible()
+    await expect(canvas.getByRole('heading', { name: 'Commande introuvable' })).toBeVisible()
   },
 }
 export const Error: Story = {
   args: { state: 'error' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole('button', { name: 'Try again' }))
-    await expect(canvas.getByRole('heading', { name: 'Order #AU-10482' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Réessayer' }))
+    await expect(canvas.getByRole('heading', { name: 'Commande #AU-10482' })).toBeVisible()
   },
 }
 export const CopyOrderNumber: Story = {
@@ -68,10 +70,10 @@ export const CopyOrderNumber: Story = {
     })
 
     try {
-      const copyButton = canvas.getByRole('button', { name: 'Copy order number' })
+      const copyButton = canvas.getByRole('button', { name: 'Copier le numéro de commande' })
       copyButton.focus()
       await userEvent.keyboard('{Enter}')
-      await expect(canvas.getByRole('button', { name: 'Order number copied' })).toBeVisible()
+      await expect(canvas.getByRole('button', { name: 'Numéro de commande copié' })).toBeVisible()
       await expect(copiedValue).toBe('AU-10482')
     } finally {
       Object.defineProperty(navigator, 'clipboard', {

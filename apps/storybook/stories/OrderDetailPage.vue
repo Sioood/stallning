@@ -16,9 +16,9 @@ const copied = shallowRef(false)
 const copyFailed = shallowRef(false)
 const isReady = computed(() => pageState.value === 'ready')
 const items = [
-  { detail: 'Canvas · Natural', mark: 'T', name: 'Everyday Tote', price: '$48.00', quantity: 1 },
+  { detail: 'Toile · Naturel', mark: 'T', name: 'Everyday Tote', price: '$48.00', quantity: 1 },
   {
-    detail: 'Set of 2 · Chalk',
+    detail: 'Lot de 2 · Craie',
     mark: 'C',
     name: 'Stoneware Cup Set',
     price: '$64.00',
@@ -26,24 +26,24 @@ const items = [
   },
 ]
 const events = [
-  { current: true, date: 'Today, 10:42 AM', note: 'Left at front door', title: 'Delivered' },
+  { current: true, date: 'Aujourd’hui, 10:42', note: 'Déposé devant la porte', title: 'Livré' },
   {
     current: false,
-    date: 'Yesterday, 6:18 PM',
-    note: 'Your parcel is on its way',
-    title: 'Out for delivery',
+    date: 'Hier, 18:18',
+    note: 'Votre colis est en route',
+    title: 'En cours de livraison',
   },
   {
     current: false,
-    date: 'Jun 17, 8:05 AM',
-    note: 'Departed regional facility',
-    title: 'In transit',
+    date: '17 juin, 08:05',
+    note: 'Parti du centre régional',
+    title: 'En transit',
   },
   {
     current: false,
-    date: 'Jun 16, 2:31 PM',
-    note: 'We’re preparing your order',
-    title: 'Order confirmed',
+    date: '16 juin, 14:31',
+    note: 'Nous préparons votre commande',
+    title: 'Commande confirmée',
   },
 ]
 
@@ -94,7 +94,7 @@ function retry() {
       </UILink>
       <nav
         class="flex gap-3 txt-caption text-neutral-text-subtle sm:gap-6 sm:text-label sm:leading-label"
-        aria-label="Main navigation"
+        aria-label="Navigation principale"
       >
         <UILink
           to="#shop"
@@ -103,7 +103,7 @@ function retry() {
           :ui="{
             root: 'text-neutral-text-subtle no-underline hover:text-neutral-text hover:no-underline',
           }"
-          >Shop</UILink
+          >Boutique</UILink
         >
         <UILink
           to="#orders"
@@ -112,7 +112,7 @@ function retry() {
           :ui="{
             root: 'text-neutral-text-subtle no-underline hover:text-neutral-text hover:no-underline',
           }"
-          >My account</UILink
+          >Mon compte</UILink
         >
         <UILink
           to="#bag"
@@ -121,13 +121,13 @@ function retry() {
           :ui="{
             root: 'text-neutral-text-subtle no-underline hover:text-neutral-text hover:no-underline',
           }"
-          >Bag (2)</UILink
+          >Panier (2)</UILink
         >
       </nav>
     </header>
 
     <div class="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-8 sm:pt-10">
-      <nav class="mb-7" aria-label="Breadcrumb">
+      <nav class="mb-7" aria-label="Fil d’Ariane">
         <ol class="flex flex-wrap items-center gap-2 txt-caption text-neutral-text-subtle">
           <li>
             <UILink
@@ -137,11 +137,11 @@ function retry() {
               :ui="{
                 root: 'text-neutral-text-subtle no-underline hover:text-neutral-text hover:no-underline',
               }"
-              >My account</UILink
+              >Mon compte</UILink
             >
           </li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page" class="text-neutral-text">Order details</li>
+          <li aria-current="page" class="text-neutral-text">Détails de la commande</li>
         </ol>
       </nav>
       <template v-if="isReady">
@@ -150,10 +150,12 @@ function retry() {
           aria-labelledby="order-title"
         >
           <div class="min-w-0">
-            <p class="txt-overline mb-2 text-neutral-text-subtle">Order placed June 16, 2024</p>
-            <h1 id="order-title" class="txt-h3 text-neutral-text">Order #AU-10482</h1>
+            <p class="txt-overline mb-2 text-neutral-text-subtle">
+              Commande passée le 16 juin 2024
+            </p>
+            <h1 id="order-title" class="txt-h3 text-neutral-text">Commande #AU-10482</h1>
             <p class="mt-2 txt-label text-neutral-text-subtle">
-              A little something for your everyday.
+              Un petit plaisir pour tous les jours.
             </p>
           </div>
           <UIButton
@@ -165,10 +167,10 @@ function retry() {
             @click="copyOrderNumber"
             >{{
               copied
-                ? 'Order number copied'
+                ? 'Numéro de commande copié'
                 : copyFailed
-                  ? 'Could not copy order number'
-                  : 'Copy order number'
+                  ? 'Impossible de copier le numéro de commande'
+                  : 'Copier le numéro de commande'
             }}</UIButton
           >
         </section>
@@ -187,13 +189,13 @@ function retry() {
                 class="flex flex-col gap-3 border-b border-neutral-border-subtle px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
               >
                 <div class="min-w-0">
-                  <h2 class="txt-h6 text-neutral-text">Shipment status</h2>
+                  <h2 class="txt-h6 text-neutral-text">Statut d’expédition</h2>
                   <p class="mt-1 txt-caption text-neutral-text-subtle">
-                    Tracking number
+                    Numéro de suivi
                     <span class="txt-mono-caption text-neutral-text">1Z 84X 92W 03 4412 08</span>
                   </p>
                 </div>
-                <UIBadge intent="success" variant="subtle" size="sm" label="Delivered" />
+                <UIBadge intent="success" variant="subtle" size="sm" label="Livré" />
               </div>
               <div class="px-4 py-5 sm:px-5">
                 <div class="mb-6 flex items-center gap-3">
@@ -203,15 +205,15 @@ function retry() {
                     >✓</span
                   >
                   <div>
-                    <p class="txt-label font-semibold text-neutral-text">Delivered today</p>
+                    <p class="txt-label font-semibold text-neutral-text">Livré aujourd’hui</p>
                     <p class="mt-1 txt-caption text-neutral-text-subtle">
-                      Your order arrived at 10:42 AM
+                      Votre commande est arrivée à 10:42
                     </p>
                   </div>
                 </div>
                 <ol
                   class="m-0 border-l border-neutral-border-subtle pl-5"
-                  aria-label="Shipment updates"
+                  aria-label="Étapes de l’expédition"
                 >
                   <li
                     v-for="(event, index) in events"
@@ -248,8 +250,8 @@ function retry() {
               <div
                 class="flex items-center justify-between border-b border-neutral-border-subtle px-4 py-4 sm:px-5"
               >
-                <h2 class="txt-h6 text-neutral-text">Items in this order</h2>
-                <span class="txt-caption text-neutral-text-subtle">3 items</span>
+                <h2 class="txt-h6 text-neutral-text">Articles de cette commande</h2>
+                <span class="txt-caption text-neutral-text-subtle">3 articles</span>
               </div>
               <ul class="m-0 list-none divide-y divide-neutral-border-subtle px-4 sm:px-5">
                 <li v-for="item in items" :key="item.name" class="flex items-center gap-4 py-4">
@@ -262,7 +264,7 @@ function retry() {
                   <div class="min-w-0 flex-1">
                     <p class="truncate txt-label font-medium text-neutral-text">{{ item.name }}</p>
                     <p class="mt-1 txt-caption text-neutral-text-subtle">
-                      {{ item.detail }} · Qty {{ item.quantity }}
+                      {{ item.detail }} · Qté {{ item.quantity }}
                     </p>
                   </div>
                   <span class="txt-label font-medium tabular-nums text-neutral-text">{{
@@ -272,38 +274,38 @@ function retry() {
               </ul>
             </UICardBase>
           </div>
-          <aside class="grid gap-6" aria-label="Order information">
+          <aside class="grid gap-6" aria-label="Informations sur la commande">
             <UICardBase variant="default" intent="neutral" size="md">
-              <h2 class="txt-h6 text-neutral-text">Order summary</h2>
+              <h2 class="txt-h6 text-neutral-text">Récapitulatif</h2>
               <dl class="mt-5 grid gap-3 txt-label">
                 <div class="flex justify-between gap-3">
-                  <dt class="text-neutral-text-subtle">Subtotal</dt>
+                  <dt class="text-neutral-text-subtle">Sous-total</dt>
                   <dd class="m-0 tabular-nums">$112.00</dd>
                 </div>
                 <div class="flex justify-between gap-3">
-                  <dt class="text-neutral-text-subtle">Shipping</dt>
-                  <dd class="m-0">Free</dd>
+                  <dt class="text-neutral-text-subtle">Livraison</dt>
+                  <dd class="m-0">Offerte</dd>
                 </div>
                 <div class="flex justify-between gap-3">
-                  <dt class="text-neutral-text-subtle">Tax</dt>
+                  <dt class="text-neutral-text-subtle">Taxes</dt>
                   <dd class="m-0 tabular-nums">$9.24</dd>
                 </div>
                 <div
                   class="mt-1 flex justify-between gap-3 border-t border-neutral-border-subtle pt-4 font-semibold"
                 >
-                  <dt>Total paid</dt>
+                  <dt>Total payé</dt>
                   <dd class="m-0 tabular-nums">$121.24</dd>
                 </div>
               </dl>
               <p class="mt-5 txt-caption text-neutral-text-subtle">
-                Paid with Visa ending in
+                Payé avec Visa se terminant par
                 <span class="font-medium text-neutral-text">4242</span>
               </p>
             </UICardBase>
             <UICardBase variant="default" intent="neutral" size="md">
-              <h2 class="txt-h6 text-neutral-text">Shipping to</h2>
+              <h2 class="txt-h6 text-neutral-text">Livré à</h2>
               <address class="mt-4 txt-label leading-6 text-neutral-text-subtle not-italic">
-                Morgan Lee<br />1248 Garden Street, Apt 3<br />Brooklyn, NY 11222<br />United States
+                Morgan Lee<br />1248 Garden Street, app. 3<br />Brooklyn, NY 11222<br />États-Unis
               </address>
               <UILink
                 to="mailto:help@aurel.example"
@@ -311,15 +313,15 @@ function retry() {
                 target="_self"
                 intent="primary"
                 :ui="{ root: 'mt-4 inline-block txt-label' }"
-                >Need help with this order?</UILink
+                >Besoin d’aide pour cette commande ?</UILink
               >
             </UICardBase>
             <div class="grid gap-3">
               <UIButton type="button" intent="neutral" variant="default" size="md"
-                >Shop new arrivals</UIButton
+                >Voir les nouveautés</UIButton
               >
               <p class="m-0 text-center txt-caption text-neutral-text-subtle">
-                Returns accepted through July 16, 2024.
+                Retours acceptés jusqu’au 16 juillet 2024.
               </p>
             </div>
           </aside>
@@ -340,25 +342,25 @@ function retry() {
             class="mb-4 size-8 animate-pulse rounded-full bg-neutral-fill-subtle motion-reduce:animate-none"
             aria-hidden="true"
           ></span>
-          <h1 class="txt-h5 text-neutral-text">Loading your order</h1>
+          <h1 class="txt-h5 text-neutral-text">Chargement de votre commande</h1>
           <p class="mt-2 txt-label text-neutral-text-subtle">
-            Just a moment while we gather the details.
+            Un instant, nous rassemblons les détails.
           </p>
         </template>
         <template v-else-if="pageState === 'empty'">
           <span class="mb-4 txt-h4 text-neutral-text-muted" aria-hidden="true">—</span>
-          <h1 class="txt-h5 text-neutral-text">Order not found</h1>
+          <h1 class="txt-h5 text-neutral-text">Commande introuvable</h1>
           <p class="mt-2 txt-label text-neutral-text-subtle">
-            This order may have been removed or the link has expired.
+            Cette commande a peut-être été supprimée ou le lien a expiré.
           </p>
         </template>
         <template v-else>
-          <h1 class="sr-only">We couldn’t load this order</h1>
+          <h1 class="sr-only">Nous n’avons pas pu charger cette commande</h1>
           <UIAlert
             type="error"
             class="w-full max-w-xl text-left"
-            title="We couldn’t load this order"
-            description="Please try again in a little while."
+            title="Nous n’avons pas pu charger cette commande"
+            description="Veuillez réessayer dans quelques instants."
           >
             <template #content>
               <UIButton
@@ -368,7 +370,7 @@ function retry() {
                 variant="subtle"
                 size="sm"
                 @click="retry"
-                >Try again</UIButton
+                >Réessayer</UIButton
               >
             </template>
           </UIAlert>
@@ -377,8 +379,7 @@ function retry() {
       <footer
         class="mt-10 border-t border-neutral-border-subtle pt-5 txt-caption text-neutral-text-subtle"
       >
-        Aurel Studio <span class="px-1" aria-hidden="true">·</span> Thoughtfully made, for a long
-        time.
+        Aurel Studio <span class="px-1" aria-hidden="true">·</span> Fabriqué avec soin, pour durer.
       </footer>
     </div>
   </main>

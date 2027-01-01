@@ -32,31 +32,31 @@ interface ChecklistItem {
 
 const notices = shallowRef<Notice[]>([
   {
-    detail: 'The launch brief is ready for your feedback.',
+    detail: 'Le brief de lancement est prêt pour vos retours.',
     id: 'review',
-    title: 'Review ready',
+    title: 'Relecture prête',
     unread: true,
   },
   {
-    detail: 'Mina accepted your workspace invitation.',
+    detail: 'Mina a accepté votre invitation à l’espace de travail.',
     id: 'invite',
-    title: 'New teammate',
+    title: 'Nouveau coéquipier',
     unread: true,
   },
   {
-    detail: 'Your project files are up to date.',
+    detail: 'Les fichiers de votre projet sont à jour.',
     id: 'sync',
-    title: 'Files synced',
+    title: 'Fichiers synchronisés',
     unread: false,
   },
 ])
 const unreadCount = computed(() => notices.value.filter((notice) => notice.unread).length)
 const checklist = shallowRef<ChecklistItem[]>([
-  { done: true, id: 'profile', label: 'Add your profile details' },
-  { done: false, id: 'invite', label: 'Invite a teammate' },
-  { done: false, id: 'project', label: 'Create your first project' },
+  { done: true, id: 'profile', label: 'Ajouter vos informations de profil' },
+  { done: false, id: 'invite', label: 'Inviter un coéquipier' },
+  { done: false, id: 'project', label: 'Créer votre premier projet' },
 ])
-const tags = shallowRef(['Research', 'Launch', 'Design'])
+const tags = shallowRef(['Recherche', 'Lancement', 'Design'])
 const tagDraft = shallowRef('')
 const settingsOpen = shallowRef(false)
 const compactMode = shallowRef(false)
@@ -64,48 +64,58 @@ const emailUpdates = shallowRef(true)
 const announcement = shallowRef('')
 const completedCount = computed(() => checklist.value.filter((item) => item.done).length)
 const progress = computed(() => Math.round((completedCount.value / checklist.value.length) * 100))
-const progressTranslations = { value: () => 'Onboarding progress' }
+const progressTranslations = { value: () => 'Progression de l’intégration' }
 const productTour = useTour({
   steps: [
     {
       actions: [
-        { action: 'next', label: 'Next step' },
-        { action: 'dismiss', label: 'Skip tour' },
+        { action: 'next', label: 'Étape suivante' },
+        { action: 'dismiss', label: 'Passer la visite' },
       ],
-      description: 'Use the navigation to jump between help, files, and updates.',
+      description:
+        'Utilisez la navigation pour passer entre l’aide, les fichiers et les mises à jour.',
       id: 'workspace',
-      title: 'Your workspace, at a glance',
+      title: 'Votre espace en un coup d’œil',
       type: 'dialog',
     },
     {
       actions: [
-        { action: 'prev', label: 'Previous step' },
-        { action: 'next', label: 'Next step' },
-        { action: 'dismiss', label: 'Skip tour' },
+        { action: 'prev', label: 'Étape précédente' },
+        { action: 'next', label: 'Étape suivante' },
+        { action: 'dismiss', label: 'Passer la visite' },
       ],
-      description: 'Invite collaborators and keep important updates close by.',
+      description:
+        'Invitez des collaborateurs et gardez les mises à jour importantes à portée de main.',
       id: 'team',
-      title: 'Keep your team in sync',
+      title: 'Gardez votre équipe synchronisée',
       type: 'dialog',
     },
     {
       actions: [
-        { action: 'prev', label: 'Previous step' },
-        { action: 'dismiss', label: 'Finish tour' },
+        { action: 'prev', label: 'Étape précédente' },
+        { action: 'dismiss', label: 'Terminer la visite' },
       ],
-      description: 'Your projects, people, and preferences are all in one place.',
+      description:
+        'Vos projets, vos collaborateurs et vos préférences sont réunis au même endroit.',
       id: 'ready',
-      title: 'You are ready to go',
+      title: 'Vous êtes prêt',
       type: 'dialog',
     },
   ],
+  translations: {
+    close: 'Fermer la visite',
+    nextStep: 'Étape suivante',
+    prevStep: 'Étape précédente',
+    progressText: ({ current, total }) => `${current + 1} sur ${total}`,
+    skip: 'Passer la visite',
+  },
 })
 
 function markRead(id: string) {
   notices.value = notices.value.map((notice) =>
     notice.id === id ? { ...notice, unread: false } : notice,
   )
-  announcement.value = 'Notification marked as read.'
+  announcement.value = 'Notification marquée comme lue.'
 }
 function toggleChecklist(item: ChecklistItem) {
   checklist.value = checklist.value.map((entry) =>
@@ -119,11 +129,11 @@ function addTag() {
   }
   tags.value = [...tags.value, value]
   tagDraft.value = ''
-  announcement.value = `${value} tag added.`
+  announcement.value = `Étiquette ${value} ajoutée.`
 }
 function removeTag(tag: string) {
   tags.value = tags.value.filter((item) => item !== tag)
-  announcement.value = `${tag} tag removed.`
+  announcement.value = `Étiquette ${tag} supprimée.`
 }
 function startTour() {
   productTour.value.start()
@@ -136,15 +146,15 @@ function startTour() {
       <header class="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p class="txt-overline mb-2 text-neutral-text-muted">
-            NORTHSTAR STUDIO · COMPONENT GALLERY
+            NORTHSTAR STUDIO · GALERIE DE COMPOSANTS
           </p>
-          <h1 id="page-title" class="txt-h3">Navigation &amp; feedback</h1>
+          <h1 id="page-title" class="txt-h3">Navigation et retours</h1>
           <p class="mt-2 max-w-2xl txt-caption text-neutral-text-subtle">
-            Small moments that help a team find its way, stay informed, and keep moving.
+            Des petits détails qui aident une équipe à s’orienter, rester informée et avancer.
           </p>
         </div>
         <UIButton type="button" intent="primary" size="md" @click="startTour">
-          Start product tour
+          Démarrer la visite guidée
         </UIButton>
       </header>
 
@@ -155,7 +165,7 @@ function startTour() {
         class="mb-6"
         :ui="{ body: 'flex gap-2 overflow-x-auto p-2' }"
       >
-        <nav aria-label="Workspace navigation" class="flex gap-2">
+        <nav aria-label="Navigation de l’espace de travail" class="flex gap-2">
           <UILink
             to="#faq"
             intent="neutral"
@@ -163,7 +173,7 @@ function startTour() {
             :ui="{
               root: 'shrink-0 rounded-md px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:no-underline',
             }"
-            >Help</UILink
+            >Aide</UILink
           >
           <UILink
             to="#documents"
@@ -182,7 +192,7 @@ function startTour() {
               root: 'flex shrink-0 items-center rounded-md px-3 py-2 txt-caption text-neutral-text-subtle no-underline hover:bg-neutral-surface-subtle hover:no-underline',
             }"
           >
-            Updates
+            Mises à jour
             <UIBadge
               :label="String(unreadCount)"
               intent="primary"
@@ -190,7 +200,7 @@ function startTour() {
               variant="subtle"
               :ui="{ root: 'ml-1 min-h-0 gap-0 px-1.5 py-0.5' }"
             />
-            <span class="sr-only"> unread</span>
+            <span class="sr-only"> non lues</span>
           </UILink>
         </nav>
         <UIButton
@@ -200,12 +210,12 @@ function startTour() {
           size="sm"
           class="ml-auto shrink-0"
           @click="settingsOpen = true"
-          >Quick settings</UIButton
+          >Paramètres rapides</UIButton
         >
         <UIDrawer
           v-model:open="settingsOpen"
-          title="Quick settings"
-          description="Workspace preferences apply immediately."
+          title="Paramètres rapides"
+          description="Les préférences de l’espace de travail s’appliquent immédiatement."
           swipe-direction="end"
           size="md"
           hide-trigger
@@ -215,32 +225,36 @@ function startTour() {
             <div class="flex min-h-16 flex-col justify-center gap-1 py-3">
               <UISwitch
                 v-model="compactMode"
-                label="Compact layout"
+                label="Mise en page compacte"
                 intent="primary"
                 :ui="{
                   label: 'text-neutral-text',
                   root: 'w-full flex-row-reverse justify-between',
                 }"
               />
-              <p class="m-0 txt-caption text-neutral-text-subtle">Use tighter spacing in lists</p>
+              <p class="m-0 txt-caption text-neutral-text-subtle">
+                Espacement plus serré dans les listes
+              </p>
             </div>
             <div class="flex min-h-16 flex-col justify-center gap-1 py-3">
               <UISwitch
                 v-model="emailUpdates"
-                label="Email updates"
+                label="Mises à jour par e-mail"
                 intent="primary"
                 :ui="{
                   label: 'text-neutral-text',
                   root: 'w-full flex-row-reverse justify-between',
                 }"
               />
-              <p class="m-0 txt-caption text-neutral-text-subtle">A weekly workspace digest</p>
+              <p class="m-0 txt-caption text-neutral-text-subtle">
+                Un résumé hebdomadaire de l’espace de travail
+              </p>
             </div>
           </div>
           <template #footer>
             <div class="flex w-full items-center justify-between gap-3">
               <p class="txt-caption text-neutral-text-subtle">
-                Changes apply immediately to this preview.
+                Les modifications s’appliquent immédiatement à cet aperçu.
               </p>
               <UIButton
                 type="button"
@@ -248,7 +262,7 @@ function startTour() {
                 variant="subtle"
                 size="sm"
                 @click="settingsOpen = false"
-                >Close settings</UIButton
+                >Fermer les paramètres</UIButton
               >
             </div>
           </template>
@@ -259,8 +273,8 @@ function startTour() {
         <UICardBase id="faq" intent="neutral" variant="default" size="md" class="min-w-0">
           <div class="mb-4 flex items-start justify-between gap-3">
             <div>
-              <p class="txt-overline text-neutral-text-muted">HELP CENTER</p>
-              <h2 class="mt-1 txt-h5">Frequently asked</h2>
+              <p class="txt-overline text-neutral-text-muted">CENTRE D’AIDE</p>
+              <h2 class="mt-1 txt-h5">Questions fréquentes</h2>
             </div>
             <span
               aria-hidden="true"
@@ -272,21 +286,23 @@ function startTour() {
           <UIAccordion :multiple="true" :collapsible="true" :default-value="['sharing']">
             <UIAccordionItem value="sharing">
               <UIAccordionItemTrigger class="w-full text-left txt-label"
-                >How do I share a project?</UIAccordionItemTrigger
+                >Comment partager un projet ?</UIAccordionItemTrigger
               >
               <UIAccordionItemContent
                 ><p class="pt-2 txt-caption text-neutral-text-subtle">
-                  Open project access, add a teammate by email, then choose their role.
+                  Ouvrez l’accès au projet, ajoutez un coéquipier par e-mail, puis choisissez son
+                  rôle.
                 </p></UIAccordionItemContent
               >
             </UIAccordionItem>
             <UIAccordionItem value="billing">
               <UIAccordionItemTrigger class="w-full text-left txt-label"
-                >Can I change my plan later?</UIAccordionItemTrigger
+                >Puis-je changer d’offre plus tard ?</UIAccordionItemTrigger
               >
               <UIAccordionItemContent
                 ><p class="pt-2 txt-caption text-neutral-text-subtle">
-                  Yes. Workspace admins can update a plan in billing settings at any time.
+                  Oui. Les administrateurs de l’espace de travail peuvent modifier l’offre dans les
+                  paramètres de facturation à tout moment.
                 </p></UIAccordionItemContent
               >
             </UIAccordionItem>
@@ -296,43 +312,45 @@ function startTour() {
         <UICardBase id="documents" intent="neutral" variant="default" size="md" class="min-w-0">
           <div class="mb-4 flex items-start justify-between gap-3">
             <div>
-              <p class="txt-overline text-neutral-text-muted">RECENT FILE</p>
+              <p class="txt-overline text-neutral-text-muted">FICHIER RÉCENT</p>
               <h2 class="mt-1 txt-h5">Launch brief.pdf</h2>
             </div>
-            <UIBadge intent="primary" label="Shared" size="sm" variant="subtle" />
+            <UIBadge intent="primary" label="Partagé" size="sm" variant="subtle" />
           </div>
-          <p class="txt-caption text-neutral-text-subtle">Updated today by Mina Chen · 2.4 MB</p>
+          <p class="txt-caption text-neutral-text-subtle">
+            Mis à jour aujourd’hui par Mina Chen · 2,4 Mo
+          </p>
           <div class="mt-5 grid grid-cols-2 gap-2">
             <UIButton
               type="button"
               intent="primary"
               size="sm"
-              @click="announcement = 'Launch brief opened.'"
-              >Open file</UIButton
+              @click="announcement = 'Le brief de lancement est ouvert.'"
+              >Ouvrir le fichier</UIButton
             >
             <UIButton
               type="button"
               intent="neutral"
               variant="subtle"
               size="sm"
-              @click="announcement = 'Share link copied.'"
-              >Copy link</UIButton
+              @click="announcement = 'Lien de partage copié.'"
+              >Copier le lien</UIButton
             >
             <UIButton
               type="button"
               intent="neutral"
               variant="subtle"
               size="sm"
-              @click="announcement = 'Download started.'"
-              >Download</UIButton
+              @click="announcement = 'Téléchargement démarré.'"
+              >Télécharger</UIButton
             >
             <UIButton
               type="button"
               intent="neutral"
               variant="subtle"
               size="sm"
-              @click="announcement = 'More document actions.'"
-              >More actions</UIButton
+              @click="announcement = 'Plus d’actions sur le document.'"
+              >Plus d’actions</UIButton
             >
           </div>
         </UICardBase>
@@ -340,10 +358,15 @@ function startTour() {
         <UICardBase id="updates" intent="neutral" variant="default" size="md" class="min-w-0">
           <div class="mb-4 flex items-center justify-between gap-3">
             <div>
-              <p class="txt-overline text-neutral-text-muted">INBOX</p>
+              <p class="txt-overline text-neutral-text-muted">BOÎTE DE RÉCEPTION</p>
               <h2 class="mt-1 txt-h5">Notifications</h2>
             </div>
-            <UIBadge intent="accent" :label="`${unreadCount} new`" size="sm" variant="subtle" />
+            <UIBadge
+              intent="accent"
+              :label="`${unreadCount} nouvelles`"
+              size="sm"
+              variant="subtle"
+            />
           </div>
           <ul class="divide-y divide-neutral-border">
             <li v-for="notice in notices" :key="notice.id" class="flex items-start gap-3 py-3">
@@ -354,7 +377,7 @@ function startTour() {
               ></span>
               <div class="min-w-0 flex-1">
                 <p class="txt-label">
-                  <span v-if="notice.unread" class="sr-only">Unread: </span>{{ notice.title }}
+                  <span v-if="notice.unread" class="sr-only">Non lue : </span>{{ notice.title }}
                 </p>
                 <p class="mt-1 txt-caption text-neutral-text-subtle">{{ notice.detail }}</p>
               </div>
@@ -365,20 +388,20 @@ function startTour() {
                 variant="ghost"
                 intent="primary"
                 class="shrink-0"
-                :aria-label="`Mark ${notice.title} as read`"
+                :aria-label="`Marquer ${notice.title} comme lue`"
                 @click="markRead(notice.id)"
-                >Read</UIButton
+                >Lire</UIButton
               >
             </li>
           </ul>
-          <p class="mt-2 txt-mono-caption text-neutral-text-muted">{{ unreadCount }} unread</p>
+          <p class="mt-2 txt-mono-caption text-neutral-text-muted">{{ unreadCount }} non lues</p>
         </UICardBase>
 
         <UICardBase intent="neutral" variant="default" size="md" class="min-w-0">
           <div class="mb-4 flex items-center justify-between gap-3">
             <div>
-              <p class="txt-overline text-neutral-text-muted">GETTING STARTED</p>
-              <h2 class="mt-1 txt-h5">Your first steps</h2>
+              <p class="txt-overline text-neutral-text-muted">DÉMARRAGE</p>
+              <h2 class="mt-1 txt-h5">Vos premiers pas</h2>
             </div>
             <span class="txt-mono-caption text-neutral-text-muted"
               >{{ completedCount }}/{{ checklist.length }}</span
@@ -409,10 +432,10 @@ function startTour() {
 
         <UICardBase intent="neutral" variant="default" size="md" class="min-w-0">
           <div class="mb-4">
-            <p class="txt-overline text-neutral-text-muted">PROJECT LABELS</p>
-            <h2 class="mt-1 txt-h5">Edit tags</h2>
+            <p class="txt-overline text-neutral-text-muted">ÉTIQUETTES DU PROJET</p>
+            <h2 class="mt-1 txt-h5">Modifier les étiquettes</h2>
           </div>
-          <ul aria-label="Current tags" class="mb-4 flex flex-wrap gap-2">
+          <ul aria-label="Étiquettes actuelles" class="mb-4 flex flex-wrap gap-2">
             <li v-for="tag in tags" :key="tag">
               <UIChip
                 :label="tag"
@@ -428,25 +451,26 @@ function startTour() {
             <UIFormInput
               id="new-tag"
               v-model="tagDraft"
-              label="New tag"
-              aria-label="New tag"
-              placeholder="Add a tag"
+              label="Nouvelle étiquette"
+              aria-label="Nouvelle étiquette"
+              placeholder="Ajouter une étiquette"
               :ui="{ label: 'sr-only', root: 'min-w-0 flex-1' }"
             />
-            <UIButton type="submit" intent="primary" variant="subtle" size="sm">Add</UIButton>
+            <UIButton type="submit" intent="primary" variant="subtle" size="sm">Ajouter</UIButton>
           </form>
         </UICardBase>
 
         <UICardBase intent="primary" variant="subtle" size="md" class="min-w-0">
-          <p class="txt-overline text-primary-text">A QUICK WALKTHROUGH</p>
-          <h2 class="mt-2 txt-h5">Make this space yours</h2>
+          <p class="txt-overline text-primary-text">VISITE RAPIDE</p>
+          <h2 class="mt-2 txt-h5">Faites de cet espace le vôtre</h2>
           <p class="mt-2 txt-caption text-neutral-text-subtle">
-            A guided tour highlights the essentials without leaving your workspace.
+            Une visite guidée présente l’essentiel sans quitter votre espace de travail.
           </p>
           <div class="mt-5 flex items-center justify-between gap-3">
-            <span class="txt-mono-caption text-neutral-text-muted">3 short steps · about 1 min</span
+            <span class="txt-mono-caption text-neutral-text-muted"
+              >3 étapes courtes · environ 1 min</span
             ><UIButton type="button" intent="primary" size="sm" @click="startTour"
-              >Take the tour</UIButton
+              >Faire la visite</UIButton
             >
           </div>
         </UICardBase>

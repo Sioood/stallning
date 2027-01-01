@@ -54,7 +54,13 @@ const props = withDefaults(defineProps<FormTreeViewProps>(), {
 })
 
 const attrs = useAttrs()
+const uid = useId()
 const treeContext = ref<UseTreeViewContext<TreeViewItem> | null>(null)
+
+const labelId = computed(() => props.ids?.label ?? `tree:${uid}:label`)
+const treeIds = computed(() => ({ ...props.ids, label: labelId.value }))
+// The field label is rendered as text when `FormField` renders it (`label` or `required`).
+const hasFieldLabel = computed(() => Boolean(props.label || props.required))
 
 const collection = computed(() => createTreeViewCollection(props.items))
 const rootChildren = computed(() => getTreeViewRootChildren(collection.value))
@@ -70,6 +76,7 @@ const shellProps = computed<FormControlShellProps>(() => ({
   disabled: props.disabled,
   error: props.error,
   helperText: props.helperText,
+  ids: { label: labelId.value },
   intent: props.intent,
   invalid: props.invalid || String(props.error ?? '').length > 0,
   label: props.label,
@@ -87,6 +94,7 @@ const rootPassthrough = computed(() => {
   const {
     error: _error,
     helperText: _helperText,
+    ids: _ids,
     items: _items,
     label: _label,
     ui: _ui,
@@ -114,13 +122,14 @@ function handleContextReady(context: UseTreeViewContext<TreeViewItem>) {
       v-model:checked-value="checkedIds"
       mode="checkbox"
       :collection="collection"
+      :ids="treeIds"
       :selection-mode="selectionMode"
       :translations="props.label === undefined ? undefined : { treeLabel: props.label }"
       :invalid="shellProps.invalid"
       :ui="{ root: cn('max-w-none', ui?.tree) }"
       @checked-change="handleCheckedChange"
     >
-      <UITreeViewTree>
+      <UITreeViewTree :aria-labelledby="hasFieldLabel ? labelId : undefined">
         <UITreeViewContext v-slot="ctx">
           <UITreeViewContextBridge :context="ctx" @ready="handleContextReady" />
         </UITreeViewContext>

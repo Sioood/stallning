@@ -50,6 +50,24 @@ describe('UITable (assembled)', () => {
     expect(wrapper.text()).toContain('bob@example.com')
   })
 
+  it('omits zero rowspan on header cells', async () => {
+    const wrapper = await mountSuspended(UITable, {
+      props: {
+        columns: [
+          { accessorKey: 'email', header: 'Email' },
+          { accessorKey: 'amount', header: 'Amount' },
+        ],
+        data: sampleData,
+      },
+    })
+
+    const headers = wrapper.findAll('thead th')
+    expect(headers.length).toBeGreaterThan(0)
+    for (const header of headers) {
+      expect(header.attributes('rowspan')).toBeUndefined()
+    }
+  })
+
   it('renders empty state when data is empty', async () => {
     const wrapper = await mountSuspended(
       defineComponent({

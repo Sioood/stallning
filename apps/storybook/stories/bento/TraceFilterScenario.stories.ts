@@ -55,10 +55,24 @@ export const StatusFilter: Story = {
     const canvas = within(canvasElement)
     const body = within(document.body)
 
-    const statusTrigger = canvas.getByRole('combobox', { name: 'Statut' })
+    const filtersButton = canvas.queryByRole('button', { name: 'Filtres' })
+    if (filtersButton) {
+      await userEvent.click(filtersButton)
+    }
+
+    const statusTrigger = await waitFor(() => {
+      const trigger = body.getByRole('combobox', { name: 'Statut' })
+      expect(trigger).toBeVisible()
+      return trigger
+    })
     await userEvent.click(statusTrigger)
     await userEvent.click(await body.findByRole('option', { name: 'Erreur' }))
     await waitFor(() => expect(canvas.getByText('4 / 18')).toBeVisible())
     await expect(canvas.getAllByText('génération réponse')).toHaveLength(4)
+
+    if (filtersButton) {
+      await userEvent.keyboard('{Escape}')
+      await waitFor(() => expect(body.queryByRole('combobox', { name: 'Statut' })).toBeNull())
+    }
   },
 }

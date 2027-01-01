@@ -4,7 +4,7 @@
  * toggle-group filtering delegated to the bar's exposed `filter()`.
  *
  * The search lives outside the bar and uses the form label association from `UIFormInput`.
- * The select is named through the bar's schema `props.ids.label` pointing at a real element.
+ * The select is named through the bar's schema `props.ids.label`, which the DS renders once.
  */
 
 import { computed, ref } from 'vue'
@@ -83,8 +83,6 @@ const intentFor = (status: Trace['status']) =>
 
 <template>
   <div class="flex flex-col gap-4">
-    <span id="trace-status-label" class="sr-only">Statut</span>
-
     <UIFormInput
       v-model="searchQuery"
       label="Rechercher"

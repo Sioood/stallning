@@ -101,9 +101,14 @@ const invalid = computed(() => props.invalid || String(props.error ?? '').length
 const disabled = computed(() => props.disabled ?? false)
 
 const rootBindings = computed(() => {
+  const {
+    'aria-label': _ariaLabel,
+    'aria-labelledby': _ariaLabelledBy,
+    ...rootArkAttrs
+  } = arkAttrs.value
   const base: Record<string, unknown> = {
     ...rootProps.value,
-    ...arkAttrs.value,
+    ...rootArkAttrs,
     class: cn(
       controlShellCVA({
         disabled: disabled.value,

@@ -40,22 +40,8 @@ const summary = computed(() => {
     </div>
 
     <div class="grid grid-cols-2 gap-3">
-      <UIFormNumberInput
-        v-model="guests"
-        label="Personnes"
-        aria-label="Personnes"
-        :min="1"
-        :max="12"
-        :step="1"
-      />
-      <UIFormNumberInput
-        v-model="nights"
-        label="Nuits"
-        aria-label="Nuits"
-        :min="1"
-        :max="30"
-        :step="1"
-      />
+      <UIFormNumberInput v-model="guests" label="Personnes" :min="1" :max="12" :step="1" />
+      <UIFormNumberInput v-model="nights" label="Nuits" :min="1" :max="30" :step="1" />
     </div>
 
     <UICardBase

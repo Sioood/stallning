@@ -32,7 +32,7 @@ const sorted = computed(() => props.header.column.getIsSorted())
 <template>
   <th
     :colspan="header.colSpan"
-    :rowspan="header.rowSpan"
+    :rowspan="header.rowSpan > 0 ? header.rowSpan : undefined"
     :class="cn(tableHeadCVA({ intent, size, pinned: Boolean(isPinned) }), meta?.class?.th, ui?.th)"
     :style="{ ...getColumnPinningStyles(header.column), ...meta?.style?.th }"
     :data-pinned="isPinned || undefined"

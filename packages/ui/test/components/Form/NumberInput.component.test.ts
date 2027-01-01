@@ -145,6 +145,28 @@ describe('UIFormNumberInput', () => {
     expect(leadingSpan.exists()).toBe(true)
   })
 
+  it('routes aria-label and aria-labelledby to the spinbutton input', async () => {
+    const wrapper = await mountSuspended(NumberInput, {
+      props: {
+        label: 'Guests',
+        max: 12,
+        min: 1,
+      },
+      attrs: {
+        'aria-label': 'Guests count',
+        'aria-labelledby': 'external-label',
+      },
+    })
+
+    const root = wrapper.find('[data-part="root"]')
+    const input = wrapper.find('input')
+
+    expect(root.attributes('aria-label')).toBeUndefined()
+    expect(root.attributes('aria-labelledby')).toBeUndefined()
+    expect(input.attributes('aria-label')).toBe('Guests count')
+    expect(input.attributes('aria-labelledby')).toBe('external-label')
+  })
+
   it('renders an input that accepts focus', async () => {
     const wrapper = await mountSuspended(NumberInput, {
       attachTo: document.body,

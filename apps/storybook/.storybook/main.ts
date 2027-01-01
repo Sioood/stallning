@@ -8,7 +8,10 @@ const uiPackageRoot = resolve(rootDir, '../../../packages/ui')
 const webPackageRoot = resolve(rootDir, '../../web')
 
 export default createMainConfig({
-  cacheDir: resolve(rootDir, '../node_modules/.vite-storybook-ui'),
+  cacheDir:
+    process.env.STORYBOOK_VITEST === 'true'
+      ? undefined
+      : resolve(rootDir, '../node_modules/.vite-storybook-ui'),
   stories: [
     '../../../packages/ui/app/components/**/*.stories.@(js|jsx|mjs|ts|tsx)',
     '../../web/app/**/*.stories.@(js|jsx|mjs|ts|tsx)',

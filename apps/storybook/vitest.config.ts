@@ -7,6 +7,9 @@ import { defineConfig } from 'vitest/config'
 
 const dirname_ = dirname(fileURLToPath(import.meta.url))
 
+// Keep the Vitest prebundle out of the dev server cacheDir (see .storybook/main.ts).
+process.env.STORYBOOK_VITEST = 'true'
+
 export default defineConfig({
   plugins: [
     storybookTest({

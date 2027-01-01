@@ -95,3 +95,14 @@ export const SearchFilterAndBrowse: Story = {
     await expect(canvas.getByText('stallning / packages/')).toBeVisible()
   },
 }
+
+export const Empty: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const search = canvas.getByRole('searchbox', { name: 'Rechercher des commandes' })
+    await userEvent.type(search, 'zzzz')
+    await expect(
+      await canvas.findByText('Aucune commande ne correspond à votre recherche.'),
+    ).toBeVisible()
+  },
+}

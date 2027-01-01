@@ -126,3 +126,12 @@ export const KeyboardControls: Story = {
     await expect(canvas.getByRole('status').textContent).toBe('Aegis ajouté à vos outils.')
   },
 }
+
+export const Empty: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.type(canvas.getByRole('searchbox'), 'zzzz')
+    await waitFor(() => expect(canvas.getByText('Aucun outil trouvé')).toBeVisible())
+    await expect(canvas.getByText('0 résultats')).toBeVisible()
+  },
+}

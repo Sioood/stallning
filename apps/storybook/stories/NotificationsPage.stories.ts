@@ -99,3 +99,14 @@ export const KeyboardControls: Story = {
     await expect(canvas.getByRole('status').textContent).toBe('Notification marquée comme lue.')
   },
 }
+
+export const Empty: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.type(
+      canvas.getByRole('searchbox', { name: 'Rechercher une notification' }),
+      'zzzz',
+    )
+    await waitFor(() => expect(canvas.getByText('Aucun résultat')).toBeVisible())
+  },
+}

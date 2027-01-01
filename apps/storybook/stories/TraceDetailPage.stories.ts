@@ -70,10 +70,20 @@ export const Empty: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByText('Cette trace ne contient aucun span')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Afficher la trace exemple' })).toBeVisible()
+    await expect(canvas.queryByRole('tab', { name: /Chronologie/ })).toBeNull()
+  },
+}
+
+export const EmptyRetry: Story = {
+  args: { state: 'empty' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Afficher la trace exemple' }))
     await expect(
       await canvas.findByRole('heading', { name: 'POST /v1/checkout/confirm' }),
     ).toBeVisible()
+    await expect(canvas.getByRole('tab', { name: /Chronologie/ })).toBeVisible()
   },
 }
 
@@ -82,11 +92,21 @@ export const Error: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('alert')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Réessayer' })).toBeVisible()
+    await expect(canvas.queryByRole('tab', { name: /Chronologie/ })).toBeNull()
+  },
+}
+
+export const ErrorRetry: Story = {
+  args: { state: 'error' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
     const retry = canvas.getByRole('button', { name: 'Réessayer' })
     retry.focus()
     await userEvent.keyboard('{Enter}')
     await waitFor(() =>
       expect(canvas.getByRole('heading', { name: 'POST /v1/checkout/confirm' })).toBeVisible(),
     )
+    await expect(canvas.getByRole('tab', { name: /Chronologie/ })).toBeVisible()
   },
 }

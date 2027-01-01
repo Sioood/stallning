@@ -55,3 +55,14 @@ export const SearchAndKeyboardNavigation: Story = {
     await expect(search).toHaveFocus()
   },
 }
+
+export const Empty: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.type(
+      canvas.getByRole('searchbox', { name: 'Rechercher dans le workspace' }),
+      'zzzz',
+    )
+    await expect(await canvas.findByText('Aucun résultat')).toBeVisible()
+  },
+}

@@ -48,3 +48,14 @@ export const ActivityCanBeFilteredAndExported: Story = {
     await expect(canvas.getByText('6 résultats')).toBeVisible()
   },
 }
+
+export const Empty: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.type(canvas.getByRole('searchbox'), 'zzzz')
+    await expect(
+      await canvas.findByText('Aucun événement ne correspond à ces filtres.'),
+    ).toBeVisible()
+    await expect(canvas.getByText('0 résultat')).toBeVisible()
+  },
+}

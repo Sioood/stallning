@@ -365,7 +365,8 @@ function confirmDelete() {
               <div>
                 <h2 id="directory-title" class="txt-h3">Annuaire de l’équipe</h2>
                 <p class="mt-1 txt-caption text-neutral-text-subtle">
-                  4 membres · rôles modifiables par les administrateurs.
+                  {{ visibleMembers.length }} sur {{ members.length }} membres · rôles modifiables
+                  par les administrateurs.
                 </p>
               </div>
               <UIFormInput

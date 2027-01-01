@@ -73,3 +73,14 @@ export const AccountAndAccessFlows: Story = {
     await waitFor(() => expect(document.activeElement).toBe(deleteTrigger))
   },
 }
+
+export const Empty: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const search = canvas.getByRole('searchbox', { name: 'Rechercher un membre' })
+    await userEvent.type(search, 'zzzz')
+    await expect(canvas.getByText('Aucun membre ne correspond à cette recherche.')).toBeVisible()
+    await expect(canvas.queryByRole('combobox', { name: 'Rôle de Camille Durand' })).toBeNull()
+    await expect(canvas.getByText('0 sur 4 membres', { exact: false })).toBeVisible()
+  },
+}

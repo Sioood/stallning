@@ -50,6 +50,15 @@ export const Error: Story = {
   args: { state: 'error' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
+    await expect(canvas.getByRole('alert')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Réessayer' })).toBeVisible()
+    await expect(canvas.queryByRole('heading', { name: 'Commande #AU-10482' })).toBeNull()
+  },
+}
+export const ErrorRetry: Story = {
+  args: { state: 'error' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Réessayer' }))
     await expect(canvas.getByRole('heading', { name: 'Commande #AU-10482' })).toBeVisible()
   },

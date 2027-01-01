@@ -80,3 +80,13 @@ export const FiltersAndCreatesProjects: Story = {
     await expect(canvas.getByRole('status').textContent).toBe('Nouveau projet 5 a été créé.')
   },
 }
+
+export const Empty: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.type(canvas.getByRole('searchbox', { name: 'Rechercher un projet' }), 'zzzz')
+    await waitFor(() =>
+      expect(canvas.getByText('Aucun projet ne correspond à cette recherche.')).toBeVisible(),
+    )
+  },
+}

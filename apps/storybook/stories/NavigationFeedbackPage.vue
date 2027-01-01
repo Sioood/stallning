@@ -435,7 +435,10 @@ function startTour() {
             <p class="txt-overline text-neutral-text-muted">ÉTIQUETTES DU PROJET</p>
             <h2 class="mt-1 txt-h5">Modifier les étiquettes</h2>
           </div>
-          <ul aria-label="Étiquettes actuelles" class="mb-4 flex flex-wrap gap-2">
+          <p v-if="tags.length === 0" class="mb-4 txt-caption text-neutral-text-subtle">
+            Aucune étiquette
+          </p>
+          <ul v-else aria-label="Étiquettes actuelles" class="mb-4 flex flex-wrap gap-2">
             <li v-for="tag in tags" :key="tag">
               <UIChip
                 :label="tag"

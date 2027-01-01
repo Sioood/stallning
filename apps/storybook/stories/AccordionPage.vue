@@ -13,6 +13,16 @@ import { computed, ref } from 'vue'
 const controlledValue = ref<string[]>(['retention'])
 const externallyManaged = useAccordion({ collapsible: true, multiple: true })
 const accordionIntents = ['neutral', 'primary', 'secondary', 'accent'] as const
+const intentLabels = {
+  accent: 'accent',
+  neutral: 'neutre',
+  primary: 'primaire',
+  secondary: 'secondaire',
+} as const
+const controlledLabels: Record<string, string> = {
+  privacy: 'Confidentialité',
+  retention: 'Conservation',
+}
 const intentBorderClasses = {
   accent: 'border-accent-border',
   neutral: 'border-neutral-border',
@@ -26,23 +36,25 @@ const intentTextClasses = {
   secondary: 'text-secondary-text',
 } satisfies Record<(typeof accordionIntents)[number], string>
 const controlledSummary = computed(() =>
-  controlledValue.value.length ? controlledValue.value.join(', ') : 'None open',
+  controlledValue.value.length
+    ? controlledValue.value.map((value) => controlledLabels[value] ?? value).join(', ')
+    : 'Aucun panneau ouvert',
 )
 
 const baseItems = [
   {
-    body: 'A compact disclosure pattern with keyboard navigation, managed focus, and clear expanded state announced to assistive technology.',
-    title: 'What does this component provide?',
+    body: 'Un motif de divulgation compact avec navigation au clavier, gestion du focus et état ouvert clairement annoncé aux technologies d’assistance.',
+    title: 'Que fournit ce composant ?',
     value: 'component',
   },
   {
-    body: 'Yes. Set multiple on the root when the content benefits from comparing or referencing multiple sections at once.',
-    title: 'Can more than one section stay open?',
+    body: 'Oui. Activez multiple sur la racine lorsque le contenu gagne à comparer ou consulter plusieurs sections à la fois.',
+    title: 'Plusieurs sections peuvent-elles rester ouvertes ?',
     value: 'multiple',
   },
   {
-    body: 'The panel follows Ark UI’s mounting options. Keep content lightweight, or use lazyMount and unmountOnExit when appropriate.',
-    title: 'How is the content mounted?',
+    body: 'Le panneau suit les options de montage d’Ark UI. Gardez le contenu léger, ou utilisez lazyMount et unmountOnExit le cas échéant.',
+    title: 'Comment le contenu est-il monté ?',
     value: 'content',
   },
 ]
@@ -53,12 +65,12 @@ const baseItems = [
     <div class="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
       <header class="max-w-2xl border-b border-neutral-border-subtle pb-8">
         <p class="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-neutral-text-subtle">
-          UI / Disclosure
+          UI / Divulgation
         </p>
-        <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Accordion</h1>
+        <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Accordéon</h1>
         <p class="mt-3 text-sm leading-6 text-neutral-text-subtle sm:text-base">
-          Expandable sections for progressive disclosure. Built on the existing Ark UI primitive and
-          designed to stay legible in narrow layouts.
+          Sections repliables pour la divulgation progressive. Basé sur la primitive Ark UI
+          existante et conçu pour rester lisible dans les mises en page étroites.
         </p>
       </header>
 
@@ -66,9 +78,9 @@ const baseItems = [
         <div class="min-w-0 space-y-12">
           <section aria-labelledby="basic-heading">
             <div class="mb-4">
-              <h2 id="basic-heading" class="text-sm font-semibold">Default behavior</h2>
+              <h2 id="basic-heading" class="text-sm font-semibold">Comportement par défaut</h2>
               <p class="mt-1 text-sm text-neutral-text-subtle">
-                Single panel open · initially expanded
+                Un seul panneau ouvert · développé au départ
               </p>
             </div>
             <Accordion :default-value="['component']" collapsible class="flex-col">
@@ -102,9 +114,9 @@ const baseItems = [
 
           <section aria-labelledby="intent-heading">
             <div class="mb-4">
-              <h2 id="intent-heading" class="text-sm font-semibold">Intent variants</h2>
+              <h2 id="intent-heading" class="text-sm font-semibold">Variantes d’intention</h2>
               <p class="mt-1 text-sm text-neutral-text-subtle">
-                The four existing semantic intents, using the same Accordion API.
+                Les quatre intentions sémantiques existantes, avec la même API Accordéon.
               </p>
             </div>
             <div class="grid gap-3 sm:grid-cols-2">
@@ -122,13 +134,13 @@ const baseItems = [
                         intentTextClasses[intent],
                       ]"
                     >
-                      <span class="capitalize">{{ intent }} intent</span>
+                      <span class="capitalize">Intention {{ intentLabels[intent] }}</span>
                       <AccordionItemIndicator
                         class="size-4 text-neutral-text-subtle transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
                       />
                     </AccordionItemTrigger>
                     <AccordionItemContent class="pb-2 text-sm leading-6 text-neutral-text-subtle">
-                      Existing {{ intent }} intent styling.
+                      Style d’intention {{ intentLabels[intent] }} existant.
                     </AccordionItemContent>
                   </AccordionItem>
                 </Accordion>
@@ -139,9 +151,9 @@ const baseItems = [
           <section aria-labelledby="controlled-heading">
             <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 id="controlled-heading" class="text-sm font-semibold">Controlled state</h2>
+                <h2 id="controlled-heading" class="text-sm font-semibold">État contrôlé</h2>
                 <p class="mt-1 text-sm text-neutral-text-subtle">
-                  Parent owns and updates the open value
+                  Le parent détient et met à jour la valeur ouverte
                 </p>
               </div>
               <p class="font-mono text-xs text-neutral-text-subtle" aria-live="polite">
@@ -156,13 +168,13 @@ const baseItems = [
                 <AccordionItemTrigger
                   class="min-h-14 gap-4 py-4 text-sm font-medium text-neutral-text focus-visible:focus-ring"
                 >
-                  <span>Retention policy</span>
+                  <span>Politique de conservation</span>
                   <AccordionItemIndicator
                     class="size-4 text-neutral-text-subtle transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
                   />
                 </AccordionItemTrigger>
                 <AccordionItemContent class="pb-5 text-sm leading-6 text-neutral-text-subtle">
-                  Keep operational data only as long as it remains useful for investigation and
+                  Conservez les données opérationnelles uniquement le temps utile aux enquêtes et au
                   reporting.
                 </AccordionItemContent>
               </AccordionItem>
@@ -173,13 +185,14 @@ const baseItems = [
                 <AccordionItemTrigger
                   class="min-h-14 gap-4 py-4 text-sm font-medium text-neutral-text focus-visible:focus-ring"
                 >
-                  <span>Privacy controls</span>
+                  <span>Contrôles de confidentialité</span>
                   <AccordionItemIndicator
                     class="size-4 text-neutral-text-subtle transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
                   />
                 </AccordionItemTrigger>
                 <AccordionItemContent class="pb-5 text-sm leading-6 text-neutral-text-subtle">
-                  Review access and data handling rules from a single, predictable settings surface.
+                  Passez en revue les règles d’accès et de traitement des données depuis une surface
+                  de réglages unique et prévisible.
                 </AccordionItemContent>
               </AccordionItem>
             </Accordion>
@@ -187,9 +200,11 @@ const baseItems = [
 
           <section aria-labelledby="orientation-heading">
             <div class="mb-4">
-              <h2 id="orientation-heading" class="text-sm font-semibold">Horizontal orientation</h2>
+              <h2 id="orientation-heading" class="text-sm font-semibold">
+                Orientation horizontale
+              </h2>
               <p class="mt-1 text-sm text-neutral-text-subtle">
-                Items lay out side by side and remain keyboard operable
+                Les éléments s’alignent côte à côte et restent utilisables au clavier
               </p>
             </div>
             <Accordion orientation="horizontal" multiple collapsible class="flex-row gap-3">
@@ -218,9 +233,9 @@ const baseItems = [
         <aside class="min-w-0 space-y-10 lg:border-l lg:border-neutral-border-subtle lg:pl-8">
           <section aria-labelledby="disabled-heading">
             <div class="mb-4">
-              <h2 id="disabled-heading" class="text-sm font-semibold">Disabled item</h2>
+              <h2 id="disabled-heading" class="text-sm font-semibold">Élément désactivé</h2>
               <p class="mt-1 text-sm text-neutral-text-subtle">
-                Unavailable items communicate their state and cannot activate
+                Les éléments indisponibles communiquent leur état et ne peuvent pas s’activer
               </p>
             </div>
             <Accordion collapsible class="flex-col">
@@ -231,11 +246,11 @@ const baseItems = [
                 <AccordionItemTrigger
                   class="min-h-12 gap-3 py-3 text-sm font-medium text-neutral-text focus-visible:focus-ring"
                 >
-                  <span>Available section</span>
+                  <span>Section disponible</span>
                   <AccordionItemIndicator class="size-4 text-neutral-text-subtle" />
                 </AccordionItemTrigger>
                 <AccordionItemContent class="pb-4 text-sm leading-6 text-neutral-text-subtle"
-                  >This section can be opened.</AccordionItemContent
+                  >Cette section peut être ouverte.</AccordionItemContent
                 >
               </AccordionItem>
               <AccordionItem
@@ -246,10 +261,10 @@ const baseItems = [
                 <AccordionItemTrigger
                   class="min-h-12 gap-3 py-3 text-left text-sm font-medium text-neutral-text-subtle focus-visible:focus-ring"
                 >
-                  <span>Unavailable section</span>
-                  <span class="text-xs font-normal">Disabled</span>
+                  <span>Section indisponible</span>
+                  <span class="text-xs font-normal">Désactivé</span>
                 </AccordionItemTrigger>
-                <AccordionItemContent>Not available</AccordionItemContent>
+                <AccordionItemContent>Non disponible</AccordionItemContent>
               </AccordionItem>
             </Accordion>
           </section>
@@ -258,7 +273,7 @@ const baseItems = [
             <div class="mb-4">
               <h2 id="provider-heading" class="text-sm font-semibold">RootProvider</h2>
               <p class="mt-1 text-sm text-neutral-text-subtle">
-                External Ark controller passed through the existing value prop
+                Contrôleur Ark externe transmis via la prop value existante
               </p>
             </div>
             <Accordion :value="externallyManaged" class="flex-col">
@@ -269,18 +284,18 @@ const baseItems = [
                 <AccordionItemTrigger
                   class="min-h-12 gap-3 py-3 text-sm font-medium text-neutral-text focus-visible:focus-ring"
                 >
-                  <span>Provider-managed panel</span>
+                  <span>Panneau géré par le fournisseur</span>
                   <AccordionItemIndicator
                     class="size-4 text-neutral-text-subtle transition-transform duration-200 data-[state=open]:rotate-180 motion-reduce:transition-none"
                   />
                 </AccordionItemTrigger>
                 <AccordionItemContent class="pb-4 text-sm leading-6 text-neutral-text-subtle"
-                  >State is owned by Ark’s useAccordion controller outside the root
-                  component.</AccordionItemContent
+                  >L’état appartient au contrôleur useAccordion d’Ark, en dehors du composant
+                  racine.</AccordionItemContent
                 >
                 <AccordionItemContext v-slot="state">
                   <p class="mt-3 font-mono text-xs text-neutral-text-subtle" aria-live="polite">
-                    Context: {{ state.expanded ? 'expanded' : 'collapsed' }}
+                    Contexte : {{ state.expanded ? 'développé' : 'replié' }}
                   </p>
                 </AccordionItemContext>
               </AccordionItem>
@@ -295,12 +310,16 @@ const baseItems = [
               id="guidance-heading"
               class="text-xs font-medium uppercase tracking-wide text-neutral-text-subtle"
             >
-              Interaction notes
+              Notes d’interaction
             </h2>
             <ul class="mt-3 list-disc space-y-2 pl-4 text-sm leading-5 text-neutral-text-subtle">
-              <li>Tab moves focus to the next trigger.</li>
-              <li>Arrow keys move between triggers; Home and End reach the boundaries.</li>
-              <li>Reduced-motion preferences remove indicator transitions.</li>
+              <li>Tab déplace le focus vers le déclencheur suivant.</li>
+              <li>
+                Les flèches déplacent entre les déclencheurs ; Origine et Fin atteignent les bornes.
+              </li>
+              <li>
+                La préférence de réduction des animations supprime les transitions d’indicateur.
+              </li>
             </ul>
           </section>
         </aside>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
 import type { ClassValue } from 'vue'
 import type { UIInputSlots } from '~/utils/Components/Form/context'
 
@@ -36,11 +38,18 @@ const props = withDefaults(defineProps<FormSearchInputProps>(), {
   disabled: false,
   intent: 'primary',
   label: undefined,
-  placeholder: 'Search…',
+  placeholder: undefined,
   showPending: false,
   size: 'md',
   ui: undefined,
 })
+
+const { t, te } = useI18n()
+
+const resolvedPlaceholder = computed(
+  () =>
+    props.placeholder ?? (te('input.searchPlaceholder') ? t('input.searchPlaceholder') : 'Search…'),
+)
 
 const inputValue = ref(modelValue.value)
 const debouncedQuery = refDebounced(inputValue, () => props.debounce)
@@ -113,7 +122,7 @@ defineExpose<UIFormSearchInputExpose>({
       :disabled="props.disabled"
       :intent="props.intent"
       :label="props.label"
-      :placeholder="props.placeholder"
+      :placeholder="resolvedPlaceholder"
       :size="props.size"
       leading-icon="tabler:search"
       clearable

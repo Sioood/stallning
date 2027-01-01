@@ -2,6 +2,7 @@ hell: 'Monde (UI)'
 downloadQRCode: 'Télécharger le QR code'
 input:
   clear: 'Effacer la saisie'
+  searchPlaceholder: 'Rechercher…'
 select:
   select: 'Sélectionner'
   loading: 'Chargement'

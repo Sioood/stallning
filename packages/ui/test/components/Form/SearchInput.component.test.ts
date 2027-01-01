@@ -34,6 +34,22 @@ describe('UIFormSearchInput', () => {
     expect(label.attributes('for')).toBe(input.attributes('id'))
   })
 
+  it('uses the localized fr-FR placeholder when none is supplied', async () => {
+    const wrapper = await mountSuspended(SearchInput)
+
+    expect(wrapper.get('input[role="searchbox"]').attributes('placeholder')).toBe('Rechercher…')
+  })
+
+  it('honors an explicit placeholder prop', async () => {
+    const wrapper = await mountSuspended(SearchInput, {
+      props: {
+        placeholder: 'Filter traces',
+      },
+    })
+
+    expect(wrapper.get('input[role="searchbox"]').attributes('placeholder')).toBe('Filter traces')
+  })
+
   it('flushes the current query on Enter before the debounce expires', async () => {
     const onUpdate = vi.fn()
     const wrapper = await mountSuspended(SearchInput, {
